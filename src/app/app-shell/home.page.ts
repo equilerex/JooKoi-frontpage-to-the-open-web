@@ -25,7 +25,6 @@ import { StripeRuleComponent } from '../shared/design-system/typography/stripe-r
 import {
   CATEGORY_COUNTS,
   HOME_HIGHLIGHTS,
-  TAG_COUNTS,
   TOP_TAGS,
 } from '../shared/curated-websites/source-stats.generated';
 import { WireFollowStore } from '../shared/curated-websites/wire-follow.store';
@@ -51,7 +50,7 @@ interface QuickKey {
   readonly queryParams?: Params;
   readonly href?: string;
   /** Defaults to 'neutral' at the call site. Only the AI-marketplace key
-   *  (F6) carries 'hot'. */
+   *  carries 'hot'. */
   readonly accent?: HardwareKeyAccent;
 }
 
@@ -124,10 +123,6 @@ function countByCategory(category: string): number {
   return CATEGORY_COUNTS[category] ?? 0;
 }
 
-function countByTag(tag: string): number {
-  return TAG_COUNTS[tag] ?? 0;
-}
-
 function searchHref(params: Readonly<Record<string, string>>): string {
   return `/search?${new URLSearchParams(params).toString()}`;
 }
@@ -153,15 +148,9 @@ function searchHref(params: Readonly<Record<string, string>>): string {
  *     `searchUrl`, plain `Open` (the landing page) otherwise. See
  *     `toHighlightRow` below — same pattern, not shared code, since the two
  *     pages' row shapes (`HighlightRow` vs `SearchRow`) differ.
- *   - `quickKeys` (F1-F6) are real `href`s into pre-filtered search. The
- *     fixture's real `category` values (`developer-reference`, `news`,
- *     `open-web`, `inspiration`, `ai-marketplace`) don't total five without
- *     `ai-marketplace` (reserved for F6, the hot key) — one short of the
- *     F1-F5 the plan's placeholder labels implied. Judgment call: F5 filters
- *     by the `investigative` tag instead of a category, since the plan's own
- *     "News, deliberately not US-centric" section names that as a real
- *     editorial subgroup. Counts come from the generated stats module, not
- *     hard-coded, so they can't drift from it.
+ *   - `quickKeys` are real links: pre-filtered search for the category keys,
+ *     and direct routes for the AI crash course and the tools. Counts come
+ *     from the generated stats module, not hard-coded, so they can't drift.
  */
 @Component({
   selector: 'joo-home-page',
@@ -208,20 +197,6 @@ export class HomePage {
     },
     {
       fn: 'F3',
-      label: 'Inspiration',
-      count: countByCategory('inspiration'),
-      routerLink: '/search',
-      queryParams: { category: 'inspiration' },
-    },
-    {
-      fn: 'F4',
-      label: 'Investigative',
-      count: countByTag('investigative'),
-      routerLink: '/search',
-      queryParams: { tag: 'investigative' },
-    },
-    {
-      fn: 'F5',
       label: 'AI marketplace',
       count: countByCategory('ai-marketplace'),
       routerLink: '/search',
@@ -242,6 +217,16 @@ export class HomePage {
       routerLink: '/search',
       queryParams: { category: 'utilities' },
       accent: 'amber',
+    },
+    {
+      fn: 'MD',
+      label: 'Markdown tool',
+      routerLink: '/tools/markdown',
+    },
+    {
+      fn: 'LLM',
+      label: 'LLM cleanup',
+      routerLink: '/tools/stripper',
     },
   ];
 

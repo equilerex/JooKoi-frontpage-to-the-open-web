@@ -12,4 +12,9 @@ export const toolsRoutes: Routes = [
     loadComponent: () => import('./markdown/markdown-tool.page').then((m) => m.MarkdownToolPage),
     title: 'Markdown',
   },
+  {
+    path: 'stripper',
+    loadComponent: () => import('./stripper/stripper-tool.page').then((m) => m.StripperToolPage),
+    title: 'LLM cleanup',
+  },
 ];

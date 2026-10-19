@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/deny-build.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/deny-build.mjs\""
           }
         ]
       },
@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node scripts/lint-changed.mjs"
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/lint-changed.mjs\""
           }
         ]
       }

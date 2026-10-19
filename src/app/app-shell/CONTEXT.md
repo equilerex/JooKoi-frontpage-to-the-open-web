@@ -25,7 +25,7 @@ Two parts are the chrome, and they are the reason this folder exists: `horizon-b
 
 - `app-shell-layout/` — the frame itself: `<joo-horizon-backdrop />`, `<joo-heads-up-display-header />`, `<main id="main-content" class="page">` with the `router-outlet`, as siblings. The HUD carries Home, Search, Library and Tools, and the HUD brand has a tiny "Front page to the" eyebrow above the logotype (hidden below 768px with the wordmark). The footer links to the component playground (`/specimen`) in dev mode only, since that route is not registered in production.
 - `heads-up-display-header/`, `horizon-backdrop/` — the chrome parts, described above.
-- `tools/` — `/tools` index and `/tools/markdown`, a local split preview. Print PDF uses the browser print dialog. Both routes are lazy. `marked` and `mermaid` load only with the markdown page.
+- `tools/` — `/tools` index, `/tools/markdown` (local split preview, Print PDF uses the browser print dialog) and `/tools/stripper` (LLM cleanup, see `tools/stripper/CONTEXT.md`). All routes are lazy. `marked` and `mermaid` load only with the markdown page.
 - `page-title.strategy.ts` — `PageTitleStrategy`, registered in `app.config.ts`, producing `"<page> · JooKoi"` and the bare site name on a route with no title. The router calls `updateTitle` on every navigation _and_ once during prerender, which is why the strategy exists: without it a prerendered page ships `index.html`'s placeholder as its real `<title>`.
 
 ## Elevation
