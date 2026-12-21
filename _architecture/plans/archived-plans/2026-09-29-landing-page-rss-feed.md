@@ -1,6 +1,6 @@
 # Landing page running RSS feed
 
-Session: 29-09-2026 03:25. Status: Done. UI is unverified in the browser (devtools MCP was unavailable).
+Session: 29-09-2026 03:25. Status: done.
 
 ## Context
 

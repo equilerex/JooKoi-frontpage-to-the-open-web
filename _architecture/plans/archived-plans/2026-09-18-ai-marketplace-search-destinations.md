@@ -1,6 +1,6 @@
 # AI marketplace search destinations
 
-Session: 2026-09-18. Status: Search↗ searches this row's skill set, not a global dump.
+Session: 2026-09-18. Status: done.
 
 ## Context
 
