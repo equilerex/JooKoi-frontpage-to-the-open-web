@@ -1,6 +1,6 @@
 import type { Options } from '../core/types';
-import { renderTable } from './json';
-import { splitLines, truncate } from '../core/util';
+import { pickIndices, renderTable } from './json';
+import { isLight, shorten, splitLines, truncate } from '../core/util';
 
 export type TableFormat = 'csv' | 'markdown' | 'fixed';
 
@@ -119,10 +119,14 @@ function columnSummary(headers: string[], rows: string[][]): string {
     .join(', ');
 }
 
+const SMALL_TABLE = 6;
+const EXAMPLE_ROWS = 5;
+
 export function cleanTabular(text: string, options: Options): string {
   const table = parseTable(text);
   if (!table) return text;
-  const { headers, rows } = table;
+  const { headers } = table;
+  const rows = table.rows.map((r) => r.map((c) => shorten(c, options.maxLen, options.pins)));
   const asCsv = (rs: string[][]) =>
     [headers, ...rs].map((r) => r.map(csvEscape).join(',')).join('\n');
 
@@ -132,16 +136,14 @@ export function cleanTabular(text: string, options: Options): string {
     );
     return renderTable(objects, -1) ?? asCsv(rows);
   }
-  const keep = Math.max(2, Math.round(3 * options.bias));
-  if (rows.length <= keep + 2) return asCsv(rows);
-  const picked = new Set<number>();
-  for (let i = 0; i < keep; i++) picked.add(i);
-  picked.add(rows.length - 1);
-  rows.forEach((r, i) => {
-    if (options.pins.length && options.pins.some((p) => r.join(' ').toLowerCase().includes(p)))
-      picked.add(i);
-  });
-  const shown = [...picked].sort((a, b) => a - b).map((i) => rows[i]!);
+  if (isLight(options.bias) || rows.length <= SMALL_TABLE) return asCsv(rows);
+  const objects = rows.map((r) =>
+    Object.fromEntries(headers.map((h, i) => [h, coerce(r[i] ?? '')])),
+  );
+  const picked = pickIndices(objects, { ...options, sample: EXAMPLE_ROWS });
+  const shown = picked.map((i) => rows[i]!);
+  if (shown.length === rows.length) return asCsv(rows);
+  options.report?.('row', rows.length - shown.length);
   return (
     asCsv(shown) +
     '\n[' +

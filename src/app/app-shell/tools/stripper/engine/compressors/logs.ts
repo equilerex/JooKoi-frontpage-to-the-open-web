@@ -1,6 +1,14 @@
 import type { Options } from '../core/types';
 import { computeOptimalK } from '../core/adaptive';
-import { matchesAnyPin, splitLines, stripAnsi, truncate } from '../core/util';
+import {
+  isHard,
+  isLight,
+  matchesAnyPin,
+  shorten,
+  splitLines,
+  stripAnsi,
+  truncate,
+} from '../core/util';
 
 const RX = {
   timestamp:
@@ -24,6 +32,8 @@ type LineKind = 'frame' | 'pass' | 'summary' | 'error' | 'warn' | 'info';
 interface BlockLine {
   text: string;
   frame: boolean;
+  /** The line the block is about. It carries the count. */
+  main?: boolean;
 }
 interface Block {
   kind: 'error' | 'warn' | 'summary' | 'info';
@@ -74,8 +84,17 @@ const STRUCTURED_DROP = new Set([
   'stack_trace',
 ]);
 
-/** NDJSON logs (pino, winston, bunyan): turn each record into one `LEVEL message key=value` line. */
-export function flattenStructuredLogs(lines: string[]): string[] | null {
+/** Not repeated in a full record: times are noise, the rest is already in the line. */
+const ALWAYS_DROP = new Set([
+  ...['time', 'timestamp', 'ts', 't', '@timestamp', 'v', 'level', 'severity', 'lvl'],
+  ...['msg', 'message', 'event', 'err', 'error', 'stack', 'stack_trace'],
+]);
+
+/**
+ * NDJSON logs (pino, winston, bunyan): turn each record into one `LEVEL message key=value` line.
+ * `full` keeps every field, otherwise the first four short ones stay.
+ */
+export function flattenStructuredLogs(lines: string[], full = false): string[] | null {
   const nonEmpty = lines.filter((l) => l.trim());
   if (nonEmpty.length < 3) return null;
   const parsed = nonEmpty.map((l) => {
@@ -107,19 +126,28 @@ export function flattenStructuredLogs(lines: string[]): string[] | null {
     const message = String(rec['msg'] ?? rec['message'] ?? rec['event'] ?? '');
     const err = rec['err'] ?? rec['error'];
     const errText =
-      err && typeof err === 'object'
-        ? String(
-            (err as Record<string, unknown>)['message'] ??
-              (err as Record<string, unknown>)['type'] ??
-              JSON.stringify(err),
-          )
-        : err
-          ? String(err)
-          : '';
+      full && err && typeof err === 'object'
+        ? JSON.stringify({ ...err, stack: undefined })
+        : err && typeof err === 'object'
+          ? String(
+              (err as Record<string, unknown>)['message'] ??
+                (err as Record<string, unknown>)['type'] ??
+                JSON.stringify(err),
+            )
+          : err
+            ? String(err)
+            : '';
     const extras = Object.entries(rec)
-      .filter(([k, v]) => !STRUCTURED_DROP.has(k) && (typeof v !== 'object' || v === null))
-      .slice(0, 4)
-      .map(([k, v]) => k + '=' + truncate(String(v), 40));
+      .filter(([k, v]) =>
+        full
+          ? !ALWAYS_DROP.has(k)
+          : !STRUCTURED_DROP.has(k) && (typeof v !== 'object' || v === null),
+      )
+      .slice(0, full ? undefined : 4)
+      .map(([k, v]) => {
+        const value = typeof v === 'object' ? JSON.stringify(v) : String(v);
+        return k + '=' + (full ? value : truncate(value, 40));
+      });
     out.push(
       [level.toUpperCase(), message, errText && 'err=' + errText, ...extras]
         .filter(Boolean)
@@ -134,8 +162,33 @@ export function flattenStructuredLogs(lines: string[]): string[] | null {
   return out;
 }
 
+/** Every message stays. Only timestamps, colour codes and blank lines go. */
+function tidyLogs(text: string, options: Options): string {
+  const all = splitLines(stripAnsi(text)).map((l) => l.replace(/\s+$/, ''));
+  const filled = all.filter(Boolean);
+  const lines = (flattenStructuredLogs(filled, true) ?? filled).map((line) => {
+    const tidied = line.replace(RX.timestamp, '').replace(RX.chromeVm, '');
+    return options.compact ? tidied.trimStart() : tidied;
+  });
+  const out: string[] = [];
+  for (let i = 0; i < lines.length;) {
+    let end = i + 1;
+    while (end < lines.length && lines[end] === lines[i]) end++;
+    out.push(lines[i]! + (end - i > 1 ? ' (×' + (end - i) + ')' : ''));
+    i = end;
+  }
+  const count = (what: string, n: number) => n > 0 && options.report?.(what, n);
+  count('blank line', all.length - filled.length);
+  count('timestamp', filled.filter((l) => RX.timestamp.test(l)).length);
+  count('repeated line', lines.length - out.length);
+  return out.join('\n');
+}
+
 export function cleanLogs(text: string, options: Options, tests = false): string {
+  if (isLight(options.bias)) return tidyLogs(text, options);
   const bias = options.bias;
+  const hard = isHard(bias);
+  const isPinned = (line: string) => matchesAnyPin(line, options.pins);
   const followerLimit = tests ? 15 : 5;
   let lines = splitLines(stripAnsi(text))
     .map((l) => l.replace(/\s+$/, ''))
@@ -144,17 +197,18 @@ export function cleanLogs(text: string, options: Options, tests = false): string
   if (flattened) lines = flattened;
 
   const tidy = (l: string) =>
-    truncate(l.replace(RX.timestamp, '').replace(RX.chromeVm, ''), options.maxLen);
+    shorten(l.replace(RX.timestamp, '').replace(RX.chromeVm, ''), options.maxLen, options.pins);
   const kindOf = (l: string): LineKind => {
     if (RX.frame.test(l)) return 'frame';
-    if (tests && RX.pass.test(l)) return 'pass';
+    if (tests && RX.pass.test(l) && !isPinned(l)) return 'pass';
     if (RX.summary.test(l)) return 'summary';
-    if (matchesAnyPin(l, options.pins)) return 'error';
+    if (isPinned(l)) return 'error';
     if (RX.error.test(l) || (tests && RX.testFail.test(l))) return 'error';
     if (RX.warn.test(l)) return 'warn';
     return 'info';
   };
-  const kinds = lines.map(kindOf);
+  // Without the timestamp, or `10:41:20 ERROR` reads as a total of 20 errors.
+  const kinds = lines.map((l) => kindOf(l.replace(RX.timestamp, '')));
   const hasSignal = kinds.some((k) => k === 'error' || k === 'warn');
   const keepAllInfo = options.keepInfo || !hasSignal;
 
@@ -167,7 +221,10 @@ export function cleanLogs(text: string, options: Options, tests = false): string
   let followers = 0;
 
   const startBlock = (i: number, kind: Block['kind'], withPrev: boolean) => {
-    const key = dedupeKey(tidy(lines[i]!));
+    // Two tests or two kept lines that differ in a number are two results, not a repeat.
+    const line = tidy(lines[i]!);
+    const exact = tests || isPinned(line);
+    const key = exact ? line.replace(/\s*\(?\d+(?:\.\d+)?\s?m?s\)?$/, '') : dedupeKey(line);
     if (kind !== 'summary' && byKey.has(key)) {
       byKey.get(key)!.count++;
       dropped.duplicates++;
@@ -186,7 +243,7 @@ export function cleanLogs(text: string, options: Options, tests = false): string
       taken[i - 1] = true;
       dropped.info--;
     }
-    block.lines.push({ text: tidy(lines[i]!), frame: false });
+    block.lines.push({ text: tidy(lines[i]!), frame: false, main: true });
     taken[i] = true;
     blocks.push(block);
     if (kind !== 'summary') byKey.set(key, block);
@@ -206,6 +263,7 @@ export function cleanLogs(text: string, options: Options, tests = false): string
     }
     if (k === 'frame') {
       if (current) current.lines.push({ text: lines[i]!, frame: true });
+      else if (isPinned(lines[i]!)) startBlock(i, 'error', false);
       else dropped.frames++;
       continue;
     }
@@ -227,7 +285,7 @@ export function cleanLogs(text: string, options: Options, tests = false): string
     } else dropped.info++;
   }
 
-  // Caps from Headroom: ~10 distinct errors (first and last always kept) and 5 warnings.
+  // Hard only. The first and last error always stay.
   const capBlocks = (kind: 'error' | 'warn', limit: number) => {
     const same = blocks.filter((b) => b.kind === kind && !b.pinned);
     if (same.length <= limit) return;
@@ -243,11 +301,13 @@ export function cleanLogs(text: string, options: Options, tests = false): string
       else dropped.warnings++;
     }
   };
-  capBlocks('error', Math.max(3, Math.round(10 * bias)));
-  capBlocks('warn', Math.max(2, Math.round(5 * bias)));
+  if (hard) {
+    capBlocks('error', Math.max(3, Math.round(10 * bias)));
+    capBlocks('warn', Math.max(2, Math.round(5 * bias)));
+  }
 
   // Global line cap from the adaptive sizer. Lowest priority goes first, from the end.
-  const cap = computeOptimalK(lines, bias, 10, 100);
+  const cap = hard ? computeOptimalK(lines, bias, 10, 100) : Infinity;
   const lineCount = () => blocks.reduce((n, b) => n + b.lines.length, 0);
   const priority: Block['kind'][] = ['info', 'warn', 'error'];
   for (const kind of priority) {
@@ -268,17 +328,22 @@ export function cleanLogs(text: string, options: Options, tests = false): string
     let run: string[] = [];
     const flush = () => {
       if (!run.length) return;
-      if (run.length <= 8) rendered.push(...run.map((f) => truncate(f, options.maxLen * 2)));
+      const shown = hard ? 4 : 8;
+      const cut = (f: string) => shorten(f, options.maxLen * 2, options.pins);
+      if (run.length <= shown) rendered.push(...run.map(cut));
       else {
         let kept = 0;
         let collapsed = 0;
         run.forEach((f, idx) => {
-          if ((idx < 3 || !RX.frameNoise.test(f)) && kept < 8) {
-            rendered.push(truncate(f, options.maxLen * 2));
+          if (isPinned(f) || ((idx < 3 || !RX.frameNoise.test(f)) && kept < shown)) {
+            rendered.push(cut(f));
             kept++;
           } else collapsed++;
         });
-        if (collapsed) rendered.push('    […' + collapsed + ' frames collapsed]');
+        if (collapsed) {
+          rendered.push('    […' + collapsed + ' frames collapsed]');
+          options.report?.('stack frame', collapsed);
+        }
       }
       run = [];
     };
@@ -286,14 +351,10 @@ export function cleanLogs(text: string, options: Options, tests = false): string
       if (line.frame) run.push(line.text);
       else {
         flush();
-        rendered.push(line.text);
+        rendered.push(line.text + (line.main && block.count > 1 ? ' (×' + block.count + ')' : ''));
       }
     }
     flush();
-    if (block.count > 1 && rendered.length) {
-      const headIndex = rendered.findIndex((r) => !RX.frame.test(r));
-      rendered[headIndex < 0 ? 0 : headIndex] += ' (×' + block.count + ')';
-    }
     out.push(...rendered);
   }
 
@@ -305,6 +366,16 @@ export function cleanLogs(text: string, options: Options, tests = false): string
   if (dropped.warnings) notes.push(dropped.warnings + ' more distinct warnings');
   if (dropped.capped) notes.push(dropped.capped + ' blocks over the line budget');
   if (dropped.frames) notes.push(dropped.frames + ' orphan stack frames');
+  const counts: [string, number][] = [
+    ['passing test', dropped.pass],
+    ['info line', dropped.info],
+    ['repeated message', dropped.duplicates],
+    ['error', dropped.errors],
+    ['warning', dropped.warnings],
+    ['message', dropped.capped],
+    ['stack frame', dropped.frames],
+  ];
+  counts.forEach(([what, count]) => count > 0 && options.report?.(what, count));
   const footer = notes.length ? '\n[stripped: ' + notes.join(', ') + ']' : '';
   const body = options.compact ? out.map((l) => l.replace(/^\s+/, '')) : out;
   return body.join('\n') + footer;

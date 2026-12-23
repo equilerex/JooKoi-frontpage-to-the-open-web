@@ -21,6 +21,8 @@ const RULES: Rule[] = [
   { kind: 'slack-token', pattern: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g },
   { kind: 'stripe-key', pattern: /\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}\b/g },
   { kind: 'google-api-key', pattern: /\bAIza[0-9A-Za-z_-]{35}\b/g },
+  // Anthropic, OpenAI and similar. The digit check keeps long CSS class names out.
+  { kind: 'llm-api-key', pattern: /\bsk-(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{20,}/g },
   { kind: 'npm-token', pattern: /\bnpm_[A-Za-z0-9]{36}\b/g },
   { kind: 'jwt', pattern: /\beyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{5,}\b/g },
   {
@@ -59,3 +61,6 @@ export function redactSecrets(text: string): RedactResult {
   }
   return { text: out, count, kinds: [...kinds] };
 }
+
+/** The text as the cleaners see it when secrets are hidden. */
+export const hideSecretsIn = (text: string): string => redactSecrets(text).text;

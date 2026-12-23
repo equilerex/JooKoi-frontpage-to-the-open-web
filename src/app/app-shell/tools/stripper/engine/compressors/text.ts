@@ -1,5 +1,5 @@
 import type { Options } from '../core/types';
-import { splitLines } from '../core/util';
+import { isHard, isLight, matchesAnyPin, splitLines } from '../core/util';
 
 const SALIENT_WORDS = new Set([
   'error',
@@ -13,8 +13,6 @@ const SALIENT_WORDS = new Set([
   'todo',
   'fixme',
 ]);
-const tokenize = (s: string) => s.toLowerCase().match(/[a-z0-9_]+/g) ?? [];
-
 function isSalient(word: string): boolean {
   return (
     /\d/.test(word) ||
@@ -22,27 +20,6 @@ function isSalient(word: string): boolean {
     (word.length >= 2 && word === word.toUpperCase() && /[A-Z]/.test(word)) ||
     /^[A-Za-z_]\w*\.[A-Za-z_]\w*$/.test(word)
   );
-}
-
-/** BM25 for one document against a query (Headroom relevance/bm25.py, k1=1.5, b=0.75). */
-function bm25(
-  segment: string[],
-  query: string[],
-  docFreq: Map<string, number>,
-  docs: number,
-  avgLen: number,
-): number {
-  const tf = new Map<string, number>();
-  segment.forEach((t) => tf.set(t, (tf.get(t) ?? 0) + 1));
-  let score = 0;
-  for (const term of query) {
-    const f = tf.get(term) ?? 0;
-    if (!f) continue;
-    const n = docFreq.get(term) ?? 0;
-    const idf = Math.log((docs - n + 0.5) / (n + 0.5) + 1);
-    score += (idf * (f * 2.5)) / (f + 1.5 * (1 - 0.75 + (0.75 * segment.length) / (avgLen || 1)));
-  }
-  return Math.min(1, score / 10);
 }
 
 function shingles(words: string[]): Set<string> {
@@ -55,55 +32,87 @@ function shingles(words: string[]): Set<string> {
   return out;
 }
 
+/** Hard leaves shorter texts alone. */
+const MIN_SENTENCES = 6;
+/** Shorter lines, such as `}` or `Yes.`, may repeat for a reason. */
+const MIN_REPEAT_WORDS = 5;
+
+/** Trailing spaces and extra blank lines. */
+const tidy = (text: string): string =>
+  splitLines(text)
+    .map((line) => line.trimEnd())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+/** Lines cut into sentences. Joining all pieces gives the text back. */
+const sentencesOf = (text: string): string[] => text.split(/(?<=\n)|(?<=[.!?][)"']?[ \t]+)(?=\S)/);
+
+const words = (sentence: string): string[] => sentence.toLowerCase().split(/\s+/).filter(Boolean);
+
 /**
- * Extractive prose reduction (Headroom TextCrusher): split into sentences, score by recency,
- * query relevance (pinned terms) and salience, drop near-duplicates, keep the top slice verbatim.
+ * Which sentences Hard keeps (after Headroom's TextCrusher): scored by salience and position, the
+ * first of each paragraph favoured, near-duplicates skipped.
  */
-export function cleanText(text: string, options: Options): string {
-  const segments: string[] = [];
-  for (const line of splitLines(text)) {
-    const t = line.trim();
-    if (!t) continue;
-    segments.push(...t.split(/(?<=[.!?])\s+/).filter(Boolean));
-  }
-  if (segments.length < 6) return text;
-
-  const tokens = segments.map(tokenize);
-  const query = options.pins.flatMap(tokenize);
-  const docFreq = new Map<string, number>();
-  tokens.forEach((ts) => new Set(ts).forEach((t) => docFreq.set(t, (docFreq.get(t) ?? 0) + 1)));
-  const avgLen = tokens.reduce((n, t) => n + t.length, 0) / tokens.length;
-
-  const scores = segments.map((seg, i) => {
-    const words = seg.split(/\s+/);
-    const salience = words.filter(isSalient).length / (words.length + 1);
-    const relevance = query.length
-      ? bm25(tokens[i] ?? [], query, docFreq, segments.length, avgLen)
-      : 0;
-    const base = (i + 1) / segments.length + 2 * relevance + 1.5 * salience;
-    return seg.length < 12 ? base * 0.25 : base;
-  });
-
-  const targetChars = segments.join('\n').length * Math.min(1, Math.max(0.05, 0.5 * options.bias));
-  const order = segments
-    .map((_, i) => i)
-    .sort((a, b) => (scores[b] ?? 0) - (scores[a] ?? 0) || a - b);
+function mostInformative(segments: string[], options: Options): Set<number> {
+  const filled = segments.map((s, i) => (s.trim() ? i : -1)).filter((i) => i >= 0);
+  const isFirst = (i: number) => i === 0 || !segments[i - 1]!.trim();
+  const score = (i: number) => {
+    const list = segments[i]!.split(/\s+/).filter(Boolean);
+    const salience = list.filter(isSalient).length / (list.length + 1);
+    return 1.5 * salience + (isFirst(i) ? 0.5 : 0) + (0.2 * i) / segments.length;
+  };
+  const kept = new Set(filled.filter((i) => matchesAnyPin(segments[i]!, options.pins)));
+  const total = filled.reduce((sum, i) => sum + segments[i]!.length, 0);
+  const target = total * Math.max(0.05, options.bias);
+  let chars = [...kept].reduce((sum, i) => sum + segments[i]!.length, 0);
   const covered = new Set<string>();
-  const kept: number[] = [];
-  let chars = 0;
-  for (const i of order) {
-    if (chars >= targetChars) break;
-    const sh = shingles(segments[i]!.toLowerCase().split(/\s+/));
-    const already = [...sh].filter((s) => covered.has(s)).length;
-    if (sh.size && already / sh.size >= 0.85) continue;
-    sh.forEach((s) => covered.add(s));
-    kept.push(i);
+  const ranked = filled.filter((i) => !kept.has(i)).sort((a, b) => score(b) - score(a) || a - b);
+  for (const i of ranked) {
+    if (chars >= target) break;
+    const parts = [...shingles(words(segments[i]!))];
+    if (parts.filter((s) => covered.has(s)).length / parts.length >= 0.85) continue;
+    parts.forEach((s) => covered.add(s));
+    kept.add(i);
     chars += segments[i]!.length;
   }
-  kept.sort((a, b) => a - b);
-  const omitted = segments.length - kept.length;
-  return (
-    kept.map((i) => segments[i]).join('\n') +
-    (omitted ? '\n[' + omitted + ' of ' + segments.length + ' sentences omitted]' : '')
-  );
+  return kept;
+}
+
+/** Light tidies white space, Normal removes repeated sentences, Hard keeps the informative part. */
+export function cleanText(text: string, options: Options): string {
+  const source = tidy(text);
+  if (isLight(options.bias)) return source;
+
+  const seen = new Set<string>();
+  const segments = sentencesOf(source).filter((segment) => {
+    const list = words(segment);
+    if (list.length < MIN_REPEAT_WORDS) return true;
+    const key = list.join(' ');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  const all = sentencesOf(source).filter((s) => s.trim()).length;
+  const distinct = segments.filter((s) => s.trim()).length;
+  const repeated = all - distinct;
+  if (repeated) options.report?.('repeated sentence', repeated);
+  const notes = repeated ? [repeated + ' repeated sentences removed'] : [];
+
+  let result = segments.join('');
+  if (isHard(options.bias) && distinct >= MIN_SENTENCES) {
+    const kept = mostInformative(segments, options);
+    const omitted = distinct - kept.size;
+    result = segments
+      .map((s, i) => {
+        if (kept.has(i) || !s.trim()) return s;
+        return s.endsWith('\n') ? '\n' : '';
+      })
+      .join('');
+    if (omitted) {
+      options.report?.('sentence', omitted);
+      notes.push(omitted + ' of ' + distinct + ' sentences omitted');
+    }
+  }
+  return tidy(result) + (notes.length ? '\n[' + notes.join(', ') + ']' : '');
 }

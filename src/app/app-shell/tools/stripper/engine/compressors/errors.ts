@@ -1,5 +1,5 @@
 import type { Options } from '../core/types';
-import { splitLines, stripAnsi, truncate } from '../core/util';
+import { isHard, matchesAnyPin, splitLines, stripAnsi, truncate } from '../core/util';
 
 /**
  * Frontend error cascade -> root cause.
@@ -218,6 +218,8 @@ function describe(e: Entry, compact: boolean): string[] {
   return compact ? [out.join(' ; ')] : out;
 }
 
+const FOLLOW_ON_AT_HARD = 5;
+
 /** Returns null when the input does not look like a cascade (fewer than two distinct entries). */
 export function findRootCause(text: string, options: Options): string | null {
   const entries = parseEntries(splitLines(stripAnsi(text)));
@@ -259,7 +261,11 @@ export function findRootCause(text: string, options: Options): string | null {
   );
   describe(root, options.compact).forEach((l) => out.push('  ' + l));
   out.push('FOLLOW-ON (' + rest.length + ', in order of appearance)');
+  const hidden = isHard(options.bias)
+    ? rest.filter((e, i) => i >= FOLLOW_ON_AT_HARD && !matchesAnyPin(e.head, options.pins))
+    : [];
   for (const e of rest) {
+    if (hidden.includes(e)) continue;
     const label =
       e.role === 'warning'
         ? 'warn'
@@ -270,6 +276,17 @@ export function findRootCause(text: string, options: Options): string | null {
             : 'error';
     out.push('  - [' + label + '] ' + describe(e, true)[0]);
   }
+  if (hidden.length) {
+    out.push('  - … ' + hidden.length + ' more');
+    options.report?.('follow-on error', hidden.length);
+  }
+  const repeated = entries.length - distinct.length;
+  if (repeated > 0) options.report?.('repeated message', repeated);
+  const report = out.join('\n').toLowerCase();
+  const kept = splitLines(stripAnsi(text)).filter(
+    (line) => matchesAnyPin(line, options.pins) && !report.includes(line.trim().toLowerCase()),
+  );
+  if (kept.length) out.push('KEPT LINES', ...kept.map((line) => '  ' + line.trim()));
   out.push(
     '[ranking: earliest error, in-app frame, known root patterns raise a score; "Cannot read properties of undefined", hydration follow-ups, network noise and warnings lower it]',
   );

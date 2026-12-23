@@ -1,4 +1,4 @@
-import { splitLines } from '../core/util';
+import { matchesAnyPin, splitLines } from '../core/util';
 
 const MIN_LINE_CHARS = 300;
 const MAX_SPACE_RATIO = 0.06;
@@ -18,14 +18,14 @@ function isDense(line: string): boolean {
 }
 
 /** Minified JS/CSS, base64 and similar: keep the head and tail of each very long, space-poor line. */
-export function elideDenseLines(text: string): string {
+export function elideDenseLines(text: string, pins: string[] = []): string {
   if (text.length < MIN_LINE_CHARS) return text;
   const lines = splitLines(text);
   const denseTotal = lines.filter(isDense).reduce((n, l) => n + l.length, 0);
   if (denseTotal < MIN_DENSE_TOTAL_CHARS) return text;
   return lines
     .map((l) =>
-      isDense(l)
+      isDense(l) && !matchesAnyPin(l, pins)
         ? l.slice(0, HEAD_CHARS) +
           ' ...[' +
           (l.length - HEAD_CHARS - TAIL_CHARS) +

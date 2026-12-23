@@ -1,72 +1,87 @@
 import type { Options } from '../core/types';
-import { computeOptimalK } from '../core/adaptive';
 import { ERROR_RX } from '../core/keywords';
-import { matchesAnyPin, splitLines, truncate } from '../core/util';
+import { isHard, isLight, matchesAnyPin, shorten, splitLines } from '../core/util';
 
-export const SEARCH_LINE = /^([^\s:<>=]+):(\d+)[:-](.*)$/;
+/** `file:line:text`. A log line that starts with a time or date is not one. */
+export const SEARCH_LINE =
+  /^(?!\d{1,2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2}[T ]\d)((?:[A-Za-z]:(?=[\\/]))?[^\s:<>=]+):(\d+)[:-](.*)$/;
 
 interface Match {
-  line: number;
+  numbers: number[];
   text: string;
-  raw: string;
   score: number;
 }
 
-/** grep/ripgrep output: cap matches per file, rank by error words and pins, keep first and last. */
+const MATCHES_PER_FILE = 10;
+
+/**
+ * grep/ripgrep output, grouped by file so each path is written once. Normal joins equal lines and
+ * limits very long files. Hard also limits the number of files.
+ */
 export function cleanSearch(text: string, options: Options): string {
   const files = new Map<string, Match[]>();
-  const passthrough: string[] = [];
+  const other: string[] = [];
+  const light = isLight(options.bias);
+  let repeated = 0;
   for (const raw of splitLines(text)) {
-    if (!raw.trim()) continue;
-    const m = SEARCH_LINE.exec(raw);
-    if (!m) {
-      passthrough.push(raw);
+    if (!raw.trim() || raw === '--') continue;
+    const parts = SEARCH_LINE.exec(raw);
+    if (!parts) {
+      other.push(raw);
       continue;
     }
-    const content = m[3] ?? '';
-    const file = m[1] ?? '';
-    let score = 0;
-    if (ERROR_RX.test(content)) score += 0.5;
-    if (matchesAnyPin(content, options.pins)) score += 0.8;
+    const [, file = '', number, content = ''] = parts;
     const list = files.get(file) ?? [];
-    list.push({
-      line: Number(m[2]),
-      text: content,
-      raw: file + ':' + m[2] + ':' + truncate(content, options.maxLen),
-      score: Math.min(1, score),
-    });
     files.set(file, list);
+    const same = light ? undefined : list.find((m) => m.text === content.trim());
+    if (same) {
+      same.numbers.push(Number(number));
+      repeated++;
+      continue;
+    }
+    const pinned = matchesAnyPin(file + ' ' + content, options.pins);
+    const score = (ERROR_RX.test(content) ? 1 : 0) + (pinned ? 2 : 0);
+    list.push({ numbers: [Number(number)], text: content.trim(), score });
   }
   if (!files.size) return text;
+  if (repeated) options.report?.('repeated match', repeated);
 
-  const ranked = [...files].sort((a, b) => sum(b[1]) - sum(a[1]));
-  const maxFiles = Math.max(3, Math.round(15 * options.bias));
-  const kept = ranked.slice(0, maxFiles);
-  const all = kept.flatMap(([f, ms]) => ms.map((m) => f + ':' + m.line + ':' + m.text));
-  const budget = computeOptimalK(all, options.bias, 5, 30);
-  const perFile = Math.max(2, Math.round(5 * options.bias));
+  const hard = isHard(options.bias);
+  const perFile = light
+    ? Infinity
+    : hard
+      ? Math.max(2, Math.round(MATCHES_PER_FILE * options.bias))
+      : MATCHES_PER_FILE;
+  const maxFiles = hard ? Math.max(3, Math.round(20 * options.bias)) : Infinity;
+  const ranked = [...files]
+    .map(([file, matches]) => ({ file, weight: weight(matches) }))
+    .sort((a, b) => b.weight - a.weight)
+    .map(({ file }) => file);
+  const shown = new Set(ranked.filter((f, i) => i < maxFiles || files.get(f)!.some(isPinned)));
 
-  const out: string[] = [];
-  let total = 0;
-  for (const [file, matches] of kept) {
-    const room = Math.max(0, Math.min(perFile, budget - total));
-    const pinned = matches.filter((m) => m.score >= 0.8);
-    const chosen = new Set<Match>(pinned);
-    const take = (m: Match | undefined) => {
-      if (m && chosen.size < Math.max(room, pinned.length)) chosen.add(m);
-    };
-    take(matches[0]);
-    if (matches.length > 1) take(matches[matches.length - 1]);
-    [...matches].sort((a, b) => b.score - a.score || a.line - b.line).forEach(take);
-    const ordered = [...chosen].sort((a, b) => a.line - b.line);
-    ordered.forEach((m) => out.push(m.raw));
-    total += ordered.length;
-    const lost = matches.length - ordered.length;
-    if (lost > 0) out.push('[... and ' + lost + ' more matches in ' + file + ']');
+  const out = [...other];
+  let lost = 0;
+  for (const [file, matches] of files) {
+    if (!shown.has(file)) continue;
+    const best = [...matches].sort((a, b) => b.score - a.score || a.numbers[0]! - b.numbers[0]!);
+    const kept = new Set(best.filter((m, i) => i < perFile || isPinned(m)));
+    out.push(file);
+    for (const m of matches) {
+      if (kept.has(m))
+        out.push(m.numbers.join(',') + ': ' + shorten(m.text, options.maxLen, options.pins));
+    }
+    const left = matches.length - kept.size;
+    if (left) out.push('[... and ' + left + ' more matches in this file]');
+    lost += left;
   }
-  const droppedFiles = ranked.length - kept.length;
-  if (droppedFiles > 0) out.push('[' + droppedFiles + ' more files with matches not shown]');
-  return [...passthrough, ...out].join('\n');
+  if (lost) options.report?.('match', lost);
+  const hiddenFiles = files.size - shown.size;
+  if (hiddenFiles) {
+    out.push('[' + hiddenFiles + ' more files with matches not shown]');
+    options.report?.('file', hiddenFiles);
+  }
+  return out.join('\n');
 }
 
-const sum = (ms: Match[]) => ms.reduce((a, m) => a + m.score + 0.1, 0);
+const isPinned = (match: Match) => match.score >= 2;
+const weight = (matches: Match[]) => matches.reduce((sum, m) => sum + m.score + 0.1, 0);
