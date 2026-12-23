@@ -11,8 +11,9 @@ A personal project and reference ground for modern, zoneless Angular.
 ## What is inside
 
 - **Home & Quick Keys**: Keyboard-navigable launcher pointing to primary sources across tech, tools, and digital culture.
-- **Search Console**: In-place filtering and fast keyword search over the curated directory fixture.
+- **Search Console**: In-place filtering and keyword search over about 200 curated sources (`sources/*.json`), with your query passed to each site's own search.
 - **Library & Reader**: Reference materials and technical documents with collapsible topic trees, section navigation, and zero-flash transitions.
+- **Tools**: Markdown preview with PDF print, and an LLM cleanup tool that shrinks logs, JSON, HTML and code. Both run fully in the browser.
 - **Retro HUD Theme**: High-contrast, tactile UI inspired by retro instrumentation, built on layered CSS custom properties.
 
 ---

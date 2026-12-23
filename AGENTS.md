@@ -8,7 +8,7 @@ A curated launcher and directory for the open web, for personal and small-commun
 
 Also the user's personal reference and experimenting ground for a modern Angular application.
 
-Stage: **Phases 1 to 3 complete.** An Angular 22 workspace at the repo root: zoneless, strict, statically prerendered, deployed to GitHub Pages by CI. Live pages: home (launcher console), `/search`, `/library` (content pipeline plus layered drill-in). The source dataset is still a hand-written fixture in `src/app/shared/curated-websites/`. Performance pass done (decisions 032, 033), lab numbers still above target on `/search` and LCP. Open work is in the items store, and the next planned slices are the `2026-09-27-*` plans. Structure and rules: `_architecture/ARCHITECTURE.md`. Visual direction is mocked up in `features/design-theme/`.
+Stage: **Phases 1 to 3 complete.** An Angular 22 workspace at the repo root: zoneless, strict, statically prerendered, deployed to GitHub Pages by CI. Live pages: home (launcher console), `/search`, `/library` (content pipeline plus file tree and reader), `/tools` (markdown preview, LLM cleanup), `/about` and the public `/calendar-sync` pages. The source dataset is authored in `sources/*.json` and compiled into `src/app/shared/curated-websites/`. Performance pass done (decisions 032, 033), lab numbers still above target on `/search` and LCP. Open work is in the items store, and the next planned slices are the open plans in `_architecture/plans/` (link verification step 2, browser search, SEO basics). Structure and rules: `_architecture/ARCHITECTURE.md`. Visual direction is mocked up in `features/design-theme/`.
 
 ## Build philosophy (the gate — read before proposing work)
 
@@ -57,7 +57,7 @@ The bullets below are the reasons behind it.
 | Product constraints, the four-claims gate                    | `.agents/context/principles.md`                                                                                                                           |
 | What the product is (raw + parked ideas)                     | `.agents/context/product-concept.md`                                                                                                                      |
 | Why this project exists                                      | `_architecture/plans/2026-08-22-founding-context.md`                                                                                                      |
-| Dev-stack layers, repo naming, build sequence                | `_architecture/plans/2026-08-22-dev-stack-plan.md`                                                                                                        |
+| Dev-stack layers, repo naming, build sequence                | `_architecture/plans/implemented/2026-08-22-dev-stack-plan.md`                                                                                            |
 | Critique of the concept, MVP call                            | `_architecture/plans/2026-08-22-discovery-phase-review.md`                                                                                                |
 | Traps found the hard way                                     | `.agents/context/gotchas.md`                                                                                                                              |
 | Live working set (now, parked, done, dropped items)          | `_architecture/items.yaml`, read and written only through the `jookoi-paper-trail` script                                                                 |
@@ -77,9 +77,11 @@ The bullets below are the reasons behind it.
 | UX / motion / quality plans                                  | `_architecture/plans/implemented/2026-09-18-local-ux-quality-and-motion-system.md`, `_architecture/plans/implemented/2026-09-18-app-quality-harness.md`   |
 | Codebase knowledge graph, god nodes, relationships           | `graphify-out/` (`graph.html`, `graph.json`, `GRAPH_REPORT.md`)                                                                                           |
 
+`principles.md`, `product-concept.md` and `gotchas.md` in `.agents/context/` are gitignored, so a fresh clone does not have them. If one is missing, say so and continue without it.
+
 ## Knowledge graph (graphify)
 
-A prebuilt knowledge graph covering code AST symbols, design tokens, architectural decisions, and visual mockups sits in `graphify-out/`.
+A prebuilt knowledge graph covering code AST symbols, design tokens, architectural decisions, and visual mockups sits in `graphify-out/`. The folder is gitignored and built per machine. If it is missing, use `Grep` and targeted reads, or build it with `graphify update .` where graphify is installed.
 
 ### When to use it (nudges for agents)
 
@@ -107,7 +109,7 @@ Use the pinned python interpreter or direct CLI:
 
 ## Conventions
 
-- Paper trail follows `jookoi-paper-trail`: `_architecture/items.yaml` (live working set, script-owned, never hand-edited), `ARCHITECTURE.md`, `plans/` (design sessions, moved to `plans/implemented/` once built), `plans/decision-history/` (background on calls made outside a plan), `archive/` (flushed items and older markdown history). Folder-local `CONTEXT.md` beside code it describes.
+- Paper trail follows `jookoi-paper-trail`: `_architecture/items.yaml` (live working set, script-owned, never hand-edited), `ARCHITECTURE.md`, `plans/` (design sessions, moved to `plans/archived-plans/` once built, older ones sit in `plans/implemented/`), `plans/decision-history/` (background on calls made outside a plan), `archive/` (flushed items and older markdown history). Folder-local `CONTEXT.md` beside code it describes.
 - **Harness scratch is not the record.** A subagent-driven-development ledger, or any other progress file a harness owns, is scratch for one run: dispatch order, commit SHAs, which tasks are done. Nothing durable stays in it. A call made inside a plan goes to that plan, one made outside a plan to `plans/decision-history/` (`new-decision`), parked and live work to the items store, friction to `workflow-friction-log.md`. Write it at the moment it is decided, because a run's context is gone by the time it ends. Decision `016`.
 - A call made outside a planning session, with reasoning, goes in `_architecture/plans/decision-history/NNN-slug.md` via the script's `new-decision`, numbered, never reused. Multi-part planning-session docs go in `_architecture/plans/YYYY-MM-DD-topic.md` (`new-plan`). Ship either in the same commit as the pattern it constrains.
 - Skills live in `.agents/skills/<name>/SKILL.md` — provider-agnostic, plain markdown.

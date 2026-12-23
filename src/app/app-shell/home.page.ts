@@ -56,7 +56,7 @@ interface QuickKey {
 
 /**
  * Display row for `joo-record-grid`. Field *names* are pinned to the
- * `data-col` keys the ported table CSS keys on (`src/styles.css:242-360`) —
+ * `data-col` keys the ported table CSS keys on (`.joo-record-grid` in `src/styles.css`) —
  * `GridColumn.field` must be `keyof HighlightRow`, so `sig` stays `sig`
  * rather than becoming `capabilities` even though the value underneath is
  * now a real `Capability[]`, not the old placeholder's comma-joined string.

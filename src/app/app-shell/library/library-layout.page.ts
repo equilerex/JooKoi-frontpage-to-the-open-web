@@ -58,7 +58,7 @@ export class LibraryLayoutPage {
   );
 
   protected readonly libraryPath = computed(() => {
-    const url = this.currentUrl().split('?')[0] ?? '';
+    const url = this.currentUrl().split(/[?#]/)[0] ?? '';
     return url.replace(/^\/library\/?/, '');
   });
 

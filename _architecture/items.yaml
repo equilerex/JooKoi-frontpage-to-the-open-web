@@ -36,7 +36,7 @@ items:
     ts_touched: 2026-09-23T22:17:17Z
   t004:
     title: AI basics 101 onboarding doc
-    status: backlog
+    status: parked
     priority: 4000
     body: Daily concepts, model routing, session hygiene — currently scattered across `AGENTS.md` and the dev-stack blueprint. Offered in the original research pass, never written.
     ts_created: 2026-09-23T22:17:17Z
@@ -45,7 +45,7 @@ items:
     ts_touched: 2026-09-23T22:17:17Z
   t005:
     title: Execution-phase discipline doc
-    status: backlog
+    status: parked
     priority: 5000
     body: Session boundaries, state handoff, review economics, recovery from a bad step. Offered in the original research pass, never written.
     ts_created: 2026-09-23T22:17:17Z
@@ -54,7 +54,7 @@ items:
     ts_touched: 2026-09-23T22:17:17Z
   t006:
     title: Code navigation
-    status: backlog
+    status: parked
     priority: 6000
     body: Flagged as genuinely wanted in every research pass, skipped every time. Nothing currently answers it.
     ts_created: 2026-09-23T22:17:17Z
@@ -86,7 +86,7 @@ items:
     ts_touched: 2026-10-03T00:54:32Z
   t009:
     title: Service worker
-    status: backlog
+    status: parked
     priority: 9000
     body: Parked in `plans/decision-history/004-static-prerendering-no-server.md`. The build is fully static, so `@angular/pwa` would work, but offline support and cache invalidation are their own problem and nothing needs them yet.
     ts_created: 2026-09-23T22:17:18Z
@@ -95,7 +95,7 @@ items:
     ts_touched: 2026-09-27T15:00:03Z
   t010:
     title: Playwright e2e smoke test
-    status: backlog
+    status: parked
     priority: 10000
     body: Decision 008 explicitly keeps e2e out of Phase 1. A thin smoke suite over the built static output — home page loads, an unknown path reaches the not-found page, one outbound link resolves — would be worth it once there are real pages. Playwright is already installed as the Vitest browser provider, so this needs no new dependency.
     ts_created: 2026-09-23T22:17:18Z
@@ -131,7 +131,7 @@ items:
     ts_touched: 2026-09-27T15:35:25Z
   t014:
     title: Client-side search library pick
-    status: backlog
+    status: parked
     priority: 14000
     body: '`principles.md` scopes search to client-side filtering over a small curated set. Once the real data exists, decide whether the pure functions in `shared/curated-websites/website-filtering.ts` are enough or whether an index library (MiniSearch, Fuse, FlexSearch) earns its place under decision 003''s dependency rule. Don''t pick before there''s data to measure against.'
     ts_created: 2026-09-23T22:17:18Z
@@ -140,7 +140,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t015:
     title: 'Vocabulary: `source` outside `src/app/`'
-    status: backlog
+    status: parked
     priority: 15000
     body: 'Decision 005 renamed the domain to **curated website** inside the app only. Still using the old word: `_architecture/sitemap.yaml` (`source_detail`, route `/source/:id`), the `sources/` data folder, and the `source-ingest` skill. Renaming the public route (for example `/website/:id`) is a product call, not a refactor — it changes URLs. The `sources/` folder and the skill may legitimately keep the word, since outside app code "source" isn''t ambiguous.'
     ts_created: 2026-09-23T22:17:18Z
@@ -149,7 +149,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t016:
     title: '`shared/curated-websites/` vs a top-level `curated-websites/`'
-    status: backlog
+    status: parked
     priority: 16000
     body: Steyer's layout would make the domain its own top-level folder. Decision 005 put it under `shared/` because every feature uses it and `shared/` was wanted as the home for stores and services. Revisit once two or three real features exist and it's clear whether `shared/` is carrying too much. If it moves, decision 005 gets superseded rather than edited.
     ts_created: 2026-09-23T22:17:18Z
@@ -158,7 +158,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t017:
     title: Final review — deferred minors
-    status: backlog
+    status: parked
     priority: 17000
     body: |-
       Flagged by the final whole-branch review as non-blocking and parked rather than fixed in the same pass:
@@ -174,7 +174,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t018:
     title: 'Dock item styling: the per-item LED bar was dropped'
-    status: backlog
+    status: parked
     priority: 18000
     body: 'The mobile dock renders each item as `joo-hardware-key`, not the mockup''s `.dock__item`. Decision 012 makes the key one component in five placements and nav link is one of them, so the dock matches the HUD nav and `indicator-nav-list` — but the mockup''s `.dock__item` carried a hand-drawn 22x4px LED bar that went cyan and glowing on `[aria-current=''page'']`, and the key has no equivalent. `current` still renders `aria-current="page"` and the key''s pressed slab, so the current page is signalled; the mobile "you are here" accent is not. Same shape as the nav-list active-row divergence parked in Task 11: accept the key''s treatment, and revisit together. Cost if wrong: a few declarations in one place once the design call is made. Do not reintroduce `.dock__item` without that call — decision 012 is what makes the dock a data-driven list rather than four hard-coded anchors.'
     ts_created: 2026-09-23T22:17:18Z
@@ -183,7 +183,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t019:
     title: Nav list rows are key slabs, not the mockup's flat rows
-    status: backlog
+    status: parked
     priority: 19000
     body: 'indicator-nav-list renders every row as a key slab — uppercase display type on a raised slab in the key''s muted --k-text — where the mockup''s rows in features/design-theme/browse.html are sentence case, --text-sm and --text-muted on a flat transparent background. The mockup also puts a .chip__count in each row (features/design-theme/components.css:1137-1140, browse.html:73-75) and NavItem has no field to represent it. Consequence: the nav list reads noticeably heavier than the mockup intends, and the count chip is not representable at all. Accepted in T11-2 for the active row; the question is whether the rest of the row should follow.'
     ts_created: 2026-09-23T22:17:18Z
@@ -192,7 +192,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t020:
     title: Port the three .launcher narrow-screen rules to the components that own them
-    status: backlog
+    status: parked
     priority: 20000
     body: 'The mockup''s narrow block at features/design-theme/components.css:1418-1430 has three rules that reach projected content and so cannot live in joo-console-landing-template: .launcher .logotype { font-size: 2rem } (:1418-1420, owed to joo-logotype), .launcher .keygrid { grid-template-columns: repeat(2, 1fr); gap: var(--space-2); padding: var(--space-2) } (:1422-1426, owed to joo-keycap-grid), and .launcher .keycap { min-height: 3.25rem } (:1428-1430, owed to joo-keycap). They were not ported in the page-template work because each one is a property of the component''s own box at narrow widths, not of the launcher layout: a rule in the template stylesheet compiles with the template''s own _ngcontent and projected nodes do not carry it, so it would match nothing (measured: the compiled selector is .launcher__lead[_ngcontent-X] > [_ngcontent-X] and matches 0 elements on the running console-landing demo). Each component needs its own @media (max-width: 767px) block setting the same values, after which the launcher demo will pick them up automatically.'
     ts_created: 2026-09-23T22:17:18Z
@@ -201,7 +201,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t021:
     title: 'Record grid: who owns horizontal overflow'
-    status: backlog
+    status: parked
     priority: 21000
     body: |-
       The mockup wrapped its table in `.table-wrap { overflow-x: auto }` (`features/design-theme/components.css:1149-1151`). The port deliberately did not carry it, and `joo-record-grid` has no containment of its own: above 767px the grid is eight columns with `white-space: nowrap` on `th` (`src/styles.css:284-289`), so inside a parent narrower than the table's natural width nothing scrolls or clips and the page itself widens.
@@ -215,7 +215,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t022:
     title: Vitest resolves roles from its own vendored table
-    status: backlog
+    status: parked
     priority: 22000
     body: |-
       `getByRole` in the Vitest browser tests resolves roles from a table **vendored inside Vitest**, not from the accessibility tree of the page under test: `node_modules/.pnpm/@vitest+browser@4.1.11_*/node_modules/@vitest/browser/dist/index.js:5056`. It is a hand-maintained map, and it disagrees in places with the engine actually rendering the page (`playwright-core@1.63.0` `lib/coreBundle.js`).
@@ -229,7 +229,7 @@ items:
     ts_touched: 2026-09-23T22:17:18Z
   t023:
     title: Design-system fidelity deltas against the mockup
-    status: backlog
+    status: parked
     priority: 23000
     body: |-
       Small places where the shipped component and the mockup do not agree. None is a defect on its own; together they are the reason "done" means checked in the browser, not diffed against the mockup.
@@ -248,7 +248,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t024:
     title: Budgets and tooling owed a decision
-    status: backlog
+    status: parked
     priority: 24000
     body: |-
       Five things tooling owes a decision on. Each is one call, none blocks anything today.
@@ -264,7 +264,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t025:
     title: Mockup patterns with no owner
-    status: backlog
+    status: parked
     priority: 25000
     body: |-
       The mockups carry patterns no component owns, and one is load-bearing:
@@ -278,7 +278,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t026:
     title: Decision records 013 and 014 have stale edges
-    status: backlog
+    status: parked
     priority: 26000
     body: |-
       Two decision records describe the folder shape slightly differently from what shipped.
@@ -293,7 +293,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t027:
     title: 'Record grid: mobile card layout is keyed to consumer field names'
-    status: backlog
+    status: parked
     priority: 27000
     body: |-
       The mobile card layout in `src/styles.css` assigns `grid-area` through `[data-col='name']`, `[data-col='desc']`, `[data-col='act']` and four more, and `data-col` is the wrapper's own binding from `col.field` — so the responsive layout binds to whatever the consumer named its columns. `GridColumn` in `record-grid.component.ts` carries `field`, `header` and `width` and no separate layout key, which is stated outright at `src/styles.css:339-343`: a consumer whose field names are not these gets the stacked layout without the areas.
@@ -307,7 +307,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t028:
     title: Unused design tokens and elevation entries
-    status: backlog
+    status: parked
     priority: 28000
     body: |-
       `--led-violet` (`--p-violet-400`), `--led-red` (`--p-red-400`) and `--metal-light` (`--p-chrome-100`) are defined in `src/styles/design-tokens.css:130,132,134` and referenced by no component. `ELEVATION.dock` and `ELEVATION.hud` in `theme/elevation.ts:8-9` are read nowhere — `app.config.ts` consumes only `menu`, `overlay`, `modal` and `tooltip`, while the comment in that file says to change one and change the other.
@@ -321,7 +321,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t029:
     title: Nav list has no list semantics
-    status: backlog
+    status: parked
     priority: 29000
     body: 'indicator-nav-list renders its rows as bare joo-hardware-key anchors directly under the navigation landmark — a template-level @for with no ul or li wrapper — so assistive tech reports the rows as individual links with no list and no item count. The mockup used ul and li for these rows in features/design-theme/browse.html, so this is a divergence rather than a deliberate simplification. Parked in Task 11 because the landmark defect it was found beside was the one worth fixing then, and changing the wrapper touches the key [block] layout. Decide in Phase 3 alongside the nav-list entry above: the port already renders each row as a key slab rather than a flat mockup row, and both questions are the same one — how far the row should follow the mockup.'
     ts_created: 2026-09-23T22:17:19Z
@@ -339,7 +339,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t031:
     title: 'Unported mockup base styles: `.sr-only` and a completeness check'
-    status: backlog
+    status: parked
     priority: 31000
     body: 'src/styles/base-element-styles.css carried only margin:0 out of the mockup''s body rule, dropping background, color and font. The canvas fell back to the UA dark-mode default instead of --bg-page and all inherited text fell back to the UA serif, which read as a green cast and Times New Roman body copy. Fixed 2026-09-16 by porting the body, html, a and :focus-visible rules. Logged because the same class of omission may exist elsewhere in the Phase 2 port: the mockup''s .sr-only utility is still unported, and no check exists that a ported stylesheet is complete.'
     ts_created: 2026-09-23T22:17:19Z
@@ -348,7 +348,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t032:
     title: Bulk-open multiple result rows
-    status: backlog
+    status: parked
     priority: 32000
     body: 'User wants a way to open several source links at once from a results table (e.g. all visible AI-marketplace rows) without one click per row. Raised 2026-09-16 during Phase 3 search-page work. Unscoped: a checkbox-per-row plus one bulk-open button trades N clicks for N+1 (checkbox each row, then the open button), which may not be a net win over just clicking OPEN on each row directly. Needs a real UX mechanism before this is buildable — not designed here.'
     ts_created: 2026-09-23T22:17:19Z
@@ -357,7 +357,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t033:
     title: Separate search input for filtering results vs. direct-search query
-    status: backlog
+    status: parked
     priority: 33000
     body: 'Currently the console/header search query (q) both filters the results table AND feeds the per-row direct-search action (D1''s searchUrl substitution) on home and /search. User raised 2026-09-16 wanting these split: one input whose text only carries through to the direct-search action (doesn''t touch table filtering), and table filtering handled separately (by the existing sidebar filters, or a second dedicated filter input). User was thinking out loud, not decided on a mechanism -- explicitly deferred rather than reworking Task 5''s shipped filtering behavior. Design the actual split (one input vs two, where each lives) before building.'
     ts_created: 2026-09-23T22:17:19Z
@@ -366,25 +366,25 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t034:
     title: Stale folder CONTEXT.md files after Phase 3
-    status: backlog
+    status: done
     priority: 34000
-    body: src/app/app-shell/CONTEXT.md still describes home.page.* as a Phase 3 placeholder and lists only two pages, missing search.page._/learn.page._/learn-topic.page.* (all built in Phase 3). src/app/shared/design-system/CONTEXT.md's data-display/ inventory omits chip/ and topic-tree/ (both built in Task 1). Flagged during Task 7's paper-trail pass but out of that task's declared working-tree scope -- needs a targeted CONTEXT.md update in each folder.
+    body: 'Fixed in the December 2026 repo review: `app-shell/`, `app-shell/library/`, `shared/`, `shared/curated-websites/` and `shared/design-system/` match the code again.'
     ts_created: 2026-09-23T22:17:19Z
     ts_started: null
-    ts_done: null
-    ts_touched: 2026-09-23T22:17:19Z
+    ts_done: 2026-12-23T14:31:58Z
+    ts_touched: 2026-12-23T14:31:58Z
   t035:
     title: 'sitemap.yaml: browse/source_detail still status:mvp, contradicts D2'
-    status: backlog
+    status: done
     priority: 35000
-    body: 'Phase 3''s own plan (D2, and its Open points section) treats browse and source_detail as already parked/deferred, but _architecture/sitemap.yaml still lists both at status: mvp. Flagged during Task 7''s paper-trail pass; left untouched per that task''s brief (avoid touching routes explicitly out of scope) -- needs its own small fix to set both to parked, matching D2.'
+    body: Fixed in the December 2026 repo review. Both are `parked`. The unbuilt `probe-url.mjs` and `source-ingest` entries are parked too, and the link checker entry points at `scripts/verify-sources.mjs`.
     ts_created: 2026-09-23T22:17:19Z
     ts_started: null
-    ts_done: null
-    ts_touched: 2026-09-23T22:17:19Z
+    ts_done: 2026-12-23T14:31:58Z
+    ts_touched: 2026-12-23T14:31:58Z
   t036:
     title: 'ADR update: q no longer filters results tables (reverses D4/ADR 020)'
-    status: backlog
+    status: parked
     priority: 36000
     body: '2026-09-16, after final whole-branch review: user reversed D4 (home''s live in-place search swap) and the /search page''s query-filtering. q now only feeds the /search?q=... submit and the per-row direct-search action (D1''s searchUrl substitution) -- it no longer filters either table''s contents; only the sidebar filters do that on /search, and home''s table always shows curated Trusted highlights. Recorded as a plan deviation for now (see Implementation deviations section). Needs a proper ADR (superseding or amending ADR 020) at the next paper-trail pass.'
     ts_created: 2026-09-23T22:17:19Z
@@ -393,7 +393,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t037:
     title: Extract shared row-action logic from home.page.ts/search.page.ts
-    status: backlog
+    status: parked
     priority: 37000
     body: toHighlightRow (home) and toSearchRow (search) independently compute identical row-action logic (canSearch, act label, actionHref's searchUrl substitution, actionAccent) -- line-for-line duplicated, not just similarly shaped. Flagged in fix-wave-2 review (2026-09-16); brief explicitly allowed replicating the pattern instead of importing it, so not a defect, but a small shared helper (e.g. resolveRowAction(source, query)) in source-search.ts or similar would remove the duplication before it drifts.
     ts_created: 2026-09-23T22:17:19Z
@@ -402,7 +402,7 @@ items:
     ts_touched: 2026-09-23T22:17:19Z
   t038:
     title: Collapsible filter drawer with active-filter count badge
-    status: backlog
+    status: parked
     priority: 38000
     body: Mock (features/design-theme/search.html) wraps the Filters panel in a collapsible <details class="drawer panel" open> with an active-filter count badge in its summary (2 on). Fix-wave-5 (2026-09-16) added individually-removable active-filter chips above the table instead, going further than the mock's simple count -- but left the panel itself always-open rather than collapsible. Worth revisiting whether the drawer/count treatment still adds value alongside the chip row, or whether the chips alone cover the need.
     ts_created: 2026-09-23T22:17:19Z
@@ -429,7 +429,7 @@ items:
     ts_touched: 2026-09-23T22:17:20Z
   t041:
     title: Library tree rich filter panel
-    status: backlog
+    status: parked
     priority: 41000
     body: 'Filter panel on the library file tree: search (already live), tag filters, sort modes (name default: files then folders A-Z; date and others if/when metadata exists), and expansion rules that cooperate with filter/search. Sort UI ships with this panel, not as a one-off control.'
     ts_created: 2026-09-23T22:17:20Z
@@ -438,7 +438,7 @@ items:
     ts_touched: 2026-09-23T22:17:20Z
   t042:
     title: Library layered drill-in — follow-ups
-    status: backlog
+    status: parked
     priority: 42000
     body: 'MVP shipped (ADR 031). Still open: re-enable document View Transitions safely for non-library routes; navigateDrill/Sibling/Cross helpers when search is second consumer; query-param filter chips + replaceUrl; selective RouteReuseStrategy if a heavy list needs it; breadcrumb vs Back policy doc polish.'
     ts_created: 2026-09-23T22:17:20Z
@@ -456,7 +456,7 @@ items:
     ts_touched: 2026-09-23T22:17:20Z
   t044:
     title: App quality harness — next slices
-    status: backlog
+    status: parked
     priority: 44000
     body: 'v1 shipped: app-wide `ux:smoke` + budgets + `.local` history + `ux:lab`. Still open: tighten budgets from more machines; axe/a11y pass; Angular effect/computed hygiene checklist or lint; optional profiler-based CD thrash probe if a stable public API appears; median multi-run mode for flaky hosts. Not CI (009). Plan: `plans/2026-09-18-app-quality-harness.md`.'
     ts_created: 2026-09-23T22:17:20Z
@@ -483,7 +483,7 @@ items:
     ts_touched: 2026-09-23T22:17:20Z
   t047:
     title: Fix /search interaction cost
-    status: backlog
+    status: parked
     priority: 47000
     body: 'Lab baseline 4e8d0ba-dirty: /search TBT ~780ms, LCP ~5.2s (216 plain rows + PrimeNG select/drawer/tree). Options: paginate or window the results list, defer filter drawer, check what runs at load.'
     ts_created: 2026-09-23T22:17:20Z
@@ -492,7 +492,7 @@ items:
     ts_touched: 2026-09-23T22:17:20Z
   t048:
     title: Home and library LCP above 4s in lab
-    status: backlog
+    status: parked
     priority: 48000
     body: 'Lab: / LCP ~4.4s, library README ~5.0s at mobile throttling with brotli. Check fonts (3 preloaded families), critical CSS size, hydration cost, mermaid chunk on README, transfer 370-550 kB per page.'
     ts_created: 2026-09-23T22:17:20Z
@@ -501,7 +501,7 @@ items:
     ts_touched: 2026-09-23T22:17:20Z
   t049:
     title: Dependabot config
-    status: backlog
+    status: parked
     priority: 49000
     body: Decision 009's intended CI included Dependabot; only the workflow was built (decision 033).
     ts_created: 2026-09-23T22:17:20Z
@@ -690,7 +690,7 @@ items:
     ts_touched: 2026-09-27T15:37:12Z
   phg1:
     title: 'Browser search integration: OpenSearch and bang keys'
-    status: backlog
+    status: parked
     priority: 69000
     body: '`plans/2026-09-27-browser-search-integration.md`. Generated `opensearch.xml` in the Pages build, `!key terms` resolved by a browser-only app initializer from a generated key index. Blocked on t013 Data pipeline (new `keys` field). Needs the user''s first 10 to 20 keys.'
     ts_created: 2026-09-27T15:01:18Z
@@ -699,7 +699,7 @@ items:
     ts_touched: 2026-09-27T15:01:18Z
   ltf7:
     title: Reconcile `site-search` capability with `searchUrl` in sources
-    status: backlog
+    status: parked
     priority: 70000
     body: |-
       110 records in `sources/*.json` disagree: 58 have a `searchUrl` without `site-search` in `capabilities`, 52 claim `site-search` with no `searchUrl`. The UI keys the Search↗ action off `searchUrl`, so the capability chip lies on those rows. Found by the build validation in `plans/2026-09-27-sources-data-pipeline.md`.
@@ -761,16 +761,13 @@ items:
     ts_touched: 2026-10-02T20:39:00Z
   z966:
     title: 'Search: precompute BASE_SEARCH_ROWS_MAP so keystrokes and sorts skip row building'
-    status: now
+    status: done
     priority: 74000
-    body: |-
-      Decision 037 specifies `BASE_SEARCH_ROWS_MAP`: build the search rows once (date formatting, URL parsing) at module level so a keystroke in the filter input or a sort change does not redo that work per row. Not implemented; `find BASE_SEARCH_ROWS` matches nothing.
-
-      Next: read 037, add the precomputed map next to the search page's row mapping, make filter and sort operate on the prebuilt rows. Do together with the virtual scrolling item.
+    body: Built. `search.page.ts` prepares the rows once at module level. A filter change only adds the outbound link.
     ts_created: 2026-09-29T02:46:09Z
     ts_started: 2026-09-29T02:46:09Z
-    ts_done: null
-    ts_touched: 2026-09-29T02:46:09Z
+    ts_done: 2026-12-23T14:31:59Z
+    ts_touched: 2026-12-23T14:31:59Z
   vc2p:
     title: 'Wire panel: aligned rows, author on the right, remove-from-RSS button'
     status: done
@@ -815,7 +812,7 @@ items:
     ts_touched: 2026-10-05T22:59:07Z
   hi0z:
     title: Move the jookoi.com deploy into CI
-    status: backlog
+    status: parked
     priority: 78000
     body: |-
       jookoi.com is deployed by hand today (`scripts/deploy-jookoi.mjs`, decision 041). The owner plans a GitHub company account whose Pages can serve a custom domain, which may replace the Linode mirror for the apex entirely.
@@ -851,3 +848,32 @@ items:
     ts_started: 2026-10-19T01:26:25Z
     ts_done: 2026-10-19T01:26:31Z
     ts_touched: 2026-10-19T01:26:31Z
+  o98v:
+    title: Repo review and crash course refresh, December 2026
+    status: done
+    priority: 81000
+    body: |-
+      Reviewed code, scripts and docs, then checked the crash course against current sources (2026-12-23).
+
+      Repo: fonts and the news feed now work in the GitHub Pages build script, search has a removable tag filter and sorts Verified by date, the stripper hides `sk-` API keys, the content build hashes LF text so Windows checkouts no longer report a stale doc 0. Docs, sitemap and links match the code. Two built plans were closed.
+
+      Crash course: models, prices, harnesses, protocols, sandboxing and star counts updated in the markdown and in the figures. Checked at 390px and 1440px.
+
+      The course edits are ported to `JooKoi-developer-stack`. `pnpm run content:sync` was run afterwards and changed nothing.
+
+      Links inside library documents: they left the site's subfolder on GitHub Pages (404) and reloaded the page elsewhere. Fixed in `LibraryDocumentPage`, checked at the root path and under the subfolder. `ux-smoke.mjs` no longer expects the removed browse underlay, and checks that document links stay in the app.
+
+      Final checks on 2026-12-23: `test:ci` 36 of 36 tests passed, `ux:smoke` all 9 scenarios passed.
+    ts_created: 2026-12-23T14:45:00Z
+    ts_started: 2026-12-23T14:45:00Z
+    ts_done: 2026-12-23T14:45:07Z
+    ts_touched: 2026-12-23T20:32:47Z
+  bt6x:
+    title: Last edited date on library documents
+    status: done
+    priority: 82000
+    body: Every library document shows "Last edited" above its content. The date lives in `content/library/last-edited.json` and changes on its own when the text or a sidecar changes. Details in `src/app/app-shell/library/CONTEXT.md`.
+    ts_created: 2026-12-23T20:55:04Z
+    ts_started: 2026-12-23T20:55:04Z
+    ts_done: 2026-12-23T20:55:05Z
+    ts_touched: 2026-12-23T20:55:05Z

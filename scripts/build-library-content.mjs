@@ -5,7 +5,12 @@
 // Output (R2, committed — ADR 027):
 //   - src/app/shared/library-content/library-index.generated.ts
 //   - src/app/shared/library-content/docs/<flat-path>.generated.ts
+//   - content/library/last-edited.json
 // library-lookup.ts is hand-written and is not generated.
+//
+// Last edited: last-edited.json pins a hash of each document's text and
+// sidecars with a date. A changed hash gets today's date. Git dates do not
+// work here, CI checks out one commit and would date every page to the deploy.
 //
 // Front matter (R5): `key: value` lines, plus inline `tags: [a, b]`.
 // order/summary/tags optional. Tree and chrome labels are the file/folder
@@ -31,6 +36,7 @@ const contentDir = join(root, 'content', 'library');
 const outDir = join(root, 'src', 'app', 'shared', 'library-content');
 const docsOutDir = join(outDir, 'docs');
 const indexOutFile = join(outDir, 'library-index.generated.ts');
+const lastEditedFile = join(contentDir, 'last-edited.json');
 
 const warnings = [];
 
@@ -326,6 +332,34 @@ for (const folder of discovered) {
 
 const docsByRel = new Map(parsedDocs.map((d) => [d.rel, d]));
 
+const previousEdits = existsSync(lastEditedFile)
+  ? JSON.parse(readFileSync(lastEditedFile, 'utf8'))
+  : {};
+const now = new Date();
+const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+  .map((part) => String(part).padStart(2, '0'))
+  .join('-');
+
+/** Date the document's text or sidecars last changed, as YYYY-MM-DD. */
+function lastEditedEntry(doc) {
+  const hash = createHash('sha1');
+  for (const extension of ['.md', '.html', '.top.html', '.figs.html']) {
+    const file = doc.abs.replace(/\.md$/, extension);
+    if (!existsSync(file)) continue;
+    // LF text, so a CRLF checkout on Windows hashes the same.
+    hash.update(extension).update(readFileSync(file, 'utf8').replaceAll('\r\n', '\n'));
+  }
+  const sha = hash.digest('hex').slice(0, 12);
+  const previous = previousEdits[doc.rel];
+  return previous?.sha === sha ? previous : { sha, date: today };
+}
+
+const lastEdited = Object.fromEntries(
+  [...parsedDocs]
+    .sort((a, b) => a.rel.localeCompare(b.rel))
+    .map((doc) => [doc.rel, lastEditedEntry(doc)]),
+);
+
 const docsByParent = new Map();
 for (const doc of parsedDocs) {
   const list = docsByParent.get(doc.parent) ?? [];
@@ -363,7 +397,11 @@ for (const [, group] of docsByParent) {
       custom = true;
       html = readFileSync(designed, 'utf8');
       hasDiagrams = html.includes('class="mermaid"');
-      const sha = createHash('sha1').update(readFileSync(d.abs, 'utf8')).digest('hex').slice(0, 8);
+      const sha = createHash('sha1')
+        // Hash LF text so a CRLF checkout on Windows gives the same pin.
+        .update(readFileSync(d.abs, 'utf8').replaceAll('\r\n', '\n'))
+        .digest('hex')
+        .slice(0, 8);
       const pinned = /<!--\s*md-sha:\s*([0-9a-f]+)\s*-->/.exec(html)?.[1];
       if (pinned !== sha) {
         warnings.push(
@@ -377,6 +415,7 @@ for (const [, group] of docsByParent) {
       order: d.order,
       summary: d.summary,
       tags: d.tags,
+      lastEdited: lastEdited[d.rel].date,
       hasDiagrams,
       custom,
       trusted: custom || trusted,
@@ -549,6 +588,8 @@ const indexBody = [
   '  readonly order: number;',
   '  readonly summary: string;',
   '  readonly tags: readonly string[];',
+  '  /** YYYY-MM-DD, from content/library/last-edited.json. */',
+  '  readonly lastEdited: string;',
   '  readonly hasDiagrams: boolean;',
   '  readonly custom: boolean;',
   '  readonly trusted: boolean;',
@@ -601,6 +642,7 @@ const indexBody = [
 ].join('\n');
 
 writeFileSync(indexOutFile, indexHeader + indexBody);
+writeFileSync(lastEditedFile, `${JSON.stringify(lastEdited, null, 2)}\n`);
 
 console.log(
   `build-library-content: wrote ${allDocs.length} docs across ${folders.length} folder(s) to ${outDir}`,

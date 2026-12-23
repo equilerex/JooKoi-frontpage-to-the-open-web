@@ -1,4 +1,4 @@
-c# Engineering guidelines — how to build in this repo
+# Engineering guidelines — how to build in this repo
 
 The how-to companion to `_architecture/ARCHITECTURE.md` (what the structure is) and `_architecture/plans/decision-history/` (why). Read this before writing app code.
 
@@ -40,7 +40,7 @@ Strictness on top of the generated strict set: `noUncheckedIndexedAccess`, `noIm
 
 **Internal navigation must use `RouterLink` / `router.navigate()`.** Never write raw `<a href="/...">` for internal routes. Raw `href` causes a full page reload, unmounts components, resets all signals/state, and strips subfolder prefixes on hosts like GitHub Pages. Internal links must use `[routerLink]` or `router.navigate()`. Raw `href` is reserved strictly for external URLs (`target="_blank"`).
 
-**Animation and motion (ADR 035, ADR 036):** `@angular/animations` is deprecated in Angular 20.2+ and is not installed. Use modern native CSS transitions or `@starting-style` for discrete surface states (drawers, overlays). Data rows or collection items in `@for` loops may use enter/leave transitions only if strictly restricted to compositor-safe opacity, tracked by stable unique identifiers (`rowKey`), and protected with input debouncing. Never animate layout geometry (`transform`, `height`) on table rows.
+**Animation and motion (ADR 035, ADR 036):** `@angular/animations` is deprecated in Angular 20.2+ and is not installed. Use modern native CSS transitions or `@starting-style` for discrete surface states (drawers, overlays). Table rows animate only through `record-grid`'s `animateRows` (decision 039), which animates the cell content, never the `<tr>`. Elsewhere, items in `@for` loops may use opacity enter/leave transitions if they have a stable identity and the input is debounced.
 
 ## Where does this file go
 
@@ -123,7 +123,7 @@ Shareable view state (search query, filters, sort, page) lives **in the URL**, w
 
 **Layered drill-in (decision 031):** detail/document is a visual layer over the browse surface; Back uses browser history; ephemeral UI (scroll, local filter text) lives in a layout- or route-scoped store. Library is the proof (`LibraryLayoutStore` on the library layout route). Search/browse adopt the same rule when they grow a detail layer. Do not invent a second navigation stack beside the URL.
 
-`LibraryLayoutStore` is the first SignalStore in the app.
+`LibraryLayoutStore` is the only SignalStore in the app.
 
 ## Writing a test
 
@@ -154,7 +154,7 @@ Per `AGENTS.md`: add a test only when it helps the agent iteration loop. Not for
 Cascade layers (ADR 007), declared once in `src/styles/cascade-layers.css`:
 
 ```css
-@layer reset, tokens, base, components, utilities;
+@layer reset, tokens, base, primeng, components, utilities;
 ```
 
 - Component styles use default `Emulated` encapsulation and read **semantic tokens only** — never a raw colour or size, never another component's class.

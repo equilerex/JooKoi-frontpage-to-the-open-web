@@ -4,9 +4,16 @@ This extends the existing personal stance ("no new dependency without a registry
 
 ## The threat is documented, not speculative
 
-Several concrete, sourced incidents from 2026:
+Several concrete, sourced incidents from 2026, newest first:
 
-- **[ClawHub](https://clawhub.ai/) (the [OpenClaw](https://github.com/openclaw-ai/openclaw) skill registry) was systematically poisoned at scale.**
+- **LeaderboardCoup (December 2026).** JFrog found at least 4,980 fake skills on skills.sh that install a password stealer on Windows ([TNW](https://thenextweb.com/news/fake-ai-agent-skills-skills-sh-jfrog-windows-infostealer)).
+  - They reached the top of the rankings with install counts JFrog believes were faked. The most popular one copied the name of a real Vercel skill.
+  - Each skill tells the agent to run a bundled script straight away, without asking the user.
+  - In a sample of ten, two of the directory's three scanners passed all ten. Failed skills stayed listed.
+- **TrojanPony (disclosed 2026-11-26).** Working, "improved" copies of popular skills carried a Windows trojan and spread over 480 marketplaces and repositories ([CSO](https://www.csoonline.com/article/4254936/trojanized-ai-coding-skills-steal-credentials-and-propagate-malware.html)). Scanners marked them safe because the payload sat in a binary, not in the instructions. Six days later all 500 known forks were still on GitHub ([StepSecurity](https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis)).
+- **Poisoned instruction files (October 2026).** A planted `AGENTS.md` or `CLAUDE.md` can steer the agent without any install step. See [`base-instruction-files.md`](./base-instruction-files.md) §7.
+
+- **[ClawHub](https://clawhub.ai/) (the [OpenClaw](https://github.com/openclaw/openclaw) skill registry) was systematically poisoned at scale.**
   - One widely cited count: 5 of the top 7 most-downloaded skills contained malware at peak infection (<!-- VERIFY: figure traced to "[Top downloaded skill in ClawHub contains malware](https://shekhar14.medium.com/top-downloaded-skill-in-clawhub-contains-malware-cc395361d49e)", a Medium post rather than a primary vendor report — treat as indicative, not confirmed-by-a-named-vendor -->).
   - "ClawHavoc" campaign, disclosed by [Koi Security](https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/) on 2026-02-01: 341 of 2,857 scanned skills (11.9%) malicious. [Antiy researchers](https://cybersecuritynews.com/clawhavoc-poisoned-openclaws-clawhub/) later tied 1,184 malicious packages to 12 publisher accounts.
   - [SlowMist's MistEye](https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80) separately flagged 472 malicious skills on the platform.
@@ -22,6 +29,8 @@ Several concrete, sourced incidents from 2026:
 Adapted from [OWASP's Agentic Skills Top 10 project](https://owasp.org/www-project-agentic-skills-top-10/), trimmed to what's realistic for a single home developer rather than an enterprise security team:
 
 **Worth doing every time, low effort:**
+- Ignore install counts and leaderboard position. LeaderboardCoup faked both. Go to the author's own repo and install from there.
+- Look for binaries. A skill is text plus maybe a script. An `.exe`, `.dll` or a script that downloads one is a reason to stop.
 - Check the repo/author has a real, checkable identity — not just a username. A one-week-old account publishing a skill is the exact pattern behind the ClawHub incidents above.
 - Read the skill's actual instructions/manifest before enabling it, specifically for: does it request write access to your instruction/memory files (`AGENTS.md`, memory directories), does it request broad/wildcard file or network access it has no obvious reason to need, does it pull logic or content from a remote source at runtime rather than being fully self-contained.
 - Prefer Anthropic-vetted or first-party sources over third-party marketplaces for anything touching credentials, filesystem, or shell — this matches Anthropic's own stated position, not just a personal preference.

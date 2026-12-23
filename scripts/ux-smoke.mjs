@@ -29,6 +29,8 @@ const BUDGETS_FILE = join(root, 'scripts', 'ux-smoke.budgets.json');
 
 const COLLECTION = 'ai-tooling-crash-course-for-developers';
 const FORBIDDEN = ['Loading document'];
+/** Present once a library document is open in the right pane. */
+const READER = '.library-body joo-library-document-page joo-prose-content';
 
 const budgets = {
   ...JSON.parse(readFileSync(BUDGETS_FILE, 'utf8')),
@@ -358,21 +360,11 @@ const SCENARIOS = [
       await resetProbes(page);
       await page.goto(`${BASE}/library/${COLLECTION}/README`, { waitUntil: 'domcontentloaded' });
       await checkMotionLibrary('cold-library-doc', page);
-      const layered = await page.evaluate(() => ({
-        reading: !!document.querySelector('.library-body.is-reading'),
-        underlay: !!document.querySelector('joo-library-browse-underlay'),
-        reader: !!document.querySelector('.library-reader-layer.is-active'),
-        tree: !!document.querySelector('joo-topic-tree'),
-      }));
-      if (!layered.reading || !layered.underlay || !layered.reader) {
-        fail(
-          'cold-library-doc',
-          `expected layered reader (reading=${layered.reading} underlay=${layered.underlay} reader=${layered.reader})`,
-        );
-      } else {
-        ok('cold-library-doc', 'browse underlay + reader layer');
-      }
-      if (!layered.tree) fail('cold-library-doc', 'tree missing while reading');
+      const reader = await page.locator(READER).count();
+      if (reader === 0) fail('cold-library-doc', 'document reader missing');
+      else ok('cold-library-doc', 'document reader present');
+      const tree = await page.locator('joo-topic-tree').count();
+      if (tree === 0) fail('cold-library-doc', 'tree missing while reading');
       else ok('cold-library-doc', 'tree still present');
       const samples = await sampleBody(page, { samples: 12, intervalMs: 40 });
       checkSamples('cold-library-doc', samples, { requireH1: true });
@@ -395,18 +387,13 @@ const SCENARIOS = [
         return;
       }
       await page.locator('.library-tiles joo-keycap button, .library-tiles button').first().click();
-      await page.waitForSelector('.library-body.is-reading', { timeout: 15000 });
+      await page.waitForSelector(READER, { timeout: 15000 });
       await page.waitForTimeout(300);
       const value = await page.locator(filterSel).inputValue();
       if (value !== 'prompt') {
         fail('drill-in-filter-survives', `filter reset to "${value}" after drill-in`);
       } else {
         ok('drill-in-filter-survives', 'tree filter kept after drill-in');
-      }
-      if ((await page.locator('joo-library-browse-underlay').count()) === 0) {
-        fail('drill-in-filter-survives', 'underlay missing');
-      } else {
-        ok('drill-in-filter-survives', 'underlay present');
       }
       scenarioMetrics.push({
         scenario: 'drill-in-filter-survives',
@@ -434,7 +421,7 @@ const SCENARIOS = [
       await page.goto(`${BASE}/library`, { waitUntil: 'domcontentloaded' });
       await resetProbes(page);
       await page.locator('.library-tiles joo-keycap button, .library-tiles button').first().click();
-      await page.waitForSelector('.library-body.is-reading', { timeout: 15000 });
+      await page.waitForSelector(READER, { timeout: 15000 });
       const samples = await sampleBody(page, { samples: 12, intervalMs: 40 });
       checkSamples('tile-to-readme', samples, { requireH1: true });
       await checkMotionLibrary('tile-to-readme', page);
@@ -452,9 +439,29 @@ const SCENARIOS = [
         return;
       }
       await resetProbes(page);
+      await page.evaluate(() => {
+        window.__uxSameDocument = true;
+      });
+      const targetPath = await next.evaluate((link) => link.pathname);
+      const firstTitle = await page.locator(`${READER} h1`).first().textContent();
       await next.click();
-      await page.waitForURL(/\/library\/.+/);
       const samples = await sampleBody(page, { samples: 12, intervalMs: 40 });
+      // The old document stays up until the next one loads, so wait for the new title.
+      await page.waitForURL((url) => url.pathname === targetPath, { timeout: 15000 });
+      await page.waitForFunction(
+        ([selector, title]) => {
+          const heading = document.querySelector(`${selector} h1`);
+          return heading !== null && heading.textContent !== title;
+        },
+        [READER, firstTitle],
+        { timeout: 15000 },
+      );
+      ok('doc-to-doc', `opened ${targetPath}`);
+      if (await page.evaluate(() => window.__uxSameDocument === true)) {
+        ok('doc-to-doc', 'in-app navigation');
+      } else {
+        fail('doc-to-doc', 'link inside a document reloaded the whole page');
+      }
       checkSamples('doc-to-doc', samples, { requireH1: true });
       await finishScenario('doc-to-doc', page, samples);
     },

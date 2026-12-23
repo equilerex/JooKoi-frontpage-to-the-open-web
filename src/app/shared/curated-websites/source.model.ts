@@ -1,20 +1,15 @@
 /**
  * Data model for the app's one dataset — the websites this app lists and
  * links out to. Field names do NOT match the `data-col` attributes the
- * ported table CSS in `src/styles.css:242-360` keys on (`name`, `trust`,
+ * ported table CSS in `src/styles.css` (`.joo-record-grid`) keys on (`name`, `trust`,
  * `type`, `sig`, `ver`, `act`, `lang`, `desc`). Several are renamed for
  * clarity (`trust` -> `trustScore`, `sig` -> `capabilities`, `ver` ->
- * `verified`), and `act` has no field here at all. Task 4/5 will need a
- * display-row mapping layer from `Source` to grid columns — see
- * `HighlightRow` in `home.page.ts` for the shape that mapping should take.
+ * `verified`), and `act` has no field here at all. Pages map
+ * a `Source` to grid columns themselves: `HighlightRow` in `home.page.ts`,
+ * `SearchRow` in `search.page.ts`.
  *
- * Naming note: `shared/curated-websites/CONTEXT.md` had earlier ruled out
- * the bare word "source" in `src/app/` code, in favour of `CuratedWebsite`.
- * `_architecture/plans/2026-09-16-phase-3-content-and-features.md` (D1, the
- * "Data model" section) supersedes that with a literal `Source` type and the
- * comments below, copied verbatim from the plan. This file follows the
- * newer, dated decision; the older rule is stale and flagged in this
- * folder's `CONTEXT.md` for reconciliation via an ADR in Task 7.
+ * Naming: this is the one place app code uses the bare word "source". See
+ * the vocabulary section in this folder's `CONTEXT.md`.
  */
 
 /** 0–100. AI-assigned when the record is authored, never hand-filled. */

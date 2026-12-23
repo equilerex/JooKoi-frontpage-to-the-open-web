@@ -9,16 +9,17 @@
 //   3. GitHub tarball of equilerex/JooKoi-developer-stack (main)
 //
 // Source README.md and TODO.md stay in the source repo (skip). Source
-// topic-index.md is copied as README.md (decision 030 — section entry doc).
+// topic-index.md is copied as README.md (decision 030 — section entry doc),
+// and relative links to it are rewritten to match.
 // Hand-authored dest index.md is folder meta and is not overwritten. Then
 // runs the library generator.
 
 import { spawnSync } from 'node:child_process';
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   readdirSync,
   rmSync,
   writeFileSync,
@@ -96,7 +97,11 @@ function copyMarkdownTree(src, dest, destRootAbs, written) {
     if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
     if (skipNames.has(entry.name.toLowerCase())) continue;
     const to = join(dest, destFileName(entry.name));
-    copyFileSync(from, to);
+    // Links to the survey file follow its rename.
+    writeFileSync(
+      to,
+      readFileSync(from, 'utf8').replace(/(\.\.?\/)topic-index\.md/g, '$1README.md'),
+    );
     written.add(posixRel(destRootAbs, to));
   }
 }

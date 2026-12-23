@@ -104,14 +104,14 @@ export class AppShellLayoutComponent {
   }
 
   private matchesRoute(href: string, url: string): boolean {
-    const path = this.appPath(url);
+    const path = this.appPath(url).split(/[?#]/)[0] ?? '';
     if (href === '#') {
       return false;
     }
     if (href === '/') {
-      return path === '/' || path.startsWith('/?');
+      return path === '/' || path === '';
     }
-    return path === href || path.startsWith(`${href}/`) || path.startsWith(`${href}?`);
+    return path === href || path.startsWith(`${href}/`);
   }
 
   /** Path + search only — `NavigationStart.url` can be absolute. */

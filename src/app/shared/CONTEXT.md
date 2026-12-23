@@ -2,13 +2,13 @@
 
 Code used by **more than one** feature, or by the shell and a feature. Everything else lives in the feature that uses it.
 
-Rules: `_architecture/plans/decision-history/005-workspace-location-folders-and-naming.md`. Full map: `_architecture/ARCHITECTURE.md`.
+Rules and full map: `_architecture/ARCHITECTURE.md`.
 
-> Nothing is built here yet. `shared/design-system/` arrives in Phase 2, `shared/curated-websites/` in Phase 3. This file is the rule that governs them when they're created.
+Built so far: `design-system/`, `curated-websites/` and `library-content/` (generated library index and documents, see `app-shell/library/CONTEXT.md`).
 
 ## What qualifies
 
-`shared/` is the one folder in the app with a general name. Every folder **inside** it names exactly what it is — `design-system/`, `curated-websites/`, `keyboard-shortcuts/`. No `utils/`, `helpers/`, `common/`, `core/`.
+`shared/` is the one folder in the app with a general name. Every folder **inside** it names exactly what it is — `design-system/`, `curated-websites/`, `library-content/`. No `utils/`, `helpers/`, `common/`, `core/`.
 
 Something qualifies only when placement rules 3, 4 or 5 apply:
 

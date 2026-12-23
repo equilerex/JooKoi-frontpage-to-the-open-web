@@ -19,8 +19,8 @@
  * `.launcher .logotype` (:1418-1420), `.launcher .keygrid` (:1422-1426) and
  * `.launcher .keycap` (:1428-1430). All three reach projected content, which in
  * the app is `joo-logotype`, `joo-keycap-grid` and `joo-keycap` — components
- * that own their own boxes and set their own narrow behaviour. They are owed to
- * those components instead and are recorded in `_architecture/BACKLOG.md`.
+ * that own their own boxes and set their own narrow behaviour. They
+ * belong to those components instead.
  */
 
 :host {

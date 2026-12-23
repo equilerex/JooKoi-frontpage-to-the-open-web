@@ -4,6 +4,8 @@ JooKoi: Front Page to the Open Web, an Angular 22 single-page app, prerendered t
 
 Phase 1 (foundation), Phase 2 (design system) and Phase 3 (content and features) are all built — see the last section for what Phase 3 added.
 
+ADR and decision numbers in this repo: numbers with a file in `_architecture/plans/decision-history/` have background there. The others (003, 005, 007 to 010, 012 to 026, 028 to 030) were folded into this document and their files removed. Their numbers stay as labels.
+
 ## Stack
 
 | Piece                  | Choice                                                     | ADR      |
@@ -39,7 +41,7 @@ Static prerendering with no server (ADR 004). `ng build` emits prerendered HTML 
 
 - Render mode per route is declared in `src/app/app.routes.server.ts`.
 - Parameterised routes (`website-detail`) will use `getPrerenderParams` fed from build-time data, with `PrerenderFallback.Client`.
-- Search stays client-rendered.
+- Every page is prerendered, `/search` included. It renders the unfiltered list at build time and applies the URL's filters in the browser. Only the parameterised `/learn/:topic` redirect is client-rendered.
 - The theme attribute `data-theme="retro"` is written statically into `index.html` so prerendered HTML has no theme flash.
 - `scripts/serve-static-build.mjs` (Node built-ins only) serves `dist/jookoi-frontpage/browser` locally via `pnpm run serve:static-build`. A prerendered route resolves to `<route>/index.html`, and text files are brotli-compressed when the client accepts it (as a static host does, decision 033). For an unmatched path it serves the CSR fallback page rather than a literal HTTP 404 — the `**` wildcard route needs the Angular app to mount before it can show the not-found page.
 
@@ -47,7 +49,7 @@ Static prerendering with no server (ADR 004). `ng build` emits prerendered HTML 
 
 This is the **target** map for the app described in `_architecture/sitemap.yaml`. Parked areas are shown only to prove they have a home — they are not created.
 
-> **What actually exists after Phase 3 + the library-archive section:** `app.routes.ts` has: `''` → `HomePage`, `search` → `SearchPage`, `learn` and `learn/:topic` → redirects into `/library/...` (D8), `library` → `libraryRoutes` (`app-shell/library/`, one literal `Route` per known path, generated — no `:param`), `specimen` → the dev-only parts kit (dev mode only), `**` → `NotFoundPage`. Home and search live flat in `app-shell/` (`home.page.*`, `search.page.*`) alongside the three chrome components, `app-shell-layout/` and `page-title.strategy.ts`; the library pages live in `app-shell/library/` — Phase 3 did not create the `launcher-home/`, `website-search/` or `learning/` feature folders this map originally planned (deviation from this map, not from D2's page scope). `browse` and `source_detail` are still unbuilt (D2), so `category-browse/` and `website-detail/` below stay illustrative. `shared/curated-websites/` holds `source.model.ts`, `source-search.ts` (+ spec) and the modules generated from `sources/` — pure search functions over build-time data (ADR 026); the store, service and components under "Planned contents" are still unbuilt. `shared/library-content/` holds the generated content index plus one generated file per document, all committed (ADR 027), built by `scripts/build-library-content.mjs` from `content/library/` — run by `pnpm run build` and by hand via `pnpm run content`, not by `start`/`watch`. `shared/design-system/` holds ten folders — nine component sub-groups and `theme/` — listed below, including Phase 3's two additions, `data-display/chip/` and `data-display/topic-tree/`. `src/styles/` holds `cascade-layers.css`, `design-tokens.css`, `base-element-styles.css` and `fonts.css`, and `public/fonts/` holds the eleven self-hosted woff2 files. `src/styles.css` holds the global rules that cannot be encapsulated.
+> **What actually exists after Phase 3 + the library-archive section:** `app.routes.ts` has: `''` → `HomePage`, `search` → `SearchPage`, `about` → `AboutPage`, `tools` → the tools index with `/tools/markdown` and `/tools/stripper`, `calendar-sync` → the public page plus `/privacy` and `/terms` (their URLs are registered with Google OAuth, keep them stable), `learn` and `learn/:topic` → redirects into `/library/...` (D8), `library` → `libraryRoutes` (`app-shell/library/`, one literal `Route` per known path, generated — no `:param`), `specimen` → the dev-only parts kit (dev mode only), `**` → `NotFoundPage`. Home and search live flat in `app-shell/` (`home.page.*`, `search.page.*`) alongside the three chrome components, `app-shell-layout/` and `page-title.strategy.ts`; the library pages live in `app-shell/library/` — Phase 3 did not create the `launcher-home/`, `website-search/` or `learning/` feature folders this map originally planned (deviation from this map, not from D2's page scope). `browse` and `source_detail` are still unbuilt (D2), so `category-browse/` and `website-detail/` below stay illustrative. `shared/curated-websites/` holds `source.model.ts`, `source-search.ts` (+ spec) and the modules generated from `sources/` — pure search functions over build-time data (ADR 026); `wire-follow.store.ts` holds the feeds a visitor follows (localStorage). The catalogue store, service and components under "Planned contents" are still unbuilt. `shared/library-content/` holds the generated content index plus one generated file per document, all committed (ADR 027), built by `scripts/build-library-content.mjs` from `content/library/` — run by `pnpm run build` and by hand via `pnpm run content`, not by `start`/`watch`. `shared/design-system/` holds ten folders — nine component sub-groups and `theme/` — listed below, including Phase 3's two additions, `data-display/chip/` and `data-display/topic-tree/`. `src/styles/` holds `cascade-layers.css`, `design-tokens.css`, `base-element-styles.css` and `fonts.css`, and `public/fonts/` holds the eleven self-hosted woff2 files. `src/styles.css` holds the global rules that cannot be encapsulated.
 
 ```
 src/
@@ -70,7 +72,9 @@ src/
       app-shell-layout/                 #   backdrop + header + <router-outlet>
       heads-up-display-header/          #   HUD navigation; phone menu is the bottom sheet
       horizon-backdrop/                 #   perspective grid, desktop only
-      tools/                            #   /tools index and /tools/markdown preview
+      about.page.*                      #   /about
+      calendar-sync/                    #   /calendar-sync, /privacy, /terms (Google OAuth consent links)
+      tools/                            #   /tools index, /tools/markdown preview, /tools/stripper LLM cleanup
       page-title.strategy.ts            #   TitleStrategy: "<page> · JooKoi"
 
     specimen/                           # dev-only parts kit at /specimen (ADR 004)
@@ -86,12 +90,12 @@ src/
         indicators/                     #     status-light/ (.led), bezel-jewel/, segment-readout/ (.readout),
                                         #     classification-badge/ (.trust, .sig)
         actions/                        #     hardware-key/ (.key), keycap/ (.keycap), keycap-grid/ (.keygrid)
-        form-controls/                  #     console-input/ (.console), stompbox-toggle/ (.toggle),
+        form-controls/                  #     console-input/ (.console), dual-console-input/, stompbox-toggle/ (.toggle),
                                         #     segment-selector/ (.segment), chrome-select/ (PrimeNG), field-label/
         surfaces/                       #     readout-panel/ (.panel), paper-sheet/ (.sheet), corner-brackets/,
                                         #     filter-drawer/ (PrimeNG)
         navigation/                     #     breadcrumb-trail/, indicator-nav-list/ (.navlist), pager/ (.pager)
-        data-display/                   #     record-grid/ (plain table, cell-template API), tag-set/ (.chips),
+        data-display/                   #     record-grid/ (PrimeNG p-table, cell-template API), tag-set/ (.chips),
                                         #     capability-tag/, count-chip/, spec-list/ (.spec), prose-content/,
                                         #     chip/ (.chip), topic-tree/ (PrimeNG p-tree)
         page-layouts/                   #     toolbar-row/
@@ -103,7 +107,10 @@ src/
         sources.generated.ts            #     ALL_SOURCES, generated from sources/*.json, /search chunk only
         source-stats.generated.ts       #     counts, top tags, home highlights, generated, shell + home
         source-search.ts  source-search.spec.ts  #  pure ranked-search module, no Angular imports
-        # store, service and components below are still unbuilt — see "Planned contents"
+        running-feed.generated.ts       #     compiled RSS articles for the home Wire panel
+        type-groups.ts                  #     maps Source.type to the search funnel's themed groups
+        wire-follow.store.ts            #     followed feeds, persisted in localStorage
+        # catalogue store, service and components are still unbuilt — see "Planned contents"
         # and src/app/shared/curated-websites/CONTEXT.md
 
       library-content/                  #   generated content data, committed (ADR 027)
@@ -111,8 +118,8 @@ src/
         library-lookup.ts               #     hand-written Map lookups over the generated data
         docs/*.generated.ts             #     one file per document, HTML only — lazy-loaded per route
 
-      keyboard-shortcuts/               #   global hotkey registry (HUD keycaps), used by shell + features
-      # parked: browser-storage/ (local-only persistence), local-preferences/ (personal homepage settings)
+      # parked: keyboard-shortcuts/ (global hotkey registry), browser-storage/ (local-only persistence),
+      #   local-preferences/ (personal homepage settings)
 
     # home (/) and search (/search?q=) are built, but as pages flat in app-shell/ above, not
     # as their own feature folders — this map's launcher-home/ and website-search/ folders
@@ -130,7 +137,7 @@ src/
       website-specification-sheet/  related-website-list/
 
     # parked features, same level: collection-view/, graph-explore/, federated-search/,
-    #   local-utilities/ (/tools), directory-stewardship/ (/health, /contribute, /export),
+    #   directory-stewardship/ (/health, /contribute, /export),
     #   personal-homepage/
 
   styles/
@@ -245,14 +252,14 @@ Two tiers (ADR 010):
 
 The URL holds shareable view state so a filtered search can be bookmarked, shared, prerendered or restored. The store or component signal set is a typed view of the URL, not a second source of truth.
 
-No `SignalStore` code exists for search yet. Phase 3's `/search` page holds query, filters and sort as plain writable signals synced to the URL. Crucially (ADR 035), in-page filter state and keyword updates sync silently via `Location.replaceState()` instead of `router.navigate()`: because `scrollPositionRestoration: 'enabled'` is active, router navigation events scroll the window to `(0, 0)` on every filter click or keystroke, and trigger unneeded View Transitions.
+`LibraryLayoutStore` (`app-shell/library/`) is the only SignalStore so far. `WireFollowStore` is a plain signal class. The `/search` page holds query, filters and sort as plain writable signals synced to the URL. Crucially (ADR 035), in-page filter state and keyword updates sync silently via `Location.replaceState()` instead of `router.navigate()`: because `scrollPositionRestoration: 'enabled'` is active, router navigation events scroll the window to `(0, 0)` on every filter click or keystroke, and trigger unneeded View Transitions.
 
 ## Styles
 
 Global CSS in explicit cascade layers (ADR 007), declared in `src/styles/cascade-layers.css`:
 
 ```css
-@layer reset, tokens, base, components, utilities;
+@layer reset, tokens, base, primeng, components, utilities;
 ```
 
 - Tokens are CSS custom properties under `[data-theme]` on `<html>`; `data-theme="retro"` is set statically in `index.html`. Two layers of them: `--p-*` primitives (the raw ramp) and semantic tokens that reference them. A component reads semantic tokens only. PrimeNG's own variables are `--png-*` — a `prefix: 'png'` override, because its default `p` collides with our primitives (ADR 011).
@@ -262,7 +269,7 @@ Global CSS in explicit cascade layers (ADR 007), declared in `src/styles/cascade
 
 Four files, in the order they are imported: `cascade-layers.css` (declares `@layer reset, tokens, base, primeng, components, utilities`), `design-tokens.css`, `base-element-styles.css`, `fonts.css`.
 
-**Motion** is four duration tokens in `design-tokens.css`: `--duration-press` (70ms), `--duration-state` (160ms), `--duration-route` (240ms), `--duration-shell` (240ms). Recipes (route pane view-transitions, shell width ease, pending-without-wipe, font preload/`optional`) live in `src/app/shared/design-system/CONTEXT.md`. Plan: `_architecture/plans/implemented/2026-09-18-local-ux-quality-and-motion-system.md`. Do not invent a fifth duration for a one-off animation. **No `@angular/animations`** (deprecated); native CSS transitions or `@starting-style` only. Table/collection rows in `@for` may animate enter/leave _only_ via compositor-safe opacity transitions with stable unique-ID tracking (`rowKey`) and debounced typing inputs to prevent reflow freezes and DOM memory leaks.
+**Motion** is four duration tokens in `design-tokens.css`: `--duration-press` (70ms), `--duration-state` (160ms), `--duration-route` (220ms), `--duration-shell` (240ms). Recipes (route pane view-transitions, shell width ease, pending-without-wipe, font preload/`optional`) live in `src/app/shared/design-system/CONTEXT.md`. Plan: `_architecture/plans/implemented/2026-09-18-local-ux-quality-and-motion-system.md`. Do not invent a fifth duration for a one-off animation. **No `@angular/animations`** (deprecated); native CSS transitions or `@starting-style` only. Table rows animate enter and leave only through `record-grid`'s `animateRows` (decision 039): height on the cell content, never on the `<tr>`, rows matched by `rowKey`, inputs debounced.
 
 One exception to per-component styling: a rule that has to reach an element the component does not itself render — projected content, or an element a library's template created — cannot be encapsulated, and lives in `src/styles.css` inside `@layer components`, scoped by custom-element name. `src/styles.css` is also the only home for a global `joo-*` rule; `base-element-styles.css` holds the reset and nothing else.
 
@@ -297,13 +304,13 @@ Re-set on 2026-09-21 from a measured build (536 kB initial raw, 130 kB transferr
 
 **Performance baselines** (decision 033): `pnpm run ux:lab:record` writes one JSON per commit into `_architecture/perf-baselines/` (Lighthouse median of 3 runs per page plus bundle sizes from `dist/jookoi-frontpage/stats.json`, which `pnpm run build` now writes). `pnpm run ux:lab -- --compare` diffs against the newest one, and CI runs `ux:lab:ci`, which fails only on regression beyond `scripts/ux-lab.budgets.json`. Absolute limits there are targets. The lab measures a static preview (`serve:static-build`) that serves each route's prerendered `index.html` with brotli; without both, the numbers are about 2x too slow.
 
-**Landing-page weight rule** (decision 032): a route in `app.routes.ts` is lazy unless it is a few kB. `record-grid` is a plain table, so nothing in `main` may import PrimeNG's table code. The shell and home must not import data-sized modules: they read counts and highlights from `source-stats.generated.ts`, and only `/search` imports the full `sources.generated.ts`.
+**Landing-page weight rule** (decision 032): a route in `app.routes.ts` is lazy unless it is a few kB. `record-grid` wraps PrimeNG Table again (decision 037), so it must stay in lazy chunks and nothing in `main` may import it. The shell and home must not import data-sized modules: they read counts and highlights from `source-stats.generated.ts`, and only `/search` imports the full `sources.generated.ts`.
 
 ## Hosting, analytics and favicon
 
-The site is served from two origins: GitHub Pages (CI deploys, base path `/JooKoi-frontpage-to-the-open-web/`) and `https://jookoi.com`, an nginx host on the owner's second Linode that also serves other apps. The second is deployed by hand with `scripts/deploy-jookoi.mjs` (`pnpm run deploy:jookoi`), decision 041. The repo is public, so the script has no server details: they live in the gitignored `.local/deploy-jookoi.json` (field list in the script header) and in the owner's private notes.
+The site is served from two origins: GitHub Pages (CI deploys, base path `/JooKoi-frontpage-to-the-open-web/`) and `https://jookoi.com`, an nginx host on the owner's second Linode that also serves other apps. The GitHub Pages build (`scripts/build-gh-pages.mjs`) also rewrites the root-absolute `/fonts/` URLs in the built CSS and HTML to the base path, because the Angular build leaves them alone. The second origin is deployed by hand with `scripts/deploy-jookoi.mjs` (`pnpm run deploy:jookoi`), decision 041. The repo is public, so the script has no server details: they live in the gitignored `.local/deploy-jookoi.json` (field list in the script header) and in the owner's private notes.
 
-Analytics is self-hosted Plausible (own repo, runs on the vault server), decision 042. The inline script in `src/index.html` picks the Plausible script id by `location.hostname`, so one bundle serves both origins with separate stats. No cookies, no consent banner. A privacy line on the About page is still owed.
+Analytics is self-hosted Plausible (own repo, runs on the vault server), decision 042. The inline script in `src/index.html` picks the Plausible script id by `location.hostname`, so one bundle serves both origins with separate stats. No cookies, no consent banner. The About page says so.
 
 The favicon is `public/favicon.svg` (a hand-drawn chamfered J, so it does not depend on the font), plus `public/favicon.ico` (16/32/48) and `public/apple-touch-icon.png`, in the retro theme colors from `features/design-theme/tokens.css`.
 
@@ -314,7 +321,7 @@ Phase order and reasoning: `_architecture/plans/decision-history/002-*`. **Phase
 **The design system, as built.** `shared/design-system/` holds nine component sub-groups plus `theme/` — see the folder map. Two rules shape everything in it:
 
 - **Identity comes from visual role, not from the mockup's markup** (ADR 012). The mockup CSS is a paint source read after a boundary is settled, never a source of structure. The Phase 1 class map (`.led` → `status-light/`) is superseded.
-- **PrimeNG is the component base, styled, skinned by a custom preset** (ADR 011). Two components wrap it — `chrome-select`, `filter-drawer` (`record-grid` stopped wrapping `p-table` in decision 032) — and consumers never import a PrimeNG symbol. `theme/jookoi-preset.ts` maps PrimeNG's design tokens onto ours; `options.cssLayer` orders PrimeNG before our `components` layer, so our overrides win by layer rather than by specificity, with no `!important` and no `::ng-deep`. PrimeNG's variables are `--png-*` (its default `p` prefix collides with our primitives).
+- **PrimeNG is the component base, styled, skinned by a custom preset** (ADR 011). Four components wrap it: `chrome-select`, `filter-drawer`, `record-grid` (`p-table`, restored in decision 037) and `topic-tree` (`p-tree`). The header's phone menu and the library's phone tree import PrimeNG's Drawer directly. `theme/jookoi-preset.ts` maps PrimeNG's design tokens onto ours; `options.cssLayer` orders PrimeNG before our `components` layer, so our overrides win by layer rather than by specificity, with no `!important` and no `::ng-deep`. PrimeNG's variables are `--png-*` (its default `p` prefix collides with our primitives).
 
 **Elevation is one scale in two places.** `--z-*` tokens in `design-tokens.css` and `ELEVATION` in `theme/elevation.ts` carry the same numbers, because PrimeNG's overlay manager is JavaScript-side and cannot read a custom property. Change one, change the other.
 
@@ -324,7 +331,7 @@ Phase order and reasoning: `_architecture/plans/decision-history/002-*`. **Phase
 
 **Phase 3 — content and features, as built.** Home (`/`) and search (`/search?q=`) are real routes (D2, ADR 018) — pages flat in `app-shell/` rather than in per-feature folders (see the folder map callout above). `browse` and `source_detail` stay parked. `/learn` and `/learn/:topic` were built this phase, then superseded the same day by the library-archive section below.
 
-- The dataset is authored in `sources/*.json` (JSON Schema, file order is dataset order) and compiled by `scripts/build-sources.mjs` (`pnpm run sources`, also run by `build`) into committed generated modules under `shared/curated-websites/`, next to a pure, framework-free ranked-search module (ADR 026). No data service, root store or components yet. Rules for authors: `sources/CONTEXT.md`.
+- The dataset is authored in `sources/*.json` (JSON Schema, file order is dataset order) and compiled by `scripts/build-sources.mjs` (`pnpm run sources`, also run by `build`) into committed generated modules under `shared/curated-websites/`, next to a pure, framework-free ranked-search module (ADR 026). No data service, catalogue store or components yet. Rules for authors: `sources/CONTEXT.md`.
 - Two new `shared/design-system/data-display/` components: `chip/` (flat tag pill) and `topic-tree/` (PrimeNG `p-tree` wrapper, first built for the learn index, now reused as the library sidebar) — the fourth and fifth sanctioned PrimeNG adoptions after `chrome-select`, `filter-drawer` and `record-grid`. `record-grid` gained a cell-template API to render the source table's trust chips, capability pills and outbound-open keys.
 - No `getPrerenderParams`, `website-detail` page, or per-feature `CONTEXT.md` — those stay with `browse`/`source_detail`, still parked.
 

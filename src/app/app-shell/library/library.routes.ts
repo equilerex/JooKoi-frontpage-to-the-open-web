@@ -7,7 +7,7 @@ import {
 import { LibraryLayoutStore } from './library-layout.store';
 
 /**
- * One literal route per known path (R1, `_architecture/plans/2026-09-16-library-archive-section.md`),
+ * One literal route per known path (decision 027),
  * built from the same generated index the content pipeline emits — not a
  * `UrlMatcher`. The plan named a `UrlMatcher` consuming every remaining
  * segment as the first choice and flagged it "verify before building"

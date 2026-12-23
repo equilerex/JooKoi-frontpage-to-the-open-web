@@ -6,6 +6,8 @@ Worth knowing if you own a decent gaming PC and care about privacy, offline use,
 
 Builds on Stage 0's consensus framing (8GB-class GPUs are an opportunistic batch tier, not a coding-assistant tier) with what's actually realistic on this specific rig — RTX 3070, 8GB VRAM, 64GB system RAM — and what else is worth knowing given hands-on 27B runs are already happening. No pick made; these are options.
 
+**Updated 2026-12-23:** named models added for this hardware.
+
 ## What "running a model locally" means
 
 A model is two things: a file of **weights** (the trained numbers — a few GB to hundreds of GB depending on size and quantization) and a **runtime** that loads those weights and executes them. "Running locally" means both live on your machine — the runtime does the inference (the forward pass that turns your prompt into a response) on your own CPU/GPU instead of over the network. No API key, no per-request call, no data leaving the machine unless you send it somewhere yourself.
@@ -51,6 +53,18 @@ The reported 27B runs are almost certainly **partially offloaded to system RAM**
 Fully-in-VRAM ceiling for this card: around a 9B model (Q4_K_M fits at ~7GB, 50+ tokens/sec). Anything larger spills layers to system RAM over PCIe — the slowdown already being traded off for overnight bulk work.
 
 So it's a real, unnamed choice: **stay at ~9B for full-VRAM speed**, or **go 27B+ and accept the RAM-offload slowdown** because the job's bulk/overnight and latency doesn't matter. Both are legitimate depending on the job — 9B is fine for straightforward classification/extraction, a slower 27B might produce better output for content curation or synthesis. Decide per task, not once for the whole setup.
+
+### Which models to try (December 2026)
+
+| Model | Fits in 8GB VRAM? | Use it for |
+|---|---|---|
+| [Qwen3.5 9B](https://ollama.com/library/qwen3.5), Q4 | Barely: a 6.6GB download, leaving little room for context | The usual first pick for this class of card |
+| Gemma 4 E4B | Yes | Smaller and faster runner-up |
+| Qwen3.6 35B-A3B (mixture of experts) | No, offloads to RAM | Overnight jobs. Only a small part of the model is active per token, so it slows down much less than a normal 27B |
+
+For the last one, llama.cpp's `--n-cpu-moe` option keeps the expert layers in system RAM and the rest on the GPU. The picks come from community hardware guides, not a benchmark run here, so test them on your own task.
+
+Ollama can also start a coding harness against a local model, for example `ollama launch claude --model qwen3.5`. It works, but a 9B model struggles with long agent sessions. Real local coding agents start around 24GB of VRAM with ~30B models.
 
 64GB system RAM gives real headroom for offloading — general guidance suggests ~2x the GPU's VRAM in system RAM as a comfortable minimum, and this rig is well past that ratio.
 

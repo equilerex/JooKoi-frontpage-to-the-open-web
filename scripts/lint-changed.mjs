@@ -4,8 +4,7 @@
 // step and never run by hand. This is that mechanism.
 //
 // Changed files only. A repo-wide run reports on code the session never
-// touched, which trains the reader to ignore it — and it is why `pnpm run
-// format` is banned here: with no .prettierignore it rewrites pnpm-lock.yaml.
+// touched, which trains the reader to ignore it.
 //
 // Never exits non-zero. A Stop hook that fails blocks the turn, and a
 // formatting complaint is not worth trapping an agent mid-task over; the
@@ -19,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const CODE = /\.(?:ts|html|css|scss|mjs|js|json|md|ya?ml)$/;
-const SKIP = /(?:^|\/)(?:pnpm-lock\.yaml|package-lock\.json|dist|\.angular)\//;
+const SKIP = /(?:^|\/)(?:(?:pnpm-lock\.yaml|package-lock\.json)$|(?:dist|\.angular)\/)/;
 
 // Windows cannot spawn a `.cmd` shim without a shell, so every command goes
 // through one — which means building the line as a string, not as argv.

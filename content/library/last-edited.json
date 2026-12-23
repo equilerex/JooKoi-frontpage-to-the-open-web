@@ -1,0 +1,94 @@
+{
+  "ai-tooling-crash-course-for-developers/_ai-tooling-recommendations": {
+    "sha": "b5b6a759d255",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/_inspiration-and-staying-current": {
+    "sha": "182a2ac58713",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood": {
+    "sha": "9a4148d70e66",
+    "date": "2026-10-02"
+  },
+  "ai-tooling-crash-course-for-developers/README": {
+    "sha": "c8e9ab599370",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/agent-sandboxing": {
+    "sha": "56239c7d1964",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/base-instruction-files": {
+    "sha": "02d885b47868",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag": {
+    "sha": "476b4ce15b20",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination": {
+    "sha": "c507b90a0599",
+    "date": "2026-10-03"
+  },
+  "ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary": {
+    "sha": "2305fe4f4abf",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit": {
+    "sha": "25ec17ee707d",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops": {
+    "sha": "037881e597b5",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol": {
+    "sha": "7bb2d0fb31e9",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers": {
+    "sha": "30f1e025ccf0",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/personal-harness-architecture": {
+    "sha": "34026e13fafe",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/planning-before-implementation": {
+    "sha": "fa9baf967e6d",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/prompt-engineering": {
+    "sha": "9a094800c9ab",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a": {
+    "sha": "5156c4dc5100",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling": {
+    "sha": "c7e3efcec1d9",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/security-and-supply-chain": {
+    "sha": "391af2ff07b2",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/session-and-token-economics": {
+    "sha": "74ab1a7abcea",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces": {
+    "sha": "f85e9f4424f0",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification": {
+    "sha": "f6670ab7c25f",
+    "date": "2026-12-23"
+  },
+  "ai-tooling-crash-course-for-developers/topics/subagents-and-delegation": {
+    "sha": "27aa7bd4e5af",
+    "date": "2026-12-23"
+  }
+}

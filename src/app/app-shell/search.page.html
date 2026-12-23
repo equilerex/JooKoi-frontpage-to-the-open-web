@@ -271,6 +271,9 @@
           }
         </span>
       </ng-template>
+      <ng-template jooRecordGridCell="ver" [rows]="rows()" let-row>{{
+        formatVerified(row.ver)
+      }}</ng-template>
       <ng-template jooRecordGridCell="src" [rows]="rows()" let-row>
         @if (row.sourceUrl) {
           <a class="src-repo" [href]="row.sourceUrl" target="_blank" rel="noopener">{{

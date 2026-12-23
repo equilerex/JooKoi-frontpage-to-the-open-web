@@ -1,6 +1,6 @@
 # Staying Current — Newsletters, People, Communities
 
-Who and where to follow for staying current on AI-assisted dev tooling. Nothing goes in this file without meeting the evidence bar: named practitioners with a real, checkable identity (org affiliation, public repo, publication history), current docs, or repo-health signals. For verified tools/repos/products themselves, see [`_ai-tooling-recommendations.md`](./_ai-tooling-recommendations.md). Process notes live in `decisions/`.
+Who and where to follow for staying current on AI-assisted dev tooling. Nothing goes in this file without meeting the evidence bar: named practitioners with a real, checkable identity (org affiliation, public repo, publication history), current docs, or repo-health signals. For verified tools/repos/products themselves, see [`_ai-tooling-recommendations.md`](./_ai-tooling-recommendations.md).
 
 ---
 
@@ -46,7 +46,7 @@ Kept for completeness, not endorsed at the same level as the section above. The 
 - **Latent Space Discord** — tied to the Latent Space brand above.
 - **Anthropic Developers Discord** — official Anthropic community.
 - **OpenAI Developers Discord** — official OpenAI community.
-- **Cursor Community Discord** — official Cursor community.
+- **Cursor Community Discord** — official community. Cursor was renamed Grok Build on 2026-11-30, so expect the server name to change.
 - [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) — open-weights/local-hardware focus, fast honest benchmarking of new claims.
 - [r/mcp](https://www.reddit.com/r/mcp/) — smaller/newer, MCP-specific.
 - [r/PromptEngineering](https://www.reddit.com/r/PromptEngineering/)

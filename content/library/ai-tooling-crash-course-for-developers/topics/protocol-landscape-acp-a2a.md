@@ -28,6 +28,8 @@ New topic surfaced from a ChatGPT-sourced dump (quarantine trail resolved and re
 
 **Updated 2026-08-23** (cowork research pass): ACP and A2A sections refreshed below. Both prior gaps (ACP's unnamed maintainer, A2A's unconfirmed 403'd source) are now resolved. This doc's own MCP framing was checked against the 2026-07-28 stateless-protocol revision documented in `mcp-model-context-protocol.md` — §4's security citation already references that revision correctly, nothing else here needs correcting.
 
+**Updated 2026-12-23:** Agent Skills is now an AAIF project, ACP has a v2 preview, A2A numbers refreshed.
+
 ## 1. The four-layer picture
 
 - **Agent ↔ tools/data** — MCP (covered in depth in [`mcp-model-context-protocol.md`](./mcp-model-context-protocol.md)).
@@ -46,15 +48,15 @@ Genuinely different layers, not competing standards. Treating "ACP vs MCP" or "C
 **Maturity — both prior gaps resolved (2026-08-23 pass):**
 - Jointly governed by **Zed Industries and JetBrains** (not Zed alone) — confirmed via the spec's `/community/governance` page.
 - Two lead maintainers hold veto authority: Ben Brandt (Zed), Sergey Ignatov (JetBrains, appointed 2026-02-18).
-- Canonical repo moved to [`github.com/agentclientprotocol/agent-client-protocol`](https://github.com/agentclientprotocol/agent-client-protocol) (out from under `zed-industries`), ~4.0k★/351 forks, published `MAINTAINERS.md`/`GOVERNANCE.md`, official SDKs (Rust, TypeScript, Python, Java, Kotlin).
+- Canonical repo moved to [`github.com/agentclientprotocol/agent-client-protocol`](https://github.com/agentclientprotocol/agent-client-protocol) (out from under `zed-industries`), 4.9k★/598 forks, published `MAINTAINERS.md`/`GOVERNANCE.md`, official SDKs (Rust, TypeScript, Python, Java, Kotlin).
 - **Not** an AAIF project, despite both maintaining orgs being AAIF members — governance page says they're "working toward transitioning to an independent foundation," no date given.
 
 **Adoption — real and broad, not Zed-only:**
-- ~40 listed agents (Claude Agent, Codex CLI, Gemini CLI, GitHub Copilot, Cline, Goose, OpenCode, Cursor, others).
+- ~40 listed agents (Claude Agent, Codex CLI, Gemini CLI, GitHub Copilot, Cline, Goose, OpenCode, Cursor (now Grok Build), others).
 - Editor/client support: JetBrains IDEs, Neovim, Emacs, VS Code extensions, Qt Creator, more (`/get-started/clients`, `/get-started/agents`).
 - Caveat: self-listed directory pages — "claims support," not verified conformance depth.
-- Remote-agent support not shipped: stdio is still the only production transport. A Transports Working Group formed 2026-04-22 to standardize HTTP/WebSockets — currently "draft proposal in progress."
-- Other 2026 developments: an ACP Registry for cross-client agent discovery/install; Rust/TypeScript SDKs hit 1.0 on 2026-06-25.
+- Remote-agent support not shipped: stdio is still the only standard transport. A Transports Working Group formed 2026-04-22, and its [draft](https://agentclientprotocol.com/rfds/streamable-http-websocket-transport) covers Streamable HTTP plus WebSocket.
+- Other 2026 developments: an ACP Registry for cross-client agent discovery/install; Rust/TypeScript SDKs hit 1.0 on 2026-06-25. **ACP v2 has been in preview since 2026-11-20** and adds background work. Subagent sessions and session options are stable.
 
 ## 3. Agent-to-Agent (A2A)
 
@@ -65,6 +67,8 @@ Genuinely different layers, not competing standards. Treating "ACP vs MCP" or "C
 A2A hit **v1.0** (first stable spec) in March 2026: multi-tenancy, modernized security flows, signed Agent Cards for cryptographic identity. Linux Foundation's press release (2026-04-09) reports **150+ participating organizations** and enterprise production use — named implementers include Google Cloud, Microsoft (Azure AI Foundry, Copilot Studio), AWS (Bedrock AgentCore Runtime), Cisco, IBM, Salesforce, SAP, ServiceNow, plus LangGraph/CrewAI framework integration. Treat "150+ organizations" as a self-reported foundation participation count, not an audited deployment count.
 
 **Relevance to this stack, honestly assessed:** still low — a solo developer isn't building a multi-agent *product* where independently-owned agents negotiate with each other. The adoption breadth above changes "is this real," not "is this relevant to me." A2A matters when the multi-agent system *is* the product (comparable to when CrewAI/LangGraph/AutoGen becomes relevant — see [`subagents-and-delegation.md`](./subagents-and-delegation.md) §"Third-party orchestration frameworks"). Not a near-term concern here.
+
+**2026-12-23:** still v1.0. The project now lists 170+ partner organizations, 27k★ and six official SDKs.
 
 ## 4. CLI-scripts vs. MCP for local capabilities
 
@@ -77,7 +81,7 @@ The practical decision that actually matters for a personal setup, more than eit
 - Works with any coding agent that can run a shell command — no MCP client support required.
 - Permissions are whatever your existing shell/sandbox already enforces.
 
-**Where this doesn't apply:** MCP earns its cost for genuinely *external*, *reusable*, *multi-client* integrations — a database connector, a GitHub API wrapper, anything meant to be discovered and called the same way from Claude Code, Cursor, and a teammate's IDE alike. [`mcp-model-context-protocol.md`](./mcp-model-context-protocol.md) §5 documents this exact pattern from the opposite direction (Skill-wrapping-a-CLI as the low-cost MCP alternative). General rule: CLI-first for anything local and single-purpose, MCP when it needs to be a standing, multi-client, discoverable service.
+**Where this doesn't apply:** MCP earns its cost for genuinely *external*, *reusable*, *multi-client* integrations — a database connector, a GitHub API wrapper, anything meant to be discovered and called the same way from Claude Code, Cursor, and a teammate's IDE alike. [`mcp-model-context-protocol.md`](./mcp-model-context-protocol.md) §4a and §5 cover the same decision from the opposite direction (Skill-wrapping-a-CLI as the low-cost MCP alternative). General rule: CLI-first for anything local and single-purpose, MCP when it needs to be a standing, multi-client, discoverable service.
 
 **The security correction:** "use a CLI script instead of MCP" isn't automatically safer. A shell command with broad filesystem/network access isn't inherently more contained than a narrowly-scoped MCP tool. The real principle is least privilege, explicit approval, sandboxing, auditability — regardless of mechanism.
 
@@ -86,15 +90,15 @@ MCP's own current security docs ([`modelcontextprotocol.io`](https://modelcontex
 - **Confused deputy problem** — a proxy server with a static client ID can be tricked into leaking an authorization code to an attacker.
 - **Token passthrough** — a server forwards a client's token to a downstream API without validating it was issued for that server.
 
-Both confused-deputy and token-passthrough are explicit `MUST`/`MUST NOT` requirements in the current spec, not informal guidance. The source dump's other two claimed risks — prompt injection and untrusted tool metadata ("tool poisoning") — are real but come from a different part of MCP's security story, already covered in [`mcp-model-context-protocol.md`](./mcp-model-context-protocol.md) §4 via Cloud Security Alliance research. This page's scope is mostly OAuth/SSRF/local-execution risk — broader and more detailed than what's currently cited there (SSRF, state-handle hijacking, localhost redirect impersonation, mix-up attacks). **Follow-up flagged:** `mcp-model-context-protocol.md`'s security section should cite this primary source directly.
+Both confused-deputy and token-passthrough are explicit `MUST`/`MUST NOT` requirements in the current spec, not informal guidance. The source dump's other two claimed risks — prompt injection and untrusted tool metadata ("tool poisoning") — are real but come from a different part of MCP's security story, already covered in [`mcp-model-context-protocol.md`](./mcp-model-context-protocol.md) §4 via Cloud Security Alliance research. This page's scope is mostly OAuth/SSRF/local-execution risk — broader and more detailed than what's currently cited there (SSRF, state-handle hijacking, localhost redirect impersonation, mix-up attacks). That doc's §4 now cites this page too.
 
 ## 5. Agent Skills as an open standard — one claim checked
 
 The source dump cited [`github.com/agentskills/agentskills`](https://github.com/agentskills/agentskills) as "the Agent Skills specification released as an open standard." Worth scrutinizing since [`skill-libraries-and-marketplaces.md`](./skill-libraries-and-marketplaces.md) already establishes `platform.claude.com/docs` as the canonical spec source — a second repo claiming to be "the standard" could be overstatement or an unofficial fork.
 
-Direct fetch confirms it's not a rival: the repo's own README says the format "was originally developed by Anthropic, released as an open standard, and has been adopted by a growing number of agent products." It frames itself as the open-ecosystem home for that same standard, and shows real activity — 24.6k stars, 1.8k forks, 145 commits, active issues/PRs. Consistent with, not contradicting, `skill-libraries-and-marketplaces.md`. No correction needed there.
+Direct fetch confirms it's not a rival: the repo's own README says the format "was originally developed by Anthropic, released as an open standard, and has been adopted by a growing number of agent products." It frames itself as the open-ecosystem home for that same standard, and shows real activity — 28.4k stars and 2.1k forks as of 2026-12-23. Consistent with, not contradicting, `skill-libraries-and-marketplaces.md`. No correction needed there.
 
-**2026-08-23 delta check:** a follow-up fetch returned ~20.6k★/123 commits — lower than the 24.6k★/145 commits above. GitHub star counts don't typically drop, so this is more likely a snapshot/rendering discrepancy than an actual decline, but unresolved — treat both numbers as approximate. Governance unchanged: still not an AAIF project, still Anthropic-originated, community-run under the neutral `agentskills` org, Apache-2.0 code / CC-BY-4.0 docs.
+**Governance changed in 2026:** Agent Skills is now a project of the Agentic AI Foundation, next to MCP, A2A and `AGENTS.md`. Anthropic wrote the format, the foundation hosts it. The spec stays small: `name` (64 characters) and `description` (1,024 characters) are required, `license`, `compatibility`, `metadata` and an experimental `allowed-tools` are optional.
 
 ## 6. Practical read for this setup
 
@@ -109,5 +113,4 @@ Given this user's actual context — solo home developer, Angular-monorepo-adjac
 - **Resolved 2026-08-23:** ACP's maintainers (Zed + JetBrains, named leads) and the A2A governance/adoption picture — both previously flagged unconfirmed, now sourced from primary pages (§2, §3).
 - ACP Registry's release date is unresolved — spec's `/updates` page dates it 2026-03-09, Zed's announcement blog dates it 2026-01-28. Possibly two distinct events (launch vs. stabilization) — don't cite a single date without rechecking.
 - ACP's stated goal of an independent foundation has no timeline — not confirmed whether it's active work or aspiration.
-- Agent Skills' star count is inconsistent: 24.6k★ (original pass) vs. ~20.6k★ (2026-08-23 delta check) — see §5, unresolved.
-- [`mcp-model-context-protocol.md`](./mcp-model-context-protocol.md) §4 covers tool-poisoning/prompt-injection via secondary aggregated coverage; this doc's §4 fetched a different, more detailed primary MCP security page directly (confused deputy, token passthrough, SSRF, local-server compromise, state-handle hijacking). Complementary, not duplicative — but `mcp-model-context-protocol.md` would benefit from citing this fuller primary source directly.
+- A2A's partner count is self-reported, like the 150+ figure before it.

@@ -1,6 +1,6 @@
 # Source link verification
 
-Session: 27-09-2026 16:52. Status: planned, not started. Depends on `2026-09-27-sources-data-pipeline` (reads `sources/*.json`, merges at its build step).
+Session: 27-09-2026 16:52. Status: in progress. Step 1 is built (`scripts/verify-sources.mjs`, `data/link-status.json`). Steps 2 and 3 are open. Depends on `2026-09-27-sources-data-pipeline` (reads `sources/*.json`, merges at its build step).
 
 ## Context
 

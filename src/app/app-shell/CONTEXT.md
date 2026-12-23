@@ -2,7 +2,7 @@
 
 The frame rendered once around every page: layout, navigation chrome, backdrop, page title strategy, and the not-found page. Nothing here is specific to one feature.
 
-Rules: `_architecture/plans/decision-history/005-workspace-location-folders-and-naming.md`. Full map: `_architecture/ARCHITECTURE.md`.
+Rules and full map: `_architecture/ARCHITECTURE.md`.
 
 ## What belongs here
 
@@ -19,8 +19,10 @@ Two parts are the chrome, and they are the reason this folder exists: `horizon-b
 ## What exists now
 
 - `home.page.*` — the `''` route target and the real landing page (hero logotype with the slogan "Browse your neighbourhood" (no eyebrow; "Front page to the" lives in the header), quick keys, Wire panel, highlights grid, tag browser, and a bottom "Why this exists" panel linking to `/about`). The Wire list has a max height and reveals 20 more articles each time it scrolls near its end (it only reveals what the build compiled). When the follow list matches no compiled article the Wire shows everything with a notice and a Clear my follow list button (the follow list is read from localStorage after first render, so without this the prerendered list vanished on load). There is no scope selector on the console. A lazy route (`loadComponent`, decision 032), so its `record-grid` and source data stay out of `main`. `app-shell-layout` fills its `N src online` status text after first render for the same reason.
-- `search.page.*` — the `/search` route target (`DirectoryBrowseTemplate`, dual input (`kw` filters rows, `q` goes into each row's outbound link, Open 5 opens the first five), two-layer funnel (category chips in themed columns, multi-select; collapsible, bracketed type layer in themed columns via `type-groups.ts`, limited to the selected categories, opened with a `joo-hardware-key`), source record-grid). Holds filter state in writable signals initialized from query params, and updates URL memory via `Location.replaceState()` to prevent router navigation, scroll-to-top resets, and View Transition churn (ADR 035). Results table rows animate enter/leave via compositor-safe opacity transitions tracked by `rowKey="id"` and protected by keyword input debouncing (ADR 036). Below 1024px the Signals/Region/Language rack is a `joo-filter-drawer` opened from the shared `.edge-handle` (same handle the library uses), rendered from one `ng-template` with an id suffix so the two copies never share ids; on phones (<768px) a Categories key folds the category chips (`categoriesOpen`).
+- `search.page.*` — the `/search` route target (`DirectoryBrowseTemplate`, dual input (`kw` filters rows, `q` goes into each row's outbound link, Open 5 opens the first five), two-layer funnel (category chips in themed columns, multi-select; collapsible, bracketed type layer in themed columns via `type-groups.ts`, limited to the selected categories, opened with a `joo-hardware-key`), source record-grid). Holds filter state in writable signals initialized from query params, and updates URL memory via `Location.replaceState()` to prevent router navigation, scroll-to-top resets, and View Transition churn (ADR 035). A tag arriving from home's tag browser (`?tag=`) has no control of its own, it shows as an active-filter chip that clears it. The `ver` field stays an ISO date so the column sorts by time, and a cell template formats it. Results rows animate through `record-grid`'s `animateRows` (decision 039). Below 1024px the Signals/Region/Language rack is a `joo-filter-drawer` opened from the shared `.edge-handle` (same handle the library uses), rendered from one `ng-template` with an id suffix so the two copies never share ids; on phones (<768px) a Categories key folds the category chips (`categoriesOpen`).
 - `about.page.*` — the `/about` route target: static prose on how the site works and what it is not (the why lives in the home bottom panel), prerendered, linked from that panel and the footer.
+- `calendar-sync/` — `/calendar-sync`, `/calendar-sync/privacy`, `/calendar-sync/terms`. Static pages linked from the Google OAuth consent screen, so their URLs must not change.
+- `library/` — the `/library` section, see `library/CONTEXT.md`.
 - `not-found.page.*` — the `**` wildcard route target. Has a real `<h1>` and a `routerLink="/"` home link, which the reference spec (`src/app/app.component.spec.ts`) drives.
 
 - `app-shell-layout/` — the frame itself: `<joo-horizon-backdrop />`, `<joo-heads-up-display-header />`, `<main id="main-content" class="page">` with the `router-outlet`, as siblings. The HUD carries Home, Search, Library and Tools, and the HUD brand has a tiny "Front page to the" eyebrow above the logotype (hidden below 768px with the wordmark). The footer links to the component playground (`/specimen`) in dev mode only, since that route is not registered in production.
@@ -42,7 +44,7 @@ Enforced by the generated `no-restricted-imports` blocks in `eslint.config.js`.
 
 ## Conventions
 
-- `home.page.*`, `search.page.*`, and `not-found.page.*` are page components: flat in this folder, `.page.ts` suffix, `XPage` class, `joo-x-page` selector, referenced only from a routes file. Every other component here gets its own subfolder with a `.component.ts` suffix.
+- `home.page.*`, `search.page.*`, `about.page.*` and `not-found.page.*` are page components: flat in this folder, `.page.ts` suffix, `XPage` class, `joo-x-page` selector, referenced only from a routes file. Every other component here gets its own subfolder with a `.component.ts` suffix.
 
 - Generate with `ng g c app-shell/<name>` for a component, or `ng g c app-shell/<name> --type=page --flat --selector=joo-<name>-page` for a page.
 - Shell components read semantic CSS tokens only (ADR 007). No raw colours.

@@ -4,11 +4,13 @@ AI tools don't charge by the hour or by the word exactly — they charge by tiny
 
 How coding agents spend tokens, what that costs, and when to compact a session, start fresh, or delegate to a subagent — plus a look at how subagent delegation is implemented across different AI coding tools.
 
+**Updated 2026-12-23:** caching prices, long-context prices and context window sizes rechecked against vendor docs.
+
 ## Section A — Tokens and context, from first principles
 
 ### What is a token?
 
-A token is the unit an LLM actually reads and writes — not a word, not a character. Text gets split into subword pieces by a [tokenizer](https://platform.openai.com/tokenizer): common words are often one token, longer or rarer words split into two or more pieces, and punctuation/whitespace count too. Rough rule of thumb for English: **~4 characters per token**, or **~750 words per 1,000 tokens** (per [OpenAI's own tokenizer guidance](https://platform.openai.com/tokenizer)). Code tokenizes less predictably than prose — dense symbols, indentation, and identifiers can push the ratio either way — so treat 4 chars/token as a ballpark, not a formula.
+A token is the unit an LLM actually reads and writes — not a word, not a character. Text gets split into subword pieces by a [tokenizer](https://platform.openai.com/tokenizer): common words are often one token, longer or rarer words split into two or more pieces, and punctuation/whitespace count too. Rough rule of thumb for English: **~4 characters per token**, or **~750 words per 1,000 tokens** (per [OpenAI's own tokenizer guidance](https://platform.openai.com/tokenizer)). Code tokenizes less predictably than prose — dense symbols, indentation, and identifiers can push the ratio either way — so treat 4 chars/token as a ballpark, not a formula. Tokenizers also differ between vendors and generations: Claude models since Opus 4.7 produce roughly 30% more tokens for the same text than older ones, so compare cost per task, not price per token.
 
 ### What is a context window?
 
@@ -47,7 +49,17 @@ Most LLM APIs bill **input tokens** (everything sent to the model) and **output 
 
 ### What is prompt caching?
 
-Prompt caching lets a provider reuse the already-processed version of a prefix (the earlier, unchanged part) of your input instead of reprocessing it from scratch on every call. It exists because agent sessions resend a lot of identical content turn after turn — the same system prompt, the same instruction files, the same early conversation — and reprocessing all of that from zero every time is wasteful. A cache hit is billed at a steep discount versus a fresh read (commonly on the order of a 90% discount, though exact figures and mechanisms vary by provider — see below); a cache write (the first time a prefix is cached) usually costs a small premium over normal input pricing, since the provider is doing extra work to make it reusable.
+Prompt caching lets a provider reuse the already-processed version of a prefix (the earlier, unchanged part) of your input instead of reprocessing it from scratch on every call. It exists because agent sessions resend a lot of identical content turn after turn — the same system prompt, the same instruction files, the same early conversation — and reprocessing all of that from zero every time is wasteful. A cache hit is billed at a steep discount versus a fresh read (usually 90% off or more, see the table); a cache write (the first time a prefix is cached) usually costs a premium over normal input pricing, since the provider is doing extra work to make it reusable.
+
+| Vendor (2026-12-23) | Cache read, share of input price | Cache write |
+|---|---|---|
+| Claude Fable 5.2 | 2.5% | 1.25x for 5 minutes, 2x for 1 hour |
+| Claude Opus 5.6, Sonnet 5.6 | 5% | same |
+| Claude, other current models | 10% | same |
+| OpenAI GPT-6.x | 5% (Luna 10%) | 1.25x for 30 minutes, 2.5x for 12 hours |
+| DeepSeek V4.x | 2 to 4% | not listed separately |
+
+Two consequences. A stable session is cheap to continue, so breaking the cache now costs more than the history itself. And a pause longer than the cache lifetime means the next message pays the write price for everything again.
 
 Caching requires the cached portion to match **exactly** — any edit earlier in the prefix (a changed instruction, an added/removed tool, an image appearing) invalidates the cache from that point forward, and the next call pays full write price again.
 
@@ -71,9 +83,22 @@ Put simply, in mechanical terms:
 4. **A fresh session avoids both problems (cost growth and context rot) but loses whatever wasn't externalized.** It's a clean reset, not a free one — the new session has to re-acquire any state that mattered.
 5. **Compaction is the middle ground.** It keeps a compressed version of what happened so a session can keep going without paying full cost for the entire history — at the price of losing detail a plain summary won't preserve.
 
+### Long prompts can cost extra
+
+Some vendors raise the price of the whole request once the prompt passes a threshold:
+
+| Model | Threshold | What happens |
+|---|---|---|
+| OpenAI GPT-6.x | 272K input tokens | Input doubles, output 1.5x |
+| Grok 4.7 | 200K prompt tokens | Everything doubles |
+| Claude Haiku 5.5 | 100K prompt tokens | $0.10/$0.50 becomes $0.50/$2.50 |
+| Claude Sonnet, Opus, Fable (current) | none | Flat price up to 1M |
+
+Compacting just before the threshold saves more than compacting at a random moment.
+
 ## Section C — Decision guide: continue, compact, restart, or delegate
 
-Rough scale, so the numbers below mean something: **~20K tokens** is roughly a few long files or a half-hour of back-and-forth conversation; **~100K tokens** is roughly a small-to-medium codebase's worth of source files, or a long multi-hour debugging session; **~200K tokens** (a common context window ceiling as of 2026) is roughly a large module or several dozen files — the point past which most sessions are deep into needle-in-a-haystack territory even if the hard limit hasn't been hit.
+Rough scale, so the numbers below mean something: **~20K tokens** is roughly a few long files or a half-hour of back-and-forth conversation; **~100K tokens** is roughly a small-to-medium codebase's worth of source files, or a long multi-hour debugging session; **~200K tokens** is roughly a large module or several dozen files. Current frontier models accept 1M tokens, so 200K no longer hits a wall. Quality still drops long before the limit does, so treat the window size as capacity, not as a target.
 
 | Option | Trigger | Benefit | Cost / risk |
 |---|---|---|---|
@@ -88,8 +113,8 @@ None of these is free — the right choice depends on where the state that matte
 
 How to actually check what a session is costing, from cheapest/simplest to most detailed. Categories are generic — specifics vary by harness.
 
-- **Built-in status/usage commands.** Most terminal-based coding agents expose a slash or status command that shows current context/token usage in-session — e.g. `/context` or `/status` in Claude Code, or a usage panel in Gemini CLI. Check the specific harness's docs for the exact command; the capability itself is near-universal.
-- **IDE status displays and extensions.** IDE-integrated tools (Copilot, Cursor, Cline, etc.) commonly surface a running token/request count in a status bar or sidebar panel rather than a slash command, since there's no terminal prompt to type into.
+- **Built-in status/usage commands.** Most terminal-based coding agents expose a slash or status command that shows current context/token usage in-session — e.g. `/context` or `/status` in Claude Code, or a usage panel in Gemini CLI. In Claude Code, `/skill-doctor` also shows what each installed skill adds to every turn. Check the specific harness's docs for the exact command; the capability itself is near-universal.
+- **IDE status displays and extensions.** IDE-integrated tools (Copilot, Grok Build, Cline, etc.) commonly surface a running token/request count in a status bar or sidebar panel rather than a slash command, since there's no terminal prompt to type into.
 - **Local session logs.** Most harnesses write a session transcript or log to disk as you work — useful for after-the-fact inspection (what actually got sent, how big it was) even without a live dashboard.
 - **Global per-harness state folders.** Session state, history, and config commonly live in a per-user folder — e.g. `~/.claude/` for Claude Code, `~/.gemini/` for Gemini CLI, `~/.copilot/` or the VS Code extension's global storage for Copilot. These folders are the raw material for any custom analysis, since they hold the actual logged sessions.
 - **External local-first analytics tooling.** [AI Engineering Fluency](https://github.com/rajbos/ai-engineering-fluency) is a concrete example: it's an open-source VS Code/JetBrains extension (also with a CLI component) that reads local Copilot/agent usage data and displays it as a status-bar token counter (today's usage plus a rolling 30-day total) alongside a broader "fluency score" dashboard covering how the tool is used — modes, tool calls, context references, MCP tool usage. It works across Chromium-based VS Code forks (VS Code, Cursor, Windsurf, VSCodium, and others). All data is read and stored locally — nothing is sent to a remote service — which is what makes it a "local-first" example rather than a hosted analytics product.
@@ -105,7 +130,7 @@ This pattern is now implemented, not experimental, across multiple mainstream to
 
 - **Claude Code** supports subagents and forked agents with independent context, invoked either explicitly or (in agentic use) proactively by the model itself when a task looks like it would flood the parent session with content that won't be needed again.
 - **GitHub Copilot CLI** has both automatic in-session delegation and an explicit handoff (`/delegate` or similar) to a cloud-hosted background agent that works independently and opens a draft PR when done.
-- **Gemini CLI** shipped native subagents (own instructions, own context, restricted tool access, parallel execution) as of its v0.36 release in 2026, per the [Google Developers Blog announcement](https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/).
+- **Gemini CLI** shipped native subagents (own instructions, own context, restricted tool access, parallel execution) as of its v0.36 release in 2026, per the [Google Developers Blog announcement](https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/). Individual accounts have since moved to Antigravity CLI.
 
 Where these tools differ is administrative control, not whether the underlying capability exists: enterprise policies can restrict which model a subagent may use (falling back to the parent's permitted model if blocked), or gate a feature behind an opt-in flag during early rollout. Neither of those removes subagent delegation as a capability — they constrain how it's configured in a managed environment. Any specific difference in how *readily* a given tool chooses to delegate on its own (versus waiting to be asked) is more a matter of product tuning/maturity than a hard architectural gap, and isn't something with a clean, citable head-to-head benchmark as of this writing.
 
@@ -115,4 +140,4 @@ Where these tools differ is administrative control, not whether the underlying c
 
 - Delegation "proactiveness" (how eagerly a tool decides to spawn a subagent unprompted) has no found head-to-head benchmark across tools — treated as inference from feature-maturity timing, not a citable claim.
 - Context-rot's exact onset point is task- and model-dependent; the *existence* of the effect is well-supported (see Chroma's research above), but any specific token threshold quoted for a specific model should be re-verified against current benchmarks before being treated as fixed.
-- Exact cache-discount percentages and mechanisms differ by provider and change over time — treat the ~90%/10-cent-on-the-dollar figures above as the general shape, not a locked-in number; check the relevant provider's current pricing docs before doing real cost math.
+- Prices and cache discounts changed several times in 2026. The tables above are a 2026-12-23 snapshot from the [Claude](https://platform.claude.com/docs/en/about-claude/pricing), OpenAI, xAI and DeepSeek pricing pages. Check them again before doing real cost math.

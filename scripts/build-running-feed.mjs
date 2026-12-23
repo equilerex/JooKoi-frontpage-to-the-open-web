@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fetches RSS/Atom feeds for curated sources at build time and compiles
 // latest articles into static data for the landing page running feed.
-// Plan: _architecture/plans/2026-09-29-landing-page-rss-feed.md
+// Consumer notes: src/app/shared/curated-websites/CONTEXT.md
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -192,6 +192,12 @@ async function main() {
   const finalArticles = deduped.slice(0, MAX_TOTAL_ARTICLES);
 
   console.log(`[feed] Parsed ${finalArticles.length} unique articles across sources.`);
+
+  // Every feed failing means no network, not an empty web. Keep the committed feed.
+  if (finalArticles.length === 0) {
+    console.warn('[feed] No articles fetched. Keeping the existing feed files.');
+    return;
+  }
 
   // Write data/running-feed.json
   if (!existsSync(dirname(outDataJson))) mkdirSync(dirname(outDataJson), { recursive: true });

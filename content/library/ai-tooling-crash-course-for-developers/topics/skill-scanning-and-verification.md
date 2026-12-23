@@ -4,7 +4,7 @@ People share ready-made add-ons for AI coding tools — skills, MCP servers, plu
 
 Scanning means checking one of these for hidden bad behavior before you install it and grant it access to your machine. Worth knowing if you install add-ons other people wrote. Skip if you never install anything beyond what came built in.
 
-New topic, flagged 2026-08-23 in `topic-index.md`. Distinct from the general verification *practice* already covered in `security-and-supply-chain.md` (checklist, 2026 incidents — ClawHub poisoning, Snyk's ToxicSkills study, OWASP Agentic Skills Top 10, Socket.dev for dependency monitoring). Not re-covered here.
+New topic, flagged 2026-08-23 in the [topic index](../README.md). **Updated 2026-12-23** with the autumn campaigns and one more scanner study. Distinct from the general verification *practice* already covered in `security-and-supply-chain.md` (checklist, 2026 incidents — ClawHub poisoning, Snyk's ToxicSkills study, OWASP Agentic Skills Top 10, Socket.dev for dependency monitoring). Not re-covered here.
 
 **The conclusion this doc builds toward:** a scanner beats no scanner, but no single scanner is enough evidence that a third-party agent artifact is safe. Everything below justifies that line, not talks you out of scanning.
 
@@ -36,6 +36,8 @@ No single layer is sufficient alone:
 
 ## 3. Scanner landscape (as of August 2026)
 
+Still the current set in December. Stars on 2026-12-23: SkillSpector 30.4k, Snyk agent-scan 3.4k, Cisco skill-scanner 2.9k, Sentry's skill collection 1.3k.
+
 Purpose-built scanners went from nonexistent to plentiful over 2026:
 
 - **NVIDIA `SkillSpector`** ([`github.com/NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector), Apache-2.0) — scans a local dir, single `SKILL.md`, zip, or GitHub URL directly, pre-install. Two-pass: static (regex + Python AST + taint-tracking + live OSV.dev dependency lookups) plus optional LLM semantic pass. 0–100 risk score, SARIF/JSON/markdown output. Can run *as* an MCP server exposing a `scan_skill()` tool to gate installs at runtime.
@@ -58,6 +60,9 @@ This section shapes how everything above should actually be used.
 - **Static scanning is straightforwardly evadable.** HKUST researchers ([arXiv 2607.02357](https://arxiv.org/abs/2607.02357), July 2026) built `SkillCloak`: across eight scanners and 1,613 in-the-wild malicious skills, a packing technique bypassed every scanner over 90% of the time; a semantics-preserving rewrite cleared over 80% of static scanners and 96% of a hybrid static+LLM scanner. Their behavior-based counterpart, `SkillDetonate`, caught 97% of injected payloads across original, obfuscated, and packed forms — sandbox/behavioral testing meaningfully outperforms static scanning, at a real time cost.
 - **Scanners also over-flag heavily without context.** Researchers from TU Wien and collaborators ([arXiv 2603.16572](https://arxiv.org/abs/2603.16572)) found marketplace scanners classify up to 46.8% of skills as malicious in isolation, but only 0.52% stay suspicious once cross-checked against the skill's own GitHub repo context (age, commit history, stars, whether the code matches the stated purpose) — roughly a 99% reduction in flagged skills.
 
+- **A larger study says the same.** Across 67,453 skills ([arXiv 2606.01494](https://arxiv.org/abs/2606.01494)), 81.9% of the flagged ones were flagged by a single scanner and 0.69% by all three.
+- **It happened for real.** TrojanPony's skills passed three independent audits on skills.sh because the malware sat in a bundled binary while scanners read the instructions. In the December LeaderboardCoup sample, two of three scanners passed all ten malicious skills. Details in [`security-and-supply-chain.md`](./security-and-supply-chain.md).
+
 **Synthesis:** a clean scan proves very little on its own. A dirty scan (marketplace-level automated screening) proves less than it looks like without repo context. The signal that actually discriminates well is repo-provenance context plus sandboxed behavioral testing, not static pattern-matching alone. Scanning still isn't worthless — a scan result is one input into a judgment call, not the judgment call itself.
 
 ## 5. Does the current MCP spec close any of this?
@@ -77,7 +82,7 @@ Before adopting any third-party skill or MCP server, run two independent scanner
 - **NVIDIA SkillSpector**
 - **Snyk agent-scan**
 
-Independent testing demonstrates that scanners rarely agree (~0.12% agreement rate) and individual bypass rates exceed 90%. A dual-scanner check provides a second signal, complementing source inspection and permission sandboxing.
+Independent testing demonstrates that scanners rarely agree (~0.12% agreement rate) and individual bypass rates exceed 90%. A dual-scanner check provides a second signal, complementing source inspection and permission sandboxing. Check bundled files by hand as well: a binary inside a skill is a reason to reject it, whatever the scanners say.
 
 ## Sources
 

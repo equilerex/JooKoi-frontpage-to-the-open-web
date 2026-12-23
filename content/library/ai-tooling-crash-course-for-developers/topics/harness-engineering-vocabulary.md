@@ -16,7 +16,7 @@ OpenAI's own worked example: over one million lines of a real product generated 
 The dump's list of what a harness covers — tool access, permissions/sandboxing, context loading, planning/task state, retries/recovery, test execution, verification, subagents, compaction/memory, logging, stop conditions — is a reasonable inventory. But the *level* matters: this project already has real harness components without naming them as such.
 
 - `AGENTS.md` files are context loading.
-- `_architecture/next-steps.md`/`current-state.md` and `llm-progress-complete.jsonl` are task state and logging.
+- `_architecture/items.yaml` and `llm-progress-complete.jsonl` are task state and logging.
 - The Superpowers skill framework already active in this Claude Code session is a planning/verification layer.
 
 Naming it "harness engineering" doesn't change any of that. The value of the term: it names the *whole system* as one design surface, so a change to one part (adding a new skill) gets evaluated against how it affects the others (context budget, verification coverage) rather than in isolation.
@@ -48,7 +48,7 @@ The dump's list — architecture notes, decision records, explicit test commands
 
 Per the source dump's overlap flags:
 
-- "Verification loops / eval-driven development" is already covered by [`review-and-verification-tooling.md`](./review-and-verification-tooling.md) (IDE review tooling, Claude Code's own `/code-review`/`/ultrareview`, PR-Agent, the cold-start-critic pattern) — no meaningful gap found, the framing is consistent (make correctness machine-checkable, don't trust self-report).
+- "Verification loops / eval-driven development" is already covered by [`review-and-verification-tooling.md`](./review-and-verification-tooling.md) (IDE review tooling, Claude Code's own `/code-review`, PR-Agent, the cold-start-critic pattern) — no meaningful gap found, the framing is consistent (make correctness machine-checkable, don't trust self-report).
 - "Parallel agents / subagent delegation" is covered by [`subagents-and-delegation.md`](./subagents-and-delegation.md) and [`session-and-token-economics.md`](./session-and-token-economics.md) §B — the "primary agent owns the task, specialized agents produce bounded findings, primary agent integrates and verifies" pattern the dump describes is exactly the fork-based pattern already in active use across this whole curation project (the parent conversation dispatching bounded research forks and merging their results).
 
 No new doc needed for either.

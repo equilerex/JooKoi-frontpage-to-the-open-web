@@ -21,11 +21,24 @@ The state that survives between fresh context windows lives in plain files, not 
 
 The stated reason plain loops fail isn't infrastructure, it's a specific model behavior: Claude tends to "attempt to one-shot the app" and prematurely declare completion. A loop that trusts the model's own "I'm done" is a loop that stops early on hard tasks. The fix is giving the harness an explicit, externally-checkable definition of done, so the loop can verify completion itself instead of trusting self-report.
 
+## Built-in loops in Claude Code
+
+Added 2026-12-23. The external check described above is now a product feature, so try these before writing your own loop:
+
+| Feature | What repeats | What stops it |
+|---|---|---|
+| [`/goal`](https://code.claude.com/docs/en/goal) | Claude keeps working turn after turn | A separate model checks your completion condition after every turn |
+| `/loop` | One prompt, on an interval or self-paced | You, or the task being done |
+| `Stop` hook | Claude is sent back to work when it tries to finish | Your own script, for example tests passing |
+| Scheduled tasks | A fresh session on a schedule | The schedule |
+
+`/goal` is the closest match to this doc: the model doing the work is not the one that decides it is done. The condition still has to be checkable. "All tests in `auth/` pass" works, "the code is clean" does not. Use a `Stop` hook when a script can decide, since a script can't be talked into a yes.
+
 ## The actionable shape
 
 External progress file plus explicit, machine-checkable completion criteria the agent can't talk its way past. Cheap to build, no special infrastructure needed, just discipline about where state lives.
 
-This repo already does this at two levels without having named it: `_architecture/items.json`'s live store at the project level, and planning records under `_architecture/plans/`. The practice predates the term; the term is just a name for something already working here.
+This repo already does this at two levels without having named it: the live store in `_architecture/items.yaml` at the project level, and planning records under `_architecture/plans/`. The practice predates the term; the term is just a name for something already working here.
 
 ## Open questions / weak sourcing
 

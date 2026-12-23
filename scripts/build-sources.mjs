@@ -11,8 +11,8 @@
 // the dataset order, and relevance sort falls back to it on ties, so the
 // numeric file prefixes (01-, 02-, ...) are meaningful.
 //
-// Validation fails the build and names file and record. Plan:
-// _architecture/plans/2026-09-27-sources-data-pipeline.md.
+// Validation fails the build and names file and record. Authoring
+// rules: sources/CONTEXT.md.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

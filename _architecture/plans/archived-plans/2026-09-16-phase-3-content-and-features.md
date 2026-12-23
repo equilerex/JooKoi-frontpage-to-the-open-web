@@ -1,6 +1,6 @@
 # Phase 3 content and features
 
-Session: 2026-09-16. Status: final, ready to implement, not started. Implementation is expected to run on a different model, so this plan is written to be read cold.
+Session: 2026-09-16. Status: done.
 
 ## Context
 

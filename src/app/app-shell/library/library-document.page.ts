@@ -7,6 +7,7 @@ import {
   linkedSignal,
   resource,
 } from '@angular/core';
+import { DatePipe, Location } from '@angular/common';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -16,21 +17,29 @@ import { PagerComponent } from '../../shared/design-system/navigation/pager/page
 import { LIBRARY_DOCS } from '../../shared/library-content/library-index.generated';
 import { loadLibraryDocHtml } from '../../shared/library-content/library-lookup';
 
+/** Links the content pipeline emits: `/library/...` between documents, `#id` within one. */
+const INTERNAL_LINK = /(<a\b[^>]*?\shref=")((?:\/library(?:\/|#)|#)[^"]*)"/g;
+
 /** Document pane to the right of the persistent file tree. */
 @Component({
   selector: 'joo-library-document-page',
-  imports: [PaperSheetComponent, ProseContentComponent, PagerComponent, RouterLink],
+  imports: [DatePipe, PaperSheetComponent, ProseContentComponent, PagerComponent, RouterLink],
   templateUrl: './library-document.page.html',
   styleUrl: './library-document.page.css',
+  host: { '(click)': 'onClick($event)' },
 })
 export class LibraryDocumentPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly location = inject(Location);
 
   private readonly routeData = toSignal(this.route.data, {
     initialValue: this.route.snapshot.data,
+  });
+  private readonly fragment = toSignal(this.route.fragment, {
+    initialValue: this.route.snapshot.fragment,
   });
 
   protected readonly path = computed(() => (this.routeData()['libraryPath'] as string) ?? '');
@@ -77,7 +86,13 @@ export class LibraryDocumentPage {
    * files live in this repo, never user input.
    */
   protected readonly renderedHtml = computed<string | SafeHtml>(() => {
-    const content = this.displayedHtml();
+    // The base path is only known at run time (a subfolder on GitHub Pages), and
+    // `#id` alone would resolve against <base>, which is the home page.
+    const content = this.displayedHtml().replace(
+      INTERNAL_LINK,
+      (_match, open: string, href: string) =>
+        `${open}${this.location.prepareExternalUrl(href.startsWith('#') ? `/library/${this.path()}${href}` : href)}"`,
+    );
     return this.doc()?.trusted ? this.sanitizer.bypassSecurityTrustHtml(content) : content;
   });
 
@@ -93,6 +108,36 @@ export class LibraryDocumentPage {
       void mermaid.run({ nodes, suppressErrors: true });
     });
   });
+
+  /** The router cannot scroll to a heading that loads after navigation ends. */
+  private readonly scrollToFragment = afterRenderEffect(() => {
+    const fragment = this.fragment();
+    if (!fragment || !this.displayedHtml() || this.html.isLoading()) return;
+    this.scrollToHeading(fragment);
+  });
+
+  /** Document links are innerHTML, so RouterLink cannot handle them. */
+  protected onClick(event: MouseEvent): void {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link || link.target === '_blank' || link.origin !== window.location.origin) return;
+    const path = this.location.normalize(link.pathname);
+    if (path !== '/library' && !path.startsWith('/library/')) return;
+
+    event.preventDefault();
+    if (link.hash && path === `/library/${this.path()}`) {
+      this.location.go(`${path}${link.hash}`);
+      this.scrollToHeading(decodeURIComponent(link.hash.slice(1)));
+      return;
+    }
+    void this.router.navigateByUrl(`${path}${link.search}${link.hash}`);
+  }
+
+  private scrollToHeading(id: string): void {
+    const heading = this.host.nativeElement.querySelector(`[id="${CSS.escape(id)}"]`);
+    heading?.scrollIntoView();
+  }
 
   protected onPageChange(page: number): void {
     const target = this.siblingDocs()[page - 1];

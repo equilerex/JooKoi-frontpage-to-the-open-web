@@ -27,4 +27,4 @@ Cross-fade alone still destroys the browse component and does not feel like a st
 
 ## Next step
 
-Implement per `_architecture/plans/2026-09-18-library-layered-drill-in.md`. Encode a short pointer in engineering-guidelines.
+Implement per `_architecture/plans/implemented/2026-09-18-library-layered-drill-in.md`. Encode a short pointer in engineering-guidelines.

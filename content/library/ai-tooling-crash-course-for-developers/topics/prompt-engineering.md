@@ -10,7 +10,7 @@ Getting the model to reliably produce what you actually want, on a single call, 
 
 - **What you ask for** — the literal task instruction.
 - **How you show it what "good" looks like** — examples, format constraints, tone.
-- **What context you hand it** — background, constraints, prior decisions (this overlaps with context engineering; prompt engineering is the wording, context engineering is the selection — see [`harness-engineering-vocabulary.md`](./harness-engineering-vocabulary.md#3-context-engineering--real-gap-or-already-covered)).
+- **What context you hand it** — background, constraints, prior decisions (this overlaps with context engineering; prompt engineering is the wording, context engineering is the selection — see [`harness-engineering-vocabulary.md`](./harness-engineering-vocabulary.md#2-context-engineering--real-gap-or-already-covered)).
 
 ## Core techniques worth knowing
 
@@ -21,6 +21,18 @@ Getting the model to reliably produce what you actually want, on a single call, 
 - **Structure long or multi-part prompts** with clear delimiters, Claude specifically is trained to work well with XML-style tags (`<context>`, `<task>`, `<examples>`) to separate sections a model might otherwise blur together.
 - **Iterate like debugging, not guessing.** If output is wrong, change one variable (the instruction, an example, the format spec) and re-test, rather than rewriting the whole prompt and losing track of what fixed it.
 - **Ask the model to reason before answering, on hard tasks.** This is where prompt engineering touches the "thinking mode" mechanism from `0-how-llms-actually-work-under-the-hood.md`, more room to work through a problem in text before committing to a final answer measurably helps on math/code/multi-step tasks.
+
+## What changed with 2026 models
+
+Added 2026-12-23, from [Anthropic's current prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices). Advice written for older models can now make results worse:
+
+- **Stop shouting.** "CRITICAL: you MUST use this tool" was a fix for models that ignored tools. Current ones overreact to it. Write "use this tool when...".
+- **Give the goal, not the steps.** A general "think this through" often beats a hand-written step list.
+- **Drop "check your work" on Opus 5.** It already does, and being told again leads to over-checking. On other models, asking for a check against named criteria still helps.
+- **Prefilling the answer no longer works** on Claude 4.6 and later. The API returns an error. Ask for the format instead.
+- **Thinking is adaptive.** You set an effort level instead of a thinking budget. Raise effort before you rewrite the prompt.
+
+Re-test old prompts after a model upgrade, and try deleting lines before adding any.
 
 ## Where it stops being enough
 
@@ -34,7 +46,7 @@ A perfectly engineered prompt run through a bad harness still produces bad outco
 
 ## Resources (pending full research pass)
 
-- [Anthropic's own prompt engineering documentation](https://docs.claude.com) — first-party, current, covers Claude-specific behavior (XML tags, extended thinking prompts, system prompt design).
+- [Anthropic's own prompt engineering documentation](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — first-party, current, covers Claude-specific behavior (XML tags, thinking and effort, system prompt design).
 - OpenAI's prompt engineering guide — first-party equivalent for GPT-family models, useful for contrast on where techniques are model-agnostic vs. provider-specific.
 
-**Open item:** proper resource curation (courses, practitioner write-ups, technique comparisons across providers) is logged as pending work, not done here — see the crash-course `TODO.md`.
+**Open item:** proper resource curation (courses, practitioner write-ups, technique comparisons across providers) is still pending.

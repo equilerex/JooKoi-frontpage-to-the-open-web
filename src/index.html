@@ -2,7 +2,7 @@
 <html lang="en" data-theme="retro">
   <head>
     <meta charset="utf-8" />
-    <title>JookoiFrontpage</title>
+    <title>JooKoi</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -11,18 +11,19 @@
     <!--
       Start the first-paint faces before CSS discovers @font-face.
       `crossorigin` is required for font preloads (even same-origin).
+      No leading slash: they resolve against <base>, which is a subfolder on GitHub Pages.
     -->
-    <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link
       rel="preload"
-      href="/fonts/chakra-petch-600.woff2"
+      href="fonts/chakra-petch-600.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/jetbrains-mono-500.woff2"
+      href="fonts/jetbrains-mono-500.woff2"
       as="font"
       type="font/woff2"
       crossorigin

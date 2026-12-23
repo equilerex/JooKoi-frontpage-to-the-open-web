@@ -142,13 +142,11 @@ export class StripperToolPage {
   }
 
   protected async copyShown(): Promise<void> {
-    await writeClipboard(this.shown());
-    this.flash('Copied');
+    this.flash((await writeClipboard(this.shown())) ? 'Copied' : 'Copy failed');
   }
 
   protected async copyMinified(): Promise<void> {
-    await writeClipboard(this.minified());
-    this.flash('Copied');
+    this.flash((await writeClipboard(this.minified())) ? 'Copied' : 'Copy failed');
   }
 
   private flash(message: string): void {
@@ -221,10 +219,12 @@ function readStoredMode(): ModeId {
   return 'auto';
 }
 
-async function writeClipboard(value: string): Promise<void> {
+/** False when the browser blocks clipboard access. */
+async function writeClipboard(value: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(value);
+    return true;
   } catch {
-    /* clipboard blocked: nothing to fall back to without a hidden textarea */
+    return false;
   }
 }

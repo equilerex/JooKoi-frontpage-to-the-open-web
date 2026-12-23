@@ -170,4 +170,3 @@ Execution discipline once implementation starts — session boundaries, state ha
 ## A note on confidence
 
 Where a finding rests on a single study, it's stated as "one study found," not settled. Where multiple independent lines converge — self-review being unreliable, consensus not being evidence, execution feedback beating static analysis — it's stated more plainly. Re-test what matters to a real decision; don't take any of this, including this document, as more certain than the research behind it actually was.
-</content>

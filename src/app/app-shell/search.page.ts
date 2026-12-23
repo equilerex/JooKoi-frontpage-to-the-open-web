@@ -47,7 +47,7 @@ import {
  * `action*` fields backing the direct-search action (`toSearchRow` below).
  * Field names are pinned to `data-col` for the columns shared with home's
  * table, for the same reason `HighlightRow` states — the ported table CSS
- * (`src/styles.css:242-360`) keys on them, `lang` included (:334, :421).
+ * (`.joo-record-grid` in `src/styles.css`) keys on them, `lang` included.
  */
 interface CapabilitySignal {
   readonly id: Capability;
@@ -64,6 +64,7 @@ interface SearchRow {
   readonly type: string;
   readonly sig: readonly CapabilitySignal[];
   readonly lang: string;
+  /** ISO date, so the column sorts chronologically. The cell template formats it. */
   readonly ver: string;
   /** Optional GitHub/source URL. Empty when unknown — `src` is the cell label. */
   readonly sourceUrl: string;
@@ -86,8 +87,8 @@ const CAPABILITY_LABEL: Record<Capability, string> = {
 
 type BaseSearchRow = Omit<SearchRow, 'actionHref'>;
 
-/** Precomputed base rows for all sources so URL parsing and date formatting
- *  never execute on sort or filter transitions. */
+/** Precomputed base rows for all sources so URL parsing never executes on sort
+ *  or filter transitions. */
 const BASE_SEARCH_ROWS_MAP: ReadonlyMap<string, BaseSearchRow> = new Map(
   ALL_SOURCES.map((source) => {
     const canSearch = !!source.searchUrl;
@@ -104,7 +105,7 @@ const BASE_SEARCH_ROWS_MAP: ReadonlyMap<string, BaseSearchRow> = new Map(
         type: source.type,
         sig: source.capabilities.map((id) => ({ id, label: CAPABILITY_LABEL[id] })),
         lang: source.lang ? source.lang.toUpperCase() : '—',
-        ver: formatVerifiedDate(source.verified),
+        ver: source.verified,
         sourceUrl,
         src: sourceUrl ? domainOf(sourceUrl) : '',
         searchUrl: source.searchUrl,
@@ -125,20 +126,15 @@ function uniqueSorted(values: readonly string[]): readonly string[] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b));
 }
 
-/** Active-filter chip labels (fix wave 5) read the same options list the
- *  matching select already renders, so "Type: Blog" etc. shows the select's
- *  own label rather than the raw fixture slug. Falls back to the raw value
+/** Active-filter chip labels read the same options list the matching select
+ *  already renders, so "Region: Nordic" etc. shows the select's own label. Falls back to the raw value
  *  for a hand-edited/stale URL param that matches no known option. */
 function labelFor(options: readonly SelectOption[], value: string): string {
   return options.find((option) => option.value === value)?.label ?? value;
 }
 
-/** Readable labels for the category slugs the fixture actually holds — the
- *  same five labels `home.page.ts`'s `quickKeys` use, so the same category
- *  reads the same way in both places. Not exported/shared: `quickKeys`
- *  pairs a label with a count and an `href`, three things this page's plain
- *  select doesn't need, so re-deriving four short strings here is cheaper
- *  than threading a shared constant through two unrelated shapes. */
+/** Readable labels for the category slugs in `sources/*.json`. A slug missing
+ *  here shows as the raw slug. */
 const CATEGORY_LABEL: Record<string, string> = {
   utilities: 'Useful tooling',
   technology: 'Technology',
@@ -155,7 +151,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   science: 'Science & weather',
 };
 
-/** Readable names for the ISO 639-1 codes the fixture's `lang` field holds.
+/** Readable names for the ISO 639-1 codes the `lang` field holds.
  *  Only rendered when `distinctLangs` has more than one entry (brief: the
  *  select is demoted, not built, for a single-language dataset). */
 const LANG_LABEL: Record<string, string> = {
@@ -220,11 +216,11 @@ const CATEGORY_GROUPS: readonly { readonly label: string; readonly ids: readonly
   { label: 'Money & movement', ids: ['finance', 'transport'] },
 ];
 
-/** `a,b` from a URL param to a set. Category slugs and type names hold no commas. */
 function sameSet(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
   return a.size === b.size && [...a].every((value) => b.has(value));
 }
 
+/** `a,b` from a URL param to a set. Category slugs and type names hold no commas. */
 function parseList(value: string | null): ReadonlySet<string> {
   return new Set((value ?? '').split(',').filter(Boolean));
 }
@@ -245,28 +241,18 @@ const LANG_OPTIONS = toSelectOptions(
 );
 
 /**
- * Search route (`/search`). Plan's "Search — `/search?q=`" section, brief's
- * task 5. `q`, every filter and the sort mode live in the URL
- * (`ActivatedRoute.queryParamMap`, read reactively via `toSignal` rather
- * than the placeholder's `route.snapshot`) — this page holds no state of
- * its own, so a filter change writes the URL and the result set re-derives
- * from it, and the back button and a shared link both behave.
+ * Search route (`/search`). `q`, every filter and the sort mode are signals
+ * seeded from the URL and written back with `Location.replaceState`, which
+ * avoids a router navigation per filter change (decision 035). A shared link
+ * restores the same view.
  *
  * Layout is `joo-directory-browse-template` (toolbar, filter rack, results)
  * per `features/design-theme/search.html`. Results reuse the exact cell
  * templates `home.page.ts` built for `joo-record-grid` (`toHighlightRow`'s
  * pattern) plus a `lang` column and the direct-search action.
  *
- * **`tag` is read but has no filter control here.** `home.page.ts`'s F5
- * quick key already links to `/search?tag=investigative` (the `investigative`
- * tag standing in for a five-way category split that fell one category
- * short — see that file's doc comment). The brief scopes this page's own
- * filter UI to Trusted/capabilities/Type/Region/Category/Language and says
- * nothing about a Tag control, and adding one would be scope creep on a
- * task that's explicitly "don't touch home beyond a genuinely shared
- * change." Honouring `tag` as a silent pass-through filter (no UI, no
- * "clear" affordance) is what keeps F5 a working link without building
- * unrequested UI for it — logged in the report as a judgment call.
+ * **`tag` has no filter control here.** Home's tag browser links to
+ * `/search?tag=x`. The active-filter chip shows the tag and clears it.
  *
  * **Relevance sort with an empty keyword never gets special-cased.**
  * `sortByRelevance(sources, '')` (`source-search.ts`) already degrades to
@@ -374,7 +360,7 @@ export class SearchPage {
       }
     });
 
-    // Synchronize filters when external navigation lands on /search (e.g. Header search, F5 tag quick key)
+    // Synchronize filters when external navigation lands on /search (e.g. header search, a home tag link)
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       this.applyParamMap(params);
     });
@@ -491,11 +477,8 @@ export class SearchPage {
 
   protected readonly resultCount = computed(() => this.rows().length);
 
-  /** Active-filter chip row above the table (fix wave 5). Mirrors the
-   *  mock's `.panel__meta` "2 on" count, but per the user's request goes
-   *  further: every active filter renders as its own chip, and each
-   *  chip's `clear` calls the exact same setter its own control uses, so
-   *  clicking one chip removes only that filter — never the whole set. */
+  /** Active-filter chip row above the table. Each chip's `clear` removes only
+   *  that filter. */
   protected readonly activeFilters = computed<
     readonly { readonly key: string; readonly label: string; readonly clear: () => void }[]
   >(() => {
@@ -524,6 +507,14 @@ export class SearchPage {
         clear: () => this.onLangChange(null),
       });
     }
+    const tag = this.tagFilter();
+    if (tag) {
+      filters.push({
+        key: 'tag',
+        label: `Tag: ${tag}`,
+        clear: () => this.onTagClear(),
+      });
+    }
     return filters;
   });
 
@@ -547,7 +538,7 @@ export class SearchPage {
       type: source.type,
       sig: source.capabilities.map((id) => ({ id, label: CAPABILITY_LABEL[id] })),
       lang: source.lang ? source.lang.toUpperCase() : '—',
-      ver: formatVerifiedDate(source.verified),
+      ver: source.verified,
       sourceUrl,
       src: sourceUrl ? domainOf(sourceUrl) : '',
       searchUrl: source.searchUrl,
@@ -556,6 +547,8 @@ export class SearchPage {
       actionAccent: canSearch ? 'cyan' : 'neutral',
     };
   }
+
+  protected readonly formatVerified = formatVerifiedDate;
 
   protected capabilityLabel(capability: Capability): string {
     return CAPABILITY_LABEL[capability];
@@ -739,6 +732,11 @@ export class SearchPage {
 
   protected onLangChange(value: string | null): void {
     this.langFilter.set(value ?? '');
+    this.syncUrl();
+  }
+
+  private onTagClear(): void {
+    this.tagFilter.set('');
     this.syncUrl();
   }
 }

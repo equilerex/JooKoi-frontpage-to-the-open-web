@@ -2,9 +2,11 @@
 
 Deeper pass on topic #5 from Stage 0. Baseline covered the adoption trend and the work-restricted workaround. This stage covers the protocol itself, what's worth connecting at home, named servers, and security — enough to set something up, not just recognize the acronym. No pick made — this is knowledge plus a short candidate list to choose from.
 
+**Updated 2026-12-23:** the `2026-07-28` spec is still the latest. Governance, roadmap, SDK list and star counts refreshed.
+
 ## 1. What MCP actually is
 
-MCP is an open, client/server protocol for connecting an AI application to external systems. Anthropic's framing: "a USB-C port for AI applications" — one standard interface instead of a bespoke integration per tool. A client (Claude Code, Claude Desktop, VS Code, Cursor, and others) connects to one or more MCP servers. Each server exposes some combination of three primitives:
+MCP is an open, client/server protocol for connecting an AI application to external systems. Anthropic created it and it now belongs to the Agentic AI Foundation under the Linux Foundation. Anthropic's framing: "a USB-C port for AI applications" — one standard interface instead of a bespoke integration per tool. A client (Claude Code, Claude Desktop, VS Code, Cursor, and others) connects to one or more MCP servers. Each server exposes some combination of three primitives:
 
 - **Tools** — actions the model can invoke ("run this SQL query," "create this GitHub issue")
 - **Resources** — data the client can read into context (a file, a database row)
@@ -27,10 +29,10 @@ Slack, Notion, enterprise data-warehouse connectors: overkill for one person. Re
 
 ## 3. Named servers worth knowing
 
-- **`modelcontextprotocol/servers`** (github.com/modelcontextprotocol/servers) — Anthropic's own reference-implementation repo, ~79k stars. Includes Filesystem, Git, Fetch, and an "Everything" test server. Explicitly framed as reference/educational rather than hardened production code — a reasonable starting point, but read what you install rather than trusting "official" alone.
-- **`punkpeye/awesome-mcp-servers`** — actively-maintained community curated list, ~92.7k stars, ongoing commits. The better catalog for "what exists" today.
-- **`appcypher/awesome-mcp-servers`** — a second curated list, ~5.8k stars, **archived as of August 2026, read-only.** Don't treat it as current; use `punkpeye`'s list instead.
-- **Serena** — currently running as an MCP server in this project's environment; not yet actually evaluated for what it does or whether it's worth keeping. Flagged 2026-08-26 as needing a real look before it factors into any pick — logged here rather than `BACKLOG.md` since it's specifically an MCP-server question.
+- **`modelcontextprotocol/servers`** (github.com/modelcontextprotocol/servers) — the project's own reference-implementation repo, 93k stars. Includes Filesystem, Git, Fetch, and an "Everything" test server. Explicitly framed as reference/educational rather than hardened production code — a reasonable starting point, but read what you install rather than trusting "official" alone.
+- **`punkpeye/awesome-mcp-servers`** — actively-maintained community curated list, 99.5k stars, ongoing commits. The better catalog for "what exists" today.
+- **`appcypher/awesome-mcp-servers`** — a second curated list, 5.9k stars, **archived as of August 2026, read-only.** Don't treat it as current; use `punkpeye`'s list instead.
+- **Serena** — currently running as an MCP server in this project's environment; not yet actually evaluated for what it does or whether it's worth keeping. Flagged 2026-08-26 as needing a real look before it factors into any pick.
 
 ## 4. Security — MCP-specific
 
@@ -83,7 +85,7 @@ Everything in §1-§5 above describes MCP as it stood through the `2025-11-25` s
 - **Caching is now spec-level**, not just a nice-to-have: `tools/list` and friends must return `ttlMs` (freshness hint) and `cacheScope` (`public`/`private`) — the "cacheable discovery" behavior, and it's real.
 - **HTTP header-based routing**: `Mcp-Method`/`Mcp-Name` headers are now required on Streamable HTTP POST requests, letting gateways route/authorize without parsing the JSON body.
 - **Server-initiated interactions redesigned**: the old server-initiated-request pattern (`roots/list`, `sampling/createMessage`, `elicitation/create`) is replaced by a Multi Round-Trip Requests (MRTR) pattern — a result comes back tagged `"input_required"` with what's needed, and the client retries the original request with the answer, instead of the server pushing a separate request mid-flight.
-- **SDK rollout**: all four Tier 1 SDKs (TypeScript, Python, Go, C#) support the new spec at release; Rust SDK in beta.
+- **SDK rollout**: all four Tier 1 SDKs (TypeScript, Python, Go, C#) supported the new spec at release. Ruby (October) and Swift (December) have since joined Tier 1.
 
 **What's unaffected:** the local-vs-external tradeoff, the "worth connecting at home" server list (§2), and the CLI-vs-MCP decision logic (§5) — those are about when to reach for MCP at all, not handshake mechanics.
 
@@ -91,12 +93,24 @@ Everything in §1-§5 above describes MCP as it stood through the `2025-11-25` s
 
 Tool-poisoning security risk (§4) isn't resolved by this update — orthogonal concern (content of a tool description vs. connection lifecycle), still open.
 
-**Not yet independently checked in this pass:** how quickly major clients (Claude Code, Cursor, VS Code, etc.) actually adopt the new spec version versus continuing to negotiate the older one during the deprecation window — worth checking before assuming every MCP server/client pairing in practice already speaks the new wire format.
+## What comes next (checked 2026-12-23)
+
+From the [MCP roadmap](https://modelcontextprotocol.io/development/roadmap), last updated 2026-11-16:
+
+- **Next spec release: targeted for 2027-03-30.** Releases now follow a six-month cycle.
+- **Agentic messaging:** servers can push events, so an agent can wait for something instead of polling.
+- **Agent identity:** tokens bound to the client that holds them, so a stolen token is useless elsewhere.
+- **Progressive discovery:** clients load tool definitions when needed. This targets the context cost of connecting many servers.
+- Long-running **Tasks** live in an extension, not the core spec. Enterprise-managed authorization is a stable extension.
+
+Nothing here requires action for a personal setup. If you maintain a server, build against `2026-07-28` now.
+
+**Not independently checked:** how quickly major clients (Claude Code, Cursor, VS Code, etc.) actually adopt the new spec version versus continuing to negotiate the older one during the deprecation window — worth checking before assuming every MCP server/client pairing in practice already speaks the new wire format.
 
 ## Sources
 
 - modelcontextprotocol.io official documentation (protocol overview, client/server/tools/resources/prompts model)
-- `github.com/modelcontextprotocol/servers` (official reference servers, ~79k stars)
-- `github.com/punkpeye/awesome-mcp-servers` (~92.7k stars, active) vs. `github.com/appcypher/awesome-mcp-servers` (~5.8k stars, archived Aug 2026) — checked directly, not taken from a secondary list
+- `github.com/modelcontextprotocol/servers` (official reference servers, 93k stars)
+- `github.com/punkpeye/awesome-mcp-servers` (99.5k stars, active) vs. `github.com/appcypher/awesome-mcp-servers` (5.9k stars, archived Aug 2026) — checked directly, not taken from a secondary list
 - Cloud Security Alliance research notes on MCP tool poisoning and design flaws (2026)
 - Reporting on Microsoft's June 2026 MCP security guidance and OWASP's MCP Top 10 (tool poisoning, third entry) — via aggregated security-blog coverage, not fetched from Microsoft/OWASP primary docs directly; treat as directionally reliable, not verbatim-quoted

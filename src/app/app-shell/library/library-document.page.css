@@ -19,6 +19,12 @@
   background: var(--surface-sheet);
 }
 
+.library-doc__edited {
+  margin: 0 0 var(--space-4);
+  color: var(--sheet-text-muted);
+  font-size: 0.8rem;
+}
+
 .library-doc__slot {
   /* Match the paper's baseline so a remounted document never collapses to a
    * short empty slot before its HTML arrives. Longer documents grow naturally

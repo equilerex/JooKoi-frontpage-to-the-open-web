@@ -15,7 +15,7 @@ Enforced by the generated `no-restricted-imports` block in `eslint.config.js` (A
 | Folder            | What belongs in it                                                                                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `actions/`        | Things you press: `hardware-key`, `keycap`, `keycap-grid`.                                                                                                                             |
-| `data-display/`   | Data on screen: `record-grid`, `spec-list`, `tag-set`, `capability-tag`, `count-chip`, `prose-content`.                                                                                |
+| `data-display/`   | Data on screen: `record-grid`, `spec-list`, `tag-set`, `capability-tag`, `chip`, `count-chip`, `prose-content`, `topic-tree`.                                                          |
 | `form-controls/`  | Inputs and their labels: `chrome-select`, `console-input`, `dual-console-input` (one frame, filter zone left, query zone right), `field-label`, `segment-selector`, `stompbox-toggle`. |
 | `indicators/`     | State at a glance: `status-light`, `bezel-jewel`, `segment-readout`, `classification-badge`.                                                                                           |
 | `navigation/`     | Moving between places: `breadcrumb-trail`, `indicator-nav-list`, `pager`.                                                                                                              |
@@ -38,7 +38,7 @@ The procedure for any project is `.agents/skills/visual-component-derivation/SKI
 
 ## The PrimeNG boundary
 
-`chrome-select` and `filter-drawer` wrap a PrimeNG component (`record-grid` no longer does, see decision 032). **Nothing outside this folder imports a PrimeNG symbol** — the wrapper owns the import and re-exposes a design-system API, so PrimeNG stays replaceable and no consumer inherits its types.
+`chrome-select`, `filter-drawer`, `record-grid` (decision 037) and `topic-tree` wrap a PrimeNG component. **Nothing outside this folder imports a PrimeNG symbol, with two exceptions**: the header menu and the library tree on phones use PrimeNG `Drawer` directly, and `TreeNode` is shared as a type. Do not add more — the wrapper owns the import and re-exposes a design-system API, so PrimeNG stays replaceable and no consumer inherits its types.
 
 A component is adopted only when ADR 011's test passes in order: (1) CSS and preset tokens alone reach the design → adopt; (2) a template slot or `pt` exposes the part that falls short → adopt; (3) the design needs structural DOM that is neither present nor templatable → build our own.
 

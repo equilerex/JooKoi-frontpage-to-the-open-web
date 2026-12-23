@@ -2,7 +2,7 @@
 
 <!-- Plan for client-side Markdown to PDF converter tool. jookoi-paper-trail. -->
 
-Session: 24-09-2026 00:15. Status: updated to modal-based workflow matching JooKoi-md-archive.
+Session: 24-09-2026 00:15. Status: done.
 
 ## Context
 

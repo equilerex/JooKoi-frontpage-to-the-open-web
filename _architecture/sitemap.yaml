@@ -16,8 +16,8 @@
   path: /
   status: mvp
   purpose: Entry point — search bar plus quick access to trusted sources and top categories.
-  components: live-bound search console (swaps trusted highlights for ranked results in place); quick category keys, incl. AI marketplace
-  links_to: search_results, browse, source_detail, library_root, collection_view
+  components: search console that opens /search with the query; quick category keys, incl. AI marketplace; Wire panel (followed RSS feeds); highlights table; tag browser
+  links_to: search_results, library_root, utilities, about
 
 - id: about
   title: About
@@ -32,13 +32,13 @@
   path: /search?q=
   status: mvp
   purpose: Source-level results for a query — which sites are worth looking at, not page hits.
-  components: results table (trust chips, capability pills, direct-search action); filters (trusted only, has-RSS, has-search, has-API, type, region, category); sort (relevance, trust, verified, A-Z); state in the URL
+  components: results table (capability pills, direct-search action); dual input (filter the rows, query for each site); Open 5 key; category and type funnel; filters (has-RSS, has-search, region, language, tag); column sort; state in the URL
   links_to: source_detail, site_search_launch
 
 - id: browse
   title: Category Browse
   path: /browse/:category?
-  status: mvp
+  status: parked
   purpose: Discovery without a query — shallow category tree, tags, related categories.
   components: category list; tag chips; related-category links; source cards
   links_to: source_detail
@@ -46,7 +46,7 @@
 - id: source_detail
   title: Source Detail
   path: /source/:id
-  status: mvp
+  status: parked
   purpose: One source's full record — what it is, why it's trusted, how to search it directly.
   components: description; metadata (type, trust tier, RSS/API/search availability, last verified); related/alternative sources; direct-search box
   links_to: site_search_launch
@@ -105,7 +105,7 @@
   status: mvp
   purpose: Public page describing the personal Google Calendar and Tasks sync. Its URL is the home page on the Google OAuth consent screen. Static, prerendered.
   components: document template; prose body
-  links_to: calendar_sync_privacy, home
+  links_to: calendar_sync_privacy, calendar_sync_terms, home
 
 - id: calendar_sync_privacy
   title: Calendar sync privacy policy
@@ -165,7 +165,7 @@
   path: /library
   type: page
   status: mvp
-  purpose: File tree of collections in the library section — the user's own writing (notes, crash courses), not sourced from other sites (decision in plans/2026-09-16-library-archive-section.md, "Why this section exists").
+  purpose: File tree of collections in the library section — the user's own writing (notes, crash courses), not sourced from other sites (decision in plans/implemented/2026-09-16-library-archive-section.md, "Why this section exists").
   components: persistent joo-topic-tree (left, real folders); empty pane until a document is picked
   links_to: library_folder, library_document
 
@@ -189,24 +189,24 @@
 
 - id: probe_url_script
   title: probe-url.mjs
-  path: scripts/probe-url.mjs
+  path: scripts/probe-url.mjs (not built)
   type: script
-  status: mvp
+  status: parked
   purpose: Deterministic per-URL probe — HTTP status, redirects, RSS/OpenSearch autodiscovery, CSP headers, robots.txt. No model call. Feeds source ingestion and later the health dashboard.
   components: n/a — CLI/script, not a UI
 
 - id: source_ingest_skill
   title: source-ingest skill
-  path: .agents/skills/source-ingest/SKILL.md
+  path: .agents/skills/source-ingest/SKILL.md (not built)
   type: script
-  status: mvp
+  status: parked
   purpose: AI-assisted workflow that proposes a directory entry from a URL (description, categories, tags, type, RSS/API/search availability). AI proposes, human approves for the trusted tier.
   components: n/a — agent skill, invoked during ingestion, not a UI
 
 - id: link_decay_checker
   title: Link Decay Checker
-  path: scripts/check-decay.mjs (future)
+  path: scripts/verify-sources.mjs
   type: script
-  status: parked
-  purpose: Periodic reachability/ownership-change sweep over existing sources. Introduced once the directory passes ~50 sources, per the "three occurrences, then encode" rule — not before.
-  components: n/a — scheduled/manual script, feeds health_dashboard
+  status: mvp
+  purpose: Reachability sweep over existing sources, run by hand with pnpm run sources:verify. Writes data/link-status.json. Showing the result in the app is still open.
+  components: n/a — manual script, feeds health_dashboard

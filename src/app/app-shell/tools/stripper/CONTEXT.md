@@ -12,5 +12,5 @@
 
 - `engine/` is a one-time copy, not a submodule or package. Upstream fixes are not picked up automatically. It was adjusted to pass this app's strict flags (`noUncheckedIndexedAccess`, `noPropertyAccessFromIndexSignature`), behavior unchanged.
 - Input shorter than the pipeline's gain threshold comes back unchanged. That is intended, not a bug.
-- Deobfuscate mode with "rename mangled names" fetches Wakaru from a CDN at run time. Other modes make no network calls.
+- Deobfuscate mode fetches libraries from jsDelivr at run time: webcrack when the code looks bundled or obfuscated, Wakaru when "rename mangled names" is on. The pasted text is not sent. Other modes make no network calls.
 - Runtime dependencies used only by this chunk: `prettier`, `@babel/parser`, `yaml`, `smol-toml`.
