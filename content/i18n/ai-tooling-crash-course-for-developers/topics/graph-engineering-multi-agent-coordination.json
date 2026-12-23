@@ -1,0 +1,269 @@
+{
+  "Graph Engineering — Multi-Agent Coordination and Knowledge Graphs": {
+    "et": "Graafitehnika – mitme agendi koordineerimine ja teadmusgraafid"
+  },
+  "Surfaced 2026-09-05, from a review of doc 0&#39;s terminology. Distinct from <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> on purpose: a harness is the software wrapped around one model call (tools, memory, retries), and a loop is one agent repeating that call toward a goal. Graph engineering sits a level above both — it coordinates multiple agents or loops, or structures data as an explicit network — and works the same whether the agents underneath run on a heavy harness, a thin one, or none at all. It doesn&#39;t need a harness to exist as a concept, which is why it doesn&#39;t live inside that doc.": {
+    "et": "Üles kerkinud 2026-09-05, dokumendi 0 terminoloogia ülevaatuse käigus. Meelega eraldi dokumendist <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a>: harness on tarkvara ühe mudelipöördumise ümber (tööriistad, mälu, korduskatsed) ja tsükkel on üks agent, kes seda pöördumist eesmärgi poole liikudes kordab. Graafitehnika asub mõlemast taseme võrra kõrgemal. See koordineerib mitut agenti või tsüklit või liigendab andmed selgesõnaliseks võrgustikuks ning toimib ühtmoodi, olgu agentide all raske harness, õhuke või üldse mitte. Mõistena ei vaja see harnessi, seepärast see selles dokumendis ei olegi."
+  },
+  "Two distinct things travel under the same name, worth keeping separate:": {
+    "et": "Sama nime all käib kaks eri asja, mida tasub lahus hoida:"
+  },
+  "1. Agent coordination graphs (execution graphs)": {
+    "et": "1. Agentide koordineerimise graafid (täitmisgraafid)"
+  },
+  "Nodes are agents or deterministic code steps (a Planner, a Researcher, an Evaluator). Edges are the routing between them: sequential, conditional, or parallel. A shared state object travels along the edges and gets read/modified by each node as work passes through.": {
+    "et": "Sõlmed on agendid või deterministlikud koodisammud (planeerija, uurija, hindaja). Servad on nendevaheline marsruutimine: järjestikune, tingimuslik või paralleelne. Mööda servi liigub ühine olekuobjekt, mida iga sõlm töö läbimisel loeb ja muudab."
+  },
+  "Agents as nodes with handoff edges and a conditional edge looping back on failure": {
+    "et": "Agendid sõlmedena, üleandmisservad ja tingimuslik serv, mis ebaõnnestumisel tagasi suunab"
+  },
+  "Planner": {
+    "et": "Planeerija"
+  },
+  "Researcher": {
+    "et": "Uurija"
+  },
+  "Coder": {
+    "et": "Koodija"
+  },
+  "Reviewer": {
+    "et": "Ülevaataja"
+  },
+  "pass?": {
+    "et": "läbis?"
+  },
+  "Done": {
+    "et": "Valmis"
+  },
+  "conditional edge: fails the check, go back to the coder": {
+    "et": "tingimuslik serv: kontroll ei läbi, tagasi koodija juurde"
+  },
+  "nodes = agents or steps, edges = handoffs and conditions": {
+    "et": "sõlmed = agendid või sammud, servad = üleandmised ja tingimused"
+  },
+  "nodes = agents or steps, edges = handoffs and": {
+    "et": "sõlmed = agendid või sammud, servad = üleandmised"
+  },
+  "conditions": {
+    "et": "ja tingimused"
+  },
+  "yes": {
+    "et": "jah"
+  },
+  "Conditional edge": {
+    "et": "Tingimuslik serv"
+  },
+  "fails the check, go back to the coder": {
+    "et": "kontroll ei läbi, tagasi koodija juurde"
+  },
+  "An explicit graph makes the handoffs and the retry condition visible.": {
+    "et": "Selgesõnaline graaf teeb üleandmised ja kordamise tingimuse nähtavaks."
+  },
+  "Example shape: route a prompt to a Researcher node, pass its output to a Skeptic node for review, use a conditional edge to either loop back for more research or advance to a Synthesizer node for final output. Making the routing explicit stops agents from looping without structure or silently dropping context between handoffs.": {
+    "et": "Näidiskuju: suuna prompt uurija sõlme, anna selle väljund ülevaatamiseks skeptiku sõlmele ja kasuta tingimuslikku serva, et kas minna tagasi lisauuringule või edasi koondaja sõlme lõpptulemuse jaoks. Selgesõnaline marsruutimine hoiab ära struktuurita tsüklid ja konteksti vaikse kaotsimineku üleandmistel."
+  },
+  "<a href=\"https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph\">LangGraph</a> is the named framework here, and the one part of this concept with an actual checkable source (LangChain&#39;s own blog, not just secondary write-ups). This is the same shape as this repo&#39;s own fork-dispatch-and-merge pattern described in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a>: a primary agent dispatches bounded work to specialized agents and integrates their results. LangGraph formalizes that as an explicit graph instead of an implicit one baked into the conversation flow.": {
+    "et": "<a href=\"https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph\">LangGraph</a> on siin nimetatud raamistik ja ainus osa sellest mõistest, millel on tegelikult kontrollitav allikas (LangChaini enda blogi, mitte ainult teisesed artiklid). Sama kuju on selle repo enda hargne-delegeeri-ühenda mustril, mida kirjeldab <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a>: põhiagent jagab piiritletud töö spetsialiseerunud agentidele ja koondab nende tulemused. LangGraph vormistab selle selgesõnaliseks graafiks, mitte ei jäta seda vestluse käiku peidetuks."
+  },
+  "2. Knowledge / retrieval graphs": {
+    "et": "2. Teadmus- ja otsingugraafid"
+  },
+  "A different sense of the same term: storing information as explicit typed relationships instead of flat text chunked for similarity search.": {
+    "et": "Sama termini teine tähendus: info salvestamine selgesõnaliste tüübitud seostena, mitte sarnasusotsinguks tükeldatud lameda tekstina."
+  },
+  "Vector search returns nearest chunks; a knowledge graph stores explicit labeled links": {
+    "et": "Vektorotsing tagastab lähimad tekstitükid; teadmusgraaf salvestab selgesõnalised märgistatud seosed"
+  },
+  "Vector search: \"looks similar\"": {
+    "et": "Vektorotsing: „näeb sarnane“"
+  },
+  "Knowledge graph: \"is linked to\"": {
+    "et": "Teadmusgraaf: „on seotud“"
+  },
+  "nearest chunks to the query": {
+    "et": "päringule lähimad tükid"
+  },
+  "explains": {
+    "et": "selgitab"
+  },
+  "calls": {
+    "et": "kutsub"
+  },
+  "owned by": {
+    "et": "omanik"
+  },
+  "Decision 12": {
+    "et": "Otsus 12"
+  },
+  "Service A": {
+    "et": "Teenus A"
+  },
+  "Database": {
+    "et": "Andmebaas"
+  },
+  "Owner": {
+    "et": "Omanik"
+  },
+  "The other meaning of the term: explicit relationships instead of similar-looking text.": {
+    "et": "Termini teine tähendus: selgesõnalised seosed sarnase väljanägemisega teksti asemel."
+  },
+  "Vector RAG": {
+    "et": "Vektor-RAG"
+  },
+  "Knowledge graph": {
+    "et": "Teadmusgraaf"
+  },
+  "Finds semantically similar passages": {
+    "et": "Leiab tähenduselt sarnased lõigud"
+  },
+  "Traverses explicit, typed relationships": {
+    "et": "Liigub mööda selgesõnalisi tüübitud seoseid"
+  },
+  "Good for single-document answers": {
+    "et": "Hea ühe dokumendi põhjal vastamiseks"
+  },
+  "Good for multi-hop questions across scattered facts": {
+    "et": "Hea mitmeastmelisteks küsimusteks hajutatud faktide kohta"
+  },
+  "Cheaper, faster for one-off queries": {
+    "et": "Ühekordsetele päringutele odavam ja kiirem"
+  },
+  "More expensive to build and maintain": {
+    "et": "Ehitada ja hooldada kallim"
+  },
+  "GraphRAG fuses the two: a model browses a structured graph to synthesize answers that need linking multiple disparate facts, not just retrieving one similar passage.": {
+    "et": "GraphRAG ühendab need kaks: mudel sirvib struktureeritud graafi, et koostada vastuseid, mis vajavad mitme eraldi fakti sidumist, mitte ainult ühe sarnase lõigu leidmist."
+  },
+  "This sense connects to <a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\"><code>dev-scoped-second-brain-rag.md</code></a>, which currently covers only vector RAG over a personal codebase/notes. The graph-based alternative isn&#39;t covered there yet — worth a follow-up pass if that doc gets revisited.": {
+    "et": "See tähendus haakub dokumendiga <a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\"><code>dev-scoped-second-brain-rag.md</code></a>, mis praegu käsitleb ainult vektor-RAG-i isikliku koodibaasi ja märkmete peal. Graafipõhist alternatiivi seal veel pole, tasub lisada, kui dokumenti uuesti ette võetakse."
+  },
+  "Why it&#39;s getting named now": {
+    "et": "Miks seda just nüüd nimetama hakati"
+  },
+  "As multi-agent setups scale, an ad hoc chain of prompts and loose tool calls gets hard to reason about: which agent is allowed to do what, where authority transitions happen, what happens on failure. An explicit graph makes those trust boundaries and failure paths visible artifacts instead of something buried in a long conversation transcript.": {
+    "et": "Kui mitme agendi lahendused kasvavad, on juhuslikust promptide ja lahtiste tööriistakutsete ahelast raske aru saada: milline agent mida teha tohib, kus õigused liiguvad, mis juhtub tõrke korral. Selgesõnaline graaf teeb need usalduspiirid ja tõrketeed nähtavaks, mitte ei jäta neid pikka vestluslogisse mattuma."
+  },
+  "From an ad hoc chain of prompts with hidden rules to an explicit graph with visible trust boundaries and failure paths": {
+    "et": "Peidetud reeglitega juhuslikust promptiahelast selgesõnalise graafini, kus usalduspiirid ja tõrketeed on näha"
+  },
+  "Ad hoc chain of prompts": {
+    "et": "Juhuslik promptiahel"
+  },
+  "Which agent may do what?": {
+    "et": "Mis agent mida tohib?"
+  },
+  "Where does authority move?": {
+    "et": "Kus õigused liiguvad?"
+  },
+  "What happens on failure?": {
+    "et": "Mis juhtub tõrke korral?"
+  },
+  "Answers sit in a transcript": {
+    "et": "Vastused on peidus logis"
+  },
+  "Explicit graph": {
+    "et": "Selgesõnaline graaf"
+  },
+  "Trust boundaries are visible": {
+    "et": "Usalduspiirid on näha"
+  },
+  "Failure paths are visible": {
+    "et": "Tõrketeed on näha"
+  },
+  "Both are artifacts you can": {
+    "et": "Mõlemad on failid, mida saad"
+  },
+  "read, review and change": {
+    "et": "lugeda, üle vaadata ja muuta"
+  },
+  "Both are artifacts you can read, review and": {
+    "et": "Mõlemad on failid, mida saad lugeda, üle vaadata"
+  },
+  "change": {
+    "et": "ja muuta"
+  },
+  "As multi-agent setups scale, structure has to leave the transcript.": {
+    "et": "Kui mitme agendi lahendused kasvavad, peab struktuur vestluslogist välja tulema."
+  },
+  "Sourcing note, flagged per this repo&#39;s evidence bar": {
+    "et": "Märkus allikate kohta selle repo tõendusnõude järgi"
+  },
+  "&quot;Graph engineering&quot; as a named discipline is a viral mid-2026 term, and most write-ups describing it (blog aggregators, X posts, YouTube explainers) don&#39;t meet the checkable-source bar on their own. LangGraph itself is real and checkable — an actual framework with real docs and adoption. The broader &quot;prompt → context → harness → loop → graph&quot; stack framing some sources attach to it is a labeled new-but-promising exception, not an established consensus term. Treat the framework as solid, the taxonomy around it as provisional. No pick made here — this is a definitions/orientation doc, not a recommendation to adopt LangGraph or any specific graph framework.": {
+    "et": "„Graafitehnika“ on eraldi distsipliini nimena 2026. aasta keskel levima hakanud moetermin ja enamik seda kirjeldavaid tekste (kogumisblogid, X-i postitused, YouTube’i selgitajad) ei küüni üksi kontrollitava allika tasemele. LangGraph ise on päris ja kontrollitav: tegelik raamistik päris dokumentatsiooni ja kasutajaskonnaga. Laiem „prompt → kontekst → harness → tsükkel → graaf“ virn, mille mõned allikad sellele külge panevad, on märgistatud kui uus, kuid paljulubav erand, mitte väljakujunenud ühine termin. Pea raamistikku kindlaks ja selle ümber olevat liigitust esialgseks. Siin valikut ei tehta: see on mõisteid selgitav dokument, mitte soovitus võtta kasutusele LangGraph või mõni muu graafiraamistik."
+  },
+  "LangGraph is solid and checkable; the prompt, context, harness, loop, graph taxonomy is provisional": {
+    "et": "LangGraph on kindel ja kontrollitav; prompti, konteksti, harnessi, tsükli ja graafi liigitus on esialgne"
+  },
+  "Solid": {
+    "et": "Kindel"
+  },
+  "LangGraph: a real framework with": {
+    "et": "LangGraph: päris raamistik, mille"
+  },
+  "docs and adoption, and a checkable": {
+    "et": "dokumendid ja kasutus on olemas,"
+  },
+  "source on the LangChain blog": {
+    "et": "allikas LangChaini blogis"
+  },
+  "Provisional": {
+    "et": "Esialgne"
+  },
+  "\"Graph engineering\" as a named": {
+    "et": "„Graafitehnika“ distsipliini"
+  },
+  "discipline: a viral mid-2026 term,": {
+    "et": "nimena: 2026. aasta moetermin,"
+  },
+  "mostly unsourced write-ups": {
+    "et": "enamasti allikateta tekstid"
+  },
+  "prompt": {
+    "et": "prompt"
+  },
+  "context": {
+    "et": "kontekst"
+  },
+  "harness": {
+    "et": "harness"
+  },
+  "loop": {
+    "et": "tsükkel"
+  },
+  "graph": {
+    "et": "graaf"
+  },
+  "the full stack framing is a labeled new-but-promising exception, not consensus": {
+    "et": "kogu virna raamistus on märgistatud uus, kuid paljulubav erand, mitte üksmeel"
+  },
+  "LangGraph: a real framework with docs and": {
+    "et": "LangGraph: päris raamistik dokumentide ja"
+  },
+  "adoption, and a checkable source on the": {
+    "et": "kasutajatega ning kontrollitava allikaga"
+  },
+  "LangChain blog": {
+    "et": "LangChaini blogis"
+  },
+  "\"Graph engineering\" as a named discipline: a": {
+    "et": "„Graafitehnika“ distsipliini nimena:"
+  },
+  "viral mid-2026 term, mostly unsourced": {
+    "et": "2026. aasta moetermin, enamasti allikateta"
+  },
+  "write-ups": {
+    "et": "tekstid"
+  },
+  "The stack framing": {
+    "et": "Virna raamistus"
+  },
+  "the full stack framing is a labeled": {
+    "et": "kogu virna raamistus on märgistatud uus,"
+  },
+  "new-but-promising exception, not consensus": {
+    "et": "kuid paljulubav erand, mitte üksmeel"
+  },
+  "Trust the framework. Treat the taxonomy around it as provisional.": {
+    "et": "Usalda raamistikku. Selle ümber olevat liigitust pea esialgseks."
+  }
+}

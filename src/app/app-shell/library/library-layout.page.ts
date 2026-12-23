@@ -20,7 +20,19 @@ import {
   Crumb,
 } from '../../shared/design-system/navigation/breadcrumb-trail/breadcrumb-trail.component';
 import { ReadoutPanelComponent } from '../../shared/design-system/surfaces/readout-panel/readout-panel.component';
+import { SegmentSelectorComponent } from '../../shared/design-system/form-controls/segment-selector/segment-selector.component';
+import {
+  LIBRARY_TRANSLATION_LANGUAGES,
+  LibraryLanguage,
+} from '../../shared/library-content/library-languages.generated';
 import { findLibraryDoc, findLibraryFolder } from '../../shared/library-content/library-lookup';
+import {
+  injectLibraryLanguage,
+  libraryCommands,
+  libraryUrl,
+  withoutLanguagePrefix,
+} from './library-language';
+import { LIBRARY_STRINGS } from '../../shared/library-content/library-strings.generated';
 import { LibraryLayoutStore } from './library-layout.store';
 import { buildFullLibraryTree, entryDocForFolder, expandAncestors } from './library-tree';
 
@@ -37,12 +49,19 @@ import { buildFullLibraryTree, entryDocForFolder, expandAncestors } from './libr
     TopicTreeComponent,
     ConsoleInputComponent,
     Drawer,
+    SegmentSelectorComponent,
   ],
   templateUrl: './library-layout.page.html',
   styleUrl: './library-layout.page.css',
+  host: { '[attr.lang]': 'language' },
 })
 export class LibraryLayoutPage {
   private readonly router = inject(Router);
+  protected readonly language = injectLibraryLanguage();
+  protected readonly strings = LIBRARY_STRINGS[this.language];
+  protected readonly languageOptions = (['en', ...LIBRARY_TRANSLATION_LANGUAGES] as const).map(
+    (value) => ({ value, label: LIBRARY_STRINGS[value].languageName }),
+  );
   protected readonly layoutStore = inject(LibraryLayoutStore);
   protected readonly isMobileDrawerOpen = signal(false);
 
@@ -58,7 +77,7 @@ export class LibraryLayoutPage {
   );
 
   protected readonly libraryPath = computed(() => {
-    const url = this.currentUrl().split(/[?#]/)[0] ?? '';
+    const url = withoutLanguagePrefix(this.currentUrl()).split(/[?#]/)[0] ?? '';
     return url.replace(/^\/library\/?/, '');
   });
 
@@ -68,10 +87,12 @@ export class LibraryLayoutPage {
     return typeof expand === 'string' ? expand : '';
   });
 
-  protected readonly crumbs = computed<readonly Crumb[]>(() => crumbsFor(this.libraryPath()));
+  protected readonly crumbs = computed<readonly Crumb[]>(() =>
+    crumbsFor(this.libraryPath(), this.language),
+  );
 
   protected readonly treeNodes = computed(() => {
-    const nodes = buildFullLibraryTree(this.libraryPath(), this.expandFolder());
+    const nodes = buildFullLibraryTree(this.language, this.libraryPath(), this.expandFolder());
     // Hand-toggled folders keep their state across navigations; the focused
     // document's ancestors still open.
     applyFolderOpen(nodes, this.layoutStore.folderOpen());
@@ -112,17 +133,26 @@ export class LibraryLayoutPage {
     this.isMobileDrawerOpen.set(false);
     const queryParams = this.expandQueryParams(node.key);
     if (node.leaf) {
-      void this.router.navigate(['/library', ...node.key.split('/')], { queryParams });
+      void this.router.navigate(libraryCommands(this.language, node.key), { queryParams });
       return;
     }
     const entry = entryDocForFolder(node.key);
     if (entry) {
-      void this.router.navigate(['/library', ...entry.split('/')], { queryParams });
+      void this.router.navigate(libraryCommands(this.language, entry), { queryParams });
       return;
     }
     if (findLibraryFolder(node.key)) {
-      void this.router.navigate(['/library', ...node.key.split('/')], { queryParams });
+      void this.router.navigate(libraryCommands(this.language, node.key), { queryParams });
     }
+  }
+
+  /** Same page in another language, keeping `?expand=` and the heading. */
+  protected onLanguageChange(language: string): void {
+    const tree = this.router.parseUrl(this.currentUrl());
+    void this.router.navigate(libraryCommands(language as LibraryLanguage, this.libraryPath()), {
+      queryParams: tree.queryParams,
+      fragment: tree.fragment ?? undefined,
+    });
   }
 
   /** Keep `?expand=` while navigating inside that folder; drop it otherwise. */
@@ -136,19 +166,20 @@ export class LibraryLayoutPage {
   }
 }
 
-function crumbsFor(path: string): readonly Crumb[] {
-  const home: Crumb = { label: 'Home', routerLink: '/' };
-  if (!path) return [home, { label: 'Library' }];
-  const crumbs: Crumb[] = [home, { label: 'Library', routerLink: '/library' }];
+function crumbsFor(path: string, language: LibraryLanguage): readonly Crumb[] {
+  const strings = LIBRARY_STRINGS[language];
+  const home: Crumb = { label: strings.home, routerLink: '/' };
+  if (!path) return [home, { label: strings.library }];
+  const crumbs: Crumb[] = [home, { label: strings.library, routerLink: libraryUrl(language) }];
   const parts = path.split('/').filter((part) => part.length > 0);
   let acc = '';
   for (let i = 0; i < parts.length; i++) {
     acc = acc ? `${acc}/${parts[i]}` : (parts[i] ?? '');
     const isLast = i === parts.length - 1;
-    const doc = findLibraryDoc(acc);
-    const folder = findLibraryFolder(acc);
+    const doc = findLibraryDoc(acc, language);
+    const folder = findLibraryFolder(acc, language);
     const label = doc?.title ?? folder?.title ?? parts[i] ?? acc;
-    crumbs.push(isLast ? { label } : { label, routerLink: `/library/${acc}` });
+    crumbs.push(isLast ? { label } : { label, routerLink: libraryUrl(language, acc) });
   }
   return crumbs;
 }

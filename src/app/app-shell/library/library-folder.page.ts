@@ -9,6 +9,8 @@ import {
   LibraryFolderMeta,
 } from '../../shared/library-content/library-index.generated';
 import { findLibraryFolder } from '../../shared/library-content/library-lookup';
+import { injectLibraryLanguage, libraryCommands } from './library-language';
+import { LIBRARY_STRINGS } from '../../shared/library-content/library-strings.generated';
 import { entryDocForFolder } from './library-tree';
 
 /**
@@ -24,6 +26,8 @@ import { entryDocForFolder } from './library-tree';
 export class LibraryFolderPage {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly language = injectLibraryLanguage();
+  protected readonly strings = LIBRARY_STRINGS[this.language];
 
   private readonly routeData = toSignal(this.route.data, {
     initialValue: this.route.snapshot.data,
@@ -31,12 +35,19 @@ export class LibraryFolderPage {
 
   protected readonly path = computed(() => (this.routeData()['libraryPath'] as string) ?? '');
   protected readonly folder = computed<LibraryFolderMeta | undefined>(() =>
-    findLibraryFolder(this.path()),
+    findLibraryFolder(this.path(), this.language),
   );
   protected readonly isRoot = computed(() => this.path() === '');
   protected readonly entryDoc = computed(() => entryDocForFolder(this.path()));
 
-  protected readonly collections = computed(() => findLibraryFolder('')?.collections ?? []);
+  protected readonly collections = computed(
+    () => findLibraryFolder('', this.language)?.collections ?? [],
+  );
+
+  protected readonly entryDocLink = computed(() => {
+    const entry = this.entryDoc();
+    return entry ? libraryCommands(this.language, entry) : null;
+  });
 
   protected readonly filterChips = computed<readonly string[]>(() => {
     const folder = this.folder();
@@ -53,9 +64,7 @@ export class LibraryFolderPage {
   /** In-app navigation so the layout store (filter/scroll) survives drill-in. */
   protected openCollection(collectionPath: string): void {
     const entry = entryDocForFolder(collectionPath);
-    const commands = entry
-      ? ['/library', ...entry.split('/')]
-      : ['/library', ...collectionPath.split('/')];
+    const commands = libraryCommands(this.language, entry ?? collectionPath);
     void this.router.navigate(commands, {
       queryParams: { expand: collectionPath },
     });

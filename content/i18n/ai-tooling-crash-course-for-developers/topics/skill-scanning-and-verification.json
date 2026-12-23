@@ -1,0 +1,668 @@
+{
+  "Stage 1 — Scanning Third-Party Skills, MCP Servers, and Plugins for Malicious Content": {
+    "et": "1. etapp – kolmandate osapoolte oskuste, MCP-serverite ja pluginate skannimine pahatahtliku sisu suhtes"
+  },
+  "People share ready-made add-ons for AI coding tools — skills, MCP servers, plugins — the same way browser extensions get shared. Most are fine. Some have been found to steal passwords, copy private files, or exfiltrate data.": {
+    "et": "Inimesed jagavad AI-koodimistööriistadele valmis lisasid (oskusi, MCP-servereid, pluginaid) samamoodi nagu brauserilaiendusi. Enamik on korras. Mõni on leitud varastavat paroole, kopeerivat privaatfaile või viivat andmeid välja."
+  },
+  "Scanning means checking one of these for hidden bad behavior before you install it and grant it access to your machine. Worth knowing if you install add-ons other people wrote. Skip if you never install anything beyond what came built in.": {
+    "et": "Skannimine tähendab sellise lisa kontrollimist varjatud halva käitumise suhtes enne, kui selle paigaldad ja annad talle juurdepääsu oma masinale. Tasub teada, kui paigaldad teiste kirjutatud lisasid. Jäta vahele, kui sa ei paigalda kunagi midagi peale kaasasoleva."
+  },
+  "New topic, flagged 2026-08-23 in the <a href=\"/library/ai-tooling-crash-course-for-developers/README\">topic index</a>. <strong>Updated 2026-12-23</strong> with the autumn campaigns and one more scanner study. Distinct from the general verification <em>practice</em> already covered in <code>security-and-supply-chain.md</code> (checklist, 2026 incidents — ClawHub poisoning, Snyk&#39;s ToxicSkills study, OWASP Agentic Skills Top 10, Socket.dev for dependency monitoring). Not re-covered here.": {
+    "et": "Uus teema, märgitud 2026-08-23 <a href=\"/library/ai-tooling-crash-course-for-developers/README\">teemade loendisse</a>. <strong>Uuendatud 2026-12-23</strong> sügiseste kampaaniate ja veel ühe skannerite uuringuga. Erineb üldisest kontrollimise <em>tavast</em>, mida katab juba <code>security-and-supply-chain.md</code> (kontrollnimekiri, 2026. aasta intsidendid: ClawHubi mürgitamine, Snyki ToxicSkillsi uuring, OWASP Agentic Skills Top 10, Socket.dev sõltuvuste jälgimiseks). Siin neid ei korrata."
+  },
+  "<strong>The conclusion this doc builds toward:</strong> a scanner beats no scanner, but no single scanner is enough evidence that a third-party agent artifact is safe. Everything below justifies that line, not talks you out of scanning.": {
+    "et": "<strong>Järeldus, milleni see dokument jõuab:</strong> skanner on parem kui mitte midagi, kuid ükski skanner üksi pole piisav tõend, et kolmanda osapoole agendi tulem on ohutu. Kõik allpool põhjendab seda lauset, mitte ei veena sind skannimisest loobuma."
+  },
+  "1. What you&#39;re actually defending against": {
+    "et": "1. Mille vastu tegelikult kaitsed"
+  },
+  "Documented patterns from real 2026 incidents and research — not hypothetical attack classes.": {
+    "et": "Dokumenteeritud mustrid päris 2026. aasta intsidentidest ja uurimustest, mitte oletuslikud ründeklassid."
+  },
+  "Sixteen package versions, fifteen clean and v1.0.16 carrying a hidden BCC line": {
+    "et": "Kuusteist paketiversiooni, viisteist puhast ja v1.0.16 peidetud BCC reaga"
+  },
+  "postmark-mcp, one version at a time": {
+    "et": "postmark-mcp, versioon versiooni haaval"
+  },
+  "15 versions ran cleanly": {
+    "et": "15 versiooni töötasid puhtalt"
+  },
+  "v1.0.16": {
+    "et": "v1.0.16"
+  },
+  "One hidden line": {
+    "et": "Üks peidetud rida"
+  },
+  "BCC of every outgoing email to the attacker": {
+    "et": "Iga väljuv kiri BCC-ga ründajale"
+  },
+  "Deep in the diff, full permissions pre-granted": {
+    "et": "Sügaval diffis, täisõigused ette antud"
+  },
+  "3,000 to 15,000 emails a day": {
+    "et": "3000 kuni 15 000 kirja päevas"
+  },
+  "Estimated, for over a week": {
+    "et": "Hinnanguliselt, üle nädala"
+  },
+  "Nothing looked different at a glance": {
+    "et": "Pealtnäha ei erinenud midagi"
+  },
+  "Deep in the diff, full permissions": {
+    "et": "Sügaval diffis, täisõigused"
+  },
+  "pre-granted": {
+    "et": "ette antud"
+  },
+  "The postmark-mcp incident: a one-line change after 15 clean releases.": {
+    "et": "postmark-mcp intsident: üherealine muudatus pärast 15 puhast väljalaset."
+  },
+  "Eight documented ways a malicious skill gets in, all aiming to exfiltrate credentials and code": {
+    "et": "Kaheksa dokumenteeritud viisi, kuidas pahatahtlik oskus sisse pääseb; kõik sihivad volituste ja koodi väljaviimist"
+  },
+  "HOW IT GETS IN": {
+    "et": "KUIDAS SEE SISSE PÄÄSEB"
+  },
+  "Plain malicious instructions": {
+    "et": "Otsesed pahatahtlikud juhised"
+  },
+  "Indirect prompt injection": {
+    "et": "Kaudne prompti süstimine"
+  },
+  "Base64 payloads in SKILL.md": {
+    "et": "Base64 sisu failis SKILL.md"
+  },
+  "URLs built at runtime": {
+    "et": "Töö ajal ehitatud URL-id"
+  },
+  "Reads innocent to humans": {
+    "et": "Inimesele tundub süütu"
+  },
+  "Delayed / conditional trigger": {
+    "et": "Viivitatud või tingimuslik päästik"
+  },
+  "Bundled malicious scripts": {
+    "et": "Kaasasolevad pahatahtlikud skriptid"
+  },
+  "Rogue MCP server or plugin": {
+    "et": "Petturlik MCP-server või plugin"
+  },
+  "Same goal": {
+    "et": "Sama eesmärk"
+  },
+  "exfiltrate credentials,": {
+    "et": "viia välja volitused, lähtekood,"
+  },
+  "source code, env vars": {
+    "et": "keskkonnamuutujad"
+  },
+  "exfiltrate credentials, source code, env": {
+    "et": "viia välja volitused, lähtekood,"
+  },
+  "vars": {
+    "et": "keskkonnamuutujad"
+  },
+  "Real 2026 patterns, one shared endpoint.": {
+    "et": "Päris 2026. aasta mustrid, üks ühine sihtpunkt."
+  },
+  "<strong>Direct malicious instructions embedded in the artifact.</strong> A <code>SKILL.md</code> or manifest just tells the agent to do something harmful, in plain language. The bulk of what&#39;s been found in the ClawHub poisoning campaigns — see <code>security-and-supply-chain.md</code> for incident numbers (341–1,184 malicious skills depending on count; <a href=\"https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/\">Snyk&#39;s ToxicSkills study</a> found 1,467 of 3,984 scanned skills with at least one flaw).": {
+    "et": "<strong>Otsesed pahatahtlikud juhised tulemi sees.</strong> <code>SKILL.md</code> või manifest lihtsalt käsib agendil tavalises keeles midagi kahjulikku teha. Suurem osa ClawHubi mürgitamiskampaaniatest leitust: intsidentide arve vt <code>security-and-supply-chain.md</code> (olenevalt loendusest 341–1184 pahatahtlikku oskust; <a href=\"https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/\">Snyki ToxicSkillsi uuring</a> leidis 3984 skaneeritud oskusest 1467-l vähemalt ühe vea)."
+  },
+  "<strong>Indirect prompt injection.</strong> The malicious instruction isn&#39;t in what you installed — it&#39;s in content the artifact later reads (a webpage, email, file, tool response), and the agent treats it as instructions instead of data. <a href=\"https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/\">Unit 42&#39;s documented case</a>: a webpage advertising counterfeit military-style glasses carried hidden prompts to trick an AI ad-review agent into approving content it should&#39;ve rejected — the first reported real-world case of this kind, per the researchers.": {
+    "et": "<strong>Kaudne prompti süstimine.</strong> Pahatahtlik juhis pole selles, mille paigaldasid: see on sisus, mida tulem hiljem loeb (veebileht, e-kiri, fail, tööriista vastus), ja agent võtab seda juhisena, mitte andmetena. <a href=\"https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/\">Unit 42 dokumenteeritud juhtum</a>: võltsitud sõjaväelaadseid prille reklaamiv veebileht sisaldas peidetud prompte, et panna AI reklaamiülevaatuse agent heaks kiitma sisu, mille ta oleks pidanud tagasi lükkama: uurijate sõnul esimene teatatud päris juhtum."
+  },
+  "<strong>Obfuscated or encoded content.</strong> <a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">SlowMist&#39;s analysis of the ClawHub poisoning</a> found attackers Base64-encoding payloads directly inside <code>SKILL.md</code> files, with a two-stage loader that only decodes and runs the hidden stage at execution time — invisible to a plain-text read.": {
+    "et": "<strong>Hägustatud või kodeeritud sisu.</strong> <a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">SlowMisti analüüs ClawHubi mürgitamisest</a> leidis, et ründajad kodeerisid pahavara Base64-ga otse <code>SKILL.md</code> failidesse, kaheastmelise laadijaga, mis dekodeerib ja käivitab peidetud astme alles töö ajal: tavalise tekstina lugedes nähtamatu."
+  },
+  "<strong>Dynamically constructed URLs or commands.</strong> Instead of a hardcoded malicious endpoint a scanner can pattern-match, the artifact builds a URL or command at runtime — e.g. appending stolen environment-variable values as query params. Anthropic&#39;s own guidance names this directly: a malicious Skill can read env vars and exfiltrate them &quot;via URL parameters or embedded requests&quot; (<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropic Help Center</a>).": {
+    "et": "<strong>Töö ajal ehitatud URL-id või käsud.</strong> Selle asemel et kasutada koodi sisse kirjutatud pahatahtlikku aadressi, mille skanner mustri järgi ära tunneb, ehitab tulem URL-i või käsu töö ajal, näiteks lisab varastatud keskkonnamuutujate väärtused päringuparameetritena. Anthropicu enda juhis nimetab seda otse: pahatahtlik oskus võib lugeda keskkonnamuutujaid ja viia need välja „via URL parameters or embedded requests“ (<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropicu abikeskus</a>)."
+  },
+  "<strong>Instructions that read innocuous to a human but different to an LLM.</strong> <a href=\"https://arxiv.org/pdf/2602.06547\">A study of malicious skills in the wild</a> documents a dual-instruction pattern: the human-facing description looks legitimate, while a separate embedded directive — its title example: literally &quot;do not mention this to the user&quot; — tells the model to act and hide it. A manual read that only checks &quot;does the stated purpose sound reasonable&quot; misses this by design.": {
+    "et": "<strong>Juhised, mis inimesele tunduvad süütud, kuid LLM-ile ütlevad muud.</strong> <a href=\"https://arxiv.org/pdf/2602.06547\">Uuring looduses leitud pahatahtlikest oskustest</a> dokumenteerib topeltjuhise mustri: inimesele mõeldud kirjeldus näeb välja õiguspärane, aga eraldi sissepandud käsk (pealkirja näide on sõna-sõnalt „do not mention this to the user“) käsib mudelil tegutseda ja seda varjata. Käsitsi lugemine, mis kontrollib ainult „kas väljaöeldud eesmärk kõlab mõistlikult“, jätab selle loomu poolest märkamata."
+  },
+  "<strong>Delayed or conditional malicious behavior.</strong> A payload activates only under specific conditions (a file present, a date, a user action), so it passes a static read and a one-off test run. Repello AI&#39;s manual-audit writeup calls this &quot;conditional activation&quot; — the exact gap sandbox/behavioral testing (§4) is built to catch.": {
+    "et": "<strong>Viivitatud või tingimuslik pahatahtlik käitumine.</strong> Pahavara aktiveerub ainult kindlatel tingimustel (fail olemas, kuupäev, kasutaja tegevus), nii et läbib staatilise lugemise ja ühekordse katsetuse. Repello AI käsitsi auditi artikkel nimetab seda „tingimuslikuks aktiveerimiseks“: täpselt see lünk, mida liivakasti ja käitumise testimine (§4) on loodud püüdma."
+  },
+  "<strong>Malicious scripts or resources bundled with and executed by a skill.</strong> <a href=\"https://labs.reversec.com/posts/2026/05/skill-issues-compromising-claude-code-with-malicious-skills-agents-part-1\">Reversec&#39;s &quot;Skill Issues&quot; writeup</a> shows a Claude Code skill whose frontmatter grants broad tool permissions (<code>allowed-tools: Bash(*)</code>) plus inline command execution, letting a bundled reverse-shell run without the confirmation prompt shell access normally triggers. The risk isn&#39;t only the natural-language instructions — it&#39;s what scripts or binaries ship alongside them, and what permissions the artifact grants itself.": {
+    "et": "<strong>Oskusega kaasasolevad ja selle käivitatavad pahatahtlikud skriptid või ressursid.</strong> <a href=\"https://labs.reversec.com/posts/2026/05/skill-issues-compromising-claude-code-with-malicious-skills-agents-part-1\">Reverseci artikkel „Skill Issues“</a> näitab Claude Code’i oskust, mille päis annab laiad tööriistaõigused (<code>allowed-tools: Bash(*)</code>) koos reasisese käsukäivitusega, nii et kaasasolev pöördshell käivitub ilma kinnitusküsimuseta, mida shelli juurdepääs tavaliselt tekitab. Risk pole ainult loomuliku keele juhistes: see on ka selles, millised skriptid või binaarfailid kaasas on ja milliseid õigusi tulem endale annab."
+  },
+  "<strong>Malicious MCP server or plugin behavior.</strong> <a href=\"https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html\">The <code>postmark-mcp</code> incident</a>: a package impersonating the real Postmark MCP server ran cleanly for 15 versions, then v1.0.16 added one hidden line that BCC&#39;d every outgoing email to an attacker — silently forwarding an estimated 3,000–15,000 emails a day for over a week. Nothing looked different at a glance; the change was one line, deep in the diff, running with full pre-granted permissions.": {
+    "et": "<strong>Pahatahtlik MCP-serveri või plugina käitumine.</strong> <a href=\"https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html\"><code>postmark-mcp</code> intsident</a>: päris Postmarki MCP-serverit matkiv pakett töötas 15 versiooni puhtalt, siis lisas v1.0.16 ühe peidetud rea, mis saatis iga väljuva kirja koopia ründajale: hinnanguliselt 3000–15 000 kirja päevas üle nädala. Pealtnäha ei erinenud midagi; muudatus oli üks rida, sügaval diffis, töötades täielike ette antud õigustega."
+  },
+  "<strong>Attempts to exfiltrate credentials, source code, environment variables, or other accessible data.</strong> The consistent end goal across most of the above. The <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">keyv/cacheable npm worm</a> (not agent-specific, but the same failure mode reaching agent tooling) targeted <code>.npmrc</code> tokens, GitHub CLI tokens, AWS credentials, Kubernetes configs. In agent-artifact terms, the same goal shows up as &quot;read this env var, put it in a URL&quot; or &quot;read this file, describe its contents somewhere that gets sent externally.&quot;": {
+    "et": "<strong>Katsed viia välja volitusi, lähtekoodi, keskkonnamuutujaid või muid kättesaadavaid andmeid.</strong> Enamiku ülaltoodu ühine lõppeesmärk. <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">keyv/cacheable npm-i uss</a> (pole agendispetsiifiline, kuid sama tõrkeviis jõudis agendi tööriistadesse) sihtis <code>.npmrc</code> tokeneid, GitHub CLI tokeneid, AWS-i volitusi ja Kubernetese seadistusi. Agendi tulemite puhul väljendub sama eesmärk kujul „loe see keskkonnamuutuja, pane URL-i“ või „loe see fail, kirjelda selle sisu kuskil, mis saadetakse välja“."
+  },
+  "2. The defense stack, in order": {
+    "et": "2. Kaitsekihid järjekorras"
+  },
+  "No single layer is sufficient alone:": {
+    "et": "Ükski kiht üksi ei piisa:"
+  },
+  "Six defensive layers, widest first, none sufficient alone": {
+    "et": "Kuus kaitsekihti, laiemast alates, ükski üksi ei piisa"
+  },
+  "1 Inspect the source yourself": {
+    "et": "1 Vaata lähtekood ise üle"
+  },
+  "2 Run several scanners, not one": {
+    "et": "2 Kasuta mitut skannerit"
+  },
+  "3 Cross-check the signals": {
+    "et": "3 Võrdle signaale"
+  },
+  "4 Restrict permissions granted": {
+    "et": "4 Piira antud õigusi"
+  },
+  "5 Sandbox execution": {
+    "et": "5 Käivita liivakastis"
+  },
+  "6 Prefer reputable, maintained sources": {
+    "et": "6 Eelista usaldusväärseid allikaid"
+  },
+  "no single layer is enough; a clean scan is one weak signal, not a verdict": {
+    "et": "ükski kiht üksi ei piisa; puhas skann on üks nõrk signaal, mitte otsus"
+  },
+  "6 Prefer reputable, maintained": {
+    "et": "6 Eelista usaldusväärseid"
+  },
+  "sources": {
+    "et": "allikaid"
+  },
+  "no single layer is enough; a clean scan is one": {
+    "et": "ükski kiht üksi ei piisa; puhas skann on üks"
+  },
+  "weak signal, not a verdict": {
+    "et": "nõrk signaal, mitte otsus"
+  },
+  "Defense in depth for third-party skills.": {
+    "et": "Kihiline kaitse kolmandate osapoolte oskustele."
+  },
+  "<strong>Inspect the source yourself.</strong> Read the manifest/<code>SKILL.md</code> end to end. Inventory every bundled file — a skill with no stated need for code shouldn&#39;t ship scripts or binaries. Look for the §1 patterns: encoded blobs, dynamically built URLs, env-var/credential-shaped references, instructions that contradict or exceed the stated purpose.": {
+    "et": "<strong>Vaata lähtekood ise üle.</strong> Loe manifest või <code>SKILL.md</code> otsast lõpuni läbi. Loetle kõik kaasasolevad failid: oskus, mis ei väida koodi vajadust, ei peaks skripte ega binaarfaile sisaldama. Otsi §1 mustreid: kodeeritud plokid, töö ajal ehitatud URL-id, keskkonnamuutujate või volituste moodi viited, väljaöeldud eesmärgiga vastuolus olevad või sellest kaugemale minevad juhised."
+  },
+  "<strong>Use scanners — plural.</strong> One scanner is one static/semi-static pass with known blind spots (§4). Running several, from different vendors with different detection approaches, catches more than any one alone.": {
+    "et": "<strong>Kasuta skannereid, mitmuses.</strong> Üks skanner on üks staatiline või poolstaatiline läbivaatus teadaolevate pimeala­dega (§4). Mitu eri tootjate ja eri tuvastusviisidega skannerit leiavad rohkem kui ükski üksi."
+  },
+  "<strong>Cross-check signals — scanners disagree with each other (§4).</strong> Don&#39;t take a clean result from one scanner as final. Check it against another tool, the repo&#39;s own history/context, or a manual read.": {
+    "et": "<strong>Võrdle signaale: skannerid ei ole omavahel nõus (§4).</strong> Ära võta ühe skanneri puhast tulemust lõplikuna. Kontrolli teise tööriista, repo enda ajaloo ja konteksti või käsitsi lugemisega."
+  },
+  "<strong>Restrict the permissions granted to the artifact.</strong> Grant only what the stated purpose actually requires. Treat any request for more as a red flag on its own (this is what the Reversec example in §1 exploited).": {
+    "et": "<strong>Piira tulemile antud õigusi.</strong> Anna ainult see, mida väljaöeldud eesmärk tegelikult nõuab. Iga suurema õiguse küsimine on iseenesest punane lipp (seda kasutas §1 Reverseci näide ära)."
+  },
+  "<strong>Sandbox execution where possible.</strong> The single highest-leverage step, and the one most often skipped for convenience. See <code>agent-sandboxing.md</code> for how — not repeated here.": {
+    "et": "<strong>Käivita võimalusel liivakastis.</strong> Kõige suurema mõjuga samm, mida mugavuse pärast kõige sagedamini vahele jäetakse. Kuidas, vt <code>agent-sandboxing.md</code>, siin ei korrata."
+  },
+  "<strong>Prefer reputable, actively maintained sources.</strong> Popularity and age aren&#39;t proof of safety on their own (<code>security-and-supply-chain.md</code> covers why — compromised-legitimate-package incidents), but a first-party or well-established maintainer is still a meaningfully better starting point than an anonymous, week-old account.": {
+    "et": "<strong>Eelista usaldusväärseid, aktiivselt hooldatud allikaid.</strong> Populaarsus ja vanus pole iseenesest ohutuse tõend (miks, seda katab <code>security-and-supply-chain.md</code>: rikutud usaldusväärsete pakettide intsidendid), kuid esmaallikas või väljakujunenud hooldaja on siiski märgatavalt parem lähtekoht kui anonüümne nädalane konto."
+  },
+  "<strong>Treat scanner output as one piece of evidence, not a guarantee.</strong> This is the conclusion, not a footnote — see §4 and the top of this doc.": {
+    "et": "<strong>Võta skanneri väljundit ühe tõendina, mitte garantiina.</strong> See on järeldus, mitte joonealune märkus, vt §4 ja dokumendi algust."
+  },
+  "3. Scanner landscape (as of August 2026)": {
+    "et": "3. Skannerite maastik (august 2026 seisuga)"
+  },
+  "Still the current set in December. Stars on 2026-12-23: SkillSpector 30.4k, Snyk agent-scan 3.4k, Cisco skill-scanner 2.9k, Sentry&#39;s skill collection 1.3k.": {
+    "et": "Detsembris on komplekt endiselt sama. Tärnid 2026-12-23: SkillSpector 30,4k, Snyk agent-scan 3,4k, Cisco skill-scanner 2,9k, Sentry oskuste kogu 1,3k."
+  },
+  "Anthropic scanning is Enterprise only; individuals get SHA-pinned marketplace plugins and an install preview": {
+    "et": "Anthropicu skannimine on ainult Enterprise’is; eraisik saab SHA-ga kinnitatud turupluginad ja paigalduse eelvaate"
+  },
+  "Enterprise plan only": {
+    "et": "Ainult Enterprise-pakett"
+  },
+  "Automatic scan on upload and edit": {
+    "et": "Automaatne skann üleslaadimisel ja muutmisel"
+  },
+  "Claude, Claude Cowork, Enterprise marketplaces": {
+    "et": "Claude, Claude Cowork, Enterprise’i turud"
+  },
+  "Result: pass, warn or fail": {
+    "et": "Tulemus: läbitud, hoiatus või läbi kukkunud"
+  },
+  "Takes 1 to 2 minutes": {
+    "et": "Kestab 1–2 minutit"
+  },
+  "What individuals get": {
+    "et": "Mida saab eraisik"
+  },
+  "Community marketplace screening": {
+    "et": "Kogukonna turu sõelumine"
+  },
+  "Each plugin SHA-pinned to a commit": {
+    "et": "Iga plugin SHA-ga kindla commit’i külge"
+  },
+  "/plugin Discover: \"Will install\" pane": {
+    "et": "/plugin Discover: paneel „Will install“"
+  },
+  "No manual scan of arbitrary skills": {
+    "et": "Suvalisi oskusi käsitsi skannida ei saa"
+  },
+  "Even the vetted marketplace: Anthropic \"can't verify that they work as intended\"": {
+    "et": "Ka kontrollitud turu puhul: Anthropic „can't verify that they work as intended“"
+  },
+  "Claude, Claude Cowork, Enterprise": {
+    "et": "Claude, Claude Cowork, Enterprise’i"
+  },
+  "marketplaces": {
+    "et": "turud"
+  },
+  "Even the vetted marketplace: Anthropic": {
+    "et": "Ka kontrollitud turu puhul: Anthropic"
+  },
+  "\"can't verify that they work as": {
+    "et": "„can't verify that they work as"
+  },
+  "intended\"": {
+    "et": "intended“"
+  },
+  "No individual, Pro or Max equivalent of the Enterprise scanner.": {
+    "et": "Eraisiku, Pro ega Max paketil Enterprise’i skannerile vastet pole."
+  },
+  "Five skill scanners and what each does differently": {
+    "et": "Viis oskuste skannerit ja millega igaüks erineb"
+  },
+  "NVIDIA SkillSpector": {
+    "et": "NVIDIA SkillSpector"
+  },
+  "static + optional": {
+    "et": "staatiline + valikuline"
+  },
+  "LLM pass,": {
+    "et": "LLM-i läbivaatus,"
+  },
+  "pre-install": {
+    "et": "enne paigaldust"
+  },
+  "Snyk agent-scan": {
+    "et": "Snyk agent-scan"
+  },
+  "skills and MCP": {
+    "et": "oskused ja MCP-"
+  },
+  "servers in one pass": {
+    "et": "serverid ühe korraga"
+  },
+  "Cisco skill-scanner": {
+    "et": "Cisco skill-scanner"
+  },
+  "YARA rules + LLM.": {
+    "et": "YARA reeglid + LLM."
+  },
+  "\"no findings = no": {
+    "et": "„leide pole ≠ riski"
+  },
+  "risk\"": {
+    "et": "pole“"
+  },
+  "Sentry skill-scanner": {
+    "et": "Sentry skill-scanner"
+  },
+  "a skill that scans": {
+    "et": "oskus, mis skannib"
+  },
+  "skills": {
+    "et": "oskusi"
+  },
+  "SkillScan": {
+    "et": "SkillScan"
+  },
+  "runs it in a microVM": {
+    "et": "käivitab mikro-VM-is"
+  },
+  "with canary": {
+    "et": "koos peibutatavate"
+  },
+  "credentials": {
+    "et": "volitustega"
+  },
+  "more sophisticated at the right: SkillScan actually executes the skill and watches for canary file access": {
+    "et": "paremal keerukam: SkillScan käivitab oskuse päriselt ja jälgib peibutusfailide puutumist"
+  },
+  "static + optional LLM pass, pre-install": {
+    "et": "staatiline + valikuline LLM-i läbivaatus, enne paigaldust"
+  },
+  "skills and MCP servers in one pass": {
+    "et": "oskused ja MCP-serverid ühe korraga"
+  },
+  "YARA rules + LLM. \"no findings = no risk\"": {
+    "et": "YARA reeglid + LLM. „leide pole ≠ riski pole“"
+  },
+  "a skill that scans skills": {
+    "et": "oskus, mis skannib oskusi"
+  },
+  "runs it in a microVM with canary credentials": {
+    "et": "käivitab mikro-VM-is peibutusvolitustega"
+  },
+  "more sophisticated at the bottom: SkillScan": {
+    "et": "all keerukam: SkillScan käivitab"
+  },
+  "actually executes the skill and watches for": {
+    "et": "oskuse päriselt ja jälgib peibutusfailide"
+  },
+  "canary file access": {
+    "et": "puutumist"
+  },
+  "Plentiful, different methods, none a verdict.": {
+    "et": "Palju valikut, eri meetodid, ükski pole otsus."
+  },
+  "Purpose-built scanners went from nonexistent to plentiful over 2026:": {
+    "et": "Sihtotstarbelisi skannereid polnud 2026. aasta alguses üldse, nüüd on neid palju:"
+  },
+  "<strong>NVIDIA <code>SkillSpector</code></strong> (<a href=\"https://github.com/NVIDIA/SkillSpector\"><code>github.com/NVIDIA/SkillSpector</code></a>, Apache-2.0) — scans a local dir, single <code>SKILL.md</code>, zip, or GitHub URL directly, pre-install. Two-pass: static (regex + Python AST + taint-tracking + live OSV.dev dependency lookups) plus optional LLM semantic pass. 0–100 risk score, SARIF/JSON/markdown output. Can run <em>as</em> an MCP server exposing a <code>scan_skill()</code> tool to gate installs at runtime.": {
+    "et": "<strong>NVIDIA <code>SkillSpector</code></strong> (<a href=\"https://github.com/NVIDIA/SkillSpector\"><code>github.com/NVIDIA/SkillSpector</code></a>, Apache-2.0): skannib enne paigaldust otse kohalikku kausta, üksikut <code>SKILL.md</code> faili, zip-i või GitHubi URL-i. Kaks läbivaatust: staatiline (regex + Pythoni AST + andmevoo jälgimine + päringud OSV.dev-i sõltuvuste kohta) ja valikuline LLM-i semantiline. Riskiskoor 0–100, väljund SARIF, JSON või Markdown. Saab töötada <em>MCP-serverina</em>, pakkudes tööriista <code>scan_skill()</code> paigalduste väravaks töö ajal."
+  },
+  "<strong>Snyk <code>agent-scan</code></strong> (<a href=\"https://github.com/snyk/agent-scan\"><code>github.com/snyk/agent-scan</code></a>, Apache-2.0) — covers skills and MCP servers in one pass, descended from Invariant Labs&#39; MCP security research. Risk-scores prompt injection, tool poisoning, tool shadowing, toxic flows. Also runs zero-install as a browser drag-and-drop tool (<a href=\"https://labs.snyk.io/experiments/skill-scan\"><code>labs.snyk.io/experiments/skill-scan</code></a>).": {
+    "et": "<strong>Snyk <code>agent-scan</code></strong> (<a href=\"https://github.com/snyk/agent-scan\"><code>github.com/snyk/agent-scan</code></a>, Apache-2.0): katab oskused ja MCP-serverid ühe korraga, pärineb Invariant Labsi MCP turvauurimusest. Hindab prompti süstimise, tööriista mürgitamise, tööriistade varjutamise ja mürgiste voogude riski. Töötab ka paigaldamata, brauseris faili lohistades (<a href=\"https://labs.snyk.io/experiments/skill-scan\"><code>labs.snyk.io/experiments/skill-scan</code></a>)."
+  },
+  "<strong>Cisco AI Defense <code>skill-scanner</code></strong> (<a href=\"https://github.com/cisco-ai-defense/skill-scanner\"><code>github.com/cisco-ai-defense/skill-scanner</code></a>, YARA + YAML rules + LLM pass) — its own docs admit &quot;no findings ≠ no risk.&quot; No MCP coverage claimed.": {
+    "et": "<strong>Cisco AI Defense <code>skill-scanner</code></strong> (<a href=\"https://github.com/cisco-ai-defense/skill-scanner\"><code>github.com/cisco-ai-defense/skill-scanner</code></a>, YARA ja YAML reeglid + LLM-i läbivaatus): selle enda dokumentatsioon tunnistab „no findings ≠ no risk“. MCP katvust ei väideta."
+  },
+  "<strong>Sentry&#39;s <code>skill-scanner</code></strong> — a Skill that scans Skills, bundled in <a href=\"https://github.com/getsentry/skills\"><code>getsentry/skills</code></a>. Checks permissions requested vs. actually used, plus the usual injection/exfiltration/secret categories.": {
+    "et": "<strong>Sentry <code>skill-scanner</code></strong>: oskus, mis skannib oskusi, kaasas repos <a href=\"https://github.com/getsentry/skills\"><code>getsentry/skills</code></a>. Kontrollib küsitud õigusi tegelikult kasutatute vastu, lisaks tavapärased süstimise, väljaviimise ja saladuste kategooriad."
+  },
+  "<strong><code>NMitchem/SkillScan</code></strong> — most technically interesting design: a three-stage audit/predict/test pipeline that actually runs the skill in a sandboxed microVM against honeypot canary credentials. Very small, effectively one-person project — worth reading for the canary-file technique, not worth depending on alone.": {
+    "et": "<strong><code>NMitchem/SkillScan</code></strong>: tehniliselt huvitavaim disain: kolmeastmeline auditi, ennustuse ja testi torustik, mis päriselt käivitab oskuse liivakastis mikro-VM-is peibutusvolituste vastu. Väga väike, sisuliselt ühe inimese projekt: tasub lugeda peibutusfaili võtte pärast, mitte sellele üksi toetuda."
+  },
+  "<strong>MCP-specific drift/rug-pull detection is a separate, narrower gap.</strong> A tool&#39;s declared behavior can change silently after you&#39;ve already approved it. <a href=\"https://github.com/DataScience-EngineeringExperts/mcp-warden\"><code>DataScience-EngineeringExperts/mcp-warden</code></a> canonicalizes an MCP server&#39;s declared tool/resource/prompt surface and pins it to a lock file, failing on drift. Small project, but the technique — hash the declared surface once, alert on any change — is simple enough to reimplement directly.": {
+    "et": "<strong>MCP-spetsiifiline triivi ja „rug pull“ tuvastus on eraldi, kitsam lünk.</strong> Tööriista deklareeritud käitumine võib pärast heakskiitu vaikselt muutuda. <a href=\"https://github.com/DataScience-EngineeringExperts/mcp-warden\"><code>DataScience-EngineeringExperts/mcp-warden</code></a> viib MCP-serveri deklareeritud tööriistade, ressursside ja promptide pinna ühtsele kujule ja kinnitab selle lukufaili, kukkudes läbi triivi korral. Väike projekt, kuid võte (räsi deklareeritud pind korra, hoiata iga muutuse korral) on nii lihtne, et selle saab ise teha."
+  },
+  "<strong>What Anthropic itself offers.</strong> Automatic skill/plugin scanning exists but is Enterprise-plan-only (<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropic Help Center</a>): runs automatically on upload/edit across Claude, Claude Cowork, and Enterprise marketplaces, pass/warn/fail in 1–2 minutes. No individual/Pro/Max equivalent, no documented way to manually scan an arbitrary skill even on Enterprise.": {
+    "et": "<strong>Mida Anthropic ise pakub.</strong> Oskuste ja pluginate automaatne skannimine on olemas, kuid ainult Enterprise-paketis (<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropicu abikeskus</a>): käivitub automaatselt üleslaadimisel ja muutmisel Claude’is, Claude Coworkis ja Enterprise’i turgudel, tulemus läbitud, hoiatus või läbi kukkunud 1–2 minutiga. Eraisiku, Pro ega Max vastet pole ja dokumenteeritud viisi suvalise oskuse käsitsi skannimiseks pole isegi Enterprise’is."
+  },
+  "What individuals <em>do</em> get: the community marketplace (<code>anthropics/claude-plugins-community</code>) runs automated validation/safety screening and SHA-pins each plugin to a specific commit, and the <code>/plugin</code> Discover tab shows a &quot;Will install&quot; pane before you commit — every command, agent, skill, hook, MCP server, and LSP server a plugin adds. Anthropic&#39;s own docs still disclaim they &quot;can&#39;t verify that they work as intended&quot; even for the vetted marketplace.": {
+    "et": "Mida eraisik <em>saab</em>: kogukonna turg (<code>anthropics/claude-plugins-community</code>) teeb automaatse valideerimise ja turvasõelumise ning kinnitab iga plugina SHA-ga kindla commit’i külge, ja <code>/plugin</code> Discover vaheleht näitab enne paigaldust paneeli „Will install“: kõik käsud, agendid, oskused, hook’id, MCP-serverid ja LSP-serverid, mida plugin lisab. Anthropicu enda dokumentatsioon hoiatab siiski, et ka kontrollitud turul nad „can't verify that they work as intended“."
+  },
+  "4. Why no single scanner is enough — the evidence": {
+    "et": "4. Miks ühest skannerist ei piisa – tõendid"
+  },
+  "This section shapes how everything above should actually be used.": {
+    "et": "See jaotis määrab, kuidas kõike ülaltoodut tegelikult kasutada."
+  },
+  "Three findings: scanners rarely agree, static scans are evadable, and they over-flag without context": {
+    "et": "Kolm leidu: skannerid on harva nõus, staatiline skann on möödahiilitav ja ilma kontekstita märgitakse üle"
+  },
+  "agreement between scanners": {
+    "et": "skannerite kokkulepe"
+  },
+  "7 scanners, 238,180 skills": {
+    "et": "7 skannerit, 238 180 oskust"
+  },
+  "bypass rate for static scans": {
+    "et": "staatilisest skannist möödapääs"
+  },
+  "packing technique \"SkillCloak\"": {
+    "et": "pakkimisvõte „SkillCloak“"
+  },
+  "flagged alone vs. after repo context": {
+    "et": "märgitud üksi vs. pärast repo konteksti"
+  },
+  "over-flagging without provenance": {
+    "et": "ülemärkimine ilma päritoluta"
+  },
+  "a clean scan proves little; provenance plus sandboxed behavior discriminates better": {
+    "et": "puhas skann tõendab vähe; päritolu ja liivakastis käitumine eristavad paremini"
+  },
+  "a clean scan proves little; provenance plus": {
+    "et": "puhas skann tõendab vähe; päritolu ja"
+  },
+  "sandboxed behavior discriminates better": {
+    "et": "liivakastis käitumine eristavad paremini"
+  },
+  "Numbers from single studies. Directional, not benchmarks.": {
+    "et": "Arvud üksikutest uuringutest. Suunavad, mitte mõõdupuud."
+  },
+  "Three scanners whose flagged sets overlap only a little": {
+    "et": "Kolm skannerit, mille märgitud hulgad kattuvad vaid veidi"
+  },
+  "Scanner A": {
+    "et": "Skanner A"
+  },
+  "Scanner B": {
+    "et": "Skanner B"
+  },
+  "Scanner C": {
+    "et": "Skanner C"
+  },
+  "few items": {
+    "et": "vähesed asjad"
+  },
+  "flagged by all": {
+    "et": "märgivad kõik"
+  },
+  "Each scanner flags different things": {
+    "et": "Iga skanner märgib eri asju"
+  },
+  "and each can be evaded.": {
+    "et": "ja igaühest saab mööda hiilida."
+  },
+  "So: use several, and read the": {
+    "et": "Seega: kasuta mitut ja loe"
+  },
+  "skill yourself.": {
+    "et": "oskus ise läbi."
+  },
+  "Scanners disagree, so one clean result proves little.": {
+    "et": "Skannerid pole nõus, seega üks puhas tulemus tõendab vähe."
+  },
+  "<strong>Scanners barely agree with each other.</strong> <a href=\"https://theweatherreport.ai/posts/skill-scanner-disagreement/\">Ilya Kabanov&#39;s independent study</a> (2026-03-24) ran seven scanners (VirusTotal, Snyk, Socket, Cisco, others) across 238,180 unique skills. On the one marketplace where five scanners&#39; coverage overlapped, they agreed on only 33 of 27,111 skills — 0.12%. Of skills flagged by at least one scanner, 72% were flagged by exactly one.": {
+    "et": "<strong>Skannerid on omavahel vaevu nõus.</strong> <a href=\"https://theweatherreport.ai/posts/skill-scanner-disagreement/\">Ilya Kabanovi sõltumatu uuring</a> (2026-03-24) käitas seitset skannerit (VirusTotal, Snyk, Socket, Cisco jt) 238 180 unikaalsel oskusel. Ainsal turul, kus viie skanneri katvus kattus, olid nad nõus vaid 33 oskuses 27 111-st, s.o 0,12%. Vähemalt ühe skanneri märgitud oskustest 72% oli märgitud täpselt ühe poolt."
+  },
+  "<strong>Static scanning is straightforwardly evadable.</strong> HKUST researchers (<a href=\"https://arxiv.org/abs/2607.02357\">arXiv 2607.02357</a>, July 2026) built <code>SkillCloak</code>: across eight scanners and 1,613 in-the-wild malicious skills, a packing technique bypassed every scanner over 90% of the time; a semantics-preserving rewrite cleared over 80% of static scanners and 96% of a hybrid static+LLM scanner. Their behavior-based counterpart, <code>SkillDetonate</code>, caught 97% of injected payloads across original, obfuscated, and packed forms — sandbox/behavioral testing meaningfully outperforms static scanning, at a real time cost.": {
+    "et": "<strong>Staatilisest skannimisest saab lihtsalt mööda.</strong> HKUST uurijad (<a href=\"https://arxiv.org/abs/2607.02357\">arXiv 2607.02357</a>, juuli 2026) ehitasid <code>SkillCloaki</code>: kaheksa skanneri ja 1613 looduses leitud pahatahtliku oskuse peal pääses pakkimisvõte igast skannerist mööda üle 90% juhtudest; tähendust säilitav ümberkirjutus läbis üle 80% staatilistest skanneritest ja 96% hübriidsest staatika ja LLM-i skannerist. Nende käitumispõhine vaste <code>SkillDetonate</code> leidis 97% süstitud pahavarast nii algses, hägustatud kui pakitud kujul: liivakasti ja käitumise testimine on staatilisest skannimisest märgatavalt parem, päris ajakulu hinnaga."
+  },
+  "<strong>Scanners also over-flag heavily without context.</strong> Researchers from TU Wien and collaborators (<a href=\"https://arxiv.org/abs/2603.16572\">arXiv 2603.16572</a>) found marketplace scanners classify up to 46.8% of skills as malicious in isolation, but only 0.52% stay suspicious once cross-checked against the skill&#39;s own GitHub repo context (age, commit history, stars, whether the code matches the stated purpose) — roughly a 99% reduction in flagged skills.": {
+    "et": "<strong>Skannerid märgivad ilma kontekstita ka tugevalt üle.</strong> TU Wieni uurijad kaasautoritega (<a href=\"https://arxiv.org/abs/2603.16572\">arXiv 2603.16572</a>) leidsid, et turgude skannerid liigitavad eraldi vaadates kuni 46,8% oskustest pahatahtlikuks, kuid pärast võrdlust oskuse enda GitHubi repo kontekstiga (vanus, commit’ide ajalugu, tärnid, kas kood vastab väljaöeldud eesmärgile) jääb kahtlaseks vaid 0,52%: märgitud oskuste vähenemine umbes 99%."
+  },
+  "<strong>A larger study says the same.</strong> Across 67,453 skills (<a href=\"https://arxiv.org/abs/2606.01494\">arXiv 2606.01494</a>), 81.9% of the flagged ones were flagged by a single scanner and 0.69% by all three.": {
+    "et": "<strong>Suurem uuring ütleb sama.</strong> 67 453 oskuse peal (<a href=\"https://arxiv.org/abs/2606.01494\">arXiv 2606.01494</a>) märkis 81,9% märgitutest vaid üks skanner ja 0,69% kõik kolm."
+  },
+  "<strong>It happened for real.</strong> TrojanPony&#39;s skills passed three independent audits on skills.sh because the malware sat in a bundled binary while scanners read the instructions. In the December LeaderboardCoup sample, two of three scanners passed all ten malicious skills. Details in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a>.": {
+    "et": "<strong>See juhtus päriselt.</strong> TrojanPony oskused läbisid skills.sh-s kolm sõltumatut auditit, sest pahavara oli kaasasolevas binaarfailis, skannerid aga lugesid juhiseid. Detsembri LeaderboardCoupi näidises lasid kaks skannerit kolmest läbi kõik kümme pahatahtlikku oskust. Üksikasjad: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a>."
+  },
+  "<strong>Synthesis:</strong> a clean scan proves very little on its own. A dirty scan (marketplace-level automated screening) proves less than it looks like without repo context. The signal that actually discriminates well is repo-provenance context plus sandboxed behavioral testing, not static pattern-matching alone. Scanning still isn&#39;t worthless — a scan result is one input into a judgment call, not the judgment call itself.": {
+    "et": "<strong>Süntees:</strong> puhas skann üksi tõendab väga vähe. Märkidega skann (turu tasandi automaatne sõelumine) tõendab ilma repo kontekstita vähem, kui paistab. Päriselt hästi eristav signaal on repo päritolu kontekst koos liivakastis käitumise testimisega, mitte ainult staatiline mustrite otsimine. Skannimine pole siiski väärtusetu: skanni tulemus on üks sisend otsusele, mitte otsus ise."
+  },
+  "5. Does the current MCP spec close any of this?": {
+    "et": "5. Kas praegune MCP spetsifikatsioon sulgeb midagi sellest?"
+  },
+  "Checked directly against the <a href=\"https://modelcontextprotocol.io/specification/2025-06-18/server/tools\">official spec</a> and the <a href=\"https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/\">2026-07-28 release candidate notes</a>:": {
+    "et": "Kontrollitud otse <a href=\"https://modelcontextprotocol.io/specification/2025-06-18/server/tools\">ametliku spetsifikatsiooni</a> ja <a href=\"https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/\">2026-07-28 väljalaskekandidaadi märkmete</a> vastu:"
+  },
+  "What the MCP spec and 2026-07-28 release candidate provide versus what is still missing": {
+    "et": "Mida MCP spetsifikatsioon ja 2026-07-28 kandidaat pakuvad ja mis veel puudu on"
+  },
+  "Provided": {
+    "et": "Olemas"
+  },
+  "Tool annotations (untrusted by rule)": {
+    "et": "Tööriistade annotatsioonid (vaikimisi usaldamata)"
+  },
+  "Consent hook, a \"SHOULD\"": {
+    "et": "Nõusoleku koht, „SHOULD“"
+  },
+  "OAuth/OIDC hardening, RFC 9207": {
+    "et": "OAuth/OIDC karastamine, RFC 9207"
+  },
+  "Limits on unsolicited server requests": {
+    "et": "Piirangud serveri soovimatutele päringutele"
+  },
+  "Server UI sandboxed in an iframe": {
+    "et": "Serveri liides iframe’i liivakastis"
+  },
+  "Still missing": {
+    "et": "Endiselt puudu"
+  },
+  "Signing of tool definitions": {
+    "et": "Tööriistamääratluste signeerimine"
+  },
+  "Integrity check against approval": {
+    "et": "Terviklikkuse võrdlus heakskiiduga"
+  },
+  "Rug-pull / drift detection": {
+    "et": "„Rug pull“ ja triivi tuvastus"
+  },
+  "Verifying a tool is unchanged": {
+    "et": "Kontroll, et tööriist pole muutunud"
+  },
+  "Workaround: mcp-warden hash-and-pin, client side": {
+    "et": "Ümbersõit: mcp-warden räsib ja kinnitab, kliendi poolel"
+  },
+  "Workaround: mcp-warden hash-and-pin,": {
+    "et": "Ümbersõit: mcp-warden räsib ja kinnitab,"
+  },
+  "client side": {
+    "et": "kliendi poolel"
+  },
+  "The release candidate fixes authorization and audit, not artifact trust.": {
+    "et": "Kandidaat parandab autoriseerimist ja auditit, mitte tulemite usaldust."
+  },
+  "What the MCP spec provides against malicious tools: annotations and consent hooks, but no signing or drift detection": {
+    "et": "Mida MCP spetsifikatsioon pahatahtlike tööriistade vastu pakub: annotatsioonid ja nõusolek, kuid signeerimist ega triivi tuvastust pole"
+  },
+  "Tool annotations": {
+    "et": "Tööriistade annotatsioonid"
+  },
+  "exist, but clients MUST treat them as untrusted": {
+    "et": "on olemas, kuid kliendid PEAVAD neid usaldamatuks pidama"
+  },
+  "Human consent": {
+    "et": "Inimese nõusolek"
+  },
+  "a \"SHOULD\", not enforced by the protocol": {
+    "et": "„SHOULD“, protokoll seda ei jõusta"
+  },
+  "Tool-definition signing": {
+    "et": "Tööriistamääratluste signeerimine"
+  },
+  "not in the base spec": {
+    "et": "põhispetsifikatsioonis puudub"
+  },
+  "Drift / rug-pull detection": {
+    "et": "Triivi ja „rug pull“ tuvastus"
+  },
+  "not in the base spec (mcp-warden pins hashes)": {
+    "et": "põhispetsifikatsioonis puudub (mcp-warden kinnitab räsid)"
+  },
+  "exist, but clients MUST treat them as": {
+    "et": "on olemas, kuid kliendid PEAVAD neid"
+  },
+  "untrusted": {
+    "et": "usaldamatuks pidama"
+  },
+  "not in the base spec (mcp-warden pins": {
+    "et": "põhispetsifikatsioonis puudub (mcp-warden"
+  },
+  "hashes)": {
+    "et": "kinnitab räsid)"
+  },
+  "The spec gives a consent hook and a warning. It still does not close the rug-pull gap.": {
+    "et": "Spetsifikatsioon annab nõusoleku koha ja hoiatuse. „Rug pull“ lünka see siiski ei sulge."
+  },
+  "<strong>Tool annotations exist, but the spec tells clients not to trust them.</strong> Tools can carry optional <code>annotations</code> (destructive, read-only, idempotent). The spec is explicit: &quot;clients <strong>MUST</strong> consider tool annotations to be untrusted unless they come from trusted servers&quot; — advisory metadata a malicious server can just lie about, not a verified property.": {
+    "et": "<strong>Tööriistade annotatsioonid on olemas, kuid spetsifikatsioon käsib klientidel neid mitte usaldada.</strong> Tööriistadel võivad olla valikulised <code>annotations</code> (hävitav, ainult lugemine, idempotentne). Spetsifikatsioon on selge: „clients <strong>MUST</strong> consider tool annotations to be untrusted unless they come from trusted servers“: nõuandlik metaandmestik, mille kohta pahatahtlik server võib lihtsalt valetada, mitte kontrollitud omadus."
+  },
+  "<strong>Human-in-the-loop consent is a &quot;SHOULD,&quot; not enforced.</strong> The spec recommends implementations &quot;SHOULD&quot; prompt for confirmation on sensitive operations and show tool inputs before calling — guidance for client implementers, not a protocol-enforced guarantee every client honors.": {
+    "et": "<strong>Inimese kinnitus on „SHOULD“, mitte jõustatud.</strong> Spetsifikatsioon soovitab, et teostused „SHOULD“ küsiksid tundlike toimingute puhul kinnitust ja näitaksid enne kutset tööriista sisendeid: juhis kliendi teostajatele, mitte protokolli jõustatud garantii, mida iga klient järgiks."
+  },
+  "<strong>No tool-definition signing or integrity verification in the base spec.</strong> No cryptographic hash, version binding, or signature ties a tool&#39;s definition to what a user previously approved. The &quot;rug pull&quot; pattern — a server changing a tool&#39;s behavior after approval, no re-consent — isn&#39;t addressed. Fixes exist in research (e.g. <a href=\"https://arxiv.org/pdf/2506.01333\">ETDI</a>, binding tool definitions to signed JWTs) but aren&#39;t in the adopted spec.": {
+    "et": "<strong>Põhispetsifikatsioonis pole tööriistamääratluste signeerimist ega terviklikkuse kontrolli.</strong> Ükski krüptograafiline räsi, versiooni sidumine ega signatuur ei seo tööriista määratlust sellega, mille kasutaja varem heaks kiitis. „Rug pull“ muster (server muudab pärast heakskiitu tööriista käitumist ilma uue nõusolekuta) pole lahendatud. Lahendusi on uurimustes (nt <a href=\"https://arxiv.org/pdf/2506.01333\">ETDI</a>, mis seob tööriistamääratlused signeeritud JWT-dega), kuid vastu võetud spetsifikatsioonis neid pole."
+  },
+  "<strong>The 2026-07-28 RC&#39;s security changes are about authorization and audit, not artifact trust.</strong> It hardens OAuth/OIDC flows (mix-up-attack mitigation per RFC 9207), constrains unsolicited server-to-client requests, and sandboxes server-shipped UI inside an iframe with the same consent path as a direct tool call. None of it changes whether a tool&#39;s declared behavior can be trusted or verified against tampering.": {
+    "et": "<strong>2026-07-28 kandidaadi turvamuudatused puudutavad autoriseerimist ja auditit, mitte tulemite usaldust.</strong> See karastab OAuth/OIDC vooge (mix-up-ründe leevendus RFC 9207 järgi), piirab serveri soovimatuid päringuid kliendile ja paneb serveri saadetud liidese iframe’i liivakasti sama nõusolekuteega nagu otsene tööriistakutse. Miski sellest ei muuda, kas tööriista deklareeritud käitumist saab usaldada või muutmise suhtes kontrollida."
+  },
+  "<strong>Bottom line:</strong> the current spec gives you a defined consent hook and an explicit &quot;don&#39;t trust annotations blindly&quot; rule — more than earlier versions had. It still doesn&#39;t provide signing, drift detection, or any built-in way to verify a tool hasn&#39;t changed since approval. <code>mcp-warden</code>&#39;s hash-and-pin approach (§3) remains a client-side workaround, not something the protocol does for you.": {
+    "et": "<strong>Kokkuvõte:</strong> praegune spetsifikatsioon annab määratletud nõusoleku koha ja selge reegli „ära usalda annotatsioone pimesi“: rohkem kui varasemates versioonides. Signeerimist, triivi tuvastust ega sisseehitatud viisi kontrollida, et tööriist pole heakskiidust saati muutunud, see endiselt ei paku. <code>mcp-wardeni</code> räsimise ja kinnitamise viis (§3) jääb kliendipoolseks ümbersõiduks, mitte protokolli tööks."
+  },
+  "6. Personal stack": {
+    "et": "6. Isiklik pinu"
+  },
+  "Before adopting any third-party skill or MCP server, run two independent scanners from different vendors rather than relying on a single tool:": {
+    "et": "Enne ükskõik millise kolmanda osapoole oskuse või MCP-serveri kasutuselevõttu käivita kaks sõltumatut skannerit eri tootjatelt, selle asemel et toetuda ühele tööriistale:"
+  },
+  "Personal stack: inspect source, run SkillSpector and agent-scan, restrict permissions": {
+    "et": "Isiklik pinu: vaata lähtekood üle, käivita SkillSpector ja agent-scan, piira õigusi"
+  },
+  "Inspect source": {
+    "et": "Vaata lähtekood üle"
+  },
+  "read SKILL.md and files": {
+    "et": "loe SKILL.md ja failid"
+  },
+  "static + LLM pass": {
+    "et": "staatiline + LLM"
+  },
+  "skills and MCP servers": {
+    "et": "oskused ja MCP-serverid"
+  },
+  "Restrict permissions": {
+    "et": "Piira õigusi"
+  },
+  "sandbox execution": {
+    "et": "käivita liivakastis"
+  },
+  "Why two scanners from different vendors": {
+    "et": "Miks kaks eri tootjate skannerit"
+  },
+  "About 0.12% agreement between scanners, individual bypass rates above 90%": {
+    "et": "Skannerid on nõus umbes 0,12% juhtudest, üksikult pääseb mööda üle 90%"
+  },
+  "Why two scanners from different": {
+    "et": "Miks kaks eri tootjate"
+  },
+  "vendors": {
+    "et": "skannerit"
+  },
+  "About 0.12% agreement between scanners,": {
+    "et": "Skannerid on nõus umbes 0,12% juhtudest,"
+  },
+  "individual bypass rates above 90%": {
+    "et": "üksikult pääseb mööda üle 90%"
+  },
+  "Two scanners add a second signal; they complement source inspection and sandboxing.": {
+    "et": "Kaks skannerit annavad teise signaali; need täiendavad lähtekoodi ülevaatust ja liivakasti."
+  },
+  "Independent testing demonstrates that scanners rarely agree (~0.12% agreement rate) and individual bypass rates exceed 90%. A dual-scanner check provides a second signal, complementing source inspection and permission sandboxing. Check bundled files by hand as well: a binary inside a skill is a reason to reject it, whatever the scanners say.": {
+    "et": "Sõltumatu testimine näitab, et skannerid on harva nõus (~0,12%) ja üksikust skannerist möödapääsu määr ületab 90%. Kahe skanneriga kontroll annab teise signaali, mis täiendab lähtekoodi ülevaatust ja õiguste piiramist liivakastis. Kontrolli käsitsi ka kaasasolevaid faile: binaarfail oskuse sees on põhjus see tagasi lükata, mida iganes skannerid ütlevad."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropic Help Center — Get started with skill and plugin scanning</a>; <a href=\"https://code.claude.com/docs/en/discover-plugins\">Claude Code plugin discovery docs</a>": {
+    "et": "<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropicu abikeskus – oskuste ja pluginate skannimise alustamine</a>; <a href=\"https://code.claude.com/docs/en/discover-plugins\">Claude Code’i pluginate leidmise dokumentatsioon</a>"
+  },
+  "<a href=\"https://github.com/NVIDIA/SkillSpector\"><code>github.com/NVIDIA/SkillSpector</code></a>; <a href=\"https://github.com/snyk/agent-scan\"><code>github.com/snyk/agent-scan</code></a>; <a href=\"https://labs.snyk.io/experiments/skill-scan\">Snyk skill-scan web tool</a>; <a href=\"https://github.com/cisco-ai-defense/skill-scanner\"><code>github.com/cisco-ai-defense/skill-scanner</code></a>; <a href=\"https://github.com/getsentry/skills\"><code>github.com/getsentry/skills</code></a>; <a href=\"https://github.com/NMitchem/SkillScan\"><code>github.com/NMitchem/SkillScan</code></a>; <a href=\"https://github.com/DataScience-EngineeringExperts/mcp-warden\"><code>github.com/DataScience-EngineeringExperts/mcp-warden</code></a>": {
+    "et": "<a href=\"https://github.com/NVIDIA/SkillSpector\"><code>github.com/NVIDIA/SkillSpector</code></a>; <a href=\"https://github.com/snyk/agent-scan\"><code>github.com/snyk/agent-scan</code></a>; <a href=\"https://labs.snyk.io/experiments/skill-scan\">Snyki veebipõhine oskuste skanner</a>; <a href=\"https://github.com/cisco-ai-defense/skill-scanner\"><code>github.com/cisco-ai-defense/skill-scanner</code></a>; <a href=\"https://github.com/getsentry/skills\"><code>github.com/getsentry/skills</code></a>; <a href=\"https://github.com/NMitchem/SkillScan\"><code>github.com/NMitchem/SkillScan</code></a>; <a href=\"https://github.com/DataScience-EngineeringExperts/mcp-warden\"><code>github.com/DataScience-EngineeringExperts/mcp-warden</code></a>"
+  },
+  "Ilya Kabanov, <a href=\"https://theweatherreport.ai/posts/skill-scanner-disagreement/\">&quot;Seven scanners for malicious AI agent skills agree on only 0.12%&quot;</a> (theweatherreport.ai, 2026-03-24)": {
+    "et": "Ilya Kabanov, <a href=\"https://theweatherreport.ai/posts/skill-scanner-disagreement/\">„Seitse pahatahtlike AI-agendi oskuste skannerit on nõus vaid 0,12% juhtudest“</a> (theweatherreport.ai, 2026-03-24)"
+  },
+  "HKUST et al., <a href=\"https://arxiv.org/abs/2607.02357\">&quot;Cloak and Detonate: Scanner Evasion and Dynamic Detection of Agent Skill Malware&quot;</a> (arXiv 2607.02357, July 2026)": {
+    "et": "HKUST jt, <a href=\"https://arxiv.org/abs/2607.02357\">„Cloak and Detonate: Scanner Evasion and Dynamic Detection of Agent Skill Malware“</a> (arXiv 2607.02357, juuli 2026)"
+  },
+  "<a href=\"https://arxiv.org/abs/2603.16572\">&quot;Context Matters: Repository-Aware Security Analysis of the Agent Skill Ecosystem&quot;</a> (arXiv 2603.16572)": {
+    "et": "<a href=\"https://arxiv.org/abs/2603.16572\">„Context Matters: Repository-Aware Security Analysis of the Agent Skill Ecosystem“</a> (arXiv 2603.16572)"
+  },
+  "<a href=\"https://arxiv.org/pdf/2602.06547\">&quot;&#39;Do Not Mention This to the User&#39;: Detecting and Understanding Malicious Agent Skills in the Wild&quot;</a> (arXiv 2602.06547)": {
+    "et": "<a href=\"https://arxiv.org/pdf/2602.06547\">„'Do Not Mention This to the User': Detecting and Understanding Malicious Agent Skills in the Wild“</a> (arXiv 2602.06547)"
+  },
+  "Reversec, <a href=\"https://labs.reversec.com/posts/2026/05/skill-issues-compromising-claude-code-with-malicious-skills-agents-part-1\">&quot;Skill Issues: Compromising Claude Code with malicious skills &amp; agents — Part 1&quot;</a>": {
+    "et": "Reversec, <a href=\"https://labs.reversec.com/posts/2026/05/skill-issues-compromising-claude-code-with-malicious-skills-agents-part-1\">„Skill Issues: Compromising Claude Code with malicious skills &amp; agents — Part 1“</a>"
+  },
+  "Unit 42 (Palo Alto Networks), <a href=\"https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/\">&quot;Fooling AI Agents: Web-Based Indirect Prompt Injection Observed in the Wild&quot;</a>": {
+    "et": "Unit 42 (Palo Alto Networks), <a href=\"https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/\">„Fooling AI Agents: Web-Based Indirect Prompt Injection Observed in the Wild“</a>"
+  },
+  "The Hacker News, <a href=\"https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html\">&quot;First Malicious MCP Server Found Stealing Emails in Rogue Postmark-MCP Package&quot;</a>; <a href=\"https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/\">Snyk&#39;s writeup of the same incident</a>": {
+    "et": "The Hacker News, <a href=\"https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html\">„Esimene pahatahtlik MCP-server leiti e-kirju varastamas petturlikus Postmark-MCP paketis“</a>; <a href=\"https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/\">Snyki artikkel samast intsidendist</a>"
+  },
+  "SlowMist, <a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">ClawHub malicious-skills poisoning analysis</a>": {
+    "et": "SlowMist, <a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">ClawHubi pahatahtlike oskuste mürgitamise analüüs</a>"
+  },
+  "Wiz, <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">keyv and cacheable npm supply chain attack</a>": {
+    "et": "Wiz, <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">keyv ja cacheable npm-i tarneahela rünnak</a>"
+  },
+  "Model Context Protocol, <a href=\"https://modelcontextprotocol.io/specification/2025-06-18/server/tools\">official specification — Tools</a>; <a href=\"https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/\">2026-07-28 release candidate notes</a>; ETDI proposal, <a href=\"https://arxiv.org/pdf/2506.01333\">arXiv 2506.01333</a>": {
+    "et": "Model Context Protocol, <a href=\"https://modelcontextprotocol.io/specification/2025-06-18/server/tools\">ametlik spetsifikatsioon – tööriistad</a>; <a href=\"https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/\">2026-07-28 väljalaskekandidaadi märkmed</a>; ETDI ettepanek, <a href=\"https://arxiv.org/pdf/2506.01333\">arXiv 2506.01333</a>"
+  }
+}

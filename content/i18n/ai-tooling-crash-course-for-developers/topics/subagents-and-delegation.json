@@ -1,0 +1,842 @@
+{
+  "Stage 1: Subagents / Multi-Agent Delegation": {
+    "et": "1. etapp: alamagendid ja mitme agendi vahel delegeerimine"
+  },
+  "A subagent is a helper agent the parent spins up for one bounded piece of work, in its own context. Whatever it reads or runs stays there — only its final report comes back. Useful if your coding sessions run long and context fills up. Skip if sessions stay short.": {
+    "et": "Alamagent on abiagent, mille põhiagent käivitab ühe piiritletud tööjupi jaoks oma eraldi kontekstis. Mida iganes ta loeb või käivitab, jääb sinna: tagasi tuleb ainult lõpparuanne. Kasulik, kui su koodisessioonid venivad pikaks ja kontekst saab täis. Jäta vahele, kui sessioonid jäävad lühikeseks."
+  },
+  "Stage 0 already drew the line: fresh-context subagents for <em>scope</em> (well-supported) vs. multi-agent voting for <em>confidence</em> (contested). This doc covers the subagent concept itself, then compares Claude Code, Copilot CLI, Codex and Gemini CLI.": {
+    "et": "0. etapp tõmbas juba piiri: värske kontekstiga alamagendid <em>ulatuse</em> jaoks (hästi toetatud) versus mitme agendi hääletamine <em>kindluse</em> jaoks (vaieldav). See dokument käsitleb alamagendi mõistet ennast ja võrdleb siis Claude Code’i, Copilot CLI-d, Codexit ja Gemini CLI-d."
+  },
+  "<strong>Updated 2026-12-23:</strong> subagents are now on by default in every tool here, and Claude Code has several larger options on top of them.": {
+    "et": "<strong>Uuendatud 2026-12-23:</strong> alamagendid on nüüd kõigis siinsetes tööriistades vaikimisi sees ning Claude Code’il on nende peal mitu suuremat võimalust."
+  },
+  "What is a subagent?": {
+    "et": "Mis on alamagent?"
+  },
+  "A separate agent instance the parent invokes for one bounded task. Parent sends a task description → subagent runs its own tool loop (read files, run commands, search) → reports back a result (summary, findings, diff) → parent decides what to do with it.": {
+    "et": "Eraldi agendi eksemplar, mille põhiagent kutsub ühe piiritletud ülesande jaoks. Põhiagent saadab ülesande kirjelduse → alamagent käitab oma tööriistatsüklit (loeb faile, käivitab käske, otsib) → annab tagasi tulemuse (kokkuvõte, leiud, diff) → põhiagent otsustab, mida sellega teha."
+  },
+  "A subagent does noisy work in its own context and returns only a summary to the parent": {
+    "et": "Alamagent teeb mürarikka töö oma kontekstis ja annab põhiagendile tagasi ainult kokkuvõtte"
+  },
+  "PARENT context": {
+    "et": "PÕHIAGENDI kontekst"
+  },
+  "task brief sent out": {
+    "et": "ülesande kirjeldus saadetud"
+  },
+  "only the final report": {
+    "et": "ainult lõpparuanne"
+  },
+  "SUBAGENT context (thrown away after)": {
+    "et": "ALAMAGENDI kontekst (pärast visatakse ära)"
+  },
+  "read 12 files": {
+    "et": "loeb 12 faili"
+  },
+  "grep the repo": {
+    "et": "otsib repost"
+  },
+  "run the build, read the log": {
+    "et": "käivitab ehituse, loeb logi"
+  },
+  "dead end, try again": {
+    "et": "ummiktee, proovib uuesti"
+  },
+  "distill into one summary": {
+    "et": "destilleerib üheks kokkuvõtteks"
+  },
+  "brief": {
+    "et": "ülesanne"
+  },
+  "report": {
+    "et": "aruanne"
+  },
+  "The parent pays for the brief and the report, not the mess in between.": {
+    "et": "Põhiagent maksab ülesande ja aruande eest, mitte vahepealse segaduse eest."
+  },
+  "The defining feature: <strong>context isolation</strong>.": {
+    "et": "Määrav omadus: <strong>konteksti eraldatus</strong>."
+  },
+  "Why the pattern exists": {
+    "et": "Miks see muster olemas on"
+  },
+  "Context windows are fixed-size. Long sessions fill them fast: reading a dozen files to find one function, a build log, a repo-wide grep. None of that raw material matters once you have the answer — but if it happened in the main conversation, it stays there forever, slowing and costing more on every later turn.": {
+    "et": "Konteksti aknad on kindla suurusega. Pikad sessioonid täidavad need kiiresti: tosina faili lugemine ühe funktsiooni leidmiseks, ehituslogi, otsing üle kogu repo. Ükski sellest toormaterjalist ei loe enam, kui vastus on käes, kuid kui see toimus põhivestluses, jääb see sinna igaveseks, aeglustades ja kallinedes iga järgmise vooruga."
+  },
+  "Subagents push that disposable work into a side context that gets thrown away. Only the conclusion comes back.": {
+    "et": "Alamagendid lükkavad selle ühekordse töö kõrvalkonteksti, mis visatakse ära. Tagasi tuleb ainult järeldus."
+  },
+  "What happens to a subagent&#39;s context": {
+    "et": "Mis juhtub alamagendi kontekstiga"
+  },
+  "Starts fresh — no parent history unless explicitly included in the brief.": {
+    "et": "Alustab puhtalt: põhiagendi ajalugu pole, kui seda ülesandesse otse ei lisata."
+  },
+  "Everything it reads/runs stays in its own window.": {
+    "et": "Kõik, mida ta loeb või käivitab, jääb tema enda aknasse."
+  },
+  "Only the final report returns. Parent&#39;s context grows by that report, not by the work behind it.": {
+    "et": "Tagasi tuleb ainult lõpparuanne. Põhiagendi kontekst kasvab selle aruande, mitte selle taga oleva töö võrra."
+  },
+  "Bonus: fresh context means no anchoring bias. A subagent reviewing code for bugs isn&#39;t carrying the same assumptions that built the code.": {
+    "et": "Boonus: värske kontekst tähendab, et ankurdumise kallutatust pole. Koodi vigu otsiv alamagent ei kanna samu eeldusi, millega kood ehitati."
+  },
+  "When delegation saves tokens": {
+    "et": "Millal delegeerimine säästab tokeneid"
+  },
+  "Win condition: raw output volume &gt;&gt; useful conclusion, and the parent has no further need for the raw material.": {
+    "et": "Võidutingimus: toorväljundi maht &gt;&gt; kasulik järeldus ja põhiagendil pole toormaterjali enam vaja."
+  },
+  "When delegation saves tokens versus when it costs more": {
+    "et": "Millal delegeerimine säästab tokeneid ja millal maksab rohkem"
+  },
+  "Delegation pays off when...": {
+    "et": "Delegeerimine tasub, kui..."
+  },
+  "Delegation costs more when...": {
+    "et": "Delegeerimine maksab rohkem, kui..."
+  },
+  "raw output volume &gt;&gt; useful conclusion": {
+    "et": "toorväljundi maht &gt;&gt; kasulik järeldus"
+  },
+  "broad exploration, logs, research": {
+    "et": "lai uurimine, logid, otsing"
+  },
+  "independent investigations": {
+    "et": "sõltumatud uurimised"
+  },
+  "one-line fix or 1-2 tool calls": {
+    "et": "üherealine parandus või 1–2 kutset"
+  },
+  "brief must restate the whole conversation": {
+    "et": "ülesandesse tuleb kogu vestlus uuesti kirjutada"
+  },
+  "several agents re-read the same files": {
+    "et": "mitu agenti loeb samu faile"
+  },
+  "The test: does the parent need the raw material afterward?": {
+    "et": "Test: kas põhiagent vajab toormaterjali hiljem?"
+  },
+  "Broad codebase exploration (&quot;find every place this API is called&quot;)": {
+    "et": "Lai koodibaasi uurimine („leia kõik kohad, kus seda API-d kutsutakse“)"
+  },
+  "Reading logs/build output/test results to extract one fact": {
+    "et": "Logide, ehituse väljundi või testitulemuste lugemine ühe fakti leidmiseks"
+  },
+  "Research that ends in a synthesized answer — sources don&#39;t need to stay in context": {
+    "et": "Uurimine, mis lõpeb sünteesitud vastusega: allikad ei pea konteksti jääma"
+  },
+  "Independent investigations that don&#39;t depend on each other": {
+    "et": "Sõltumatud uurimised, mis ei sõltu üksteisest"
+  },
+  "When delegation costs more": {
+    "et": "Millal delegeerimine maksab rohkem"
+  },
+  "One-line fixes, single-file edits — anything doable in 1-2 tool calls": {
+    "et": "Üherealised parandused, ühe faili muudatused: kõik, mis teeb ära 1–2 tööriistakutsega"
+  },
+  "Tasks needing most of the current conversation restated in the brief (nothing got isolated)": {
+    "et": "Ülesanded, mille kirjelduses tuleb suurem osa praegusest vestlusest korrata (midagi ei eraldatud)"
+  },
+  "Several subagents all re-reading the same shared files (duplicated cost)": {
+    "et": "Mitu alamagenti loeb samu ühiseid faile (topeltkulu)"
+  },
+  "Three cases where delegation costs more than it saves": {
+    "et": "Kolm juhtu, kus delegeerimine maksab rohkem kui säästab"
+  },
+  "Delegation costs more when nothing gets isolated": {
+    "et": "Delegeerimine maksab rohkem, kui midagi ei eraldata"
+  },
+  "One-line fixes": {
+    "et": "Üherealised parandused"
+  },
+  "single-file edits, anything": {
+    "et": "ühe faili muudatused, kõik, mis"
+  },
+  "doable in 1-2 tool calls": {
+    "et": "teeb ära 1–2 tööriistakutsega"
+  },
+  "Brief restates the chat": {
+    "et": "Ülesanne kordab vestlust"
+  },
+  "most of the conversation": {
+    "et": "suurem osa vestlusest tuleb"
+  },
+  "must be repeated: no isolation": {
+    "et": "uuesti kirjutada: eraldatust pole"
+  },
+  "Shared files, many agents": {
+    "et": "Ühised failid, palju agente"
+  },
+  "several subagents re-read": {
+    "et": "mitu alamagenti loeb samu"
+  },
+  "the same files: duplicated cost": {
+    "et": "faile: topeltkulu"
+  },
+  "Delegation costs more when nothing gets": {
+    "et": "Delegeerimine maksab rohkem, kui midagi"
+  },
+  "isolated": {
+    "et": "ei eraldata"
+  },
+  "single-file edits, anything doable in 1-2": {
+    "et": "ühe faili muudatused, kõik, mis teeb ära"
+  },
+  "tool calls": {
+    "et": "1–2 kutsega"
+  },
+  "most of the conversation must be repeated:": {
+    "et": "suurem osa vestlusest tuleb uuesti kirjutada:"
+  },
+  "no isolation": {
+    "et": "eraldatust pole"
+  },
+  "several subagents re-read the same files:": {
+    "et": "mitu alamagenti loeb samu faile:"
+  },
+  "duplicated cost": {
+    "et": "topeltkulu"
+  },
+  "If the brief is as big as the work, do it inline.": {
+    "et": "Kui ülesande kirjeldus on sama suur kui töö, tee see ise."
+  },
+  "Good candidates": {
+    "et": "Head kandidaadid"
+  },
+  "Independent, self-contained investigations (&quot;how does auth work here&quot;)": {
+    "et": "Sõltumatud, iseseisvad uurimised („kuidas siin autentimine töötab“)"
+  },
+  "Several unrelated fixes that don&#39;t touch the same files": {
+    "et": "Mitu seosetut parandust, mis ei puutu samu faile"
+  },
+  "Research where only the summary matters afterward": {
+    "et": "Uurimine, kus hiljem loeb ainult kokkuvõte"
+  },
+  "Good candidates for delegation versus poor candidates": {
+    "et": "Head delegeerimise kandidaadid ja kehvad kandidaadid"
+  },
+  "Independent, self-contained investigations": {
+    "et": "Sõltumatud, iseseisvad uurimised"
+  },
+  "Unrelated fixes on different files": {
+    "et": "Seosetud parandused eri failides"
+  },
+  "Research where only the summary matters": {
+    "et": "Uurimine, kus loeb ainult kokkuvõte"
+  },
+  "Poor candidates": {
+    "et": "Kehvad kandidaadid"
+  },
+  "Step 2 needs step 1's full output": {
+    "et": "2. samm vajab 1. sammu kogu väljundit"
+  },
+  "Tiny mechanical changes": {
+    "et": "Pisikesed mehaanilised muudatused"
+  },
+  "Needs the full running conversation": {
+    "et": "Vajab kogu käimasolevat vestlust"
+  },
+  "Parallel edits to the same file": {
+    "et": "Paralleelsed muudatused samas failis"
+  },
+  "Isolation helps when the summary is enough. It hurts when it is not.": {
+    "et": "Eraldatus aitab, kui kokkuvõttest piisab. Kui ei piisa, teeb see kahju."
+  },
+  "Sequential work where step 2 needs step 1&#39;s full output, not a summary — isolation breaks this": {
+    "et": "Järjestikune töö, kus 2. samm vajab 1. sammu kogu väljundit, mitte kokkuvõtet: eraldatus lõhub selle"
+  },
+  "Anything needing the full running conversation to decide correctly": {
+    "et": "Kõik, mille õigeks otsustamiseks on vaja kogu käimasolevat vestlust"
+  },
+  "Parallel subagents editing the same file (conflicts)": {
+    "et": "Paralleelsed alamagendid, mis muudavad sama faili (konfliktid)"
+  },
+  "Automatic vs. explicit delegation": {
+    "et": "Automaatne versus selgesõnaline delegeerimine"
+  },
+  "Both exist. Copilot CLI decides on its own sometimes (see below). Claude Code supports both: it can delegate on its own, or you ask for a named subagent directly.": {
+    "et": "Mõlemad on olemas. Copilot CLI otsustab vahel ise (vt allpool). Claude Code toetab mõlemat: ta saab ise delegeerida või sa palud otse nimelist alamagenti."
+  },
+  "Automatic versus explicit delegation, and when to ask for a subagent yourself": {
+    "et": "Automaatne versus selgesõnaline delegeerimine ja millal alamagenti ise küsida"
+  },
+  "Automatic": {
+    "et": "Automaatne"
+  },
+  "Copilot CLI decides on its own": {
+    "et": "Copilot CLI otsustab ise"
+  },
+  "Claude Code can suggest delegation": {
+    "et": "Claude Code võib delegeerimist pakkuda"
+  },
+  "Explicit": {
+    "et": "Selgesõnaline"
+  },
+  "You invoke Task or a named": {
+    "et": "Kutsud Task-i või nimelise"
+  },
+  "subagent directly in Claude Code": {
+    "et": "alamagendi Claude Code’is otse"
+  },
+  "Ask for one yourself when": {
+    "et": "Küsi seda ise, kui"
+  },
+  "the task will pile up disposable exploration (\"map this module\"),": {
+    "et": "ülesandest koguneb ühekordset uurimist („kaardista see moodul“)"
+  },
+  "or you want a genuinely independent second opinion": {
+    "et": "või tahad päriselt sõltumatut teist arvamust"
+  },
+  "Unsure it will be noisy? Work inline. Delegate next time if it turns out bigger.": {
+    "et": "Pole kindel, kas tuleb müra? Tee ise. Delegeeri järgmine kord, kui selgub, et töö on suurem."
+  },
+  "You invoke Task or a named subagent directly": {
+    "et": "Kutsud Task-i või nimelise alamagendi"
+  },
+  "in Claude Code": {
+    "et": "Claude Code’is otse"
+  },
+  "the task will pile up disposable exploration": {
+    "et": "ülesandest koguneb ühekordset uurimist"
+  },
+  "(\"map this module\"), or you want a genuinely": {
+    "et": "(„kaardista see moodul“) või tahad päriselt"
+  },
+  "independent second opinion": {
+    "et": "sõltumatut teist arvamust"
+  },
+  "Unsure it will be noisy? Work inline. Delegate": {
+    "et": "Pole kindel, kas tuleb müra? Tee ise."
+  },
+  "next time if it turns out bigger.": {
+    "et": "Delegeeri järgmine kord, kui töö on suurem."
+  },
+  "Both exist. Ask yourself when the exploration will be disposable.": {
+    "et": "Mõlemad on olemas. Küsi ise, kui uurimine on ühekordne."
+  },
+  "<strong>When to ask for one yourself:</strong> the task will clearly generate a pile of disposable exploration (&quot;map this module,&quot; &quot;find every caller of X&quot;), or you want a genuinely independent second opinion. Not sure it&#39;ll generate much noise? Do it inline, delegate next time if it turns out bigger.": {
+    "et": "<strong>Millal küsida ise:</strong> ülesandest tuleb selgelt hunnik ühekordset uurimist („kaardista see moodul“, „leia kõik X-i kutsujad“) või tahad päriselt sõltumatut teist arvamust. Pole kindel, kas müra tekib palju? Tee ise, delegeeri järgmine kord, kui selgub, et töö on suurem."
+  },
+  "Parallel delegation": {
+    "et": "Paralleelne delegeerimine"
+  },
+  "Independent subagents can run concurrently — saves wall-clock time too, not just context. Only works when tasks are truly independent (no shared files, no mid-task coordination needed). Practical ceiling: roughly 3-5 concurrent subagents when you read the results yourself. Past that, managing the outputs eats the gain. The technical limit is much higher (Claude Code allows 64 at once by default, 32 on machines with 4 GB of memory or less), so the ceiling is your attention and your token budget, not the tool.": {
+    "et": "Sõltumatud alamagendid saavad töötada samaaegselt: säästab ka kellaaega, mitte ainult konteksti. Töötab ainult siis, kui ülesanded on päriselt sõltumatud (ühiseid faile pole, töö keskel koordineerimist pole vaja). Praktiline lagi: umbes 3–5 samaaegset alamagenti, kui loed tulemused ise läbi. Sealt edasi sööb väljundite haldamine võidu ära. Tehniline piir on palju kõrgem (Claude Code lubab vaikimisi 64 korraga, kuni 4 GB mäluga masinates 32), nii et lagi on sinu tähelepanu ja tokeni eelarve, mitte tööriist."
+  },
+  "Parallel subagents on separate files work; two subagents on one file conflict": {
+    "et": "Paralleelsed alamagendid eri failidel töötavad; kaks alamagenti samas failis lähevad konflikti"
+  },
+  "Parallel: roughly 3-5 independent subagents": {
+    "et": "Paralleelselt: umbes 3–5 sõltumatut alamagenti"
+  },
+  "Same file: conflicts": {
+    "et": "Sama fail: konfliktid"
+  },
+  "agent 1": {
+    "et": "agent 1"
+  },
+  "auth/ (own files)": {
+    "et": "auth/ (oma failid)"
+  },
+  "agent 2": {
+    "et": "agent 2"
+  },
+  "billing/ (own files)": {
+    "et": "billing/ (oma failid)"
+  },
+  "agent 3": {
+    "et": "agent 3"
+  },
+  "docs/ (own files)": {
+    "et": "docs/ (oma failid)"
+  },
+  "shared file": {
+    "et": "ühine fail"
+  },
+  "edit conflicts": {
+    "et": "muudatuste konfliktid"
+  },
+  "sequential work (step 2 needs step 1 in full) breaks the isolation: do not delegate it": {
+    "et": "järjestikune töö (2. samm vajab 1. sammu täielikult) lõhub eraldatuse: ära delegeeri"
+  },
+  "Parallel: roughly 3-5 independent": {
+    "et": "Paralleelselt: umbes 3–5 sõltumatut"
+  },
+  "subagents": {
+    "et": "alamagenti"
+  },
+  "agent 1 → auth/ (own files)": {
+    "et": "agent 1 → auth/ (oma failid)"
+  },
+  "agent 2 → billing/ (own files)": {
+    "et": "agent 2 → billing/ (oma failid)"
+  },
+  "agent 3 → docs/ (own files)": {
+    "et": "agent 3 → docs/ (oma failid)"
+  },
+  "agent 1 → shared file": {
+    "et": "agent 1 → ühine fail"
+  },
+  "agent 2 → shared file": {
+    "et": "agent 2 → ühine fail"
+  },
+  "sequential work (step 2 needs step 1 in full)": {
+    "et": "järjestikune töö (2. samm vajab 1. sammu täielikult)"
+  },
+  "breaks the isolation: do not delegate it": {
+    "et": "lõhub eraldatuse: ära delegeeri"
+  },
+  "Parallelism only works for truly independent tasks.": {
+    "et": "Paralleelsus töötab ainult päriselt sõltumatute ülesannete puhul."
+  },
+  "Simple subagents vs. orchestration frameworks": {
+    "et": "Lihtsad alamagendid versus orkestreerimisraamistikud"
+  },
+  "Claude Code / Copilot CLI / Gemini CLI subagents: bounded handoff. Delegate once, run once, report back, done. No persistent state, no subagent-to-subagent chat.": {
+    "et": "Claude Code’i, Copilot CLI ja Gemini CLI alamagendid: piiritletud üleandmine. Delegeeri korra, käivita korra, saa aruanne, valmis. Püsivat olekut ega alamagentide omavahelist vestlust pole."
+  },
+  "Native subagents give a bounded handoff; frameworks give persistent roles, shared state and messaging": {
+    "et": "Sisseehitatud alamagendid annavad piiritletud üleandmise; raamistikud annavad püsivad rollid, ühise oleku ja sõnumid"
+  },
+  "Native subagents": {
+    "et": "Sisseehitatud alamagendid"
+  },
+  "bounded handoff": {
+    "et": "piiritletud üleandmine"
+  },
+  "delegate once, run once, report back": {
+    "et": "delegeeri korra, käivita korra, saa aruanne"
+  },
+  "no persistent state": {
+    "et": "püsivat olekut pole"
+  },
+  "no subagent-to-subagent chat": {
+    "et": "alamagendid omavahel ei vestle"
+  },
+  "Orchestration frameworks": {
+    "et": "Orkestreerimisraamistikud"
+  },
+  "persistent roles with memory": {
+    "et": "püsivad rollid mäluga"
+  },
+  "shared state and queues": {
+    "et": "ühine olek ja järjekorrad"
+  },
+  "direct inter-agent messaging": {
+    "et": "otsesed agentidevahelised sõnumid"
+  },
+  "built for standalone products": {
+    "et": "ehitatud eraldiseisvate toodete jaoks"
+  },
+  "Different architectures for different jobs. Subtasks mid-session are the left one.": {
+    "et": "Eri arhitektuurid eri töödeks. Alamülesanded keset sessiooni on vasakpoolne."
+  },
+  "Frameworks like CrewAI, AutoGen, LangGraph go further: persistent roles (agents with memory across many tasks), shared state/queues, direct inter-agent messaging. That&#39;s a different architecture — built for standalone multi-agent <em>products</em>, not for delegating a subtask mid-session.": {
+    "et": "Raamistikud nagu CrewAI, AutoGen ja LangGraph lähevad kaugemale: püsivad rollid (agendid, kelle mälu kestab üle paljude ülesannete), ühine olek ja järjekorrad, otsesed agentidevahelised sõnumid. See on teine arhitektuur: ehitatud eraldiseisvate mitme agendiga <em>toodete</em> jaoks, mitte alamülesande delegeerimiseks keset sessiooni."
+  },
+  "When &quot;multi-agent&quot; is overkill": {
+    "et": "Millal on „mitu agenti“ liig"
+  },
+  "Most dev work needs one agent that occasionally delegates bounded subtasks — investigate, fix, review. Reach for a full framework only when the actual deliverable <em>is</em> a multi-agent system. Don&#39;t use one to make a single session feel fancier. Unstructured swarms with no single owner mostly produce noise unless roles, handback artifacts, and merge criteria are explicit (see below).": {
+    "et": "Enamik arendustööd vajab üht agenti, mis aeg-ajalt delegeerib piiritletud alamülesandeid: uuri, paranda, vaata üle. Täisraamistiku poole pöördu ainult siis, kui tegelik tulem <em>ongi</em> mitme agendiga süsteem. Ära kasuta seda, et ühte sessiooni uhkemana tunduma panna. Struktuurita parved ilma ühe omanikuta toodavad peamiselt müra, kui rollid, üleandmise tulemid ja ühendamise kriteeriumid pole selgelt määratud (vt allpool)."
+  },
+  "Implementation comparison": {
+    "et": "Teostuste võrdlus"
+  },
+  "Same concepts everywhere. Syntax and defaults differ — secondary detail.": {
+    "et": "Samad mõisted igal pool. Süntaks ja vaikeväärtused erinevad: teisejärguline detail."
+  },
+  "Matrix comparing how Claude Code, Copilot CLI and Gemini CLI start subagents, return results and what stands out": {
+    "et": "Tabel, mis võrdleb, kuidas Claude Code, Copilot CLI ja Gemini CLI alamagente käivitavad, tulemusi tagastavad ja mis silma paistab"
+  },
+  "Claude Code": {
+    "et": "Claude Code"
+  },
+  "Copilot CLI": {
+    "et": "Copilot CLI"
+  },
+  "Gemini CLI": {
+    "et": "Gemini CLI"
+  },
+  "Started by": {
+    "et": "Käivitaja"
+  },
+  "Claude itself, or you by name;": {
+    "et": "Claude ise või sina nime järgi;"
+  },
+  "it runs in the background": {
+    "et": "töötab taustal"
+  },
+  "automatic, or /delegate": {
+    "et": "automaatselt või palvel"
+  },
+  "(or &amp;) on request": {
+    "et": "/delegate (või &amp;)"
+  },
+  "native subagents,": {
+    "et": "sisseehitatud alamagendid,"
+  },
+  "v0.36, April 2026": {
+    "et": "v0.36, aprill 2026"
+  },
+  "Result": {
+    "et": "Tulemus"
+  },
+  "final report to the parent;": {
+    "et": "lõpparuanne põhiagendile;"
+  },
+  "own independent context": {
+    "et": "oma sõltumatu kontekst"
+  },
+  "in-session helper, or a": {
+    "et": "abiline sessiooni sees või"
+  },
+  "draft PR from a cloud agent": {
+    "et": "pilveagendi mustand-PR"
+  },
+  "own instructions + context,": {
+    "et": "oma juhised + kontekst,"
+  },
+  "runs in parallel": {
+    "et": "töötab paralleelselt"
+  },
+  "Notable": {
+    "et": "Silmapaistev"
+  },
+  "reusable roles via config;": {
+    "et": "rollid seadistusest; ülesandes:"
+  },
+  "brief: scope, output format": {
+    "et": "ulatus, väljundi vorm"
+  },
+  "no install needed;": {
+    "et": "paigaldada pole vaja;"
+  },
+  "23% fewer tool failures": {
+    "et": "23% vähem tööriistavigu"
+  },
+  "built-in: general assistant,": {
+    "et": "kaasas: üldabiline,"
+  },
+  "CLI helper, investigator": {
+    "et": "CLI abiline, uurija"
+  },
+  "Claude itself, or you by name; it runs in": {
+    "et": "Claude ise või sina nime järgi; töötab"
+  },
+  "the background": {
+    "et": "taustal"
+  },
+  "final report to the parent; own independent": {
+    "et": "lõpparuanne põhiagendile; oma sõltumatu"
+  },
+  "context": {
+    "et": "kontekst"
+  },
+  "reusable roles via config; brief: scope,": {
+    "et": "korduskasutatavad rollid; ülesandes: ulatus,"
+  },
+  "output format": {
+    "et": "väljundi vorm"
+  },
+  "automatic, or /delegate (or &amp;) on request": {
+    "et": "automaatselt või /delegate (või &amp;) palvel"
+  },
+  "in-session helper, or a draft PR from a": {
+    "et": "abiline sessioonis või pilveagendi"
+  },
+  "cloud agent": {
+    "et": "mustand-PR"
+  },
+  "no install needed; 23% fewer tool failures": {
+    "et": "paigaldada pole vaja; 23% vähem vigu"
+  },
+  "native subagents, v0.36, April 2026": {
+    "et": "sisseehitatud alamagendid, v0.36, aprill 2026"
+  },
+  "own instructions + context, runs in parallel": {
+    "et": "oma juhised + kontekst, töötab paralleelselt"
+  },
+  "built-in: general assistant, CLI helper,": {
+    "et": "kaasas: üldabiline, CLI abiline,"
+  },
+  "investigator": {
+    "et": "uurija"
+  },
+  "Same concepts everywhere. Defaults and admin controls differ.": {
+    "et": "Samad mõisted igal pool. Vaikeväärtused ja administraatori juhtimine erinevad."
+  },
+  "<strong>Delegate when:</strong> research touching 10+ files, work splitting into 3+ independent pieces, sequential pipelines with distinct phases, or anything needing a genuinely clean slate. Rule of thumb (<a href=\"https://www.claude.com/blog/subagents-in-claude-code\">Anthropic&#39;s guidance</a>): if a task would flood the session with search results or logs you&#39;ll never look at again, delegate. See the <a href=\"https://code.claude.com/docs/en/sub-agents\">subagents docs</a> for configuring reusable roles.": {
+    "et": "<strong>Delegeeri, kui:</strong> uurimine puudutab 10+ faili, töö jaguneb 3+ sõltumatuks osaks, on järjestikused torustikud selgete faasidega või on vaja päriselt puhast lehte. Rusikareegel (<a href=\"https://www.claude.com/blog/subagents-in-claude-code\">Anthropicu juhis</a>): kui ülesanne ujutaks sessiooni üle otsingutulemuste või logidega, mida sa enam ei vaata, delegeeri. Korduskasutatavate rollide seadistamist vt <a href=\"https://code.claude.com/docs/en/sub-agents\">alamagentide dokumentatsioonist</a>."
+  },
+  "<strong>Good briefs:</strong> scope tightly, name the output format (summary / findings list / recommendation), request independent tasks in parallel rather than one at a time.": {
+    "et": "<strong>Head ülesandekirjeldused:</strong> piiritle kitsalt, nimeta väljundi vorm (kokkuvõte, leidude loend, soovitus), küsi sõltumatuid ülesandeid paralleelselt, mitte ükshaaval."
+  },
+  "Developer note: worth compiling a list of recurring tasks where prewritten scraper/helper scripts and premade prompts would cut token cost on repeated subagent runs.": {
+    "et": "Arendaja märkus: tasub koostada loend korduvatest ülesannetest, kus valmis kirjutatud kraapimis- ja abiskriptid ning valmis promptid vähendaksid korduvate alamagendi käituste tokenikulu."
+  },
+  "<strong>Anti-patterns:</strong> sequential dependent work, parallel subagents on the same file, tiny tasks, a custom subagent for every scenario instead of a handful of well-scoped ones, tight mid-flight coordination.": {
+    "et": "<strong>Antimustrid:</strong> järjestikune sõltuv töö, paralleelsed alamagendid samas failis, pisiülesanded, oma alamagent iga stsenaariumi jaoks käputäie hästi piiritletute asemel, tihe koordineerimine töö keskel."
+  },
+  "<strong>What changed in late 2026:</strong> subagents run in the background by default, and a subagent can start its own subagents up to three layers deep. <code>/subtask</code> starts a <strong>fork</strong>, a subagent that inherits the whole conversation. Use a fork when a fresh agent would need too much briefing.": {
+    "et": "<strong>Mis muutus 2026. aasta lõpus:</strong> alamagendid töötavad vaikimisi taustal ja alamagent saab käivitada enda alamagente kuni kolme kihi sügavuseni. <code>/subtask</code> käivitab <strong>hargnemise</strong> (fork), alamagendi, mis pärib kogu vestluse. Kasuta hargnemist, kui värske agent vajaks liiga palju selgitamist."
+  },
+  "Bigger than one subagent:": {
+    "et": "Ühest alamagendist suurem:"
+  },
+  "Option": {
+    "et": "Võimalus"
+  },
+  "What it is": {
+    "et": "Mis see on"
+  },
+  "Use it when": {
+    "et": "Kasuta, kui"
+  },
+  "Subagent": {
+    "et": "Alamagent"
+  },
+  "Helper inside your session, reports back once": {
+    "et": "Abiline sinu sessiooni sees, annab korra aru"
+  },
+  "Default choice": {
+    "et": "Vaikevalik"
+  },
+  "Agent view (<code>claude agents</code>)": {
+    "et": "Agendivaade (<code>claude agents</code>)"
+  },
+  "Several independent sessions in one list": {
+    "et": "Mitu sõltumatut sessiooni ühes loendis"
+  },
+  "Unrelated tasks side by side": {
+    "et": "Seosetud ülesanded kõrvuti"
+  },
+  "Agent teams (experimental, off by default)": {
+    "et": "Agendimeeskonnad (katseline, vaikimisi väljas)"
+  },
+  "Sessions that message each other and share a task list": {
+    "et": "Sessioonid, mis saadavad üksteisele sõnumeid ja jagavad ülesandeloendit"
+  },
+  "Workers need to coordinate": {
+    "et": "Töötajad peavad koordineerima"
+  },
+  "Dynamic workflows": {
+    "et": "Dünaamilised töövood"
+  },
+  "A script Claude writes that runs dozens to hundreds of agents": {
+    "et": "Claude’i kirjutatud skript, mis käitab kümneid kuni sadu agente"
+  },
+  "Large audits, migrations, <code>/deep-research</code>": {
+    "et": "Suured auditid, migratsioonid, <code>/deep-research</code>"
+  },
+  "/batch": {
+    "et": "/batch"
+  },
+  "Splits one change into 5 to 30 agents, each in its own worktree": {
+    "et": "Jagab ühe muudatuse 5 kuni 30 agendi vahel, igaüks oma worktree’s"
+  },
+  "The same edit across many files": {
+    "et": "Sama muudatus paljudes failides"
+  },
+  "Cost grows with every row. Start at the top.": {
+    "et": "Kulu kasvab iga reaga. Alusta ülevalt."
+  },
+  "Copilot CLI — real, actively tuned": {
+    "et": "Copilot CLI: päris, aktiivselt häälestatud"
+  },
+  "Two mechanisms:": {
+    "et": "Kaks mehhanismi:"
+  },
+  "A/B test result: 23% fewer tool failures per session, 27% on search, 18% on edit": {
+    "et": "A/B-testi tulemus: 23% vähem tööriistavigu sessiooni kohta, otsingus 27%, muutmises 18%"
+  },
+  "Fewer tool failures per session after the \"smarter delegation\" update": {
+    "et": "Vähem tööriistavigu sessiooni kohta pärast „targema delegeerimise“ uuendust"
+  },
+  "All sessions": {
+    "et": "Kõik sessioonid"
+  },
+  "Search": {
+    "et": "Otsing"
+  },
+  "Edit": {
+    "et": "Muutmine"
+  },
+  "GitHub A/B test: modest wait-time gains, no quality loss, 100% of production traffic": {
+    "et": "GitHubi A/B-test: ooteaeg veidi parem, kvaliteet ei langenud, 100% toodanguliiklusest"
+  },
+  "Fewer tool failures per session after": {
+    "et": "Vähem tööriistavigu sessiooni kohta pärast"
+  },
+  "the \"smarter delegation\" update": {
+    "et": "„targema delegeerimise“ uuendust"
+  },
+  "GitHub A/B test: modest wait-time gains, no": {
+    "et": "GitHubi A/B-test: ooteaeg veidi parem,"
+  },
+  "quality loss, 100% of production traffic": {
+    "et": "kvaliteet ei langenud, 100% liiklusest"
+  },
+  "GitHub tuned automatic delegation after the prior version over-delegated.": {
+    "et": "GitHub häälestas automaatset delegeerimist, sest eelmine versioon delegeeris liiga palju."
+  },
+  "<strong>Automatic.</strong> CLI decides on its own (unfamiliar-repo exploration, long commands). GitHub&#39;s 2026 &quot;smarter delegation&quot; update made this more selective after the prior version over-delegated. A/B test: 23% fewer tool failures per session (27% search, 18% edit), modest wait-time gains, no quality loss. 100% of production traffic now.": {
+    "et": "<strong>Automaatne.</strong> CLI otsustab ise (tundmatu repo uurimine, pikad käsud). GitHubi 2026. aasta „targema delegeerimise“ uuendus tegi selle valivamaks, sest eelmine versioon delegeeris liiga palju. A/B-test: 23% vähem tööriistavigu sessiooni kohta (otsing 27%, muutmine 18%), ooteaeg veidi parem, kvaliteet ei langenud. Nüüd 100% toodanguliiklusest."
+  },
+  "<strong>Explicit.</strong> <code>/delegate</code> (or <code>&amp;</code>) hands a task to a GitHub-hosted Copilot cloud agent, which works on a branch in the background and opens a draft PR. Different shape from in-session subagents — &quot;hand off and check later,&quot; not &quot;spawn a helper here.&quot;": {
+    "et": "<strong>Selgesõnaline.</strong> <code>/delegate</code> (või <code>&amp;</code>) annab ülesande GitHubis majutatud Copiloti pilveagendile, mis töötab taustal eraldi harul ja avab mustand-PR-i. Teine kuju kui sessioonisisesed alamagendid: „anna üle ja vaata hiljem“, mitte „käivita siin abiline“."
+  },
+  "No install needed for either.": {
+    "et": "Kummagi jaoks pole midagi paigaldada vaja."
+  },
+  "Codex": {
+    "et": "Codex"
+  },
+  "Subagents are on by default. Codex delegates when you ask, or when an <code>AGENTS.md</code> or a skill tells it to. It does not decide to on its own, so write the instruction down if you want it.": {
+    "et": "Alamagendid on vaikimisi sees. Codex delegeerib siis, kui palud või kui <code>AGENTS.md</code> või oskus seda käsib. Ise ta seda ei otsusta, nii et kui seda tahad, pane juhis kirja."
+  },
+  "Gemini CLI — shipped April 2026 (v0.36)": {
+    "et": "Gemini CLI: ilmus aprillis 2026 (v0.36)"
+  },
+  "Gemini CLI now serves only Gemini Code Assist Standard and Enterprise accounts. Individual users were moved to Antigravity CLI on 2026-06-18. The notes below describe Gemini CLI.": {
+    "et": "Gemini CLI teenindab nüüd ainult Gemini Code Assist Standardi ja Enterprise’i kontosid. Eraisikud viidi 2026-06-18 üle Antigravity CLI-le. Allolevad märkmed kirjeldavad Gemini CLI-d."
+  },
+  "Same shape as Claude Code&#39;s: own instructions, own context window, optional restricted tool set, runs in parallel. Ships several built-in subagents (general assistant, CLI helper, codebase investigator) — nothing to author from scratch. Its old advantage, a much larger context window per subagent, is gone: current Claude models also have 1M tokens.": {
+    "et": "Sama kuju mis Claude Code’il: oma juhised, oma konteksti aken, valikuline piiratud tööriistakomplekt, töötab paralleelselt. Kaasas on mitu sisseehitatud alamagenti (üldabiline, CLI abiline, koodibaasi uurija): midagi ei pea nullist kirjutama. Vana eelis, palju suurem konteksti aken alamagendi kohta, on kadunud: praegustel Claude’i mudelitel on samuti 1M tokenit."
+  },
+  "<strong>Bottom line:</strong> every major coding CLI has real, built-in subagents now. The gap that used to exist has closed.": {
+    "et": "<strong>Kokkuvõte:</strong> igal suurel koodi CLI-l on nüüd päris sisseehitatud alamagendid. Varasem vahe on kadunud."
+  },
+  "Bounded roles vs. unstructured swarms": {
+    "et": "Piiritletud rollid versus struktuurita parved"
+  },
+  "One primary agent with bounded subagents versus an unstructured mesh of agents": {
+    "et": "Üks põhiagent piiritletud alamagentidega versus struktuurita agentide võrgustik"
+  },
+  "Bounded roles": {
+    "et": "Piiritletud rollid"
+  },
+  "Unstructured swarm": {
+    "et": "Struktuurita parv"
+  },
+  "Primary agent": {
+    "et": "Põhiagent"
+  },
+  "finding A": {
+    "et": "leid A"
+  },
+  "finding B": {
+    "et": "leid B"
+  },
+  "finding C": {
+    "et": "leid C"
+  },
+  "owns the task, integrates and verifies": {
+    "et": "vastutab ülesande eest, ühendab ja kontrollib"
+  },
+  "no owner, mostly noise": {
+    "et": "omanikku pole, peamiselt müra"
+  },
+  "One owner, bounded handbacks, explicit merge criteria.": {
+    "et": "Üks omanik, piiritletud tagasiandmised, selged ühendamise kriteeriumid."
+  },
+  "Not: agents freely coordinating with no single owner. That mostly produces noise unless roles, handback artifacts, and merge criteria are explicit. Same &quot;3-5 concurrent, avoid tight coupling&quot; guidance above, named as its own anti-pattern.": {
+    "et": "Mitte nii: agendid koordineerivad vabalt ilma ühe omanikuta. See toodab peamiselt müra, kui rollid, üleandmise tulemid ja ühendamise kriteeriumid pole selgelt määratud. Sama „3–5 samaaegset, väldi tihedat sidumist“ juhis mis ülal, nimetatud omaette antimustriks."
+  },
+  "Third-party orchestration frameworks — mostly not the relevant layer here": {
+    "et": "Kolmandate osapoolte orkestreerimisraamistikud: siin peamiselt mitte asjakohane kiht"
+  },
+  "CrewAI/AutoGen/LangGraph solve a different problem: building standalone multi-agent <em>applications</em>, not delegating a task inside a coding session.": {
+    "et": "CrewAI, AutoGen ja LangGraph lahendavad teist probleemi: eraldiseisvate mitme agendiga <em>rakenduste</em> ehitamist, mitte ülesande delegeerimist koodisessiooni sees."
+  },
+  "CrewAI for prototypes, LangGraph for production, AutoGen archived": {
+    "et": "CrewAI prototüüpideks, LangGraph toodanguks, AutoGen arhiveeritud"
+  },
+  "CrewAI": {
+    "et": "CrewAI"
+  },
+  "lowest barrier": {
+    "et": "madalaim lävi"
+  },
+  "agents as roles and tasks": {
+    "et": "agendid kui rollid ja ülesanded"
+  },
+  "good for prototypes": {
+    "et": "hea prototüüpideks"
+  },
+  "teams often graduate off": {
+    "et": "meeskonnad kasvavad sageli välja"
+  },
+  "LangGraph": {
+    "et": "LangGraph"
+  },
+  "production-grade": {
+    "et": "toodangukõlblik"
+  },
+  "durable execution, checkpoints": {
+    "et": "püsiv täitmine, kontrollpunktid"
+  },
+  "human-in-the-loop, LangSmith": {
+    "et": "inimene tsüklis, LangSmith"
+  },
+  "more boilerplate than needed": {
+    "et": "rohkem vormikoodi kui vaja"
+  },
+  "AutoGen": {
+    "et": "AutoGen"
+  },
+  "archived, do not use": {
+    "et": "arhiveeritud, ära kasuta"
+  },
+  "no more fixes": {
+    "et": "parandusi enam ei tule"
+  },
+  "Successor: Microsoft": {
+    "et": "Järeltulija: Microsoft"
+  },
+  "Agent Framework": {
+    "et": "Agent Framework"
+  },
+  "Successor: Microsoft Agent Framework": {
+    "et": "Järeltulija: Microsoft Agent Framework"
+  },
+  "None fit \"delegate a subtask in my coding session\". Native subagents do that.": {
+    "et": "Ükski ei sobi „delegeeri alamülesanne mu koodisessioonis“ jaoks. Seda teevad sisseehitatud alamagendid."
+  },
+  "<strong><a href=\"https://github.com/crewAIInc/crewAI\">CrewAI</a></strong> — lowest barrier, &quot;agents as roles/tasks,&quot; good for prototypes. Teams commonly graduate off it for production.": {
+    "et": "<strong><a href=\"https://github.com/crewAIInc/crewAI\">CrewAI</a></strong>: madalaim lävi, „agendid kui rollid ja ülesanded“, hea prototüüpideks. Meeskonnad kasvavad toodangus sellest sageli välja."
+  },
+  "<strong><a href=\"https://github.com/langchain-ai/langgraph\">LangGraph</a></strong> — production-grade: durable execution, checkpointing, human-in-the-loop, <a href=\"https://www.langchain.com/langsmith\">LangSmith</a> observability. More boilerplate than a two-agent prototype needs.": {
+    "et": "<strong><a href=\"https://github.com/langchain-ai/langgraph\">LangGraph</a></strong>: toodangukõlblik: püsiv täitmine, kontrollpunktid, inimene tsüklis, jälgitavus <a href=\"https://www.langchain.com/langsmith\">LangSmithiga</a>. Rohkem vormikoodi, kui kahe agendiga prototüüp vajab."
+  },
+  "<strong><a href=\"https://github.com/microsoft/autogen\">AutoGen</a></strong> — dead. The repo is archived and gets no fixes. Microsoft&#39;s replacement is <a href=\"https://github.com/microsoft/agent-framework\">Agent Framework</a>.": {
+    "et": "<strong><a href=\"https://github.com/microsoft/autogen\">AutoGen</a></strong>: surnud. Repo on arhiveeritud ja parandusi ei saa. Microsofti asendus on <a href=\"https://github.com/microsoft/agent-framework\">Agent Framework</a>."
+  },
+  "None fit &quot;delegate a subtask within my coding session&quot; — that&#39;s what native subagents already do. Only relevant if a future project&#39;s actual product needs a standalone multi-agent architecture, which nothing in scope does.": {
+    "et": "Ükski ei sobi „delegeeri alamülesanne mu koodisessiooni sees“ jaoks: seda teevad juba sisseehitatud alamagendid. Asjakohane ainult siis, kui mõne tulevase projekti tegelik toode vajab eraldiseisvat mitme agendiga arhitektuuri, mida praegu plaanis pole."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "<a href=\"https://www.claude.com/blog/subagents-in-claude-code\">How and when to use subagents in Claude Code</a> — Anthropic, primary source": {
+    "et": "<a href=\"https://www.claude.com/blog/subagents-in-claude-code\">Kuidas ja millal kasutada Claude Code’is alamagente</a>: Anthropic, esmaallikas"
+  },
+  "<a href=\"https://code.claude.com/docs/en/sub-agents\">Claude Code subagents documentation</a> — Anthropic, official reference": {
+    "et": "<a href=\"https://code.claude.com/docs/en/sub-agents\">Claude Code’i alamagentide dokumentatsioon</a>: Anthropic, ametlik teatmik"
+  },
+  "<a href=\"https://github.blog/ai-and-ml/how-we-made-github-copilot-cli-more-selective-about-delegation/\">How we made GitHub Copilot CLI more selective about delegation</a> — GitHub Engineering, primary source, A/B test numbers": {
+    "et": "<a href=\"https://github.blog/ai-and-ml/how-we-made-github-copilot-cli-more-selective-about-delegation/\">Kuidas tegime GitHub Copilot CLI delegeerimisel valivamaks</a>: GitHubi inseneriblogi, esmaallikas, A/B-testi arvud"
+  },
+  "<a href=\"https://www.itechguides.com/github-copilot-cli-create-custom-agents-and-delegate-work-to-copilot-cloud-agent/\">GitHub Copilot CLI Custom Agents and /delegate Guide</a> — secondary, corroborates <code>/delegate</code> mechanics": {
+    "et": "<a href=\"https://www.itechguides.com/github-copilot-cli-create-custom-agents-and-delegate-work-to-copilot-cloud-agent/\">GitHub Copilot CLI kohandatud agentide ja /delegate juhend</a>: teisene, kinnitab <code>/delegate</code> mehaanikat"
+  },
+  "<a href=\"https://www.infoq.com/news/2026/04/subagents-gemini-cli/\">Subagents in Gemini CLI Enable Task Delegation and Parallel Agent Workflows</a> — InfoQ, corroborated by geminicli.one, pasqualepillitteri.it on version/date": {
+    "et": "<a href=\"https://www.infoq.com/news/2026/04/subagents-gemini-cli/\">Alamagendid Gemini CLI-s võimaldavad ülesannete delegeerimist ja paralleelseid agenditöövooge</a>: InfoQ, versiooni ja kuupäeva kinnitavad geminicli.one ja pasqualepillitteri.it"
+  },
+  "Multiple 2026 framework-comparison pieces (Pickaxe, Galileo, DataCamp, OpenAgents) — cross-checked, consistent on AutoGen&#39;s maintenance-mode status and LangGraph&#39;s production lean": {
+    "et": "Mitu 2026. aasta raamistike võrdlust (Pickaxe, Galileo, DataCamp, OpenAgents): ristkontrollitud, ühel meelel AutoGeni hooldusrežiimi staatuses ja LangGraphi toodangusuunas"
+  }
+}

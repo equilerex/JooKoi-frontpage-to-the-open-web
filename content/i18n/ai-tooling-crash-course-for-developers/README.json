@@ -1,0 +1,332 @@
+{
+  "AI TOOLING CRASH COURSE": {
+    "et": "AI TÖÖRIISTADE KIIRKURSUS"
+  },
+  "Start here. <em>Read in this order.</em>": {
+    "et": "Alusta siit. <em>Loe selles järjekorras.</em>"
+  },
+  "Nineteen deep-dives on working with AI coding tools. You do not need to read them all, and you do not need to read them in file order. Follow the trail below: the basics first, then the working habits, then trust and safety, then the niche stuff.": {
+    "et": "Üheksateist põhjalikku ülevaadet AI-koodimistööriistadega töötamisest. Kõiki pole vaja lugeda ega failide järjekorras. Järgi allpool olevat rada: kõigepealt põhitõed, siis tööharjumused, siis usaldus ja turvalisus, siis niši asjad."
+  },
+  "Begin: what even is an LLM?": {
+    "et": "Alusta: mis see LLM üldse on?"
+  },
+  "The trail": {
+    "et": "Rada"
+  },
+  "Four zones, easy to hard. Stop whenever you have what you came for.": {
+    "et": "Neli tsooni, lihtsast keeruliseni. Lõpeta, kui oled saanud, mille järele tulid."
+  },
+  "Zone 1: The basics <small>start here</small>": {
+    "et": "1. tsoon: põhitõed <small>alusta siit</small>"
+  },
+  "What the thing is, the words people use, and how not to burn money.": {
+    "et": "Mis asi see on, mis sõnu inimesed kasutavad ja kuidas raha mitte põletada."
+  },
+  "<i>1</i><a href=\"/library/ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood\">How LLMs actually work</a><span>The next-word machine, in plain terms. Read this first.</span>": {
+    "et": "<i>1</i><a href=\"/library/ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood\">Kuidas LLM-id tegelikult töötavad</a><span>Järgmise sõna masin lihtsas keeles. Loe seda esimesena.</span>"
+  },
+  "<i>2</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\">Harness &amp; context vocabulary</a><span>The shared words: harness, context engineering, repository legibility.</span>": {
+    "et": "<i>2</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\">Harnessi ja konteksti sõnavara</a><span>Ühised sõnad: harness, kontekstitehnika, repo loetavus.</span>"
+  },
+  "<i>3</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\">Sessions &amp; token economics</a><span>Why long chats get worse and pricier, and how to save tokens.</span>": {
+    "et": "<i>3</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\">Sessioonid ja tokenite ökonoomika</a><span>Miks pikad vestlused lähevad halvemaks ja kallimaks ning kuidas tokeneid säästa.</span>"
+  },
+  "<i>4</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/prompt-engineering\">Prompt engineering</a><span>Writing the actual words you send the model.</span>": {
+    "et": "<i>4</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/prompt-engineering\">Promptimine</a><span>Nende sõnade kirjutamine, mida mudelile saadad.</span>"
+  },
+  "Zone 2: Working with an agent <small>daily habits</small>": {
+    "et": "2. tsoon: töö agendiga <small>igapäevased harjumused</small>"
+  },
+  "Set the agent up well and give it good instructions.": {
+    "et": "Seadista agent hästi ja anna talle head juhised."
+  },
+  "<i>5</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\">Base instruction files</a><span>CLAUDE.md, AGENTS.md and friends: what goes in, what does not.</span>": {
+    "et": "<i>5</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\">Põhijuhiste failid</a><span>CLAUDE.md, AGENTS.md ja sõbrad: mis sinna läheb ja mis mitte.</span>"
+  },
+  "<i>6</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/planning-before-implementation\">Planning before implementation</a><span>When to plan, when to skip it, and how to check a plan.</span>": {
+    "et": "<i>6</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/planning-before-implementation\">Plaanimine enne teostust</a><span>Millal plaanida, millal jätta vahele ja kuidas plaani kontrollida.</span>"
+  },
+  "<i>7</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\">Skills &amp; marketplaces</a><span>Reusable instruction packs and where to find them.</span>": {
+    "et": "<i>7</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\">Oskused ja turuplatsid</a><span>Korduskasutatavad juhisepakid ja kust neid leida.</span>"
+  },
+  "<i>8</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\">Subagents &amp; delegation</a><span>Handing work to a helper with its own fresh context.</span>": {
+    "et": "<i>8</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\">Alamagendid ja delegeerimine</a><span>Töö andmine abilisele, kellel on oma värske kontekst.</span>"
+  },
+  "<i>9</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\">MCP</a><span>Connecting the model to live tools and data.</span>": {
+    "et": "<i>9</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\">MCP</a><span>Mudeli ühendamine elavate tööriistade ja andmetega.</span>"
+  },
+  "<i>10</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers\">Memory &amp; progress ledgers</a><span>Making an agent remember across sessions without magic.</span>": {
+    "et": "<i>10</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers\">Mälu ja edenemispäevikud</a><span>Kuidas panna agent ilma nõiduseta üle sessioonide mäletama.</span>"
+  },
+  "Zone 3: Trust &amp; safety <small>before you ship</small>": {
+    "et": "3. tsoon: usaldus ja turvalisus <small>enne väljalaset</small>"
+  },
+  "Checking the work, and not getting burned by what you install.": {
+    "et": "Töö kontrollimine ja see, et paigaldatav sind ei kõrvetaks."
+  },
+  "<i>11</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\">Review &amp; verification</a><span>Why self-review is weak and what to do instead.</span>": {
+    "et": "<i>11</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\">Ülevaatus ja verifitseerimine</a><span>Miks enesekontroll on nõrk ja mida selle asemel teha.</span>"
+  },
+  "<i>12</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\">Security &amp; supply chain</a><span>Real incidents and a low-effort checklist.</span>": {
+    "et": "<i>12</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\">Turvalisus ja tarneahel</a><span>Päris intsidendid ja vähese vaevaga kontrollnimekiri.</span>"
+  },
+  "<i>13</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification\">Scanning third-party skills</a><span>Scanners exist, disagree, and can be fooled.</span>": {
+    "et": "<i>13</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification\">Kolmandate osapoolte oskuste skannimine</a><span>Skannereid on, nad ei nõustu omavahel ja neid saab petta.</span>"
+  },
+  "<i>14</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/agent-sandboxing\">Agent sandboxing</a><span>Keeping a bad action contained to a box.</span>": {
+    "et": "<i>14</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/agent-sandboxing\">Agendi liivakast</a><span>Kuidas hoida halb toiming kastis kinni.</span>"
+  },
+  "Zone 4: Going deeper <small>niche, optional</small>": {
+    "et": "4. tsoon: sügavamale <small>niši, valikuline</small>"
+  },
+  "Worth it once the earlier zones feel routine.": {
+    "et": "Tasub ära, kui varasemad tsoonid on juba rutiin."
+  },
+  "<i>15</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\">Loop engineering</a><span>Agent loops that finish instead of drifting.</span>": {
+    "et": "<i>15</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\">Tsüklitehnika</a><span>Agenditsüklid, mis lõpetavad, mitte ei triivi.</span>"
+  },
+  "<i>16</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\">Second brain &amp; RAG</a><span>Search over your own code, decisions and notes.</span>": {
+    "et": "<i>16</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\">Teine aju ja RAG</a><span>Otsing oma koodi, otsuste ja märkmete üle.</span>"
+  },
+  "<i>17</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit\">Local models &amp; hardware</a><span>What actually runs on a consumer GPU.</span>": {
+    "et": "<i>17</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit\">Kohalikud mudelid ja riistvara</a><span>Mis tegelikult tavalisel graafikakaardil jookseb.</span>"
+  },
+  "<i>18</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\">ACP, A2A &amp; protocols</a><span>How the agent protocols relate to MCP.</span>": {
+    "et": "<i>18</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\">ACP, A2A ja protokollid</a><span>Kuidas agendiprotokollid suhestuvad MCP-ga.</span>"
+  },
+  "<i>19</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination\">Graph engineering</a><span>Many agents as an explicit network. Newer, less settled.</span>": {
+    "et": "<i>19</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination\">Graafitehnika</a><span>Palju agente selge võrguna. Uuem, vähem kinnistunud.</span>"
+  },
+  "<i>20</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\">Personal harness architecture</a><span>Concrete build proposals for your own setup.</span>": {
+    "et": "<i>20</i><a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\">Isikliku harnessi arhitektuur</a><span>Konkreetsed ehitusettepanekud oma seadistusele.</span>"
+  },
+  "Side quests": {
+    "et": "Kõrvalülesanded"
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/_inspiration-and-staying-current\"><b>Inspiration &amp; staying current</b><span>Who to follow and where things change first.</span></a> <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><b>Tooling recommendations</b><span>Reference lists of tools, harnesses and models.</span></a>": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/_inspiration-and-staying-current\"><b>Inspiratsioon ja kursis püsimine</b><span>Keda jälgida ja kus asjad esimesena muutuvad.</span></a> <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><b>Tööriistasoovitused</b><span>Tööriistade, harnesside ja mudelite viitenimekirjad.</span></a>"
+  },
+  "The full topic survey": {
+    "et": "Täielik teemade ülevaade"
+  },
+  "Topic Index — What&#39;s Actually Agreed On (2026)": {
+    "et": "Teemade loend: milles ollakse tegelikult ühel meelel (2026)"
+  },
+  "A survey, not a shopping list. Each topic below states what&#39;s settled vs. contested in the field, then links to the deep-dive doc(s) that cover it in this repo — or says plainly if no deep-dive exists yet.": {
+    "et": "Ülevaade, mitte ostunimekiri. Iga teema juures on kirjas, mis on valdkonnas paigas ja mille üle vaieldakse, ning viited põhjalikele dokumentidele, mis seda siin repos katavad, või otse öeldud, kui põhjalikku käsitlust veel pole."
+  },
+  "<strong>Updated 2026-12-23.</strong> The facts that changed since September were rechecked against vendor docs and rewritten in place. Biggest changes:": {
+    "et": "<strong>Uuendatud 2026-12-23.</strong> Septembrist saadik muutunud faktid kontrolliti tootjate dokumentatsiooni vastu uuesti üle ja kirjutati kohapeal ümber. Suurimad muutused:"
+  },
+  "Claude Code reads <code>AGENTS.md</code> directly (<a href=\"#1-contextmemory-files\">item 1</a>).": {
+    "et": "Claude Code loeb <code>AGENTS.md</code>-d otse (<a href=\"#1-contextmemory-files\">punkt 1</a>)."
+  },
+  "Cursor is now Grok Build, Gemini CLI is replaced by Antigravity CLI for individual accounts, Continue is unmaintained (<a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations#coding-agent-harnesses\">harness table</a>).": {
+    "et": "Cursor on nüüd Grok Build, Gemini CLI on üksikkontodel asendatud Antigravity CLI-ga, Continue’t enam ei hooldata (<a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations#coding-agent-harnesses\">harnesside tabel</a>)."
+  },
+  "Two large malware campaigns spread through agent skills in late 2026, and public scanners missed many of the fakes (<a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\">security</a>).": {
+    "et": "Kaks suurt pahavarakampaaniat levisid 2026. aasta lõpus agendioskuste kaudu ja avalikud skannerid lasid paljud võltsingud läbi (<a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\">turvalisus</a>)."
+  },
+  "Claude Code&#39;s docs now say its Bash sandbox is not a security boundary (<a href=\"/library/ai-tooling-crash-course-for-developers/topics/agent-sandboxing\">sandboxing</a>).": {
+    "et": "Claude Code’i dokumentatsioon ütleb nüüd, et selle Bashi liivakast pole turvapiir (<a href=\"/library/ai-tooling-crash-course-for-developers/topics/agent-sandboxing\">liivakast</a>)."
+  },
+  "1M-token context windows are normal, and several vendors charge more for long prompts (<a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\">session economics</a>).": {
+    "et": "1 miljoni tokeni kontekstiaknad on tavalised ja mitu tootjat küsib pikkade promptide eest rohkem (<a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\">sessioonide ökonoomika</a>)."
+  },
+  "New to all of this? Start with <a href=\"/library/ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood\">how LLMs work under the hood</a>.": {
+    "et": "Kõik see on uus? Alusta lehelt <a href=\"/library/ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood\">kuidas LLM-id kapoti all töötavad</a>."
+  },
+  "1. Context/memory files": {
+    "et": "1. Konteksti- ja mälufailid"
+  },
+  "Every major agentic coding tool now reads a plain-markdown instruction file at project root before acting: <code>AGENTS.md</code> (cross-tool convention, read by Codex, Copilot, Grok Build, Claude Code and others), <code>CLAUDE.md</code> (Claude Code), <code>.github/copilot-instructions.md</code> (Copilot). Settled pattern: keep it short, pointers not prose, and treat provider-specific files as thin wrappers around one provider-agnostic source (<code>AGENTS.md</code>) rather than duplicating content per tool. <code>AGENTS.md</code> is the primary source of truth, not <code>CLAUDE.md</code> — provider-specific content is the exception, only for what a tool genuinely can&#39;t get any other way. Since v2.1.277 Claude Code reads <code>AGENTS.md</code> itself when a project has no <code>CLAUDE.md</code>, so many repos no longer need the wrapper file.": {
+    "et": "Iga suurem agentne koodimistööriist loeb nüüd enne tegutsemist projekti juurest tavalist Markdowni juhisefaili: <code>AGENTS.md</code> (tööriistadeülene tava, mida loevad Codex, Copilot, Grok Build, Claude Code jt), <code>CLAUDE.md</code> (Claude Code), <code>.github/copilot-instructions.md</code> (Copilot). Väljakujunenud muster: hoia lühike, viidad, mitte jutt, ja võta teenusepakkujate faile õhukeste ümbristena ühe sõltumatu allika (<code>AGENTS.md</code>) ümber, mitte dubleeri sisu tööriista kaupa. Põhiline tõeallikas on <code>AGENTS.md</code>, mitte <code>CLAUDE.md</code>: teenusepakkujapõhine sisu on erand, ainult selle jaoks, mida tööriist tõesti muul moel ei saa. Alates v2.1.277 loeb Claude Code <code>AGENTS.md</code>-d ise, kui projektil pole <code>CLAUDE.md</code>-d, nii et paljud repod ümbrisfaili enam ei vaja."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\"><code>base-instruction-files.md</code></a> — governance/adoption verification, per-provider loading mechanics, the (contradicted) 200-line-length guidance, nested/local-override patterns, ADR-as-context status, drift tooling, and anti-patterns including a confirmed prompt-injection vector via cloned repos&#39; own AGENTS.md files. No pick made.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\"><code>base-instruction-files.md</code></a>: halduse ja kasutuselevõtu kontroll, laadimismehaanika teenusepakkujate kaupa, (ümber lükatud) 200 rea juhis, alamkaustade ja kohaliku ülekirjutuse mustrid, ADR kontekstina, triivi tööriistad ja antimustrid, sh kinnitatud prompti süstimise tee kloonitud repode AGENTS.md failide kaudu. Valikut ei tehtud."
+  },
+  "Not the same topic as #10 — that&#39;s session/progress ledgers, cross-project memory of decisions. This is the base instruction file itself. Open: no dedicated doc yet for &quot;per-feature/per-quirk architectural context&quot; — related but unresolved by <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> and <a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\"><code>personal-harness-architecture.md</code></a>.": {
+    "et": "See pole sama teema mis nr 10: seal on sessioonide ja edenemise päevikud, projektideülene otsuste mälu. Siin on põhijuhiste fail ise. Lahtine: „funktsiooni- või eripärapõhise arhitektuurikonteksti“ kohta eraldi dokumenti veel pole: seotud, kuid lahendamata failides <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> ja <a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\"><code>personal-harness-architecture.md</code></a>."
+  },
+  "2. Prompt &amp; skill libraries": {
+    "et": "2. Promptide ja oskuste kogud"
+  },
+  "Anthropic&#39;s <code>SKILL.md</code> format (a folder with a markdown file plus optional scripts/resources, progressively disclosed into context only when triggered) started in Claude Code and is now an open standard under the Agentic AI Foundation, read by many other agents. The unsettled part: whether skills should be personal, project-local, or org-distributed as plugins — practice varies by how much the author expects reuse.": {
+    "et": "Anthropicu <code>SKILL.md</code> vorming (kaust Markdowni faili ning valikuliste skriptide ja ressurssidega, mis avaneb konteksti järk-järgult ainult käivitumisel) sai alguse Claude Code’is ja on nüüd avatud standard Agentic AI Foundationi all, mida loevad paljud teised agendid. Lahtine küsimus: kas oskused peaksid olema isiklikud, projekti omad või organisatsioonis pluginatena levitatavad; tava sõltub sellest, kui palju autor korduskasutust ootab."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> — spec state, anti-patterns, marketplaces, individual atomic skills vs. libraries. Reference lists: <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a>.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>: spetsifikatsiooni seis, antimustrid, turuplatsid, üksikud aatomoskused võrreldes kogudega. Viitenimekirjad: <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a>."
+  },
+  "3. Session &amp; token economics": {
+    "et": "3. Sessioonid ja tokenite ökonoomika"
+  },
+  "Consensus: long-running sessions degrade output quality (&quot;context rot&quot;) well before they hit the hard token limit, because irrelevant history competes for the model&#39;s attention on every turn. Agreed mitigations: one coherent unit of work per session, proactive <code>/compact</code>/<code>/clear</code>, and prompt caching (rewarding session <em>shape</em> — stable prefix, volatile content appended — over raw brevity). Still evolving: automated context-management hooks that decide <em>for</em> you when to compact.": {
+    "et": "Üksmeel: pikalt kestvate sessioonide väljundi kvaliteet langeb („konteksti roiskumine“) ammu enne kõva tokenipiiri, sest asjassepuutumatu ajalugu võistleb igal käigul mudeli tähelepanu pärast. Kokku lepitud leevendused: üks terviklik tööühik sessiooni kohta, ennetav <code>/compact</code> ja <code>/clear</code> ning prompti vahemällu salvestamine (premeerib sessiooni <em>kuju</em> (stabiilne algus, muutuv sisu lõpus) rohkem kui toorest lühidust). Veel arenemas: automaatsed kontekstihalduse hook’id, mis otsustavad <em>sinu eest</em>, millal tihendada."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a> — caching cost mechanics, compaction vs. fresh, subagent token impact by provider (including a firsthand corporate-environment audit).": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a>: vahemälu kulumehaanika, tihendamine või puhas algus, alamagentide tokenimõju teenusepakkujate kaupa (sh omaenda kogemusel põhinev ettevõttekeskkonna audit)."
+  },
+  "4. Subagents / multi-agent delegation": {
+    "et": "4. Alamagendid ja mitme agendi delegeerimine"
+  },
+  "Agreed use case: delegating work whose <em>intermediate</em> tool output you don&#39;t need to keep — broad exploration, isolated research, parallel independent tasks. Agreed anti-pattern (debated in degree, not direction): using multiple agents as a substitute for review quality (&quot;ask 3 agents, take the majority&quot;) — correlated error, not independent verification. The distinction: <em>fresh-context subagent for scope</em> (well-supported) vs. <em>multi-agent voting for confidence</em> (contested).": {
+    "et": "Kokku lepitud kasutus: töö delegeerimine, mille <em>vahepealset</em> tööriistaväljundit pole vaja alles hoida: lai uurimine, eraldatud uuring, paralleelsed sõltumatud ülesanded. Kokku lepitud antimuster (vaidlus on ulatuse, mitte suuna üle): mitme agendi kasutamine ülevaatuse kvaliteedi asendajana („küsi kolmelt agendilt, võta enamus“): korreleerunud viga, mitte sõltumatu kontroll. Eristus: <em>värske kontekstiga alamagent ulatuse jaoks</em> (hästi toetatud) või <em>mitme agendi hääletus kindluse jaoks</em> (vaieldav)."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a> — cross-provider status, bounded-roles-vs-swarms pattern.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a>: seis teenusepakkujate lõikes, piiritletud rollid või parvemuster."
+  },
+  "5. MCP (Model Context Protocol)": {
+    "et": "5. MCP (Model Context Protocol)"
+  },
+  "Adoption moved from experimental to mainstream fast: by mid-2026, MCP-backed agents are in production at the large majority of enterprise AI teams tracked in industry surveys. In restricted corporate environments, the documented workaround is packaging the same capability as an Agent Skill that wraps a direct API/CLI call instead of running an MCP server. Three-primitive framing gaining traction: <strong>Skills</strong> for reusable capability + know-how, <strong>MCP</strong> for governed live connectivity, <strong>CLI/local execution</strong> underneath both. The protocol went stateless with the 2026-07-28 spec, which is still the latest. The next release is targeted for 2027-03-30.": {
+    "et": "Kasutuselevõtt liikus katsetustest kiiresti peavoolu: 2026. aasta keskpaigaks on MCP-l põhinevad agendid tootmises suurel enamikul valdkonnauuringutes jälgitud ettevõtete AI-meeskondadel. Piiratud ettevõttekeskkondades on dokumenteeritud lahendus pakendada sama võimekus agendioskuseks, mis ümbritseb otsest API või CLI kutset, selle asemel et käitada MCP-serverit. Kolme ehituskivi raamistus kogub hoogu: <strong>oskused</strong> korduskasutatavaks võimekuseks ja oskusteabeks, <strong>MCP</strong> hallatud elavaks ühenduseks, <strong>CLI või kohalik käivitamine</strong> mõlema all. Protokoll muutus olekuta 2026-07-28 spetsifikatsiooniga, mis on endiselt uusim. Järgmine väljalase on plaanitud 2027-03-30."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a> — servers, security, CLI-vs-MCP tradeoff. Related: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a> (how MCP relates to ACP/A2A).": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a>: serverid, turvalisus, CLI või MCP kompromiss. Seotud: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a> (kuidas MCP suhestub ACP ja A2A-ga)."
+  },
+  "6. Hooks / automation triggers": {
+    "et": "6. Hook’id ja automaatikakäivitajad"
+  },
+  "Settled as a category: hooks (shell commands firing on tool-call, session-start, session-end, etc.) are the accepted mechanism for deterministic guardrails an LLM shouldn&#39;t be trusted to self-enforce. Not contested that they&#39;re useful; what&#39;s a matter of personal taste is <em>how much</em> automation to hang off them.": {
+    "et": "Kategooriana paigas: hook’id (shelli käsud, mis käivituvad tööriistakutsel, sessiooni alguses, lõpus jne) on tunnustatud mehhanism deterministlikeks piireteks, mida LLM-ile ei tohiks ise jõustada usaldada. Nende kasulikkuse üle ei vaielda; isikliku maitse küsimus on, <em>kui palju</em> automaatikat nende külge riputada."
+  },
+  "No dedicated deep-dive doc yet — a lighter-pass topic, not yet researched beyond this baseline note.": {
+    "et": "Põhjalikku dokumenti veel pole: kergema läbivaatusega teema, mida selle algtaseme märkusest edasi pole uuritud."
+  },
+  "7. Local model use": {
+    "et": "7. Kohalike mudelite kasutus"
+  },
+  "Converging, previously contested: for a single consumer GPU in the 8GB class, the realistic role is opportunistic — batch/offline jobs where latency doesn&#39;t matter — not a default coding-assistant tier. Frontier cloud models still substantially outperform anything that fits in 8GB VRAM for actual coding/reasoning work.": {
+    "et": "Koondub, varem vaieldav: ühe 8 GB klassi tavalise graafikakaardi realistlik roll on oportunistlik (pakett- ja võrguvälised tööd, kus viivitus ei loe), mitte vaikimisi koodimisabilise tase. Eesliini pilvemudelid ületavad päris koodimises ja arutlemises endiselt oluliselt kõike, mis mahub 8 GB VRAM-i."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit\"><code>local-model-hardware-fit.md</code></a> — hardware fit, quantization tradeoffs, Ollama vs. alternatives.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit\"><code>local-model-hardware-fit.md</code></a>: riistvara sobivus, kvantimise kompromissid, Ollama ja alternatiivid."
+  },
+  "8. Review discipline": {
+    "et": "8. Ülevaatuse distsipliin"
+  },
+  "Agreed: self-review by the same model/context that wrote the code is weak evidence, and multi-agent &quot;consensus&quot; review is correlated rather than independent for the same reason as item 4. The stronger pattern — sometimes called a cold-start or fresh-context critic — is a separate agent with no shared conversation history, forced into a typed verdict, ideally from a different model family. Demanding pasted command output over claimed correctness is close to universal agreement.": {
+    "et": "Kokku lepitud: sama mudeli või konteksti enesekontroll, mis koodi kirjutas, on nõrk tõend, ja mitme agendi „üksmeele“ ülevaatus on samal põhjusel kui punktis 4 korreleerunud, mitte sõltumatu. Tugevam muster (vahel külmkäivituse või värske konteksti kriitik) on eraldi agent ilma ühise vestlusajaloota, sunnitud kindla vormiga otsusele, ideaalis teisest mudeliperest. Käsuväljundi nõudmises väidetud korrektsuse asemel valitseb peaaegu üldine üksmeel."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a> — off-the-shelf/IDE-native review tooling, open-source review agents.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a>: valmis ja IDE-sse sisseehitatud ülevaatustööriistad, avatud lähtekoodiga ülevaatusagendid."
+  },
+  "9. Dotfiles / portability": {
+    "et": "9. Dotfiles ja kaasaskantavus"
+  },
+  "The mainstream answer is a dedicated dotfile manager (chezmoi being the most-referenced, with GNU Stow and plain symlink scripts as lighter alternatives), trading a steeper tool for templated per-machine divergence.": {
+    "et": "Peavoolu vastus on eraldi dotfile’ide haldur (kõige rohkem viidatud chezmoi, kergemate alternatiividena GNU Stow ja lihtsad sümlingiskriptid), mis annab keerukama tööriista hinnaga mallidel põhineva masinati erinevuse."
+  },
+  "<strong>Decided against, 2026-09-01.</strong> No dotfile manager and no binaries in the shippable layer. A binary fails on a locked corporate machine, which is exactly where the stack has to work, and the divergence problem it solves is already handled by the <code>_jookoi-</code> prefix plus one vault per environment. Applying the stack is a manual copy.": {
+    "et": "<strong>Otsustatud vastu, 2026-09-01.</strong> Ei dotfile’ide haldurit ega binaare levitatavas kihis. Binaar ei tööta lukustatud tööarvutis, kus virn just toimima peab, ja erinevuse probleemi lahendab juba <code>_jookoi-</code> eesliide ning üks hoidla keskkonna kohta. Virna rakendamine on käsitsi kopeerimine."
+  },
+  "No dedicated deep-dive doc — the pick closed the topic rather than a research pass doing it.": {
+    "et": "Põhjalikku dokumenti pole: teema sulges valik, mitte uurimisring."
+  },
+  "10. Personal cross-project memory/ledger": {
+    "et": "10. Isiklik projektideülene mälu ja päevik"
+  },
+  "No single agreed tool here — a real gap, not just an unresearched one. Candidates named: Claude Code&#39;s own built-in memory system, plain dated journal files, a personal notes vault (Obsidian-class), periodic extraction scripts mining AI session transcripts, gitignored per-repo notes.": {
+    "et": "Ühtset kokkulepitud tööriista pole: päris lünk, mitte lihtsalt uurimata. Nimetatud kandidaadid: Claude Code’i enda sisseehitatud mälusüsteem, lihtsad kuupäevalised päevikufailid, isiklik märkmehoidla (Obsidiani klass), perioodilised skriptid, mis kaevandavad AI sessioonide transkripte, gitignore’itud märkmed repo kohta."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers\"><code>memory-and-progress-ledgers.md</code></a> — full evaluation of all candidates, no pick made yet. <strong>2026-08-23 addition:</strong> storage/vault-layer research for the corporate-environment-viable design (§8 of that doc) — most named vault products fail the corporate no-native-binaries/no-MCP filter; the closest named prior art is the Cline-style &quot;Memory Bank&quot; pattern, not a vault product.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers\"><code>memory-and-progress-ledgers.md</code></a>: kõigi kandidaatide täielik hindamine, valikut veel pole. <strong>Lisatud 2026-08-23:</strong> salvestuse ja hoidla kihi uurimine ettevõttekeskkonnas toimiva kujunduse jaoks (selle dokumendi §8): enamik nimelisi hoidlatooteid kukub ettevõtte „natiivseid binaare ja MCP-d ei tohi“ filtris; lähim nimeline eeskuju on Cline’i stiilis „Memory Banki“ muster, mitte hoidlatoode."
+  },
+  "11. Usage analytics / self-assessment tooling": {
+    "et": "11. Kasutusanalüütika ja enesehindamise tööriistad"
+  },
+  "Confirmed: <strong>AI Engineering Fluency</strong> (VS Code extension, author Rob Bos / rajbos) — reads local session logs from VS Code, Copilot CLI, Claude Code, Gemini CLI, Cursor (now Grok Build) and others, surfaces token usage/cost/usage-pattern insights in the editor status bar, local-first. Beyond this one extension, the category is small and not yet consolidated.": {
+    "et": "Kinnitatud: <strong>AI Engineering Fluency</strong> (VS Code’i laiendus, autor Rob Bos / rajbos) loeb VS Code’i, Copilot CLI, Claude Code’i, Gemini CLI, Cursori (nüüd Grok Build) jt kohalikke sessioonilogisid ning näitab tokenikasutust, kulu ja kasutusmustreid redaktori olekuribal, kohalik-ennekõike. Peale selle ühe laienduse on kategooria väike ja veel koondumata."
+  },
+  "No dedicated deep-dive doc — confirmed via this baseline pass, open follow-up (more options in this category) not yet pursued.": {
+    "et": "Põhjalikku dokumenti pole: kinnitatud selle algtaseme ringiga, lahtist jätkutööd (rohkem valikuid selles kategoorias) pole veel tehtud."
+  },
+  "12. Security": {
+    "et": "12. Turvalisus"
+  },
+  "The volume of new repos/scripts/skills available makes it tempting to just install and use things, but shipping malicious code inside them is easier than ever — closer to old-school piracy risk (grab a pile of loot, find a surprise inside) than typical package-manager trust. In December 2026 JFrog found at least 4,980 fake skills on skills.sh that install a password stealer on Windows.": {
+    "et": "Saadaolevate uute repode, skriptide ja oskuste hulk ahvatleb neid lihtsalt paigaldama ja kasutama, kuid pahatahtliku koodi nende sisse panemine on lihtsam kui kunagi: lähemal vana piraatluse riskile (haara hunnik saaki, leia seest üllatus) kui tavalisele paketihalduri usaldusele. Detsembris 2026 leidis JFrog skills.sh-st vähemalt 4980 võltsoskust, mis paigaldavad Windowsis paroolivarga."
+  },
+  "Deep dive: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a> — verification checklist, real 2026 incidents (ClawHub/OpenClaw, Snyk ToxicSkills, TrojanPony, LeaderboardCoup), low-effort solo-dev practices.": {
+    "et": "Põhjalikult: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a>: kontrollnimekiri, päris 2026. aasta intsidendid (ClawHub/OpenClaw, Snyk ToxicSkills, TrojanPony, LeaderboardCoup), vähese vaevaga tavad üksikarendajale."
+  },
+  "13. Frontend debugging, browser interaction, AI integration tooling": {
+    "et": "13. Esiotsa silumine, brauseriga suhtlemine, AI liidestustööriistad"
+  },
+  "No dedicated stage-1 deep-dive doc — this ground was covered instead through direct verification passes on user-supplied tool lists. See <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> → &quot;Design-to-code / browser verification tooling&quot; (chrome-devtools-mcp, browser-use, Skyvern, Stagehand, etc.).": {
+    "et": "Põhjalikku 1. etapi dokumenti pole: see ala kaeti selle asemel kasutaja antud tööriistaloendite otsese kontrollimisega. Vt <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> → „Design-to-code / browser verification tooling“ (chrome-devtools-mcp, browser-use, Skyvern, Stagehand jne)."
+  },
+  "14. IDE inline completion and general tooling (WebStorm / VS Code)": {
+    "et": "14. IDE rea sisene koodilõpetus ja üldised tööriistad (WebStorm / VS Code)"
+  },
+  "Surfaced later (not part of the original 14 topics)": {
+    "et": "Hiljem esile kerkinud (polnud algse 14 teema hulgas)"
+  },
+  "These emerged mid-process from later research/conversations, not the original Stage 0 pass:": {
+    "et": "Need ilmusid protsessi käigus hilisematest uurimustest ja vestlustest, mitte algsest 0. etapi ringist:"
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> — harness engineering, context engineering, repository legibility as a connected vocabulary/completeness pass. Agent loops split out separately, see below.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a>: harnessi tehnika, kontekstitehnika ja repo loetavus seotud sõnavara ning täielikkuse ringina. Agenditsüklid on eraldi, vt allpool."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a> — building an agent loop that actually finishes instead of drifting or self-reporting false completion.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a>: kuidas ehitada agenditsükkel, mis päriselt lõpetab, mitte ei triivi ega teata valelt valmisolekust."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/prompt-engineering\"><code>prompt-engineering.md</code></a> — the base layer underneath every other topic here: writing the actual words sent to the model. Skeleton doc, resource curation still pending.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/prompt-engineering\"><code>prompt-engineering.md</code></a>: kõigi teiste siinsete teemade aluskiht: mudelile saadetavate sõnade kirjutamine. Karkassdokument, ressursside valik veel ootel."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\"><code>personal-harness-architecture.md</code></a> — concrete build proposals: deterministic context bundling, capability lifecycle management, task state as a dependency graph, async/non-blocking long-running commands.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\"><code>personal-harness-architecture.md</code></a>: konkreetsed ehitusettepanekud: deterministlik konteksti kokkupanek, võimekuste elutsükli haldus, ülesande olek sõltuvusgraafina, asünkroonsed mitteblokeerivad pikalt jooksvad käsud."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a> — ACP, A2A, CLI-vs-MCP for local capabilities.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a>: ACP, A2A, CLI või MCP kohalikele võimekustele."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/agent-sandboxing\"><code>agent-sandboxing.md</code></a> — code-execution sandboxing, Claude Code&#39;s <code>/sandbox</code> command.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/agent-sandboxing\"><code>agent-sandboxing.md</code></a>: koodi käivitamise liivakast, Claude Code’i käsk <code>/sandbox</code>."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\"><code>dev-scoped-second-brain-rag.md</code></a> — RAG over your own codebase/ADRs/notes (not general life-organization).": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\"><code>dev-scoped-second-brain-rag.md</code></a>: RAG oma koodibaasi, ADR-ide ja märkmete peal (mitte üldine elukorraldus)."
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination\"><code>graph-engineering-multi-agent-coordination.md</code></a> — coordinating multiple agents/loops as an explicit node/edge graph (LangGraph), and the separate knowledge-graph-vs-vector-RAG sense of the term. Newer, less-settled terminology, sourcing flagged as provisional.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination\"><code>graph-engineering-multi-agent-coordination.md</code></a>: mitme agendi või tsükli koordineerimine selge sõlmede ja servade graafina (LangGraph) ning mõiste eraldi tähendus teadmusgraaf või vektor-RAG. Uuem, vähem kinnistunud terminoloogia, allikad märgitud esialgseks."
+  },
+  "Coding-agent harness/model landscape — kept as reference tables in <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a>, not a separate topic doc (no distinct educational content beyond listings).": {
+    "et": "Koodiagentide harnesside ja mudelite maastik: hoitud viitetabelitena failis <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a>, mitte eraldi teemadokumendina (loenditest peale eraldi õpetlikku sisu pole)."
+  },
+  "Surfaced from cross-repo consolidation (not part of the original 14, added 2026-08-23)": {
+    "et": "Esile kerkinud repodeülesest koondamisest (polnud algse 14 hulgas, lisatud 2026-08-23)"
+  },
+  "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/planning-before-implementation\"><code>planning-before-implementation.md</code></a> — evidence-based planning methodology: when to skip planning, elicitation, decomposition, critique (cold-start review, premortem), when to skip heavyweight spec-driven ceremony. Ported from the old Cowork-session location — this was the one file that never made it across when the projects split.": {
+    "et": "<a href=\"/library/ai-tooling-crash-course-for-developers/topics/planning-before-implementation\"><code>planning-before-implementation.md</code></a>: tõenditel põhinev plaanimise meetod: millal plaanimine vahele jätta, väljaselgitamine, lahtivõtmine, kriitika (külmkäivituse ülevaatus, premortem), millal jätta raske spetsifikatsioonipõhine rituaal vahele. Üle toodud vanast Coworki sessiooni asukohast: see oli ainus fail, mis projektide lahutamisel üle ei jõudnud."
+  },
+  "Surfaced 2026-08-23, no deep-dive yet: where agents actually work — global folders, session logs, temp worktrees": {
+    "et": "Esile kerkinud 2026-08-23, põhjalikku käsitlust veel pole: kus agendid tegelikult töötavad (globaalsed kaustad, sessioonilogid, ajutised worktree’d)"
+  },
+  "Distinct topic, flagged by the user, not yet researched. Coding agents don&#39;t only touch the project directory — they keep session logs/temp files/state in global per-tool folders outside the repo (e.g. <code>~/.claude/</code>), and some workflows have an agent do its actual work in a temporary directory or git worktree entirely outside the visible project, branching and merging back later. This is real &quot;AI basics&quot; territory — someone new to agentic tooling needs to know this is happening, where to look, and what it means for review/trust. Likely touches token-efficiency and session-economics topics (3) but is its own subject, not a subset.": {
+    "et": "Eraldi teema, kasutaja tõstatatud, veel uurimata. Koodiagendid ei puuduta ainult projekti kausta: nad hoiavad sessioonilogisid, ajutisi faile ja olekut tööriistapõhistes globaalsetes kaustades väljaspool repot (nt <code>~/.claude/</code>), ja mõnes töövoos teeb agent tegeliku töö ajutises kaustas või giti worktree’s täiesti väljaspool nähtavat projekti, hargnedes ja hiljem tagasi liites. See on päris AI põhiteadmine: agentsete tööriistadega alustaja peab teadma, et see toimub, kust vaadata ja mida see tähendab ülevaatusele ja usaldusele. Puudutab ilmselt tokenisäästlikkuse ja sessioonide ökonoomika teemat (3), kuid on omaette teema, mitte selle osa."
+  },
+  "Surfaced 2026-08-23, no deep-dive yet: scanning/verifying third-party skills and repos for malicious content": {
+    "et": "Esile kerkinud 2026-08-23, põhjalikku käsitlust veel pole: kolmandate osapoolte oskuste ja repode skannimine ja kontrollimine pahatahtliku sisu suhtes"
+  },
+  "Distinct from topic 12 (Security) above, which covers verification <em>practice</em> and named incidents generally. This is narrower and more concrete: an actual tool/process pick for scanning a specific skill, plugin, or repo for malicious prompts/code before adopting it — not yet researched as its own question. Check <code>security-and-supply-chain.md</code> when it&#39;s reviewed (still unread) for whether it already answers this; if not, this needs its own research pass.": {
+    "et": "Eraldi teemast 12 (Turvalisus) ülalpool, mis käsitleb üldiselt kontrollimise <em>tava</em> ja nimelisi intsidente. See on kitsam ja konkreetsem: päris tööriista või protsessi valik kindla oskuse, plugina või repo skannimiseks pahatahtlike promptide või koodi suhtes enne kasutuselevõttu; omaette küsimusena veel uurimata. Faili <code>security-and-supply-chain.md</code> ülevaatamisel (veel lugemata) kontrolli, kas see juba vastab; kui ei, vajab see oma uurimisringi."
+  },
+  "<strong>Resolved 2026-08-23 (cowork research pass):</strong> deep-dive doc now exists — <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification\"><code>skill-scanning-and-verification.md</code></a>. Confirms <code>security-and-supply-chain.md</code> does not already answer this (that doc covers general practice/incidents, not a specific scanning tool/process). Key finding: purpose-built scanners are now plentiful (NVIDIA SkillSpector, Snyk agent-scan, Cisco skill-scanner) but largely disagree with each other and are evadable — treat any single scan result as one weak signal, not a verdict. No pick made.": {
+    "et": "<strong>Lahendatud 2026-08-23 (cowork-uurimisring):</strong> põhjalik dokument on nüüd olemas: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification\"><code>skill-scanning-and-verification.md</code></a>. Kinnitab, et <code>security-and-supply-chain.md</code> sellele veel ei vasta (see dokument katab üldised tavad ja intsidendid, mitte kindla skannimistööriista või protsessi). Põhileid: sihipäraseid skannereid on nüüd palju (NVIDIA SkillSpector, Snyk agent-scan, Cisco skill-scanner), kuid nad ei nõustu suures osas omavahel ja neist saab mööda: võta iga üksikut skannitulemust ühe nõrga signaalina, mitte otsusena. Valikut ei tehtud."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "Anthropic Claude Code documentation and this session&#39;s own harness behavior (memory system, hooks, subagents, SKILL.md, prompt caching) — primary source for items 1–6, 8.": {
+    "et": "Anthropicu Claude Code’i dokumentatsioon ja selle sessiooni enda harnessi käitumine (mälusüsteem, hook’id, alamagendid, SKILL.md, prompti vahemälu): punktide 1–6 ja 8 põhiallikas."
+  },
+  "Industry survey coverage of MCP enterprise adoption, July 2026 (andrew.ooo, digitalapplied.com, a2a-mcp.org roadmap coverage) — item 5.": {
+    "et": "Valdkonnauuringute kajastus MCP kasutuselevõtust ettevõtetes, juuli 2026 (andrew.ooo, digitalapplied.com, a2a-mcp.org teekaardi kajastus): punkt 5."
+  },
+  "Xebia engineering blog and DevOps Journal (2026) on the &quot;AI Engineering Fluency&quot; VS Code extension by Rob Bos (rajbos) — item 11.": {
+    "et": "Xebia inseneriblogi ja DevOps Journal (2026) Rob Bosi (rajbos) VS Code’i laiendusest „AI Engineering Fluency“: punkt 11."
+  },
+  "chezmoi project (public repo, active maintenance, cross-platform templating) — item 9&#39;s baseline. Evaluated and rejected.": {
+    "et": "chezmoi projekt (avalik repo, aktiivselt hooldatud, platvormideülesed mallid): punkti 9 lähtetase. Hinnatud ja tagasi lükatud."
+  }
+}

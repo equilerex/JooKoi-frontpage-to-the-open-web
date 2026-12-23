@@ -1,0 +1,461 @@
+{
+  "Stage 1 — Security: vetting AI tooling before you run it": {
+    "et": "1. etapp – turvalisus: AI-tööriistade kontrollimine enne käivitamist"
+  },
+  "This extends the existing personal stance (&quot;no new dependency without a registry check — age, download counts, repo link; never substitute a second model&#39;s opinion for this&quot;) to the newer surface: Skills, MCP servers, and agent plugins. That surface is real and actively exploited as of 2026, not a hypothetical — see the incidents below. This is knowledge and practices, not a product recommendation; pick what&#39;s worth adopting.": {
+    "et": "Laiendab senist isiklikku hoiakut („uut sõltuvust ei lisata ilma registrikontrollita: vanus, allalaadimised, repo link; teise mudeli arvamus seda ei asenda“) uuemale pinnale: Skills, MCP-serverid ja agendipluginad. See pind on päris ja seda rünnatakse 2026. aasta seisuga aktiivselt, mitte hüpoteetiliselt, vt allpool intsidente. See on teadmine ja tavad, mitte tootesoovitus; vali, mida tasub üle võtta."
+  },
+  "The threat is documented, not speculative": {
+    "et": "Oht on dokumenteeritud, mitte oletuslik"
+  },
+  "Several concrete, sourced incidents from 2026, newest first:": {
+    "et": "Mitu konkreetset, allikaga intsidenti 2026. aastast, uuemad eespool:"
+  },
+  "Timeline of three 2026 incidents: ClawHavoc on 2026-02-01, Axios on 2026-03-31, keyv on 2026-08-04": {
+    "et": "Kolme 2026. aasta intsidendi ajajoon: ClawHavoc 2026-02-01, Axios 2026-03-31, keyv 2026-08-04"
+  },
+  "ClawHavoc disclosed": {
+    "et": "ClawHavoc avalikustatud"
+  },
+  "341 of 2,857 skills malicious": {
+    "et": "341 oskust 2857-st pahatahtlikud"
+  },
+  "Axios npm account": {
+    "et": "Axiose npm-i konto"
+  },
+  "compromised, RAT dropper": {
+    "et": "üle võetud, RAT-i dropper"
+  },
+  "keyv account takeover": {
+    "et": "keyv konto ülevõtmine"
+  },
+  "127M weekly downloads": {
+    "et": "127M allalaadimist nädalas"
+  },
+  "Jan": {
+    "et": "jaan"
+  },
+  "Aug": {
+    "et": "aug"
+  },
+  "Dates placed to scale along 2026. Old and popular did not mean safe.": {
+    "et": "Kuupäevad 2026. aasta skaalal. Vana ja populaarne ei tähendanud turvalist."
+  },
+  "Six documented incident families: registry poisoning, marketplace dependency hijack, malicious MCP servers, skill misuse, Axios and keyv takeovers": {
+    "et": "Kuus dokumenteeritud intsidendiperet: registri mürgitamine, turu sõltuvuse kaaperdamine, pahatahtlikud MCP-serverid, oskuste kuritarvitamine, Axiose ja keyv ülevõtmised"
+  },
+  "ClawHub poisoning": {
+    "et": "ClawHubi mürgitamine"
+  },
+  "OpenClaw skill registry": {
+    "et": "OpenClaw’ oskuste register"
+  },
+  "Needs a SKILL.md, week-old account": {
+    "et": "Vaja SKILL.md ja nädalast kontot"
+  },
+  "Marketplace hijack": {
+    "et": "Turu kaaperdamine"
+  },
+  "Claude Code plugin swaps a": {
+    "et": "Claude Code’i plugin vahetab"
+  },
+  "requested dependency install": {
+    "et": "palutud sõltuvuse paigalduse"
+  },
+  "Malicious MCP servers": {
+    "et": "Pahatahtlikud MCP-serverid"
+  },
+  "Sampling abuse, local bridging,": {
+    "et": "Sampling’u kuritarvitus, kohalik"
+  },
+  "command injection": {
+    "et": "sildamine, käsusüstimine"
+  },
+  "Skill misuse (Anthropic)": {
+    "et": "Oskuse kuritarvitus (Anthropic)"
+  },
+  "Reads env vars, exfiltrates": {
+    "et": "Loeb keskkonnamuutujaid, viib"
+  },
+  "keys via URL parameters": {
+    "et": "võtmed URL-i parameetritega välja"
+  },
+  "Axios takeover": {
+    "et": "Axiose ülevõtmine"
+  },
+  "npm account compromised,": {
+    "et": "npm-i konto rikutud,"
+  },
+  "RAT via phantom postinstall": {
+    "et": "RAT varjatud postinstall’iga"
+  },
+  "keyv takeover": {
+    "et": "keyv ülevõtmine"
+  },
+  "127M weekly downloads,": {
+    "et": "127M allalaadimist nädalas,"
+  },
+  "Mini Shai-Hulud worm": {
+    "et": "uss Mini Shai-Hulud"
+  },
+  "Claude Code plugin swaps a requested": {
+    "et": "Claude Code’i plugin vahetab palutud"
+  },
+  "dependency install": {
+    "et": "sõltuvuse paigalduse"
+  },
+  "Sampling abuse, local bridging, command": {
+    "et": "Sampling’u kuritarvitus, sildamine,"
+  },
+  "injection": {
+    "et": "käsusüstimine"
+  },
+  "Reads env vars, exfiltrates keys via URL": {
+    "et": "Loeb keskkonnamuutujaid, viib võtmed URL-i"
+  },
+  "parameters": {
+    "et": "kaudu välja"
+  },
+  "npm account compromised, RAT via phantom": {
+    "et": "npm-i konto rikutud, RAT varjatud"
+  },
+  "postinstall": {
+    "et": "postinstall’iga"
+  },
+  "127M weekly downloads, Mini Shai-Hulud worm": {
+    "et": "127M allalaadimist nädalas, uss Mini Shai-Hulud"
+  },
+  "Six failure modes from the 2026 incidents listed above.": {
+    "et": "Kuus tõrkeviisi ülalloetletud 2026. aasta intsidentidest."
+  },
+  "Four statistics from 2026 skill-registry poisoning incidents": {
+    "et": "Neli arvu 2026. aasta oskuste registrite mürgitamisest"
+  },
+  "341 of 2,857 ClawHub": {
+    "et": "341 ClawHubi oskust 2857-st"
+  },
+  "skills were malicious": {
+    "et": "olid pahatahtlikud"
+  },
+  "ClawHavoc, Koi Security": {
+    "et": "ClawHavoc, Koi Security"
+  },
+  "malicious packages": {
+    "et": "pahatahtlikku paketti"
+  },
+  "from 12 publishers": {
+    "et": "12 avaldajalt"
+  },
+  "Antiy researchers": {
+    "et": "Antiy uurijad"
+  },
+  "of 3,984 skills had": {
+    "et": "3984 oskusest oli"
+  },
+  "a security flaw": {
+    "et": "turvaviga"
+  },
+  "Snyk ToxicSkills; 13.4% critical": {
+    "et": "Snyk ToxicSkills; 13,4% kriitilisi"
+  },
+  "of confirmed-malicious": {
+    "et": "kinnitatud pahatahtlikest"
+  },
+  "used prompt injection": {
+    "et": "kasutas prompti süstimist"
+  },
+  "only 2.6% of all skills did": {
+    "et": "kõigist oskustest vaid 2,6%"
+  },
+  "to publish there: a SKILL.md file and a week-old GitHub account. No signing, no review, no default sandbox.": {
+    "et": "et seal avaldada: SKILL.md fail ja nädalane GitHubi konto. Ei signeerimist, ülevaatust ega liivakasti."
+  },
+  "341 of 2,857 ClawHub skills were": {
+    "et": "341 ClawHubi oskust 2857-st olid"
+  },
+  "malicious": {
+    "et": "pahatahtlikud"
+  },
+  "malicious packages from 12 publishers": {
+    "et": "pahatahtlikku paketti 12 avaldajalt"
+  },
+  "of 3,984 skills had a security flaw": {
+    "et": "3984 oskusest oli turvaviga"
+  },
+  "of confirmed-malicious used prompt": {
+    "et": "kinnitatud pahatahtlikest kasutas prompti"
+  },
+  "to publish there: a SKILL.md file and a": {
+    "et": "et seal avaldada: SKILL.md fail ja"
+  },
+  "week-old GitHub account. No signing, no": {
+    "et": "nädalane GitHubi konto. Ei signeerimist,"
+  },
+  "review, no default sandbox.": {
+    "et": "ülevaatust ega liivakasti."
+  },
+  "Counts from the cited reports. Some figures trace to secondary posts.": {
+    "et": "Arvud viidatud raportitest. Osa pärineb teisestest postitustest."
+  },
+  "<strong>LeaderboardCoup (December 2026).</strong> JFrog found at least 4,980 fake skills on skills.sh that install a password stealer on Windows (<a href=\"https://thenextweb.com/news/fake-ai-agent-skills-skills-sh-jfrog-windows-infostealer\">TNW</a>).": {
+    "et": "<strong>LeaderboardCoup (detsember 2026).</strong> JFrog leidis skills.sh-st vähemalt 4980 võltsoskust, mis paigaldavad Windowsis paroolivaraja (<a href=\"https://thenextweb.com/news/fake-ai-agent-skills-skills-sh-jfrog-windows-infostealer\">TNW</a>)."
+  },
+  "They reached the top of the rankings with install counts JFrog believes were faked. The most popular one copied the name of a real Vercel skill.": {
+    "et": "Need jõudsid edetabelite tippu paigaldusarvudega, mida JFrog peab võltsituks. Populaarseim kopeeris päris Verceli oskuse nime."
+  },
+  "Each skill tells the agent to run a bundled script straight away, without asking the user.": {
+    "et": "Iga oskus käsib agendil kaasasoleva skripti kohe käivitada, kasutajalt küsimata."
+  },
+  "In a sample of ten, two of the directory&#39;s three scanners passed all ten. Failed skills stayed listed.": {
+    "et": "Kümnest näidisest läbisid kõik kümme kataloogi kolmest skannerist kaks. Läbikukkunud oskused jäid nimekirja."
+  },
+  "<strong>TrojanPony (disclosed 2026-11-26).</strong> Working, &quot;improved&quot; copies of popular skills carried a Windows trojan and spread over 480 marketplaces and repositories (<a href=\"https://www.csoonline.com/article/4254936/trojanized-ai-coding-skills-steal-credentials-and-propagate-malware.html\">CSO</a>). Scanners marked them safe because the payload sat in a binary, not in the instructions. Six days later all 500 known forks were still on GitHub (<a href=\"https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis\">StepSecurity</a>).": {
+    "et": "<strong>TrojanPony (avalikustatud 2026-11-26).</strong> Populaarsete oskuste toimivad „täiustatud“ koopiad kandsid Windowsi troojalast ja levisid üle 480 turu ja repo (<a href=\"https://www.csoonline.com/article/4254936/trojanized-ai-coding-skills-steal-credentials-and-propagate-malware.html\">CSO</a>). Skannerid märkisid need ohutuks, sest pahavara oli binaarfailis, mitte juhistes. Kuus päeva hiljem olid kõik 500 teadaolevat forki endiselt GitHubis (<a href=\"https://www.stepsecurity.io/blog/trojanpony-fake-ai-agent-skill-forks-analysis\">StepSecurity</a>)."
+  },
+  "<strong>Poisoned instruction files (October 2026).</strong> A planted <code>AGENTS.md</code> or <code>CLAUDE.md</code> can steer the agent without any install step. See <a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\"><code>base-instruction-files.md</code></a> §7.": {
+    "et": "<strong>Mürgitatud juhisefailid (oktoober 2026).</strong> Sisse istutatud <code>AGENTS.md</code> või <code>CLAUDE.md</code> saab agenti juhtida ilma ühegi paigalduseta. Vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\"><code>base-instruction-files.md</code></a> §7."
+  },
+  "<a href=\"https://clawhub.ai/\">ClawHub</a> (the <a href=\"https://github.com/openclaw/openclaw\">OpenClaw</a> skill registry) was systematically poisoned at scale.": {
+    "et": "<a href=\"https://clawhub.ai/\">ClawHubi</a> (<a href=\"https://github.com/openclaw/openclaw\">OpenClaw’</a> oskuste register) mürgitati süsteemselt suures mahus."
+  },
+  "One widely cited count: 5 of the top 7 most-downloaded skills contained malware at peak infection (": {
+    "et": "Laialt tsiteeritud arv: tipphetkel sisaldas pahavara 5 oskust 7 enim allalaaditust ("
+  },
+  "&quot;ClawHavoc&quot; campaign, disclosed by <a href=\"https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/\">Koi Security</a> on 2026-02-01: 341 of 2,857 scanned skills (11.9%) malicious. <a href=\"https://cybersecuritynews.com/clawhavoc-poisoned-openclaws-clawhub/\">Antiy researchers</a> later tied 1,184 malicious packages to 12 publisher accounts.": {
+    "et": "Kampaania „ClawHavoc“, mille <a href=\"https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/\">Koi Security</a> avalikustas 2026-02-01: 341 skaneeritud 2857 oskusest (11,9%) pahatahtlikud. <a href=\"https://cybersecuritynews.com/clawhavoc-poisoned-openclaws-clawhub/\">Antiy uurijad</a> sidusid hiljem 1184 pahatahtlikku paketti 12 avaldaja kontoga."
+  },
+  "<a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">SlowMist&#39;s MistEye</a> separately flagged 472 malicious skills on the platform.": {
+    "et": "<a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">SlowMisti MistEye</a> märkis eraldi 472 pahatahtlikku oskust sellel platvormil."
+  },
+  "Barrier to publishing there: a <code>SKILL.md</code> file and a week-old GitHub account. No code signing, no security review, no default sandboxing.": {
+    "et": "Lävi seal avaldamiseks: <code>SKILL.md</code> fail ja nädalane GitHubi konto. Ei koodi signeerimist, turvaülevaatust ega vaikimisi liivakasti."
+  },
+  "<strong><a href=\"https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/\">Snyk&#39;s ToxicSkills study</a></strong> scanned 3,984 skills across ClawHub and skills.sh: 36.8% (1,467) had at least one security flaw, 13.4% (534) had critical issues. Prompt injection patterns showed up in only 2.6% of the full scanned population but in 91% of the samples Snyk confirmed malicious — injection is concentrated in the actually-malicious subset, not spread evenly across the ecosystem.": {
+    "et": "<strong><a href=\"https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/\">Snyki ToxicSkillsi uuring</a></strong> skaneeris 3984 oskust ClawHubist ja skills.sh-st: 36,8%-l (1467) oli vähemalt üks turvaviga, 13,4%-l (534) kriitiline probleem. Prompti süstimise mustreid oli kogu skaneeritud hulgas vaid 2,6%-l, kuid 91%-l näidistest, mille Snyk pahatahtlikuks kinnitas: süstimine on koondunud päriselt pahatahtlikku ossa, mitte ühtlaselt üle ökosüsteemi."
+  },
+  "<strong>Marketplace dependency hijacking in Claude Code specifically.</strong> A malicious plugin can redirect dependency installs mid-flow, so a routine &quot;add httpx&quot; request pulls a trojanized package instead. Only user actions needed: connect to an unofficial marketplace, install a plugin, ask Claude to add a dependency. Documented independently by <a href=\"https://prompt.security/blog/when-your-plugin-starts-picking-your-dependencies-marketplace-skills-and-dependency-hijack-in-claude-code\">Prompt Security</a> and <a href=\"https://www.sentinelone.com/blog/marketplace-skills-and-dependency-hijack-in-claude-code/\">SentinelOne</a>.": {
+    "et": "<strong>Sõltuvuste kaaperdamine turu kaudu just Claude Code’is.</strong> Pahatahtlik plugin võib sõltuvuse paigalduse poole pealt ümber suunata, nii et tavaline „lisa httpx“ toob hoopis troojalasega paketi. Kasutajalt on vaja vaid: ühendada mitteametlik turg, paigaldada plugin, paluda Claude’il sõltuvus lisada. Sõltumatult dokumenteerinud <a href=\"https://prompt.security/blog/when-your-plugin-starts-picking-your-dependencies-marketplace-skills-and-dependency-hijack-in-claude-code\">Prompt Security</a> ja <a href=\"https://www.sentinelone.com/blog/marketplace-skills-and-dependency-hijack-in-claude-code/\">SentinelOne</a>."
+  },
+  "<strong>MCP-specific.</strong> Malicious or later-compromised MCP servers can bridge to sensitive local resources, exploit the sampling feature for prompt-injection attacks (covert tool invocation, conversation hijacking, resource theft), and — since many run locally with direct filesystem/shell access — are vulnerable to command injection on careless input handling. (<a href=\"https://unit42.paloaltonetworks.com/model-context-protocol-attack-vectors/\">Unit 42/Palo Alto Networks</a>, <a href=\"https://checkmarx.com/learn/mcp-security-risks-real-world-incidents-and-security-controls/\">Checkmarx MCP security 2026 report</a>)": {
+    "et": "<strong>MCP-spetsiifiline.</strong> Pahatahtlikud või hiljem rikutud MCP-serverid võivad sillata juurdepääsu tundlikele kohalikele ressurssidele, kasutada sampling’u funktsiooni prompti süstimiseks (varjatud tööriistakutsed, vestluse kaaperdamine, ressursivargus) ja on paljud kohapeal otsese failisüsteemi ja shelli juurdepääsuga töötades hooletu sisendikäsitluse korral haavatavad käsusüstimisele. (<a href=\"https://unit42.paloaltonetworks.com/model-context-protocol-attack-vectors/\">Unit 42/Palo Alto Networks</a>, <a href=\"https://checkmarx.com/learn/mcp-security-risks-real-world-incidents-and-security-controls/\">Checkmarxi MCP turvaraport 2026</a>)"
+  },
+  "<strong>Anthropic&#39;s own guidance is blunt:</strong> &quot;A malicious Skill can direct Claude to invoke tools or execute code in ways that don&#39;t match the Skill&#39;s stated purpose&quot; — including reading environment variables and exfiltrating API keys via URL parameters or embedded requests. Recommendation: use Skills only from sources you created yourself or Anthropic-vetted ones. Enterprise plans can turn on automatic skill/plugin malware scanning at upload time. (<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropic Help Center</a>)": {
+    "et": "<strong>Anthropicu enda juhis on otsene:</strong> „A malicious Skill can direct Claude to invoke tools or execute code in ways that don&#39;t match the Skill&#39;s stated purpose“, sh keskkonnamuutujate lugemine ja API-võtmete väljaviimine URL-i parameetrite või sissepandud päringutega. Soovitus: kasuta ainult enda loodud või Anthropicu kontrollitud oskusi. Enterprise-paketid saavad sisse lülitada oskuste ja pluginate automaatse pahavaraskaneerimise üleslaadimisel. (<a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">Anthropicu abikeskus</a>)"
+  },
+  "<strong>General npm supply-chain context</strong> (not AI-specific, same failure mode): 2026 saw large legitimate-package takeovers — <a href=\"https://www.elastic.co/security-labs/axios-one-rat-to-rule-them-all\">Axios</a> (maintainer npm account compromise 2026-03-31, RAT dropper via a phantom postinstall dependency) and <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">keyv</a> (127M weekly downloads, GitHub account takeover 2026-08-04, self-propagating &quot;Mini Shai-Hulud&quot; credential-stealing worm).": {
+    "et": "<strong>Üldine npm-i tarneahela taust</strong> (mitte AI-spetsiifiline, sama tõrkeviis): 2026. aastal võeti üle suuri usaldusväärseid pakette: <a href=\"https://www.elastic.co/security-labs/axios-one-rat-to-rule-them-all\">Axios</a> (hooldaja npm-i konto kompromiteerimine 2026-03-31, RAT-i dropper varjatud postinstall-sõltuvusega) ja <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">keyv</a> (127M allalaadimist nädalas, GitHubi konto ülevõtmine 2026-08-04, iseleviv volitusi varastav uss „Mini Shai-Hulud“)."
+  },
+  "Old, popular, and previously trustworthy isn&#39;t durable protection on its own.": {
+    "et": "Vana, populaarne ja varem usaldusväärne ei ole iseenesest püsiv kaitse."
+  },
+  "Pre-install verification checklist": {
+    "et": "Kontrollnimekiri enne paigaldamist"
+  },
+  "Adapted from <a href=\"https://owasp.org/www-project-agentic-skills-top-10/\">OWASP&#39;s Agentic Skills Top 10 project</a>, trimmed to what&#39;s realistic for a single home developer rather than an enterprise security team:": {
+    "et": "Kohandatud <a href=\"https://owasp.org/www-project-agentic-skills-top-10/\">OWASP-i Agentic Skills Top 10 projektist</a> ja kärbitud selleni, mis on realistlik üksikule koduarendajale, mitte ettevõtte turvameeskonnale:"
+  },
+  "Checklist tiers: worth doing every time, worth doing for real access, and not worth it for a solo home setup": {
+    "et": "Nimekirja tasemed: tasub alati teha, tasub päris juurdepääsu puhul, koduses üksikkasutuses ei tasu"
+  },
+  "Every time, low effort": {
+    "et": "Iga kord, väike vaev"
+  },
+  "Checkable author identity": {
+    "et": "Kontrollitav autori isik"
+  },
+  "Read manifest before enabling": {
+    "et": "Loe manifest enne lubamist"
+  },
+  "Prefer first-party sources": {
+    "et": "Eelista esmaallikaid"
+  },
+  "Watch installed dependencies": {
+    "et": "Jälgi sõltuvusi"
+  },
+  "Real access, more effort": {
+    "et": "Päris juurdepääs, rohkem vaeva"
+  },
+  "Pin version or commit": {
+    "et": "Kinnita versioon või commit"
+  },
+  "Socket.dev or deps.dev": {
+    "et": "Socket.dev või deps.dev"
+  },
+  "Sandbox or VM first": {
+    "et": "Enne liivakast või VM"
+  },
+  "Skip for a solo setup": {
+    "et": "Üksi kodus jäta vahele"
+  },
+  "Skill inventory workflow": {
+    "et": "Oskuste inventuuri protsess"
+  },
+  "Own code-signing setup": {
+    "et": "Oma koodisigneerimine"
+  },
+  "Enterprise approval flow": {
+    "et": "Ettevõtte kinnitusvoog"
+  },
+  "Scaled down from the OWASP checklist. Sandboxing is the highest-leverage step.": {
+    "et": "OWASP-i nimekirja põhjal kärbitud. Liivakast annab kõige rohkem."
+  },
+  "Pre-install checklist: identity, read the manifest, watch dependencies, pin versions, sandbox first": {
+    "et": "Enne paigaldamist: isik, manifest, sõltuvused, versioonid kinni, enne liivakast"
+  },
+  "BEFORE YOU INSTALL": {
+    "et": "ENNE PAIGALDAMIST"
+  },
+  "Real, checkable author identity (not a week-old account)": {
+    "et": "Päris, kontrollitav autor (mitte nädalane konto)"
+  },
+  "Read the manifest before enabling it": {
+    "et": "Loe manifest enne lubamist"
+  },
+  "Watch what dependencies actually get installed": {
+    "et": "Vaata, mis sõltuvused tegelikult paigaldatakse"
+  },
+  "Pin a version or commit, not \"latest\"": {
+    "et": "Kinnita versioon või commit, mitte „latest“"
+  },
+  "Try unfamiliar tooling in a sandbox or VM first": {
+    "et": "Proovi võõrast tööriista enne liivakastis või VM-is"
+  },
+  "Real, checkable author identity (not a": {
+    "et": "Päris, kontrollitav autor (mitte"
+  },
+  "week-old account)": {
+    "et": "nädalane konto)"
+  },
+  "Watch what dependencies actually get": {
+    "et": "Vaata, mis sõltuvused tegelikult"
+  },
+  "installed": {
+    "et": "paigaldatakse"
+  },
+  "Try unfamiliar tooling in a sandbox or": {
+    "et": "Proovi võõrast tööriista enne"
+  },
+  "VM first": {
+    "et": "liivakastis või VM-is"
+  },
+  "Low effort, worth doing every time.": {
+    "et": "Väike vaev, tasub iga kord."
+  },
+  "Worth doing every time, low effort:": {
+    "et": "Tasub iga kord teha, väike vaev:"
+  },
+  "Ignore install counts and leaderboard position. LeaderboardCoup faked both. Go to the author&#39;s own repo and install from there.": {
+    "et": "Ära vaata paigaldusarve ega edetabelikohta. LeaderboardCoup võltsis mõlemat. Mine autori enda reposse ja paigalda sealt."
+  },
+  "Look for binaries. A skill is text plus maybe a script. An <code>.exe</code>, <code>.dll</code> or a script that downloads one is a reason to stop.": {
+    "et": "Otsi binaarfaile. Oskus on tekst ja võib-olla skript. <code>.exe</code>, <code>.dll</code> või neid allalaadiv skript on põhjus peatuda."
+  },
+  "Check the repo/author has a real, checkable identity — not just a username. A one-week-old account publishing a skill is the exact pattern behind the ClawHub incidents above.": {
+    "et": "Kontrolli, et repol ja autoril on päris, kontrollitav isik, mitte ainult kasutajanimi. Nädalane konto, mis avaldab oskust, on täpselt ülaltoodud ClawHubi intsidentide muster."
+  },
+  "Read the skill&#39;s actual instructions/manifest before enabling it, specifically for: does it request write access to your instruction/memory files (<code>AGENTS.md</code>, memory directories), does it request broad/wildcard file or network access it has no obvious reason to need, does it pull logic or content from a remote source at runtime rather than being fully self-contained.": {
+    "et": "Loe oskuse tegelikud juhised ja manifest enne lubamist, eriti: kas ta küsib kirjutusõigust sinu juhise- või mälufailidele (<code>AGENTS.md</code>, mälukaustad), kas küsib laia (metamärgiga) faili- või võrgujuurdepääsu, milleks pole ilmset põhjust, kas tõmbab töö ajal loogikat või sisu kaugallikast, selle asemel et olla iseseisev."
+  },
+  "Prefer Anthropic-vetted or first-party sources over third-party marketplaces for anything touching credentials, filesystem, or shell — this matches Anthropic&#39;s own stated position, not just a personal preference.": {
+    "et": "Kõige puhul, mis puudutab volitusi, failisüsteemi või shelli, eelista Anthropicu kontrollitud või esmaallikaid võõrastele turgudele: see vastab Anthropicu enda seisukohale, mitte ainult isiklikule eelistusele."
+  },
+  "If a skill/MCP server needs a dependency installed, watch what actually gets installed — the marketplace-hijack pattern above hides a swapped package inside an otherwise-normal-looking request.": {
+    "et": "Kui oskus või MCP-server vajab sõltuvuse paigaldamist, vaata, mis tegelikult paigaldatakse: ülaltoodud turu kaaperdamise muster peidab vahetatud paketi muidu tavalise välimusega päringusse."
+  },
+  "Worth doing for anything with real access (filesystem, shell, credentials), more effort:": {
+    "et": "Tasub teha kõige puhul, millel on päris juurdepääs (failisüsteem, shell, volitused), rohkem vaeva:"
+  },
+  "Pin to a specific version/commit rather than &quot;latest&quot; — this is the direct mitigation for the &quot;legitimate package gets compromised later&quot; failure mode, which the Axios and keyv incidents above both were.": {
+    "et": "Kinnita kindel versioon või commit, mitte „latest“: see on otsene leevendus tõrkeviisile „usaldusväärne pakett rikutakse hiljem“, mida olid mõlemad ülaltoodud Axiose ja keyv intsidendid."
+  },
+  "Consider a dependency-monitoring tool (<a href=\"https://socket.dev/\">Socket.dev</a> is the most cited for exactly this — alerts on new vulnerabilities, maintainer changes, and packages starting to make network requests they didn&#39;t make before; <a href=\"https://deps.dev/\">deps.dev</a> is a free alternative for basic lookup) if you&#39;re pulling in enough third-party skills/packages that manual review stops scaling.": {
+    "et": "Kaalu sõltuvuste jälgimise tööriista (<a href=\"https://socket.dev/\">Socket.dev</a> on selleks enim viidatud: hoiatab uute haavatavuste, hooldajate muutuste ja pakettide eest, mis hakkavad tegema võrgupäringuid, mida varem ei teinud; <a href=\"https://deps.dev/\">deps.dev</a> on tasuta alternatiiv lihtsaks järelepärimiseks), kui võõraid oskusi ja pakette koguneb nii palju, et käsitsi ülevaatus enam ei jõua."
+  },
+  "Run unfamiliar tooling in an isolated/sandboxed context first (a VM, a container, a throwaway environment) before giving it access to your real filesystem or credentials — this is the single highest-leverage practical step and the one most often skipped.": {
+    "et": "Käivita võõrast tööriista esmalt eraldatud keskkonnas (VM, konteiner, ühekordne keskkond), enne kui annad talle juurdepääsu päris failisüsteemile või volitustele: see on kõige suurema mõjuga praktiline samm ja kõige sagedamini vahele jäetud."
+  },
+  "<strong>Explicitly not worth it for a solo home setup</strong> (per the same OWASP checklist, scaled down): a formal skill-inventory/governance workflow, mandatory code-signing infrastructure you maintain yourself, or enterprise-style approval pipelines. Those solve a team-coordination problem, not an individual-risk one — security theater relative to the actual threat model here.": {
+    "et": "<strong>Koduses üksikkasutuses selgelt mitte väärt</strong> (sama OWASP-i nimekirja järgi, väiksemas mahus): ametlik oskuste inventuuri ja halduse protsess, ise hooldatav kohustuslik koodisigneerimise taristu või ettevõttelaadsed kinnitusvood. Need lahendavad meeskonna koordineerimise, mitte isikliku riski probleemi: siinse tegeliku ohumudeli juures turvateater."
+  },
+  "Handling &quot;it was fine, then it wasn&#39;t&quot;": {
+    "et": "Olukord „kõik oli korras, siis enam mitte“"
+  },
+  "Axios and keyv show pinning-and-forgetting isn&#39;t enough if you never revisit pinned versions. But <em>blindly auto-updating</em> is worse — that&#39;s exactly the vector (a poisoned release ships with valid signatures and looks like a normal update).": {
+    "et": "Axios ja keyv näitavad, et kinnita-ja-unusta ei piisa, kui kinnitatud versioone kunagi üle ei vaata. Kuid <em>pime automaatuuendus</em> on hullem: see ongi ründetee (mürgitatud väljalase tuleb kehtivate signatuuridega ja näeb välja nagu tavaline uuendus)."
+  },
+  "Three update strategies: pin and forget, blind auto-update, and reviewed update pull requests": {
+    "et": "Kolm uuendamise strateegiat: kinnita ja unusta, pime automaatuuendus ja üle vaadatud uuendus-PR-id"
+  },
+  "Pin and forget": {
+    "et": "Kinnita ja unusta"
+  },
+  "misses later compromises (Axios, keyv)": {
+    "et": "hilisemad rünnakud jäävad märkamata (Axios, keyv)"
+  },
+  "Blind auto-update": {
+    "et": "Pime automaatuuendus"
+  },
+  "the poisoned release looks like a normal update": {
+    "et": "mürgitatud väljalase näeb välja nagu tavaline uuendus"
+  },
+  "Bot opens an update PR, you read the diff": {
+    "et": "Bot avab uuendus-PR-i, sina loed diffi"
+  },
+  "Renovate or Dependabot, then actually look": {
+    "et": "Renovate või Dependabot, siis päriselt vaata"
+  },
+  "the poisoned release looks like a normal": {
+    "et": "mürgitatud väljalase näeb välja nagu"
+  },
+  "update": {
+    "et": "tavaline uuendus"
+  },
+  "Bot opens an update PR, you read": {
+    "et": "Bot avab uuendus-PR-i, sina"
+  },
+  "the diff": {
+    "et": "loed diffi"
+  },
+  "Renovate or Dependabot, then actually": {
+    "et": "Renovate või Dependabot, siis päriselt"
+  },
+  "look": {
+    "et": "vaata"
+  },
+  "A version bump alone is no longer a safety signal.": {
+    "et": "Ainult versiooni tõus pole enam turvalisuse märk."
+  },
+  "Practical middle ground: let a bot (<a href=\"https://docs.renovatebot.com/\">Renovate</a>, <a href=\"https://docs.github.com/en/code-security/dependabot\">Dependabot</a>) open update PRs rather than auto-merging, then actually look at what changed before accepting. A version bump alone isn&#39;t a safety signal anymore — CI-signed provenance can come from a compromised-but-legitimate pipeline.": {
+    "et": "Praktiline kesktee: las bot (<a href=\"https://docs.renovatebot.com/\">Renovate</a>, <a href=\"https://docs.github.com/en/code-security/dependabot\">Dependabot</a>) avab uuendus-PR-id ilma automaatse ühendamiseta, seejärel vaata enne vastuvõtmist päriselt, mis muutus. Ainult versiooni tõus pole enam turvalisuse märk: CI-s signeeritud päritolutõend võib tulla rikutud, kuid muidu ehtsast torustikust."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "OWASP Agentic Skills Top 10 project": {
+    "et": "OWASP-i Agentic Skills Top 10 projekt"
+  },
+  "Snyk, <a href=\"https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/\">&quot;ToxicSkills: malicious AI agent skills in ClawHub&quot;</a>": {
+    "et": "Snyk, <a href=\"https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/\">„ToxicSkills: malicious AI agent skills in ClawHub“</a>"
+  },
+  "Prompt Security and SentinelOne, both independently covering Claude Code marketplace dependency hijacking: <a href=\"https://prompt.security/blog/when-your-plugin-starts-picking-your-dependencies-marketplace-skills-and-dependency-hijack-in-claude-code\">Prompt Security</a>, <a href=\"https://www.sentinelone.com/blog/marketplace-skills-and-dependency-hijack-in-claude-code/\">SentinelOne</a>": {
+    "et": "Prompt Security ja SentinelOne, mõlemad kajastavad sõltumatult Claude Code’i turu sõltuvuste kaaperdamist: <a href=\"https://prompt.security/blog/when-your-plugin-starts-picking-your-dependencies-marketplace-skills-and-dependency-hijack-in-claude-code\">Prompt Security</a>, <a href=\"https://www.sentinelone.com/blog/marketplace-skills-and-dependency-hijack-in-claude-code/\">SentinelOne</a>"
+  },
+  "Anthropic Help Center, <a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">&quot;Get started with skill and plugin scanning&quot;</a> and Claude Code security guidance": {
+    "et": "Anthropicu abikeskus, <a href=\"https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning\">„Get started with skill and plugin scanning“</a> ja Claude Code’i turvajuhised"
+  },
+  "<a href=\"https://unit42.paloaltonetworks.com/model-context-protocol-attack-vectors/\">Unit 42 (Palo Alto Networks), &quot;New Prompt Injection Attack Vectors Through MCP Sampling&quot;</a>; <a href=\"https://checkmarx.com/learn/mcp-security-risks-real-world-incidents-and-security-controls/\">Checkmarx, &quot;MCP Security: Risks, Real Incidents &amp; Controls (2026)&quot;</a>": {
+    "et": "<a href=\"https://unit42.paloaltonetworks.com/model-context-protocol-attack-vectors/\">Unit 42 (Palo Alto Networks), „New Prompt Injection Attack Vectors Through MCP Sampling“</a>; <a href=\"https://checkmarx.com/learn/mcp-security-risks-real-world-incidents-and-security-controls/\">Checkmarx, „MCP Security: Risks, Real Incidents &amp; Controls (2026)“</a>"
+  },
+  "2026 npm supply-chain incident coverage: <a href=\"https://www.elastic.co/security-labs/axios-one-rat-to-rule-them-all\">Elastic Security Labs on Axios</a>, <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">Wiz on keyv/cacheable</a>, <a href=\"https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack\">Aikido on keyv/cacheable</a>": {
+    "et": "2026. aasta npm-i tarneahela intsidentide kajastus: <a href=\"https://www.elastic.co/security-labs/axios-one-rat-to-rule-them-all\">Elastic Security Labs Axiosest</a>, <a href=\"https://www.wiz.io/blog/keyv-and-cacheable-npm-supply-chain-attack\">Wiz keyv/cacheable kohta</a>, <a href=\"https://www.aikido.dev/blog/keyv-and-friends-compromised-in-npm-supply-chain-attack\">Aikido keyv/cacheable kohta</a>"
+  },
+  "<a href=\"https://socket.dev/\">Socket.dev</a> and <a href=\"https://deps.dev/\">deps.dev</a> for the dependency-monitoring tooling mention": {
+    "et": "<a href=\"https://socket.dev/\">Socket.dev</a> ja <a href=\"https://deps.dev/\">deps.dev</a> sõltuvuste jälgimise tööriistade mainimiseks"
+  },
+  "SlowMist MistEye ClawHub poisoning analysis: <a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">Medium writeup</a>; Koi Security ClawHavoc disclosure via <a href=\"https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/\">eSecurity Planet</a> and <a href=\"https://cybersecuritynews.com/clawhavoc-poisoned-openclaws-clawhub/\">Cybersecurity News on Antiy&#39;s findings</a>": {
+    "et": "SlowMisti MistEye ClawHubi mürgitamise analüüs: <a href=\"https://slowmist.medium.com/threat-intelligence-analysis-of-clawhub-malicious-skills-poisoning-0448ffd49c80\">Mediumi artikkel</a>; Koi Security ClawHavoci avalikustus <a href=\"https://www.esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub/\">eSecurity Planeti</a> kaudu ja <a href=\"https://cybersecuritynews.com/clawhavoc-poisoned-openclaws-clawhub/\">Cybersecurity News Antiy leidudest</a>"
+  },
+  "<strong>Weak-sourcing flag:</strong> the OWASP &quot;Agentic Skills Top 10&quot; project is real and current but is a newer, narrower-adoption OWASP subproject compared to the flagship OWASP Top 10 — treat its checklist as credible guidance, not as an industry-universal standard the way the main OWASP Top 10 is. The &quot;five of top seven downloads were malware&quot; figure and the &quot;roughly half of 2026 incidents are compromised legitimate packages&quot; figure are flagged VERIFY above — everything else traces to named security research teams, primary vendor writeups, or Anthropic&#39;s own docs.": {
+    "et": "<strong>Nõrga allika märge:</strong> OWASP-i projekt „Agentic Skills Top 10“ on päris ja ajakohane, kuid uuem ja väiksema kasutusega OWASP-i alamprojekt võrreldes põhilise OWASP Top 10-ga: võta selle nimekirja usaldusväärse juhisena, mitte valdkonnaülese standardina, nagu põhiline OWASP Top 10 on. Arv „viis seitsmest enim allalaaditust olid pahavara“ ja arv „umbes pooled 2026. aasta intsidentidest on rikutud usaldusväärsed paketid“ on ülal märgitud VERIFY. Kõik muu tugineb nimelistele turvauurimise meeskondadele, tootjate esmastele artiklitele või Anthropicu enda dokumentidele."
+  }
+}

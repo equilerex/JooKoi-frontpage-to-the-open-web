@@ -1,0 +1,1232 @@
+{
+  "Stage 1 — Personal Cross-Project Memory/Ledger": {
+    "et": "1. etapp – isiklik projektideülene mälu ja päevik"
+  },
+  "This is about keeping a private notebook of what you worked on and why, across projects, separate from any official work log or shared team record. It matters because coding tools don&#39;t remember anything between sessions unless something is set up to hold onto it. Read this if you juggle several projects and keep losing track of what you did last week or why you made a certain call; skip it if you only work on one thing at a time and already remember the history fine.": {
+    "et": "Jutt on isiklikust märkmikust selle kohta, mille kallal sa projektides töötasid ja miks, eraldi ametlikust töölogist või meeskonna ühisest kirjest. See loeb, sest koodimistööriistad ei mäleta sessioonide vahel midagi, kui midagi pole selle hoidmiseks seadistatud. Loe, kui žongleerid mitme projektiga ja kaotad pidevalt järje, mida eelmisel nädalal tegid või miks mingi valiku tegid; jäta vahele, kui töötad korraga ühe asja kallal ja mäletad ajalugu niigi hästi."
+  },
+  "Deeper curation on baseline topic #10: a private, cross-repo record of what was worked on and why — independent of git log, not visible to colleagues, not tied to any single repo. Four candidates from Stage 0, evaluated here on setup/maintenance cost, the provider-independence test (&quot;if Claude disappeared tomorrow, how much of this would still be usable&quot;), and automation potential. No winner picked — this is options plus trade-offs, for you to choose from.": {
+    "et": "Põhjalikum valik lähteteemast nr 10: privaatne, repode ülene kirje selle kohta, mille kallal töötati ja miks: giti logist sõltumatu, kolleegidele nähtamatu, ühegi repoga sidumata. Neli 0. etapi kandidaati, mida hinnatakse siin seadistamise ja hooldamise kulu, teenusepakkujast sõltumatuse testi („kui Claude homme kaoks, kui palju sellest oleks veel kasutatav“) ja automatiseerimise võimaluse järgi. Võitjat ei valitud: need on variandid ja kompromissid, mille seast valid sina."
+  },
+  "<strong>Expanded 2026-08-23</strong> after the user flagged this doc as too thin and conflating three separate concerns. See &quot;Scope clarification&quot; below before reading the rest — it&#39;s the map for where each idea belongs.": {
+    "et": "<strong>Laiendatud 2026-08-23</strong>, kui kasutaja märkis, et dokument on liiga õhuke ja ajab kolm eri muret segi. Enne ülejäänu lugemist vt allpool „Ulatuse täpsustus“: see on kaart, kuhu iga mõte kuulub."
+  },
+  "Scope clarification (2026-08-23) — three separate things, not one": {
+    "et": "Ulatuse täpsustus (2026-08-23): kolm eri asja, mitte üks"
+  },
+  "Earlier passes on this topic blurred three distinct concerns together. Splitting them out:": {
+    "et": "Varasemad läbivaatused ajasid kolm eri muret kokku. Lahutatult:"
+  },
+  "Three separate things: base instruction file, progress ledger, cross-project memory, each with a different lifespan": {
+    "et": "Kolm eri asja: põhijuhiste fail, edenemispäevik, projektideülene mälu, igaühel oma eluiga"
+  },
+  "Base instruction file": {
+    "et": "Põhijuhiste fail"
+  },
+  "rules, read every session": {
+    "et": "reeglid, loetakse igas sessioonis"
+  },
+  "lives with the repo": {
+    "et": "elab koos repoga"
+  },
+  "Progress ledger": {
+    "et": "Edenemispäevik"
+  },
+  "what happened in this task": {
+    "et": "mis selles ülesandes juhtus"
+  },
+  "lives for one piece of work": {
+    "et": "elab ühe tööjupi ajal"
+  },
+  "Cross-project memory": {
+    "et": "Projektideülene mälu"
+  },
+  "decisions that outlive repos": {
+    "et": "otsused, mis elavad repodest kauem"
+  },
+  "lives for months or years": {
+    "et": "elab kuid või aastaid"
+  },
+  "bar = how long it stays useful": {
+    "et": "mõõt = kui kaua see kasulik püsib"
+  },
+  "Three different jobs with three different lifespans. Mixing them up is the common mistake.": {
+    "et": "Kolm eri tööd kolme eri elueaga. Nende segamini ajamine on levinud viga."
+  },
+  "<strong>Repo-scoped context/architecture files</strong> — two different things share this bucket:": {
+    "et": "<strong>Repoga piiratud konteksti- ja arhitektuurifailid</strong>: siia mahub kaks eri asja:"
+  },
+  "<code>AGENTS.md</code>/<code>CLAUDE.md</code>, loaded automatically every session.": {
+    "et": "<code>AGENTS.md</code>/<code>CLAUDE.md</code>, laaditakse automaatselt igas sessioonis."
+  },
+  "Small context files placed next to the feature they describe (e.g. a file inside <code>accounts/</code>), <em>not</em> auto-loaded — found on demand, either because a developer points the agent at them or tooling discovers them. The second one is a convention/tooling question about one repo, not a memory <em>system</em> — <strong>out of scope for this doc</strong>. It belongs with Stage-0 topic #1 (base instruction files), still-unwritten &quot;per-feature architectural context&quot; sub-topic — see the <a href=\"/library/ai-tooling-crash-course-for-developers/README#1-contextmemory-files\">topic index</a>. Different lifecycle, different trigger, different owner from the ledger below. That doc now exists: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\"><code>base-instruction-files.md</code></a>.": {
+    "et": "Väikesed kontekstifailid selle funktsiooni kõrval, mida need kirjeldavad (nt fail kaustas <code>accounts/</code>), mida <em>ei</em> laadita automaatselt: need leitakse vajadusel, kas sellepärast, et arendaja suunab agendi neile, või avastab tööriist need. Teine on ühe repo tavade ja tööriistade küsimus, mitte mälu<em>süsteem</em>, ning <strong>selle dokumendi ulatusest väljas</strong>. See kuulub 0. etapi teema nr 1 (põhijuhiste failid) veel kirjutamata alateema „funktsioonipõhine arhitektuurikontekst“ alla, vt <a href=\"/library/ai-tooling-crash-course-for-developers/README#1-contextmemory-files\">teemade loendit</a>. Teine elutsükkel, teine käivitaja ja teine omanik kui allpool oleval päevikul. See dokument on nüüd olemas: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/base-instruction-files\"><code>base-instruction-files.md</code></a>."
+  },
+  "<strong>A personal, cross-project second-brain/memory system</strong> — tracks <em>you</em> across all your work, independent of any one repo. <strong>This is what the rest of this document is actually about.</strong> The four candidates below, plus the newly-researched ones, all belong here.": {
+    "et": "<strong>Isiklik, projektideülene „teise aju“ ehk mälusüsteem</strong>: jälgib <em>sind</em> üle kogu su töö, ühestki repost sõltumatult. <strong>Ülejäänud dokument räägib tegelikult sellest.</strong> Allpool olevad neli kandidaati ja uued uuritud kuuluvad kõik siia."
+  },
+  "<strong>Graphify</strong> — a knowledge-graph-from-any-input tool, primarily graph-and-query over an existing corpus, not a place you write new curated facts as you go. <strong>Mostly out of scope, with one correction</strong>: it turns out to have a secondary, ledger-adjacent layer (<code>save-result</code>, <code>reflect</code>, <code>.graphify_learning.json</code>) bolted on top of its primary graph/query job — not a clean &quot;totally separate purpose&quot; as earlier framed. See its own section below for the correction; the main pick still belongs with this crash-course folder&#39;s <code>README.md</code> &quot;Parked&quot; entry on Graphify, not here.": {
+    "et": "<strong>Graphify</strong>: tööriist, mis teeb teadmusgraafi suvalisest sisendist, peamiselt graaf ja päringud olemasoleva korpuse peal, mitte koht, kuhu töö käigus uusi kureeritud fakte kirjutada. <strong>Peamiselt ulatusest väljas, ühe parandusega</strong>: selgub, et tal on põhilise graafi ja päringu töö peale lisatud teisejärguline, päevikulähedane kiht (<code>save-result</code>, <code>reflect</code>, <code>.graphify_learning.json</code>): mitte puhtalt „täiesti eri otstarve“, nagu varem raamitud. Parandust vt selle enda jaotisest allpool; põhivalik kuulub ikkagi selle kiirkursuse kausta <code>README.md</code> Graphify kohta käiva „Parked“ kirje juurde, mitte siia."
+  },
+  "Repo-scoped context files — research exists, not yet written up (belongs to topic #1)": {
+    "et": "Repoga piiratud kontekstifailid: uurimus olemas, veel kirja panemata (kuulub teemasse nr 1)"
+  },
+  "Captured here so it isn&#39;t lost, not analyzed in depth since it&#39;s out of this doc&#39;s scope. Note the first two bullets below are about <code>AGENTS.md</code>/<code>CLAUDE.md</code> specifically — files that <em>are</em> loaded automatically every session. The separate feature-local idea (files living beside <code>accounts/</code>-style feature code, loaded only on demand) is a distinct pattern with its own prior art — Malloy&#39;s <a href=\"https://docs.malloydata.dev/blog/2026-01-13-context-md-convention/\">CONTEXT.md convention</a>, the <a href=\"https://github.com/the-michael-toy/llm-context-md\">llm-context-md proposal</a>, and the <a href=\"https://github.com/Agentic-Insights/codebase-context-spec\">Codebase Context Specification</a> — that belongs in the eventual &quot;per-feature architectural context&quot; deep-dive, not here.": {
+    "et": "Kirja pandud, et see kaduma ei läheks, põhjalikult analüüsimata, sest on selle dokumendi ulatusest väljas. Pane tähele, et allpool kaks esimest punkti räägivad just <code>AGENTS.md</code>/<code>CLAUDE.md</code> failidest, mis <em>laaditakse</em> automaatselt igas sessioonis. Eraldi funktsioonikohaliku mõte (failid <code>accounts/</code> laadse funktsioonikoodi kõrval, laaditud ainult vajadusel) on omaette muster oma eeskujudega (Malloy <a href=\"https://docs.malloydata.dev/blog/2026-01-13-context-md-convention/\">CONTEXT.md tava</a>, <a href=\"https://github.com/the-michael-toy/llm-context-md\">llm-context-md ettepanek</a> ja <a href=\"https://github.com/Agentic-Insights/codebase-context-spec\">Codebase Context Specification</a>), mis kuulub tulevasse põhjalikku käsitlusse „funktsioonipõhisest arhitektuurikontekstist“, mitte siia."
+  },
+  "Two kinds of repo-scoped context file: auto-loaded base files and on-demand feature-local files": {
+    "et": "Kahte liiki repoga piiratud kontekstifailid: automaatselt laaditud põhifailid ja vajadusel leitavad funktsioonikohalikud"
+  },
+  "Two different things share the \"repo-scoped\" bucket": {
+    "et": "„Repoga piiratud“ alla mahub kaks eri asja"
+  },
+  "AGENTS.md / CLAUDE.md": {
+    "et": "AGENTS.md / CLAUDE.md"
+  },
+  "Loaded automatically every session": {
+    "et": "Laaditakse automaatselt igas sessioonis"
+  },
+  "Root file, plus nested files per subtree": {
+    "et": "Juurfail, lisaks failid alampuude kaupa"
+  },
+  "Covered by the base-instruction-files doc": {
+    "et": "Katab põhijuhiste failide dokument"
+  },
+  "Feature-local context files": {
+    "et": "Funktsioonikohalikud kontekstifailid"
+  },
+  "Sit next to the feature, e.g. inside accounts/": {
+    "et": "Asuvad funktsiooni kõrval, nt kaustas accounts/"
+  },
+  "NOT auto-loaded: found on demand": {
+    "et": "EI laadita automaatselt: leitakse vajadusel"
+  },
+  "A developer points the agent at them, or tooling": {
+    "et": "Arendaja suunab agendi neile või avastab need"
+  },
+  "discovers them": {
+    "et": "tööriist"
+  },
+  "Prior art: Malloy CONTEXT.md, llm-context-md, Codebase": {
+    "et": "Eeskujud: Malloy CONTEXT.md, llm-context-md, Codebase"
+  },
+  "Context Specification": {
+    "et": "Context Specification"
+  },
+  "Both are a convention question about one repo, not a memory system: out of scope here, they seed topic #1": {
+    "et": "Mõlemad on ühe repo tavade küsimus, mitte mälusüsteem: siin ulatusest väljas, need on teema nr 1 alge"
+  },
+  "Two different things share the": {
+    "et": "„Repoga piiratud“ alla mahub"
+  },
+  "\"repo-scoped\" bucket": {
+    "et": "kaks eri asja"
+  },
+  "• Loaded automatically every session": {
+    "et": "• Laaditakse automaatselt igas sessioonis"
+  },
+  "• Root file, plus nested files per subtree": {
+    "et": "• Juurfail, lisaks failid alampuude kaupa"
+  },
+  "• Covered by the base-instruction-files doc": {
+    "et": "• Katab põhijuhiste failide dokument"
+  },
+  "• Sit next to the feature, e.g. inside": {
+    "et": "• Asuvad funktsiooni kõrval, nt kaustas"
+  },
+  "accounts/": {
+    "et": "accounts/"
+  },
+  "• NOT auto-loaded: found on demand": {
+    "et": "• EI laadita automaatselt: leitakse vajadusel"
+  },
+  "• A developer points the agent at them, or": {
+    "et": "• Arendaja suunab agendi neile või"
+  },
+  "tooling discovers them": {
+    "et": "avastab need tööriist"
+  },
+  "• Prior art: Malloy CONTEXT.md,": {
+    "et": "• Eeskujud: Malloy CONTEXT.md,"
+  },
+  "llm-context-md, Codebase Context": {
+    "et": "llm-context-md, Codebase Context"
+  },
+  "Specification": {
+    "et": "Specification"
+  },
+  "Both are a convention question about one": {
+    "et": "Mõlemad on ühe repo tavade küsimus,"
+  },
+  "repo, not a memory system: out of scope": {
+    "et": "mitte mälusüsteem: siin ulatusest väljas,"
+  },
+  "here, they seed topic #1": {
+    "et": "need on teema nr 1 alge"
+  },
+  "Different lifecycle, trigger and owner from the personal ledger.": {
+    "et": "Teine elutsükkel, käivitaja ja omanik kui isiklikul päevikul."
+  },
+  "<strong>Provider loading mechanics genuinely differ</strong>, confirmed via a 2026-08-07 primary-ish source (Alex Dunlop, <code>alexdunlop.com</code>, cross-checked against vendor docs same day): Claude Code reads <code>CLAUDE.md</code>, and since v2.1.277 falls back to <code>AGENTS.md</code> when a project has no <code>CLAUDE.md</code>; Cursor (now Grok Build) reads <code>AGENTS.md</code> with no documented <code>CLAUDE.md</code> support; Copilot auto-detects and combines both with no guaranteed order; Gemini CLI defaults to <code>GEMINI.md</code>. Only three tools (opencode, Zed, Amp) publish an explicit nested-file precedence order when both filenames exist — everyone else either doesn&#39;t document it or explicitly disclaims a guaranteed order.": {
+    "et": "<strong>Teenusepakkujate laadimismehaanika erineb päriselt</strong>, kinnitatud 2026-08-07 peaaegu esmase allikaga (Alex Dunlop, <code>alexdunlop.com</code>, samal päeval tootjate dokumentide vastu võrreldud): Claude Code loeb <code>CLAUDE.md</code>-d ja alates v2.1.277 võtab varuks <code>AGENTS.md</code>, kui projektil pole <code>CLAUDE.md</code>-d; Cursor (nüüd Grok Build) loeb <code>AGENTS.md</code>-d, dokumenteeritud <code>CLAUDE.md</code> toeta; Copilot tuvastab mõlemad automaatselt ja ühendab ilma garanteeritud järjekorrata; Gemini CLI vaikimisi <code>GEMINI.md</code>. Ainult kolm tööriista (opencode, Zed, Amp) avaldavad selge alamkaustade failide eelisjärjekorra, kui mõlemad failinimed on olemas; teised kas ei dokumenteeri seda või ütlevad selgelt, et garanteeritud järjekorda pole."
+  },
+  "<strong>Nested <code>AGENTS.md</code> files are a named, repeatable practice</strong>: root file for near-universal rules, nested per-subtree files only where that subtree genuinely differs, an uncommitted <code>AGENTS.md.local</code> for personal preferences (Maximiliano Contieri, cross-posted Medium/DEV.to/Substack under the same identity). Official Claude Code guidance: keep <code>CLAUDE.md</code> under ~200 lines — longer measurably reduces instruction adherence.": {
+    "et": "<strong>Alamkaustade <code>AGENTS.md</code> failid on nimeline, korratav tava</strong>: juurfail peaaegu üldiste reeglite jaoks, alampuu failid ainult seal, kus alampuu päriselt erineb, commit’imata <code>AGENTS.md.local</code> isiklikeks eelistusteks (Maximiliano Contieri, sama identiteedi all ristpostitatud Mediumis, DEV.to-s ja Substackis). Claude Code’i ametlik juhis: hoia <code>CLAUDE.md</code> alla ~200 rea, pikem vähendab mõõdetavalt juhiste järgimist."
+  },
+  "These nested files are still auto-loaded at session start, same as the root file — they&#39;re not the same mechanism as the on-demand feature-local files described above.": {
+    "et": "Need alamkaustade failid laaditakse endiselt automaatselt sessiooni alguses, nagu juurfail: pole sama mehhanism mis ülalkirjeldatud vajadusel leitavad funktsioonikohalikud failid."
+  },
+  "<strong>ADRs are having a specific, mechanism-level 2026 comeback</strong>, not nostalgia: multiple 2026 dev-tooling blogs (BrainGrid, Actual AI) converge on the same claim — an agent blind to <em>why</em> a decision was made will confidently refactor the reason away. <code>AGENTS.md</code>/<code>CLAUDE.md</code> is standing convention loaded every session; an ADR is a point-in-time record of one decision — different jobs. &quot;Agent-optimized ADR&quot; (restructured for a machine reader) is a real described trend with no single canonical spec found yet.": {
+    "et": "<strong>ADR-idel on 2026. aastal konkreetne, mehhanismi tasandi tagasitulek</strong>, mitte nostalgia: mitu 2026. aasta arendustööriistade blogi (BrainGrid, Actual AI) jõuavad samale väitele: agent, kes ei näe, <em>miks</em> otsus tehti, refaktoorib põhjuse enesekindlalt välja. <code>AGENTS.md</code>/<code>CLAUDE.md</code> on püsiv, igas sessioonis laaditav kokkulepe; ADR on ühe otsuse kirje kindlal ajahetkel: eri tööd. „Agendile optimeeritud ADR“ (masinlugejale ümber struktureeritud) on päris kirjeldatud suundumus, mille jaoks ühtset kanoonilist spetsifikatsiooni veel ei leitud."
+  },
+  "<strong>Drift between multiple instruction files (root + nested + per-tool variants) is the community&#39;s clearly named pain point</strong> — not hypothetical. Responses found: a CI check failing if <code>CLAUDE.md</code> isn&#39;t a symlink/one-line <code>@AGENTS.md</code> import; <code>severity1/claude-code-auto-memory</code> (a Claude Code plugin watching edits and auto-updating <code>CLAUDE.md</code>); a still-unconsolidated crop of <code>AGENTS.md</code> generator repos (<code>BitRaptors/Archie</code> and five others) with no star/fork counts pulled yet — flag the whole generator category as <strong>new-but-promising, unverified</strong>, not a mature &quot;one clear winner&quot; space.": {
+    "et": "<strong>Mitme juhisefaili (juur + alamkaustad + tööriistapõhised variandid) lahknemine on kogukonna selgelt nimetatud valupunkt</strong>, mitte oletus. Leitud vastused: CI kontroll, mis kukub, kui <code>CLAUDE.md</code> pole sümlink ega üherealine <code>@AGENTS.md</code> import; <code>severity1/claude-code-auto-memory</code> (Claude Code’i plugin, mis jälgib muudatusi ja uuendab <code>CLAUDE.md</code>-d automaatselt); veel koondumata hulk <code>AGENTS.md</code> generaatorite reposid (<code>BitRaptors/Archie</code> ja viis muud), mille tärne ja forke pole veel kogutud: märgi kogu generaatorite kategooria <strong>uueks, paljulubavaks, kontrollimata</strong>, mitte küpseks „üks selge võitja“ alaks."
+  },
+  "<strong>One unverified claim, don&#39;t cite as fact yet</strong>: a generator repo&#39;s own README claims AGENTS.md is &quot;now under the Linux Foundation&#39;s Agentic AI Foundation, used in 60,000+ repositories&quot; — that&#39;s the project&#39;s own self-description, not confirmed against a Linux Foundation source.": {
+    "et": "<strong>Üks kontrollimata väide, ära viita veel faktina</strong>: ühe generaatorirepo README väidab, et AGENTS.md on „now under the Linux Foundation's Agentic AI Foundation, used in 60,000+ repositories“: see on projekti enesekirjeldus, mida pole Linux Foundationi allika vastu kinnitatud."
+  },
+  "1. Claude Code&#39;s built-in memory system": {
+    "et": "1. Claude Code’i sisseehitatud mälusüsteem"
+  },
+  "<strong>What it is.</strong> Since Claude Code 2.1.59 (Feb 2026), Auto Memory ships on by default: Claude writes and maintains its own Markdown files under <code>~/.claude/projects/&lt;project&gt;/memory/</code>, loading an index (<code>MEMORY.md</code>) at session start that points to topic-specific files (this session used exactly this mechanism to store the &quot;no commits&quot; preference). Claude treats its own memory as a hint to verify against real code, not a fact to act on blindly.": {
+    "et": "<strong>Mis see on.</strong> Alates Claude Code’i versioonist 2.1.59 (veebr 2026) on Auto Memory vaikimisi sees: Claude kirjutab ja hooldab oma Markdowni faile kaustas <code>~/.claude/projects/&lt;project&gt;/memory/</code>, laadides sessiooni alguses indeksi (<code>MEMORY.md</code>), mis viitab teemafailidele (see sessioon kasutas just seda mehhanismi eelistuse „commit’e mitte“ salvestamiseks). Claude võtab oma mälu vihjena, mida tuleb päris koodi vastu kontrollida, mitte faktina, mille järgi pimesi tegutseda."
+  },
+  "MEMORY.md index points to topic files and is loaded into the session context at start": {
+    "et": "MEMORY.md indeks viitab teemafailidele ja laaditakse sessiooni alguses konteksti"
+  },
+  "feedback_no_commits.md": {
+    "et": "feedback_no_commits.md"
+  },
+  "project_commit_exception.md": {
+    "et": "project_commit_exception.md"
+  },
+  "reference_dashboards.md": {
+    "et": "reference_dashboards.md"
+  },
+  "MEMORY.md": {
+    "et": "MEMORY.md"
+  },
+  "the index": {
+    "et": "indeks"
+  },
+  "points to topic files": {
+    "et": "viitab teemafailidele"
+  },
+  "loaded at": {
+    "et": "laaditakse"
+  },
+  "session start": {
+    "et": "sessiooni alguses"
+  },
+  "Session context": {
+    "et": "Sessiooni kontekst"
+  },
+  "Claude treats it as a hint": {
+    "et": "Claude võtab seda vihjena,"
+  },
+  "to verify against real code": {
+    "et": "mida kontrollida päris koodi vastu"
+  },
+  "Claude writes and maintains these files itself, under ~/.claude/projects/&lt;project&gt;/memory/": {
+    "et": "Claude kirjutab ja hooldab need failid ise, kaustas ~/.claude/projects/&lt;project&gt;/memory/"
+  },
+  "loaded at session start": {
+    "et": "laaditakse sessiooni alguses"
+  },
+  "Claude writes and maintains these files itself,": {
+    "et": "Claude kirjutab ja hooldab need failid ise,"
+  },
+  "under ~/.claude/projects/&lt;project&gt;/memory/": {
+    "et": "kaustas ~/.claude/projects/&lt;project&gt;/memory/"
+  },
+  "Built-in memory: a small index loaded every session, topic files behind it.": {
+    "et": "Sisseehitatud mälu: väike indeks laaditakse igas sessioonis, selle taga teemafailid."
+  },
+  "<strong>Setup/maintenance cost.</strong> Effectively zero setup — it&#39;s on by default and self-writing. Maintenance is passive: you read/edit/delete files like any Markdown, but the system populates itself as you work and correct it.": {
+    "et": "<strong>Seadistamise ja hooldamise kulu.</strong> Seadistamist sisuliselt pole: vaikimisi sees ja kirjutab ise. Hooldus on passiivne: loed, muudad ja kustutad faile nagu iga Markdowni, kuid süsteem täidab end ise, kui sa töötad ja teda parandad."
+  },
+  "<strong>Provider independence.</strong> Weak on this specific axis. The files themselves are plain Markdown and readable/portable by hand, but the <em>mechanism that decides what to write and when</em> is Claude Code&#39;s own harness logic — nothing else currently reads or writes this format automatically. If Claude disappeared, the accumulated files would survive as inert notes; the &quot;occasionally auto-log a ledger entry&quot; behavior would not.": {
+    "et": "<strong>Sõltumatus teenusepakkujast.</strong> Just sellel teljel nõrk. Failid ise on tavaline Markdown ja käsitsi loetavad ning kaasa võetavad, kuid <em>mehhanism, mis otsustab, mida ja millal kirjutada</em>, on Claude Code’i enda harnessi loogika: miski muu seda vormingut praegu automaatselt ei loe ega kirjuta. Kui Claude kaoks, jääksid kogunenud failid alles passiivsete märkmetena; „vahel logi ise päevikukirje“ käitumine mitte."
+  },
+  "<strong>Automation potential.</strong> Highest of the four, and already built — no scripting required. This directly answers the &quot;can it write itself as I go&quot; want from Stage 0: it already does, today, for free.": {
+    "et": "<strong>Automatiseerimise võimalus.</strong> Neljast suurim ja juba ehitatud: skripte pole vaja. See vastab otse 0. etapi soovile „kas see saab töö käigus end ise kirjutada“: juba kirjutab, täna, tasuta."
+  },
+  "<strong>Sourcing.</strong> Official Claude Code docs (<code>code.claude.com/docs/en/memory</code>), and independent write-ups confirming the same architecture (Ian Paterson&#39;s blog on the MEMORY.md/topic-file structure; Claude Directory&#39;s auto-memory guide). Consistent across primary docs and independent coverage — solid.": {
+    "et": "<strong>Allikad.</strong> Claude Code’i ametlik dokumentatsioon (<code>code.claude.com/docs/en/memory</code>) ja sama arhitektuuri kinnitavad sõltumatud artiklid (Ian Patersoni blogi MEMORY.md ja teemafailide ülesehitusest; Claude Directory auto-mälu juhend). Esmaste dokumentide ja sõltumatu kajastuse vahel kooskõlas: kindel."
+  },
+  "2. Plain dated journal files": {
+    "et": "2. Lihtsad kuupäevalised päevikufailid"
+  },
+  "<strong>What it is.</strong> A flat folder of dated Markdown files (<code>~/.agents-journal/YYYY-MM-DD.md</code>), written by hand or with light AI assistance, no special tooling.": {
+    "et": "<strong>Mis see on.</strong> Lame kaust kuupäevaliste Markdowni failidega (<code>~/.agents-journal/YYYY-MM-DD.md</code>), kirjutatud käsitsi või kerge AI abiga, eritööriistadeta."
+  },
+  "Plain dated journal: session work appended to a dated markdown file, with strengths and limits": {
+    "et": "Lihtne kuupäevaline päevik: sessiooni töö lisatakse kuupäevalisse Markdowni faili, tugevused ja piirangud"
+  },
+  "Session work": {
+    "et": "Sessiooni töö"
+  },
+  "you or a prompted AI": {
+    "et": "sina või juhendatud AI"
+  },
+  "Append dated entry": {
+    "et": "Lisa kuupäevaline kirje"
+  },
+  "base prompt, or a session-": {
+    "et": "põhiprompt või sessiooni"
+  },
+  "end hook": {
+    "et": "lõpu hook"
+  },
+  "~/.agents-journal/": {
+    "et": "~/.agents-journal/"
+  },
+  "YYYY-MM-DD.md, flat folder": {
+    "et": "YYYY-MM-DD.md, lame kaust"
+  },
+  "Strengths": {
+    "et": "Tugevused"
+  },
+  "Lowest setup (a folder), strongest provider independence": {
+    "et": "Väikseim seadistus (kaust), suurim sõltumatus teenusepakkujast"
+  },
+  "Passes \"if Claude disappeared tomorrow\"": {
+    "et": "Läbib testi „kui Claude homme kaoks“"
+  },
+  "Limits": {
+    "et": "Piirangud"
+  },
+  "Nothing populates it: value is pure discipline": {
+    "et": "Miski seda ei täida: väärtus on puhas distsipliin"
+  },
+  "Weakest sourcing of the four candidates": {
+    "et": "Neljast nõrgimate allikatega"
+  },
+  "Already hard-vetoed by the user (decision 003): kept only to complete the original four-candidate comparison": {
+    "et": "Kasutaja on selle juba kindlalt välistanud (otsus 003): alles ainult algse nelja kandidaadi võrdluse täielikkuseks"
+  },
+  "base prompt, or a session-end hook": {
+    "et": "põhiprompt või sessiooni lõpu hook"
+  },
+  "• Lowest setup (a folder), strongest": {
+    "et": "• Väikseim seadistus (kaust), suurim"
+  },
+  "provider independence": {
+    "et": "sõltumatus teenusepakkujast"
+  },
+  "• Passes \"if Claude disappeared tomorrow\"": {
+    "et": "• Läbib testi „kui Claude homme kaoks“"
+  },
+  "• Nothing populates it: value is pure": {
+    "et": "• Miski seda ei täida: väärtus on puhas"
+  },
+  "discipline": {
+    "et": "distsipliin"
+  },
+  "• Weakest sourcing of the four candidates": {
+    "et": "• Neljast nõrgimate allikatega"
+  },
+  "Already hard-vetoed by the user (decision": {
+    "et": "Kasutaja on selle juba kindlalt välistanud"
+  },
+  "003): kept only to complete the original": {
+    "et": "(otsus 003): alles ainult algse nelja"
+  },
+  "four-candidate comparison": {
+    "et": "kandidaadi võrdluse täielikkuseks"
+  },
+  "A flat folder of dated files: cheap and portable, but only as good as your discipline.": {
+    "et": "Lame kaust kuupäevaliste failidega: odav ja kaasaskantav, kuid ainult nii hea kui sinu distsipliin."
+  },
+  "<strong>Setup/maintenance cost.</strong> Lowest possible setup (a folder). Maintenance cost is entirely discipline — nothing populates it for you, so it only has value if you (or a prompted AI) actually writes to it each session.": {
+    "et": "<strong>Seadistamise ja hooldamise kulu.</strong> Väikseim võimalik seadistus (kaust). Hoolduskulu on täielikult distsipliin: miski seda sinu eest ei täida, nii et väärtus on ainult siis, kui sina (või juhendatud AI) sinna igas sessioonis päriselt kirjutad."
+  },
+  "<strong>Provider independence.</strong> Strongest of the four by construction — it&#39;s just files, no vendor mechanism involved at all. Trivially passes &quot;if Claude disappeared tomorrow.&quot;": {
+    "et": "<strong>Sõltumatus teenusepakkujast.</strong> Ehituse poolest neljast suurim: lihtsalt failid, tootja mehhanismi üldse pole. Läbib testi „kui Claude homme kaoks“ iseenesest."
+  },
+  "<strong>Automation potential.</strong> Not self-populating on its own, but easy to bolt automation onto: a base prompt instruction (&quot;append a dated entry summarizing this session&#39;s work to <code>~/.agents-journal/</code>&quot;) turns this into a semi-automated version of option 1, minus the vendor lock-in, at the cost of it only firing when you remember to trigger it (or wire a session-end hook to do so — see baseline topic #6).": {
+    "et": "<strong>Automatiseerimise võimalus.</strong> Ise end ei täida, kuid automaatikat on lihtne lisada: põhiprompti juhis („lisa selle sessiooni tööd kokkuvõttev kuupäevaline kirje kausta <code>~/.agents-journal/</code>“) teeb sellest poolautomaatse versiooni variandist 1 ilma tootja sõltuvuseta, hinnaks see, et käivitub ainult siis, kui mäletad selle käivitada (või ühendad selleks sessiooni lõpu hook’i, vt lähteteema nr 6)."
+  },
+  "<strong>Sourcing.</strong> This is closer to a general documentation practice than a named tool — the search results here are mostly generic &quot;Markdown+Git for docs&quot; advice rather than a specific practitioner-endorsed &quot;personal engineering journal&quot; pattern. Weakest sourcing of the four; treat this as a well-understood pattern rather than a named, widely-cited practice.": {
+    "et": "<strong>Allikad.</strong> See on lähemal üldisele dokumenteerimistavale kui nimelisele tööriistale: otsingutulemused on peamiselt üldine „Markdown + Git dokumentatsiooniks“ nõuanne, mitte kindel praktikute soovitatud „isikliku inseneripäeviku“ muster. Neljast nõrgimad allikad; võta seda hästi mõistetud mustrina, mitte nimelise, laialt viidatud tavana."
+  },
+  "<strong>Note:</strong> already hard-vetoed by the user — kept here only for completeness of the original four-candidate comparison, not as a live option.": {
+    "et": "<strong>Märkus:</strong> kasutaja on selle juba kindlalt välistanud: siin ainult algse nelja kandidaadi võrdluse täielikkuseks, mitte elava variandina."
+  },
+  "3. Personal notes vault (Obsidian-class)": {
+    "et": "3. Isiklik märkmehoidla (Obsidiani klass)"
+  },
+  "<strong>What it is.</strong> A dedicated, local-first Markdown vault (Obsidian being the practitioner-standard example) used as a &quot;second brain&quot; — linked notes, backlinks, search, and increasingly AI-assisted querying over your own vault.": {
+    "et": "<strong>Mis see on.</strong> Eraldi, kohalik-ennekõike Markdowni hoidla (praktikute tüüpnäide on Obsidian), mida kasutatakse „teise ajuna“: seotud märkmed, tagasilingid, otsing ja üha enam AI-ga päringud oma hoidla kohta."
+  },
+  "Obsidian timeline from the January 2026 paywall to the August 2026 trial, and the agent-over-MCP pattern": {
+    "et": "Obsidiani ajajoon 2026. aasta jaanuari tasuliseks muutumisest augusti prooviperioodini ja agent-MCP-kaudu muster"
+  },
+  "Timeline": {
+    "et": "Ajajoon"
+  },
+  "Jan 2026": {
+    "et": "jaan 2026"
+  },
+  "Smart Connections goes proprietary,": {
+    "et": "Smart Connections muutub suletuks,"
+  },
+  "$99/yr": {
+    "et": "$99 aastas"
+  },
+  "Corporate blocker resolved: deps": {
+    "et": "Tööandja takistus lahendatud: sõltuvused"
+  },
+  "forked, npm lib scanned into": {
+    "et": "forgitud, npm-i teek skannitud"
+  },
+  "Artifactory": {
+    "et": "Artifactorysse"
+  },
+  "Obsidian trial starts: active trial,": {
+    "et": "Obsidiani prooviperiood algab: aktiivne"
+  },
+  "not a decision": {
+    "et": "katse, mitte otsus"
+  },
+  "The 2026 trend: skip in-vault plugins, point an external agent at plain markdown": {
+    "et": "2026. aasta suund: jäta hoidlasisesed pluginad vahele, suuna väline agent tavalisele Markdownile"
+  },
+  "Claude Code": {
+    "et": "Claude Code"
+  },
+  "external agent does the": {
+    "et": "väline agent teeb"
+  },
+  "thinking": {
+    "et": "mõtlemistöö"
+  },
+  "MCP": {
+    "et": "MCP"
+  },
+  "wiring you build yourself": {
+    "et": "ühenduse ehitad ise"
+  },
+  "Vault": {
+    "et": "Hoidla"
+  },
+  "local plain markdown you own": {
+    "et": "kohalik Markdown, mis on sinu oma"
+  },
+  "Directional sourcing only: the 30-40% to under 10% overhead claim is one practitioner's report": {
+    "et": "Ainult suunav allikas: väide, et lisakulu langes 30–40%-lt alla 10%, on ühe praktiku teade"
+  },
+  "Smart Connections goes proprietary, $99/yr": {
+    "et": "Smart Connections muutub suletuks, $99 aastas"
+  },
+  "Corporate blocker resolved: deps forked, npm": {
+    "et": "Tööandja takistus lahendatud: sõltuvused forgitud, npm-i"
+  },
+  "lib scanned into Artifactory": {
+    "et": "teek skannitud Artifactorysse"
+  },
+  "Obsidian trial starts: active trial, not a": {
+    "et": "Obsidiani prooviperiood algab: aktiivne katse, mitte"
+  },
+  "decision": {
+    "et": "otsus"
+  },
+  "The 2026 trend: skip in-vault plugins,": {
+    "et": "2026. aasta suund: jäta hoidlasisesed pluginad vahele,"
+  },
+  "point an external agent at plain": {
+    "et": "suuna väline agent tavalisele"
+  },
+  "markdown": {
+    "et": "Markdownile"
+  },
+  "external agent does the thinking": {
+    "et": "väline agent teeb mõtlemistöö"
+  },
+  "Directional sourcing only: the 30-40% to under": {
+    "et": "Ainult suunav allikas: väide, et lisakulu langes 30–40%-lt"
+  },
+  "10% overhead claim is one practitioner's report": {
+    "et": "alla 10%, on ühe praktiku teade"
+  },
+  "Obsidian: unblocked in August 2026, in trial since the 26th, best used through an external agent.": {
+    "et": "Obsidian: augustis 2026 takistus kõrvaldatud, katses alates 26. kuupäevast, parim kasutada välise agendi kaudu."
+  },
+  "<strong>Setup/maintenance cost.</strong> Highest of the four — a real tool to learn (linking conventions, folder structure, plugin choices if you go that route). Pays off if you want search/cross-linking across years of notes; overkill if you just want a log.": {
+    "et": "<strong>Seadistamise ja hooldamise kulu.</strong> Neljast suurim: päris tööriist, mida tuleb õppida (linkimise tavad, kaustastruktuur, pluginate valik, kui seda teed lähed). Tasub ära, kui tahad aastatepikkuste märkmete otsingut ja ristlinke; liiast, kui tahad lihtsalt logi."
+  },
+  "<strong>Corporate-environment blocker: resolved 2026-08-23.</strong> Previously ruled out here for the corporate constraint (Linux-only native dependencies the firewall flagged). Obsidian&#39;s dependency set was forked and made corporate-compatible, and the npm lib was security-scanned into the org&#39;s own Artifactory. No longer a hard veto.": {
+    "et": "<strong>Ettevõttekeskkonna takistus: lahendatud 2026-08-23.</strong> Varem oli see siin ettevõtte piirangu tõttu välistatud (ainult Linuxi natiivsed sõltuvused, mille tulemüür märgistas). Obsidiani sõltuvuste komplekt forgiti ja tehti ettevõttes sobivaks ning npm-i teek skanniti turvakontrolliga organisatsiooni enda Artifactorysse. Kindel veto enam pole."
+  },
+  "<strong>Status: active trial, not a decision.</strong> Git-backed Markdown plus hooks (the DIY design elsewhere in this doc) is attractive on paper — cheap, inspectable, no vendor lock-in — but keeping it fresh and organized as the note count grows is a real, unsolved risk. The preferred approach is to try an existing, maintained system before building something custom, and <strong>Obsidian is the first one being trialed</strong> (2026-08-26) — chosen partly to get hands-on experience with it, partly to see how well it can consume or coexist with this repo&#39;s own Markdown planning files. Nothing below should be read as a settled architecture pick; it&#39;s what&#39;s known about Obsidian going into that trial.": {
+    "et": "<strong>Seis: aktiivne katse, mitte otsus.</strong> Gitiga Markdown ja hook’id (mujal selles dokumendis olev ise tehtud kujundus) on paberil ahvatlev (odav, vaadatav, tootja sõltuvuseta), kuid selle värske ja korras hoidmine märkmete kasvades on päris, lahendamata risk. Eelistatud lähenemine on proovida enne oma asja ehitamist olemasolevat hooldatud süsteemi ja <strong>Obsidian on esimene, mida proovitakse</strong> (2026-08-26): valitud osalt praktilise kogemuse saamiseks, osalt selleks, et näha, kui hästi see suudab tarbida selle repo Markdowni plaanifaile või nendega koos eksisteerida. Midagi allpool ei tohiks lugeda lõpliku arhitektuurivalikuna; see on see, mida Obsidiani kohta katset alustades teatakse."
+  },
+  "2026 developments worth knowing before evaluating this further:": {
+    "et": "2026. aasta arengud, mida tasub teada enne edasist hindamist:"
+  },
+  "<strong>Smart Connections</strong> (the dominant Obsidian AI plugin) went from MIT-licensed to proprietary with a $99/yr paywall in January 2026 — the &quot;free in-vault AI plugin&quot; assumption no longer holds for the most popular option.": {
+    "et": "<strong>Smart Connections</strong> (valdav Obsidiani AI-plugin) läks jaanuaris 2026 MIT-litsentsilt suletud litsentsile $99 aastase tasuga: eeldus „tasuta hoidlasisene AI-plugin“ populaarseima valiku kohta enam ei kehti."
+  },
+  "<strong>The real 2026 trend is bypassing in-vault plugins entirely</strong>: point an external agent (e.g. Claude Code) at the vault via MCP instead, treating the vault as plain markdown you own while the agent does the intelligence work externally. Multiple 2026 sources converge on this pattern (content-marketing-tier sourcing, not named practitioners — weight as directional, not authoritative). Note this pattern is itself affected by the MCP 2026-07-28 stateless spec revision documented in <code>mcp-model-context-protocol.md</code>&#39;s correction section — not verified whether Obsidian-MCP integrations have adopted the new wire format yet.": {
+    "et": "<strong>Tegelik 2026. aasta suund on hoidlasisestest pluginatest üldse mööda minna</strong>: suuna selle asemel väline agent (nt Claude Code) MCP kaudu hoidlale, võttes hoidlat tavalise Markdownina, mis on sinu oma, samal ajal kui agent teeb mõtlemistöö väljaspool. Mitu 2026. aasta allikat koonduvad sellele mustrile (sisuturunduse tasemel allikad, mitte nimelised praktikud: kaalu suunavana, mitte autoriteetsena). Pane tähele, et seda mustrit mõjutab MCP 2026-07-28 olekuta spetsifikatsiooni redaktsioon, mis on kirjas faili <code>mcp-model-context-protocol.md</code> paranduste jaotises: pole kontrollitud, kas Obsidiani MCP-liidestused on uue vormingu kasutusele võtnud."
+  },
+  "<strong>Provider independence.</strong> Very strong: vault contents are local Markdown files, independent of any AI account or model, and switching between Claude, GPT, or local models doesn&#39;t lose notes. This is explicitly called out as a selling point by current coverage, not just an incidental property.": {
+    "et": "<strong>Sõltumatus teenusepakkujast.</strong> Väga tugev: hoidla sisu on kohalikud Markdowni failid, sõltumatud mis tahes AI-kontost või mudelist, ja Claude’i, GPT või kohalike mudelite vahel vahetamine märkmeid ei kaota. Praegune kajastus toob selle selgelt müügiargumendina, mitte juhusliku omadusena."
+  },
+  "<strong>Automation potential.</strong> Real, but requires setup: 2026 coverage points to connecting Claude Code to an Obsidian vault via MCP, turning the vault into a live workspace Claude can read/search/modify — and separately, structured note types plus encoded agent skills are reported to cut knowledge-management overhead from 30–40% of time to under 10% for at least one practitioner. This is the most capable automation path of the four, but also the only one requiring you to build the MCP/skill wiring yourself; it doesn&#39;t come free like option 1.": {
+    "et": "<strong>Automatiseerimise võimalus.</strong> Päris, kuid nõuab seadistamist: 2026. aasta kajastus viitab Claude Code’i ühendamisele Obsidiani hoidlaga MCP kaudu, muutes hoidla elavaks tööruumiks, mida Claude saab lugeda, otsida ja muuta; eraldi teatatakse, et struktureeritud märkmetüübid koos kodeeritud agendioskustega vähendasid vähemalt ühel praktikul teadmushalduse lisakulu 30–40%-lt ajast alla 10%. See on neljast võimekaim automatiseerimise tee, kuid ka ainus, mille puhul pead MCP ja oskuste ühenduse ise ehitama; see ei tule tasuta nagu variant 1."
+  },
+  "<strong>Sourcing.</strong> Reasonably well-sourced for the general pattern (Obsidian&#39;s own long track record, multiple 2026 write-ups on Obsidian+AI integration, the MCP-to-Obsidian pattern specifically). One source cited a specific 30–40%→10% overhead claim from a named practitioner blog — treat that number as one person&#39;s report, not a benchmark.": {
+    "et": "<strong>Allikad.</strong> Üldise mustri jaoks mõistlikult hea allikatega (Obsidiani pikk ajalugu, mitu 2026. aasta artiklit Obsidiani ja AI liidestamisest, eriti MCP-Obsidiani muster). Üks allikas viitas konkreetsele 30–40%→10% lisakulu väitele nimelise praktiku blogist: võta seda arvu ühe inimese teatena, mitte mõõdupuuna."
+  },
+  "4. Periodic extraction scripts from session logs": {
+    "et": "4. Perioodilised väljavõtteskriptid sessioonilogidest"
+  },
+  "<strong>What it is.</strong> A script that walks the local JSONL session logs every AI coding tool already writes (<code>~/.claude/projects/*.jsonl</code> for Claude Code, equivalents for Codex CLI, etc.) and compiles a summary ledger — prompts, tool calls, changed files — into Markdown.": {
+    "et": "<strong>Mis see on.</strong> Skript, mis käib läbi kohalikud JSONL-sessioonilogid, mida iga AI-koodimistööriist niikuinii kirjutab (<code>~/.claude/projects/*.jsonl</code> Claude Code’il, vasted Codex CLI-l jne), ja koondab kokkuvõtliku päeviku (promptid, tööriistakutsed, muudetud failid) Markdowni."
+  },
+  "A scheduled script turns session JSONL logs into a Markdown ledger": {
+    "et": "Ajastatud skript muudab sessioonide JSONL-logid Markdowni päevikuks"
+  },
+  "Session logs": {
+    "et": "Sessioonilogid"
+  },
+  "~/.claude/projects/*.jsonl": {
+    "et": "~/.claude/projects/*.jsonl"
+  },
+  "A ~20-line script": {
+    "et": "Umbes 20-realine skript"
+  },
+  "heading per turn, tool calls as code": {
+    "et": "pealkiri iga käigu kohta, tööriistakutsed koodina"
+  },
+  "Markdown ledger": {
+    "et": "Markdowni päevik"
+  },
+  "prompts, tool calls, changed files": {
+    "et": "promptid, tööriistakutsed, muudetud failid"
+  },
+  "cron / schedule": {
+    "et": "cron / ajasti"
+  },
+  "other tools' logs: adjust the parser, don't rewrite it": {
+    "et": "teiste tööriistade logid: kohanda parserit, ära kirjuta ümber"
+  },
+  "output is yours; input format is vendor-specific": {
+    "et": "väljund on sinu oma; sisendi vorming on tootjapõhine"
+  },
+  "other tools' logs: adjust the parser, don't": {
+    "et": "teiste tööriistade logid: kohanda parserit,"
+  },
+  "rewrite it": {
+    "et": "ära kirjuta ümber"
+  },
+  "Nothing to remember mid-session: the ledger is built after the fact.": {
+    "et": "Sessiooni ajal pole vaja midagi meeles pidada: päevik ehitatakse tagantjärele."
+  },
+  "<strong>Setup/maintenance cost.</strong> Real but bounded: multiple sources describe this as roughly a 20-line script (walk each JSONL file, emit a heading per user turn, format tool calls as fenced code blocks). Existing prior art includes purpose-built tools (<code>codeburn</code>, <code>tokscale</code> for token/cost tracking across 37+ tools; a <code>parse-sessions.py</code> pattern that takes a project slug and date range and produces a Markdown work summary) as well as roll-your-own scripts covered on DEV Community for browsing Claude Code/Codex CLI logs specifically.": {
+    "et": "<strong>Seadistamise ja hooldamise kulu.</strong> Päris, kuid piiratud: mitu allikat kirjeldab seda umbes 20-realise skriptina (käi läbi iga JSONL-fail, väljasta pealkiri iga kasutaja käigu kohta, vorminda tööriistakutsed koodiplokkidena). Olemasolevate eeskujude hulgas on selleks tehtud tööriistad (<code>codeburn</code>, <code>tokscale</code> tokenite ja kulu jälgimiseks 37+ tööriista ulatuses; <code>parse-sessions.py</code> muster, mis võtab projekti nime ja kuupäevavahemiku ning teeb Markdowni töökokkuvõtte) ja ka ise tehtud skriptid, mida DEV Community on käsitlenud just Claude Code’i ja Codex CLI logide sirvimiseks."
+  },
+  "<strong>Provider independence.</strong> Strong on the <em>output</em> (plain Markdown ledger, yours to keep), weaker on the <em>input</em> (each tool&#39;s JSONL log format is vendor-specific, so a script written against Claude Code&#39;s schema needs adjusting — not rewriting from scratch — for Copilot/Gemini equivalents). Better independence than option 1, worse than options 2/3.": {
+    "et": "<strong>Sõltumatus teenusepakkujast.</strong> Tugev <em>väljundis</em> (tavaline Markdowni päevik, mille hoiad endale), nõrgem <em>sisendis</em> (iga tööriista JSONL-logi vorming on tootjapõhine, nii et Claude Code’i skeemi vastu kirjutatud skripti tuleb Copiloti või Gemini vastete jaoks kohandada, mitte nullist ümber kirjutada). Sõltumatus parem kui variandil 1, halvem kui variantidel 2 ja 3."
+  },
+  "<strong>Automation potential.</strong> This <em>is</em> the automation, run on a schedule (cron/scheduled task) rather than triggered per-session — the &quot;occasional local endpoint call&quot; idea from Stage 0 maps most directly onto this option. Doesn&#39;t require you to remember anything mid-session, unlike option 2&#39;s manual/hook-triggered version.": {
+    "et": "<strong>Automatiseerimise võimalus.</strong> See <em>ongi</em> automaatika, mida käitatakse ajakava järgi (cron või ajastatud ülesanne), mitte sessiooni kaupa: 0. etapi mõte „vahel kohaliku endpoint’i kutse“ sobib kõige otsesemalt selle variandiga. Sessiooni ajal ei pea midagi meeles pidama, erinevalt variandi 2 käsitsi või hook’iga käivitatavast versioonist."
+  },
+  "<strong>Sourcing.</strong> Genuinely well-attested — multiple independent tools and write-ups (GitHub repos, DEV Community posts) converge on the same underlying approach, and the JSONL log locations are documented by Claude Code itself. Solid.": {
+    "et": "<strong>Allikad.</strong> Tõesti hästi kinnitatud: mitu sõltumatut tööriista ja artiklit (GitHubi repod, DEV Community postitused) koonduvad samale põhimõttele ja JSONL-logide asukohad on Claude Code’i enda dokumenteeritud. Kindel."
+  },
+  "5. Named memory-layer/second-brain products (added 2026-08-23)": {
+    "et": "5. Nimelised mälukihi ja „teise aju“ tooted (lisatud 2026-08-23)"
+  },
+  "Not in the original four — surfaced by the 2026-08-23 expansion pass specifically for the &quot;developer-scoped personal memory&quot; question, evidence-bar checked.": {
+    "et": "Algses neljas neid polnud: need tõi välja 2026-08-23 laiendus just „arendajapõhise isikliku mälu“ küsimuse jaoks, tõendite lävi kontrollitud."
+  },
+  "Four named memory products and what shape of problem each solves": {
+    "et": "Neli nimelist mälutoodet ja millise kujuga probleemi igaüks lahendab"
+  },
+  "Mem0": {
+    "et": "Mem0"
+  },
+  "bolt-on memory layer": {
+    "et": "lisatav mälukiht"
+  },
+  "fact promotion, compression": {
+    "et": "faktide edutamine, pakkimine"
+  },
+  "71k stars, most adopted": {
+    "et": "71 tuh tärni, enim kasutatud"
+  },
+  "Letta": {
+    "et": "Letta"
+  },
+  "context window = RAM": {
+    "et": "kontekstiaken = RAM"
+  },
+  "archive tier = disk": {
+    "et": "arhiivikiht = ketas"
+  },
+  "agent manages both": {
+    "et": "agent haldab mõlemat"
+  },
+  "Cognee": {
+    "et": "Cognee"
+  },
+  "self-hosted knowledge graph": {
+    "et": "ise majutatav teadmusgraaf"
+  },
+  "no cloud dependency": {
+    "et": "pilvesõltuvust pole"
+  },
+  "middle ground on effort": {
+    "et": "keskmine vaev"
+  },
+  "Zep / Graphiti": {
+    "et": "Zep / Graphiti"
+  },
+  "temporal graph: facts": {
+    "et": "ajaline graaf: faktidel"
+  },
+  "carry time bounds": {
+    "et": "on kehtivusajad"
+  },
+  "cloud, or raw library": {
+    "et": "pilv või toorteek"
+  },
+  "none of them is built for \"a small curated fact-set per repo\"": {
+    "et": "ükski pole tehtud väikese kureeritud faktikogu jaoks repo kohta"
+  },
+  "none of them is built for \"a small curated": {
+    "et": "ükski pole tehtud väikese kureeritud"
+  },
+  "fact-set per repo\"": {
+    "et": "faktikogu jaoks repo kohta"
+  },
+  "Real products, none aimed at a small curated ledger.": {
+    "et": "Päris tooted, ükski pole suunatud väikesele kureeritud päevikule."
+  },
+  "<strong>Mem0</strong> (github.com/mem0ai/mem0) — 71k stars, 90,000+ developers per the vendor. Framework-agnostic memory layer (bolts onto LangChain/CrewAI/AutoGen/a custom loop), layered memory with fact-promotion, a memory-compression engine aimed at token reduction. Highest-adoption named entry in this category — real, checkable, already listed in <code>_ai-tooling-recommendations.md</code>.": {
+    "et": "<strong>Mem0</strong> (github.com/mem0ai/mem0): tootja sõnul 71 tuh tärni ja 90 000+ arendajat. Raamistikust sõltumatu mälukiht (kinnitub LangChaini, CrewAI, AutoGeni või oma tsükli külge), kihiline mälu faktide edutamisega ja tokenite vähendamisele suunatud mälu pakkimise mootor. Selle kategooria enim kasutatud nimeline toode: päris, kontrollitav, juba kirjas failis <code>_ai-tooling-recommendations.md</code>."
+  },
+  "<strong>Letta</strong> (formerly MemGPT) — agent-runtime-as-OS model: main context acts as RAM, an archival memory tier acts as disk, the agent manages its own allocation between them. Positioned for long-horizon coherence rather than simple fact recall — a different shape of problem than &quot;log what I did.&quot;": {
+    "et": "<strong>Letta</strong> (varem MemGPT): „agendi käituskeskkond kui operatsioonisüsteem“ mudel: põhikontekst on nagu RAM, arhiivimälu kiht nagu ketas, agent jaotab nende vahel ise. Suunatud pika horisondiga sidususele, mitte lihtsale faktide meenutamisele: teise kujuga probleem kui „logi, mida tegin“."
+  },
+  "<strong>Cognee</strong> (github.com/topoteretes/cognee) — 34k stars, 3.6k forks. Self-hosted knowledge-graph memory engine, real repo-health signal, self-hostable — relevant given the corporate/no-cloud-dependency constraint that shaped the Obsidian discussion above. The best-evidenced &quot;graph, but not a huge operational lift&quot; middle ground if the opinion piece&#39;s scaling concern (see below) is taken seriously.": {
+    "et": "<strong>Cognee</strong> (github.com/topoteretes/cognee): 34 tuh tärni, 3,6 tuh forki. Ise majutatav teadmusgraafil põhinev mälumootor, päris repo tervise märk, ise majutatav, mis on asjakohane ettevõtte ja pilvesõltuvuse puudumise piirangu tõttu, mis kujundas ülalpool Obsidiani arutelu. Kõige paremini tõendatud keskmine tee „graaf, kuid mitte tohutu haldustöö“, kui allpool toodud arvamusloo skaleerimismure tõsiselt võtta."
+  },
+  "<strong>Zep / Graphiti</strong> — temporal knowledge graph (entities as nodes, facts as time-bounded edges). <strong>Correction worth logging</strong>: Zep dropped its self-hostable Community Edition in 2026 — current options are Zep Cloud (managed, credit-based) or building directly on the raw open-source Graphiti library. <code>OpenZep</code> (community, Zep-API-compatible, built on Graphiti) exists as a self-hosted alternative — <strong>new-but-promising, not independently star-checked</strong>.": {
+    "et": "<strong>Zep / Graphiti</strong>: ajaline teadmusgraaf (üksused sõlmedena, faktid ajaliselt piiratud servadena). <strong>Parandus, mis väärib kirjapanekut</strong>: Zep loobus 2026. aastal oma ise majutatavast Community Editionist: praegused valikud on Zep Cloud (hallatud, krediidipõhine) või ehitamine otse avatud lähtekoodiga toor-Graphiti teegile. <code>OpenZep</code> (kogukonna oma, Zepi API-ga ühilduv, Graphiti peale ehitatud) on olemas ise majutatava alternatiivina: <strong>uus ja paljulubav, tärne pole sõltumatult kontrollitud</strong>."
+  },
+  "None of these is purpose-built for the user&#39;s specific narrow ask (a small, curated, AI-authored fact-set per repo, hook-triggered, mirrored across a folder structure) — the closest real analogues are Cognee (self-hosted graph, avoids Zep&#39;s cloud-only pivot) and plain markdown with AI doing the upkeep (see next section), not a dedicated existing tool.": {
+    "et": "Ükski neist pole tehtud kasutaja konkreetse kitsa soovi jaoks (väike, kureeritud, AI kirjutatud faktikogu repo kohta, hook’iga käivitatav, peegeldatud kaustastruktuuris): lähimad päris vasted on Cognee (ise majutatav graaf, väldib Zepi ainult-pilve pööret) ja tavaline Markdown, mida AI hooldab (vt järgmist jaotist), mitte olemasolev eraldi tööriist."
+  },
+  "6. The &quot;does markdown scale&quot; debate — real, not fringe, not settled": {
+    "et": "6. Vaidlus „kas Markdown skaleerub“ – päris, mitte äärmuslik, mitte lahendatud"
+  },
+  "One opinion piece (kept privately) argues markdown-based &quot;memory&quot; (Obsidian, OpenClaw&#39;s <code>MEMORY.md</code>) hits a real ceiling — no querying, no relationships, no schema, no concurrent-write safety — and proposes SQLite or an embedded graph DB (Kuzu) as the real fix once scale is a factor. The 2026-08-23 research pass found this is a genuine, live community tension, not a fringe take, but also not a settled one:": {
+    "et": "Üks arvamuslugu (hoitud privaatselt) väidab, et Markdownil põhinev „mälu“ (Obsidian, OpenClaw’ <code>MEMORY.md</code>) põrkab päris lae vastu (päringuid pole, seoseid pole, skeemi pole, samaaegse kirjutamise turvet pole) ja pakub päris lahendusena SQLite’i või sisseehitatud graafiandmebaasi (Kuzu), kui maht hakkab lugema. 2026-08-23 uurimisring leidis, et see on päris, elav pinge kogukonnas, mitte äärmuslik seisukoht, kuid ka mitte lahendatud:"
+  },
+  "Markdown works at small scale; the real risk is unmaintained notes rather than file format": {
+    "et": "Markdown toimib väikeses mahus; päris risk on hooldamata märkmed, mitte failivorming"
+  },
+  "Markdown + grep is fine": {
+    "et": "Markdown + grep sobib"
+  },
+  "files you can read and diff": {
+    "et": "faile saab lugeda ja võrrelda"
+  },
+  "Needs queries, relations, schema": {
+    "et": "Vajab päringuid, seoseid, skeemi"
+  },
+  "the opinion piece warns about this end": {
+    "et": "selle otsa eest arvamuslugu hoiatab"
+  },
+  "dozens": {
+    "et": "kümned"
+  },
+  "hundreds": {
+    "et": "sajad"
+  },
+  "thousands of records": {
+    "et": "tuhanded kirjed"
+  },
+  "this design: small curated set per repo": {
+    "et": "see kujundus: väike kureeritud kogu repo kohta"
+  },
+  "real risk at any size: nothing automates the upkeep, so it silently rots": {
+    "et": "päris risk igas suuruses: miski ei automatiseeri hooldust, nii et see roiskub vaikselt"
+  },
+  "How many notes": {
+    "et": "Kui palju märkmeid"
+  },
+  "real risk at any size: nothing automates": {
+    "et": "päris risk igas suuruses: miski ei automatiseeri"
+  },
+  "the upkeep, so it silently rots": {
+    "et": "hooldust, nii et see roiskub vaikselt"
+  },
+  "The debate is about scale. The actual problem here is upkeep.": {
+    "et": "Vaidlus käib mahu üle. Tegelik probleem siin on hooldus."
+  },
+  "PKM tooling in 2026 discourse splits into markdown-first (Obsidian, Logseq — local file ownership, no query engine) versus database-style (Tana — every note a structured, propertied, related object).": {
+    "et": "PKM-tööriistad jagunevad 2026. aasta arutelus Markdown-ennekõike (Obsidian, Logseq: failid on kohalikud ja sinu omad, päringumootorit pole) ja andmebaasi laadi (Tana: iga märge on struktureeritud, omadustega, seotud objekt) vahel."
+  },
+  "The synthesis converging across multiple 2026 sources (content-marketing-tier, not named-practitioner-tier — directional, not authoritative): success depends less on file format itself and more on <strong>whether something automates the curation</strong> — &quot;if the system depends on you linking, tagging, and filing everything yourself, it becomes a second job you will eventually drop.&quot;": {
+    "et": "Mitmest 2026. aasta allikast koonduv süntees (sisuturunduse, mitte nimeliste praktikute tasemel: suunav, mitte autoriteetne): edu sõltub vähem failivormingust endast ja rohkem sellest, <strong>kas miski automatiseerib kureerimise</strong>: „if the system depends on you linking, tagging, and filing everything yourself, it becomes a second job you will eventually drop.“"
+  },
+  "<strong>Read against this project&#39;s actual scope:</strong> the opinion piece&#39;s failure modes bite at database-scale (thousands of queryable records). The proposal on the table here is explicitly a <em>small, curated</em> set (<code>ARCHITECTURE.md</code>/<code>decisions.md</code> per repo, AI-authored) — the use case is designed to never grow into what the opinion piece is warning about. This doesn&#39;t kill the critique, but sharpens where it applies: the real risk isn&#39;t &quot;markdown doesn&#39;t scale,&quot; it&#39;s &quot;nothing automates the upkeep and it silently rots&quot; — which is a different, more actionable problem (worth solving with hooks/automation, per the proposal in §1) than &quot;switch to SQLite.&quot;": {
+    "et": "<strong>Võrreldes selle projekti tegeliku ulatusega:</strong> arvamusloo tõrkeviisid löövad välja andmebaasi mahus (tuhanded päritavad kirjed). Siin pakutu on selgelt <em>väike kureeritud</em> kogu (<code>ARCHITECTURE.md</code>/<code>decisions.md</code> repo kohta, AI kirjutatud): kasutusjuht on tehtud nii, et see ei kasvagi selleks, mille eest arvamuslugu hoiatab. See ei tapa kriitikat, kuid teritab, kus see kehtib: päris risk pole „Markdown ei skaleeru“, vaid „miski ei automatiseeri hooldust ja see roiskub vaikselt“, mis on teistsugune, paremini tegutsetav probleem (tasub lahendada hook’ide ja automaatikaga, nagu §1 ettepanekus) kui „mine üle SQLite’ile“."
+  },
+  "7. Graphify — correction to earlier framing (added 2026-08-23)": {
+    "et": "7. Graphify – varasema raamistuse parandus (lisatud 2026-08-23)"
+  },
+  "Previously framed (see this crash-course folder&#39;s <code>README.md</code> &quot;Parked&quot; section) as having a &quot;totally different purpose&quot; from a memory ledger — pure graph/query over a fixed corpus, replay-basis. Confirmed real, single canonical project (<code>Graphify-Labs/graphify</code>, 164k stars, 15.9k forks, actively released; matches this repo&#39;s own <code>/graphify</code> skill and <code>graphify-out/</code> convention, no naming collision). Its core job is confirmed as described: parses code/docs/SQL/PDFs/images/video into a queryable graph, deterministic local tree-sitter AST parsing for code (no vector store, nothing leaves the machine for code specifically), LLM-backed extraction for docs/PDFs/images, every edge tagged <code>EXTRACTED</code> (explicit in source) vs. <code>INFERRED</code> (resolved by graphify).": {
+    "et": "Varem oli see raamitud (vt selle kiirkursuse kausta <code>README.md</code> jaotist „Parked“) kui mälupäevikust „täiesti erineva otstarbega“ asi: puhas graaf ja päringud kindla korpuse peal, taasesituse põhimõttel. Kinnitatud: päris, üks kanooniline projekt (<code>Graphify-Labs/graphify</code>, 164 tuh tärni, 15,9 tuh forki, aktiivselt välja antav; vastab selle repo enda <code>/graphify</code> oskusele ja <code>graphify-out/</code> tavale, nimekokkupõrget pole). Põhitöö on kinnitatud kirjeldatuna: parsib koodi, dokumente, SQL-i, PDF-e, pilte ja videot päritavaks graafiks; koodil deterministlik kohalik tree-sitter AST-parsimine (vektorhoidlat pole, koodi puhul ei lahku masinast midagi), dokumentidel, PDF-idel ja piltidel LLM-iga väljavõte; iga serv märgitud <code>EXTRACTED</code> (allikas selgelt olemas) või <code>INFERRED</code> (graphify tuletatud)."
+  },
+  "Graphify builds a queryable graph and has a small secondary layer that records outcomes into lessons": {
+    "et": "Graphify ehitab päritava graafi ja sellel on väike teisene kiht, mis kogub tulemused õppetundideks"
+  },
+  "PRIMARY JOB: graph and query": {
+    "et": "PÕHITÖÖ: graaf ja päringud"
+  },
+  "Code, docs,": {
+    "et": "Kood, dokumendid,"
+  },
+  "PDFs, images": {
+    "et": "PDF-id, pildid"
+  },
+  "Queryable graph": {
+    "et": "Päritav graaf"
+  },
+  "code parsed locally (AST)": {
+    "et": "kood parsitakse kohapeal (AST)"
+  },
+  "Query it": {
+    "et": "Päri"
+  },
+  "path / explain": {
+    "et": "path / explain"
+  },
+  "EXTRACTED": {
+    "et": "EXTRACTED"
+  },
+  "INFERRED": {
+    "et": "INFERRED"
+  },
+  "BOLTED-ON LAYER: ledger-adjacent": {
+    "et": "PEALE LISATUD KIHT: päevikulähedane"
+  },
+  "Q&amp;A outcome": {
+    "et": "Küsimuse ja vastuse tulemus"
+  },
+  "useful / dead end / corrected": {
+    "et": "kasulik / tupik / parandatud"
+  },
+  "save-result": {
+    "et": "save-result"
+  },
+  "reflect": {
+    "et": "reflect"
+  },
+  "LESSONS.md": {
+    "et": "LESSONS.md"
+  },
+  "still graph first:": {
+    "et": "ikka eelkõige graaf:"
+  },
+  "not a substitute for a ledger": {
+    "et": "ei asenda päevikut"
+  },
+  "Graph-and-query first, with a curated-outcomes layer bolted on.": {
+    "et": "Eelkõige graaf ja päringud, peale lisatud kureeritud tulemuste kiht."
+  },
+  "<strong>The correction:</strong> Graphify is not <em>purely</em> replay/analysis. It has a real, secondary, ledger-adjacent layer bolted on top: <code>graphify save-result</code> records Q&amp;A outcomes (useful/dead_end/corrected), <code>graphify reflect</code> aggregates those into a <code>LESSONS.md</code>, and a work-memory overlay (<code>.graphify_learning.json</code>) tags graph nodes preferred/tentative/contested with recency weighting. So the clean three-way split at the top of this doc isn&#39;t perfectly clean — Graphify is &quot;graph-and-query first, with a curated-outcomes layer bolted on,&quot; not a fully separate concern. No evidence found that anyone uses it as a substitute for a memory/progress ledger; its own docs frame the ledger-like features as supporting the graph, not the reverse.": {
+    "et": "<strong>Parandus:</strong> Graphify pole <em>puhtalt</em> taasesitus ja analüüs. Selle peale on lisatud päris, teisene, päevikulähedane kiht: <code>graphify save-result</code> salvestab küsimuste ja vastuste tulemused (useful/dead_end/corrected), <code>graphify reflect</code> koondab need faili <code>LESSONS.md</code> ja töömälu kiht (<code>.graphify_learning.json</code>) märgistab graafi sõlmed eelistatuks, esialgseks või vaidlustatuks, värskust kaaludes. Seega selle dokumendi alguse puhas kolmikjaotus pole päris puhas: Graphify on „eelkõige graaf ja päringud, peale lisatud kureeritud tulemuste kiht“, mitte täiesti eraldi mure. Tõendeid, et keegi kasutaks seda mälu- või edenemispäeviku asendajana, ei leitud; selle enda dokumentatsioon esitab päevikulaadseid omadusi graafi toetavana, mitte vastupidi."
+  },
+  "<strong>Corporate-install blocker — partially addressed, not resolved.</strong> Graphify has a code-only, no-LLM-call extraction mode as well as a fully-local backend option, for corporate setups where a specific capability is policy-disabled rather than cloud access being blocked outright. Not found: anything confirming or denying whether the native-binary dependency set (numpy/rapidfuzz/tree-sitter parsers) is what&#39;s actually tripping corporate security scanning — that concern is still only asserted, not checked against graphify&#39;s current dependency list.": {
+    "et": "<strong>Ettevõttes paigaldamise takistus: osalt käsitletud, mitte lahendatud.</strong> Graphifyl on ainult koodi, LLM-i kutseteta väljavõtte režiim ja ka täiesti kohalik tagasüsteemi valik ettevõtte seadistustele, kus mingi võimekus on reeglitega keelatud, mitte pilveligipääs täielikult blokeeritud. Leidmata: midagi, mis kinnitaks või lükkaks ümber, et just natiivsete binaaride sõltuvused (numpy/rapidfuzz/tree-sitteri parserid) käivitavad ettevõtte turvaskanni: seda muret on endiselt ainult väidetud, mitte graphify praeguse sõltuvuste loendi vastu kontrollitud."
+  },
+  "This still belongs primarily under the Graphify &quot;Parked&quot; note in <code>../README.md</code>, not as a memory-ledger candidate — logged here only to correct the &quot;totally separate purpose&quot; framing.": {
+    "et": "See kuulub endiselt peamiselt <code>../README.md</code> Graphify „Parked“ märkuse alla, mitte mälupäeviku kandidaadiks: siin kirjas ainult selleks, et parandada „täiesti eraldi otstarbe“ raamistust."
+  },
+  "8. Storage/vault layer — corporate-environment research pass (added 2026-08-23, cowork research pass)": {
+    "et": "8. Salvestuse ja hoidla kiht – ettevõttekeskkonna uurimisring (lisatud 2026-08-23, cowork-uurimisring)"
+  },
+  "Direct answer to the open storage question: what storage/vault layer works for the <strong>centralized personal/cross-project memory</strong> design (a <code>~/.agents</code> tree mirroring real repos, small curated files per repo, AI-authored, hook-triggered) inside the corporate constraint — no <code>uv</code>/<code>pipx</code>, native-binary dependencies get flagged by security scanning, MCP is blocked by policy, no cloud dependency, Windows desktop.": {
+    "et": "Otsene vastus lahtisele salvestusküsimusele: milline salvestuse või hoidla kiht sobib <strong>tsentraalse isikliku, projektideülese mälu</strong> kujundusele (<code>~/.agents</code> puu, mis peegeldab päris reposid, väikesed kureeritud failid repo kohta, AI kirjutatud, hook’iga käivitatav) ettevõtte piirangu sees: pole <code>uv</code>/<code>pipx</code>-i, natiivsed binaarsõltuvused märgib turvaskann, MCP on reeglitega blokeeritud, pilvesõltuvust pole, Windowsi töölaud."
+  },
+  "Most Obsidian alternatives fail the plain-files filter; Foam, SilverBullet and Zettlr pass": {
+    "et": "Enamik Obsidiani alternatiive kukub tavaliste failide filtris; Foam, SilverBullet ja Zettlr läbivad"
+  },
+  "FAIL: not plain files, or dormant": {
+    "et": "KUKUB: pole tavalised failid või seiskunud"
+  },
+  "Anytype": {
+    "et": "Anytype"
+  },
+  "Trilium": {
+    "et": "Trilium"
+  },
+  "Joplin": {
+    "et": "Joplin"
+  },
+  "Memos": {
+    "et": "Memos"
+  },
+  "Outline": {
+    "et": "Outline"
+  },
+  "Tana": {
+    "et": "Tana"
+  },
+  "Logseq (DB)": {
+    "et": "Logseq (DB)"
+  },
+  "Dendron": {
+    "et": "Dendron"
+  },
+  "The filter": {
+    "et": "Filter"
+  },
+  "a folder of markdown": {
+    "et": "Markdowni kaust,"
+  },
+  "an agent can write with": {
+    "et": "kuhu agent saab kirjutada"
+  },
+  "a plain file write": {
+    "et": "tavalise failikirjutusega"
+  },
+  "PASS, with caveats": {
+    "et": "LÄBIB, reservatsioonidega"
+  },
+  "Foam": {
+    "et": "Foam"
+  },
+  "VS Code over plain folder: best fit": {
+    "et": "VS Code tavalise kausta peal: parim sobivus"
+  },
+  "SilverBullet": {
+    "et": "SilverBullet"
+  },
+  "plain md, but a local web server": {
+    "et": "tavaline md, kuid kohalik veebiserver"
+  },
+  "Zettlr": {
+    "et": "Zettlr"
+  },
+  "works as a reader": {
+    "et": "töötab lugejana"
+  },
+  "a folder of markdown an agent can write with": {
+    "et": "Markdowni kaust, kuhu agent saab kirjutada"
+  },
+  "One filter eliminates most of the field.": {
+    "et": "Üks filter kõrvaldab enamiku valikutest."
+  },
+  "<strong>This is a different question from the feature-local repo-context idea in §1 above.</strong> That design is opt-in and on-demand — a file living beside <code>accounts/</code> or a specific component, pointed to by the developer or discovered by tooling, never a fixed set read automatically. Nothing below applies to it; this is the separate personal-memory ledger question, where &quot;a fixed set of files, always loaded&quot; is the shape being evaluated.": {
+    "et": "<strong>See on teine küsimus kui §1 funktsioonikohaliku repokonteksti mõte.</strong> See kujundus on valikuline ja vajaduspõhine: fail, mis elab <code>accounts/</code> või konkreetse komponendi kõrval, millele arendaja viitab või mille tööriist avastab, mitte kindel automaatselt loetav komplekt. Midagi allpool sellele ei kehti; see on eraldi isikliku mälupäeviku küsimus, kus hinnatakse kuju „kindel failikomplekt, alati laaditud“."
+  },
+  "Obsidian alternatives — most fail the &quot;plain file, agent can write it&quot; filter": {
+    "et": "Obsidiani alternatiivid: enamik kukub filtris „tavaline fail, agent saab kirjutada“"
+  },
+  "The decisive filter for this design is a folder of markdown files an agent can write with an ordinary file write — no plugin, no API, no daemon required to read them back. That filter eliminates most of the field:": {
+    "et": "Selle kujunduse otsustav filter on Markdowni failide kaust, kuhu agent saab kirjutada tavalise failikirjutusega: ei pluginat, API-t ega taustateenust, et neid tagasi lugeda. See filter kõrvaldab enamiku valikutest:"
+  },
+  "Note tools sorted by whether they store plain files: fails, reversal or dormant, passes with caveats": {
+    "et": "Märkmetööriistad selle järgi, kas nad hoiavad tavalisi faile: kukuvad, pööre või seiskunud, läbivad reservatsioonidega"
+  },
+  "Filter: a folder of markdown an agent can write with an ordinary file write": {
+    "et": "Filter: Markdowni kaust, kuhu agent saab kirjutada tavalise failikirjutusega"
+  },
+  "Fails: not plain files on disk": {
+    "et": "Kukub: kettal pole tavalisi faile"
+  },
+  "Anytype: encrypted proprietary store": {
+    "et": "Anytype: krüpteeritud omanduslik hoidla"
+  },
+  "Trilium: single SQLite document.db": {
+    "et": "Trilium: üks SQLite document.db"
+  },
+  "Joplin: sync files not user-editable": {
+    "et": "Joplin: sünkfailid pole kasutaja muudetavad"
+  },
+  "Memos: SQLite/MySQL/Postgres via API": {
+    "et": "Memos: SQLite/MySQL/Postgres API kaudu"
+  },
+  "Outline: Postgres + Redis + S3": {
+    "et": "Outline: Postgres + Redis + S3"
+  },
+  "Tana: SaaS only": {
+    "et": "Tana: ainult SaaS"
+  },
+  "Reversal or dormant": {
+    "et": "Pööre või seiskunud"
+  },
+  "Logseq DB version stores the graph in": {
+    "et": "Logseqi DB-versioon hoiab graafi"
+  },
+  "SQLite, still beta with a data-loss": {
+    "et": "SQLite’is, endiselt beetas, andmekao"
+  },
+  "warning": {
+    "et": "hoiatusega"
+  },
+  "Dendron: \"maintenance only, active": {
+    "et": "Dendron: „maintenance only, active"
+  },
+  "development has ceased\"": {
+    "et": "development has ceased“"
+  },
+  "Passes, with caveats": {
+    "et": "Läbib, reservatsioonidega"
+  },
+  "Foam: VS Code extension, 17.2k stars,": {
+    "et": "Foam: VS Code’i laiendus, 17,2 tuh tärni,"
+  },
+  "best fit": {
+    "et": "parim sobivus"
+  },
+  "SilverBullet: self-hosted binary, a": {
+    "et": "SilverBullet: ise majutatav binaar,"
+  },
+  "background web server": {
+    "et": "taustal jooksev veebiserver"
+  },
+  "Zettlr: Electron editor, format claim": {
+    "et": "Zettlr: Electroni redaktor, vormingu väide"
+  },
+  "is vendor marketing": {
+    "et": "on tootja turundus"
+  },
+  "Filter: a folder of markdown an agent": {
+    "et": "Filter: Markdowni kaust, kuhu agent saab"
+  },
+  "can write with an ordinary file write": {
+    "et": "kirjutada tavalise failikirjutusega"
+  },
+  "• Anytype: encrypted proprietary store": {
+    "et": "• Anytype: krüpteeritud omanduslik hoidla"
+  },
+  "• Trilium: single SQLite document.db": {
+    "et": "• Trilium: üks SQLite document.db"
+  },
+  "• Joplin: sync files not user-editable": {
+    "et": "• Joplin: sünkfailid pole kasutaja muudetavad"
+  },
+  "• Memos: SQLite/MySQL/Postgres via API": {
+    "et": "• Memos: SQLite/MySQL/Postgres API kaudu"
+  },
+  "• Outline: Postgres + Redis + S3": {
+    "et": "• Outline: Postgres + Redis + S3"
+  },
+  "• Tana: SaaS only": {
+    "et": "• Tana: ainult SaaS"
+  },
+  "• Logseq DB version stores the graph in": {
+    "et": "• Logseqi DB-versioon hoiab graafi"
+  },
+  "SQLite, still beta with a data-loss warning": {
+    "et": "SQLite’is, endiselt beetas, andmekao hoiatusega"
+  },
+  "• Dendron: \"maintenance only, active": {
+    "et": "• Dendron: „maintenance only, active"
+  },
+  "• Foam: VS Code extension, 17.2k stars, best": {
+    "et": "• Foam: VS Code’i laiendus, 17,2 tuh tärni, parim"
+  },
+  "fit": {
+    "et": "sobivus"
+  },
+  "• SilverBullet: self-hosted binary, a": {
+    "et": "• SilverBullet: ise majutatav binaar,"
+  },
+  "• Zettlr: Electron editor, format claim is": {
+    "et": "• Zettlr: Electroni redaktor, vormingu väide on"
+  },
+  "vendor marketing": {
+    "et": "tootja turundus"
+  },
+  "Most of the field fails the plain-file filter; Foam is the best named fit.": {
+    "et": "Enamik kukub tavalise faili filtris; Foam on parim nimeline sobivus."
+  },
+  "<strong>Fails outright — not plain files on disk</strong>: Anytype (encrypted proprietary object store, explicitly not accessible outside the app — confirmed via <code>doc.anytype.io</code>), Trilium/TriliumNext (single SQLite <code>document.db</code>, per <code>docs.triliumnotes.org</code>), Joplin (official FAQ: sync files are &quot;not meant to be user-editable&quot;), Memos (SQLite/MySQL/Postgres via API), Outline (Postgres+Redis+S3 stack per third-party self-hosting guides, not independently confirmed against Outline&#39;s own docs this pass), Tana (SaaS only, no self-hosted option found on its own pricing page).": {
+    "et": "<strong>Kukub kohe: kettal pole tavalisi faile</strong>: Anytype (krüpteeritud omanduslik objektihoidla, selgelt pole väljastpoolt rakendust ligipääsetav, kinnitatud <code>doc.anytype.io</code> kaudu), Trilium/TriliumNext (üks SQLite <code>document.db</code>, <code>docs.triliumnotes.org</code> järgi), Joplin (ametlik KKK: sünkfailid on „not meant to be user-editable“), Memos (SQLite/MySQL/Postgres API kaudu), Outline (kolmanda osapoole majutusjuhendite järgi Postgres+Redis+S3 virn, selles ringis Outline’i enda dokumentatsiooni vastu sõltumatult kinnitamata), Tana (ainult SaaS, hinnalehel ise majutatavat valikut ei leitud)."
+  },
+  "<strong>A real reversal worth flagging</strong>: <strong>Logseq&#39;s DB version now stores the graph in SQLite, not markdown</strong> (<code>~/logseq/graphs/&lt;name&gt;/db.sqlite</code>, confirmed via <code>logseq/docs</code>&#39; own <code>db-version.md</code>, still beta with an explicit data-loss warning). The file-based version still exists, but the project&#39;s direction is away from it. A HN thread on the DB beta surfaced the exact complaint relevant here: &quot;I can no longer keep all my data as markdown files... half the edits are done by Claude.&quot; Not a safe long-term pick for this design.": {
+    "et": "<strong>Päris pööre, mis väärib märkimist</strong>: <strong>Logseqi DB-versioon hoiab nüüd graafi SQLite’is, mitte Markdownis</strong> (<code>~/logseq/graphs/&lt;name&gt;/db.sqlite</code>, kinnitatud <code>logseq/docs</code> enda <code>db-version.md</code> kaudu, endiselt beetas selge andmekao hoiatusega). Failipõhine versioon on veel olemas, kuid projekti suund viib sellest eemale. HN-i lõim DB-beetast tõi välja just siin olulise kaebuse: „I can no longer keep all my data as markdown files... half the edits are done by Claude.“ Selle kujunduse jaoks pole see pikas plaanis turvaline valik."
+  },
+  "<strong>Dendron is dormant, not just quiet</strong> — repo banner states verbatim &quot;currently in maintenance only, active development has ceased.&quot; Rule out.": {
+    "et": "<strong>Dendron on seiskunud, mitte lihtsalt vaikne</strong>: repo bänner ütleb sõnasõnalt „currently in maintenance only, active development has ceased“. Välistada."
+  },
+  "Passes, with caveats:": {
+    "et": "Läbib, reservatsioonidega:"
+  },
+  "<strong>Foam</strong> — VS Code extension over an ordinary folder of markdown+wikilinks, not an app that owns the data. 17.2k★, active 2026 release, Windows-fine. If the extension disappeared the files are unaffected. Best fit of the named vault tools.": {
+    "et": "<strong>Foam</strong>: VS Code’i laiendus tavalise Markdowni ja wikilinkide kausta peal, mitte andmeid omav rakendus. 17,2 tuh★, 2026. aasta väljalase, Windowsis korras. Kui laiendus kaoks, jääksid failid puutumata. Nimelistest hoidlatööriistadest parim sobivus."
+  },
+  "<strong>SilverBullet</strong> — self-hosted, single Windows/macOS/Linux binary, official docs confirm plain-markdown storage, independently reviewed on LWN. Real option, but it&#39;s a background local web server — closer to the class of unsigned local binary corporate scanning tends to flag — and built for a much bigger vault than a small curated set.": {
+    "et": "<strong>SilverBullet</strong>: ise majutatav, üksik Windowsi, macOS-i või Linuxi binaar, ametlik dokumentatsioon kinnitab tavalise Markdowni salvestust, LWN-is sõltumatult üle vaadatud. Päris variant, kuid taustal jooksev kohalik veebiserver (lähemal allkirjastamata kohalike binaaride klassile, mida ettevõtte skannimine kipub märgistama) ja tehtud palju suuremale hoidlale kui väike kureeritud kogu."
+  },
+  "<strong>Zettlr</strong> — Electron editor over plain folders, active, cross-platform. Works as a reader; the on-disk-format claim is vendor marketing, not independently documented in this pass.": {
+    "et": "<strong>Zettlr</strong>: Electroni redaktor tavaliste kaustade peal, aktiivne, platvormideülene. Töötab lugejana; kettavormingu väide on tootja turundus, selles ringis sõltumatult dokumenteerimata."
+  },
+  "No credible new 2026 entrant was found — search results below the fold were SEO listicle content, not treated as sources.": {
+    "et": "Usaldusväärset uut 2026. aasta tulijat ei leitud: tagumised otsingutulemused olid SEO-loendid ja neid allikatena ei võetud."
+  },
+  "The stronger finding: named prior art for &quot;no vault at all&quot;": {
+    "et": "Tugevam leid: nimeline eeskuju lahendusele „hoidlat pole üldse“"
+  },
+  "For the centralized personal-memory design specifically (not the feature-local idea — see the disambiguation note above) — a small, fixed set of AI-authored markdown files per project, read at session start — this has a name in the field: the <strong>Memory Bank</strong> pattern.": {
+    "et": "Just tsentraalse isikliku mälu kujunduse jaoks (mitte funktsioonikohaliku mõtte jaoks, vt ülal olevat täpsustust), kus on väike kindel komplekt AI kirjutatud Markdowni faile projekti kohta, loetud sessiooni alguses, on valdkonnas olemas nimi: <strong>Memory Banki</strong> muster."
+  },
+  "Cline Memory Bank: six fixed markdown files read at task start and updated at milestones": {
+    "et": "Cline Memory Bank: kuus kindlat Markdowni faili, mida loetakse ülesande alguses ja uuendatakse vahe-eesmärkidel"
+  },
+  "memory-bank/": {
+    "et": "memory-bank/"
+  },
+  "projectbrief.md": {
+    "et": "projectbrief.md"
+  },
+  "productContext.md": {
+    "et": "productContext.md"
+  },
+  "activeContext.md": {
+    "et": "activeContext.md"
+  },
+  "systemPatterns.md": {
+    "et": "systemPatterns.md"
+  },
+  "techContext.md": {
+    "et": "techContext.md"
+  },
+  "progress.md": {
+    "et": "progress.md"
+  },
+  "short, structured, current. No transcripts.": {
+    "et": "lühike, struktureeritud, ajakohane. Transkripte pole."
+  },
+  "Agent": {
+    "et": "Agent"
+  },
+  "reads all six at task start": {
+    "et": "loeb ülesande alguses kõik kuus"
+  },
+  "read": {
+    "et": "loeb"
+  },
+  "update at milestones": {
+    "et": "uuendab vahe-eesmärkidel"
+  },
+  "The Memory Bank pattern: named prior art for \"no vault at all\".": {
+    "et": "Memory Banki muster: nimeline eeskuju lahendusele „hoidlat pole üldse“."
+  },
+  "<strong>Cline&#39;s own docs</strong> (<code>docs.cline.bot/prompting/cline-memory-bank</code>) define exactly this: a <code>memory-bank/</code> directory with six fixed files (<code>projectbrief.md</code>, <code>productContext.md</code>, <code>activeContext.md</code>, <code>systemPatterns.md</code>, <code>techContext.md</code>, <code>progress.md</code>), collaboratively written and updated at task start/milestones, explicitly &quot;requires no external database or special dependencies.&quot;": {
+    "et": "<strong>Cline’i enda dokumentatsioon</strong> (<code>docs.cline.bot/prompting/cline-memory-bank</code>) määratleb täpselt selle: kaust <code>memory-bank/</code> kuue kindla failiga (<code>projectbrief.md</code>, <code>productContext.md</code>, <code>activeContext.md</code>, <code>systemPatterns.md</code>, <code>techContext.md</code>, <code>progress.md</code>), mida kirjutatakse koos ja uuendatakse ülesande alguses ja vahe-eesmärkidel, selgelt „requires no external database or special dependencies“."
+  },
+  "<strong>Independent, org-published corroboration</strong>: Modus Create&#39;s Agentic Coding Handbook (<code>tweag.github.io/agentic-coding-handbook</code>) restates the same six-file structure and states the design rule directly: keep it &quot;short, structured, and current,&quot; exclude &quot;unfiltered chat transcripts or raw meeting notes&quot; — an independent org arriving at the same &quot;not a transcript dump&quot; constraint already decided here.": {
+    "et": "<strong>Sõltumatu, organisatsiooni avaldatud kinnitus</strong>: Modus Create’i Agentic Coding Handbook (<code>tweag.github.io/agentic-coding-handbook</code>) kordab sama kuue faili ülesehitust ja ütleb kujundusreegli otse: hoia see „short, structured, and current“, jäta välja „unfiltered chat transcripts or raw meeting notes“: sõltumatu organisatsioon jõuab sama piiranguni „mitte transkriptide prügila“, mis siin juba otsustati."
+  },
+  "<strong>The closest single match to this project&#39;s specific centralized-mirror twist</strong>: <code>github.com/jayzeng/agentmemory</code> — a central <code>~/.agent-memory/</code> (configurable) holding <code>MEMORY.md</code>/<code>SCRATCHPAD.md</code>/<code>daily/</code>/<code>topics/</code>, distributed as a SKILL.md into each tool&#39;s skills folder, no database, no MCP, Windows paths documented. Repo health is weak by this project&#39;s own bar — <strong>14 stars, 2 forks, one person</strong> — read as a design reference, not a dependency.": {
+    "et": "<strong>Lähim üksik vaste selle projekti konkreetsele tsentraalse peegli mõttele</strong>: <code>github.com/jayzeng/agentmemory</code>: keskne <code>~/.agent-memory/</code> (seadistatav) failidega <code>MEMORY.md</code>/<code>SCRATCHPAD.md</code>/<code>daily/</code>/<code>topics/</code>, levitatakse SKILL.md-na iga tööriista oskuste kausta, andmebaasita, MCP-ta, Windowsi teed dokumenteeritud. Repo tervis on selle projekti enda mõõdupuu järgi nõrk (<strong>14 tärni, 2 forki, üks inimene</strong>): loe kujunduse eeskujuna, mitte sõltuvusena."
+  },
+  "<strong>Honest gap</strong>: nobody named was found doing the <em>exact</em> variant of centralizing outside the repos in a path-mirrored tree. Every other named instance (Cline, Modus Create&#39;s writeup, <code>severity1/claude-code-auto-memory</code>, OpenClaw&#39;s own memory system) keeps the files <strong>inside</strong> the repo, version-controlled with the code — trading &quot;memory travels with the code and gets reviewed&quot; for &quot;doesn&#39;t work in a repo you can&#39;t commit personal files to,&quot; which is exactly the corporate constraint driving this design.": {
+    "et": "<strong>Aus lünk</strong>: ühtki nimelist tegijat, kes teeks <em>täpselt</em> seda varianti (tsentraliseerimine repodest väljapoole teid peegeldavasse puusse), ei leitud. Kõik muud nimelised juhtumid (Cline, Modus Create’i artikkel, <code>severity1/claude-code-auto-memory</code>, OpenClaw’ enda mälusüsteem) hoiavad faile repo <strong>sees</strong>, koodiga koos versioonihalduses: vahetades „mälu liigub koodiga ja vaadatakse üle“ selle vastu, et „ei tööta repos, kuhu sa isiklikke faile commit’ida ei saa“, mis on täpselt see ettevõtte piirang, mis seda kujundust juhib."
+  },
+  "Hook-triggered agent-authored memory — prior art, mostly disqualified by the same corporate filter": {
+    "et": "Hook’iga käivitatav, agendi kirjutatud mälu – eeskujud, enamik samast ettevõtte filtrist läbi ei pääse"
+  },
+  "Confirmed first: Claude Code&#39;s <code>SessionStart</code> and <code>SessionEnd</code> hooks both exist today (<code>code.claude.com/docs/en/hooks</code>), each firing once per session — the mechanical trigger the proposed design assumes is real, not aspirational.": {
+    "et": "Esmalt kinnitatud: Claude Code’i <code>SessionStart</code> ja <code>SessionEnd</code> hook’id on mõlemad täna olemas (<code>code.claude.com/docs/en/hooks</code>), kumbki käivitub korra sessiooni kohta: mehaaniline käivitaja, mida pakutud kujundus eeldab, on päris, mitte soovunelm."
+  },
+  "Memory hooks across a session: start, work, pre-compaction flush, end": {
+    "et": "Mäluhook’id sessiooni jooksul: algus, töö, tihendamiseelne salvestus, lõpp"
+  },
+  "SessionStart": {
+    "et": "SessionStart"
+  },
+  "read memory in": {
+    "et": "loe mälu sisse"
+  },
+  "Work": {
+    "et": "Töö"
+  },
+  "cheap appends online": {
+    "et": "odavad lisamised jooksvalt"
+  },
+  "Pre-compaction": {
+    "et": "Enne tihendamist"
+  },
+  "flush before context is cut": {
+    "et": "salvesta, enne kui kontekst lõigatakse"
+  },
+  "SessionEnd": {
+    "et": "SessionEnd"
+  },
+  "curate into small md files": {
+    "et": "kureeri väikestesse md-failidesse"
+  },
+  "one session, left to right. Both session hooks exist today and fire once per session.": {
+    "et": "üks sessioon, vasakult paremale. Mõlemad sessiooni hook’id on täna olemas ja käivituvad korra sessiooni kohta."
+  },
+  "one session, top to bottom. Both session hooks": {
+    "et": "üks sessioon, ülalt alla. Mõlemad sessiooni hook’id"
+  },
+  "exist today and fire once per session.": {
+    "et": "on täna olemas ja käivituvad korra sessiooni kohta."
+  },
+  "The mechanical triggers are real; the open question is what to write at each one.": {
+    "et": "Mehaanilised käivitajad on päris; lahtine küsimus on, mida igaühe juures kirjutada."
+  },
+  "Named tools checked, all against the corporate filter:": {
+    "et": "Kontrollitud nimelised tööriistad, kõik ettevõtte filtri vastu:"
+  },
+  "<code>thedotmack/claude-mem</code> — large user base, but requires Bun + <code>uv</code> + Chroma&#39;s native deps. Fails.": {
+    "et": "<code>thedotmack/claude-mem</code>: suur kasutajaskond, kuid vajab Bun + <code>uv</code> + Chroma natiivseid sõltuvusi. Ei läbi."
+  },
+  "<code>coleam00/claude-memory-compiler</code> — closest <em>architecture</em> match: pure markdown output, no vector DB, no MCP. Ships requiring <code>uv</code> though — that&#39;s packaging, not design, so worth reading as a blueprint.": {
+    "et": "<code>coleam00/claude-memory-compiler</code>: lähim <em>arhitektuuri</em> vaste: puhas Markdowni väljund, vektorandmebaasi ja MCP-d pole. Tarnitakse siiski <code>uv</code> nõudega: see on pakendamine, mitte kujundus, nii et tasub lugeda eeskujuna."
+  },
+  "<code>obra/episodic-memory</code> — named practitioner, MIT license, but needs MCP + sqlite-vec + an ONNX runtime. Fails on three separate grounds.": {
+    "et": "<code>obra/episodic-memory</code>: nimeline praktik, MIT-litsents, kuid vajab MCP-d + sqlite-vec’i + ONNX runtime’i. Kukub kolmel eraldi põhjusel."
+  },
+  "<code>jayzeng/agentmemory</code> — see above.": {
+    "et": "<code>jayzeng/agentmemory</code>: vt ülal."
+  },
+  "<code>cyrusNuevoDia/capn-hook</code> — novel idea: entries carry file hashes so <code>ARCHITECTURE.md</code> cache-busts when the underlying code changes. Downloads a 300MB–2GB embedding model on first use though. Fails.": {
+    "et": "<code>cyrusNuevoDia/capn-hook</code>: uudne mõte: kirjed kannavad failide räsisid, nii et <code>ARCHITECTURE.md</code> aegub, kui aluseks olev kood muutub. Laadib siiski esmakasutusel 300 MB–2 GB embedding-mudeli. Ei läbi."
+  },
+  "Tomaz Bratanic&#39;s Neo4j hook-based design (<code>towardsdatascience.com</code>) — named practitioner, strong track record. Worth reading for the <em>shape</em>: cheap append online, LLM curation offline into small markdown files at semantic paths, triggered before compaction rather than only at session end. Needs a Neo4j server though. Fails.": {
+    "et": "Tomaz Bratanici Neo4j-põhine hook’idega kujundus (<code>towardsdatascience.com</code>): nimeline praktik, tugev taust. Tasub lugeda <em>kuju</em> pärast: odav lisamine jooksvalt, LLM-i kureerimine hiljem väikestesse Markdowni failidesse semantiliste teedega, käivitatud enne tihendamist, mitte ainult sessiooni lõpus. Vajab siiski Neo4j serverit. Ei läbi."
+  },
+  "<strong>OpenClaw&#39;s own memory system</strong> (<code>~/.openclaw/workspace/MEMORY.md</code> + dated notes + a pre-compaction &quot;silent flush&quot; + background &quot;dreaming&quot; consolidation) — the strongest convergent design evidence in this whole pass. An independent, mainstream harness arrived at nearly the same file taxonomy and the same pre-compaction trigger point. Worth citing as validation of the shape, even though it&#39;s not something to install.": {
+    "et": "<strong>OpenClaw’ enda mälusüsteem</strong> (<code>~/.openclaw/workspace/MEMORY.md</code> + kuupäevalised märkmed + tihendamiseelne „vaikne salvestus“ + taustal „unistav“ koondamine): kogu selle ringi tugevaim koonduv kujundustõend. Sõltumatu peavoolu harness jõudis peaaegu sama faililiigituse ja sama tihendamiseelse käivituspunktini. Tasub viidata kuju kinnitusena, kuigi seda pole vaja paigaldada."
+  },
+  "Embedded/queryable backend — the opinion piece&#39;s SQLite/Kuzu proposal needs a correction": {
+    "et": "Sisseehitatud või päritav tagasüsteem – arvamusloo SQLite’i/Kuzu ettepanek vajab parandust"
+  },
+  "The same opinion piece proposed SQLite or an embedded graph DB (Kuzu) once scale is a factor. Checked against the corporate filter:": {
+    "et": "Sama arvamuslugu pakkus SQLite’i või sisseehitatud graafiandmebaasi (Kuzu), kui maht hakkab lugema. Ettevõtte filtri vastu kontrollitud:"
+  },
+  "Retrieval backends from grep to SQLite FTS5 pass; native-binary databases and Kuzu fail": {
+    "et": "Otsingu tagasüsteemid grepist SQLite FTS5-ni läbivad; natiivsete binaaridega andmebaasid ja Kuzu kukuvad"
+  },
+  "Files + grep": {
+    "et": "Failid + grep"
+  },
+  "pathlib / re over a small curated set": {
+    "et": "pathlib / re väikese kureeritud kogu peal"
+  },
+  "enough today": {
+    "et": "täna piisab"
+  },
+  "stdlib sqlite3 + FTS5": {
+    "et": "standardteegi sqlite3 + FTS5"
+  },
+  "import sqlite3, zero installs": {
+    "et": "import sqlite3, paigaldusi pole"
+  },
+  "if you outgrow grep": {
+    "et": "kui grep jääb väikseks"
+  },
+  "sqlite-vec, DuckDB, LanceDB, libSQL": {
+    "et": "sqlite-vec, DuckDB, LanceDB, libSQL"
+  },
+  "native compiled binaries": {
+    "et": "natiivsed kompileeritud binaarid"
+  },
+  "fails the corporate filter": {
+    "et": "ettevõtte filtrist läbi ei pääse"
+  },
+  "Kuzu and its forks": {
+    "et": "Kuzu ja selle forgid"
+  },
+  "parent archived 2025-10": {
+    "et": "emaprojekt arhiveeriti 2025-10"
+  },
+  "dead, or tiny forks": {
+    "et": "surnud või tillukesed forgid"
+  },
+  "sqlite-vec, DuckDB, LanceDB,": {
+    "et": "sqlite-vec, DuckDB, LanceDB,"
+  },
+  "libSQL": {
+    "et": "libSQL"
+  },
+  "Only two rungs pass the corporate filter, and the first is enough.": {
+    "et": "Ettevõtte filtrist pääseb läbi ainult kaks astet ja esimesest piisab."
+  },
+  "<strong>Python&#39;s stdlib SQLite ships with FTS5 compiled in</strong> — confirmed directly against CPython&#39;s own Windows build config (<code>PCbuild/sqlite3.vcxproj</code>, <code>SQLITE_ENABLE_FTS5</code> in the preprocessor definitions). <code>import sqlite3</code> plus <code>CREATE VIRTUAL TABLE ... USING fts5(...)</code> needs zero installs — no pip, no wheel, nothing for corporate scanning to flag. This is the one backend in the whole search that cleanly passes.": {
+    "et": "<strong>Pythoni standardteegi SQLite tuleb FTS5-ga sisse kompileeritult</strong>: kinnitatud otse CPythoni enda Windowsi ehitusseadistuse vastu (<code>PCbuild/sqlite3.vcxproj</code>, <code>SQLITE_ENABLE_FTS5</code> preprotsessori definitsioonides). <code>import sqlite3</code> ja <code>CREATE VIRTUAL TABLE ... USING fts5(...)</code> ei vaja ühtki paigaldust: ei pip’i ega wheel’i, ettevõtte skannimisel pole midagi märgistada. See on kogu otsingu ainus tagasüsteem, mis läbib puhtalt."
+  },
+  "<strong>Kuzu is dead — the opinion piece&#39;s specific recommendation is stale by about ten months.</strong> The parent project (<code>kuzudb/kuzu</code>) archived itself 2025-10-10, confirmed via the repo&#39;s own README and independently via The Register&#39;s coverage of the abandonment. Two community forks exist (<code>Kineviz/bighorn</code>, 131★, no releases, build-from-source; <code>Vela-Engineering/kuzu</code>, 36★, maintained by a VC firm using it internally, no long-term commitment stated) — both fail the corporate filter twice over (native C++ binaries, plus the maintenance risk of a sub-200-star fork).": {
+    "et": "<strong>Kuzu on surnud: arvamusloo konkreetne soovitus on umbes kümme kuud aegunud.</strong> Emaprojekt (<code>kuzudb/kuzu</code>) arhiveeris end 2025-10-10, kinnitatud repo enda README ja sõltumatult The Registeri hülgamise kajastuse kaudu. On kaks kogukonna forki (<code>Kineviz/bighorn</code>, 131★, väljalaskeid pole, ehita lähtekoodist; <code>Vela-Engineering/kuzu</code>, 36★, hooldab seda ettevõttesiseselt kasutav riskikapitalifirma, pikaajalist kohustust pole nimetatud): mõlemad kukuvad ettevõtte filtris kahekordselt (natiivsed C++ binaarid ja alla 200 tärniga forki hooldusrisk)."
+  },
+  "<code>sqlite-vec</code>, DuckDB, LanceDB, and libSQL were all checked and all fail the native-compiled-binary filter that caused problems before — they&#39;re worth knowing about if the scope ever grows past &quot;small curated set,&quot; not worth adopting now.": {
+    "et": "<code>sqlite-vec</code>, DuckDB, LanceDB ja libSQL kontrolliti kõik ja kõik kukuvad natiivselt kompileeritud binaari filtris, mis enne probleeme tekitas: neid tasub teada, kui ulatus kunagi kasvab üle „väikese kureeritud kogu“, praegu kasutusele võtta ei tasu."
+  },
+  "<strong>The size argument stated plainly</strong>: for a small, curated set of files rather than a growing database, <code>pathlib</code>/<code>re</code> (or optional stdlib FTS5 as a rebuildable index) already covers retrieval. Nothing above buys anything until the corpus is large enough that grep is slow — and the design as specified doesn&#39;t get there.": {
+    "et": "<strong>Mahu argument selgelt öeldes</strong>: väikese kureeritud failikomplekti, mitte kasvava andmebaasi jaoks katavad <code>pathlib</code>/<code>re</code> (või valikuline standardteegi FTS5 uuesti ehitatava indeksina) otsingu juba ära. Miski ülaltoodust ei anna midagi enne, kui korpus on nii suur, et grep on aeglane, ja kirjeldatud kujundus sinna ei jõua."
+  },
+  "One directional 2026 data point": {
+    "et": "Üks suunav 2026. aasta andmepunkt"
+  },
+  "<code>nex-crm/wuphf</code> (a funded 2026 YC company building a CRM-adjacent agent tool) defaults its memory backend to <strong>&quot;git-native markdown&quot;</strong> — a local git repo of markdown notes — explicitly demoting its earlier Postgres backend to legacy. It fails the corporate filter itself (MCP-based access, non-OSI license), but it&#39;s evidence that at least one funded 2026 team made the same bet this design is making: markdown-in-git over a database, for agent memory specifically.": {
+    "et": "<code>nex-crm/wuphf</code> (rahastatud 2026. aasta YC firma, mis ehitab CRM-i lähedast agenditööriista) teeb oma mälu tagasüsteemi vaikevalikuks <strong>„git-native markdown“</strong>: Markdowni märkmete kohaliku giti repo, langetades selgelt varasema Postgresi tagasüsteemi pärandiks. See ise ettevõtte filtrit ei läbi (MCP-põhine ligipääs, mitte-OSI litsents), kuid näitab, et vähemalt üks rahastatud 2026. aasta meeskond tegi sama panuse kui see kujundus: agendi mälu jaoks Markdown gitis, mitte andmebaas."
+  },
+  "<strong>Sources for this section</strong>: <code>docs.cline.bot/prompting/cline-memory-bank</code>; <code>tweag.github.io/agentic-coding-handbook/WORKFLOW_MEMORY_BANK</code>; <code>github.com/jayzeng/agentmemory</code>; <code>github.com/thedotmack/claude-mem</code>; <code>github.com/coleam00/claude-memory-compiler</code>; <code>github.com/obra/episodic-memory</code>; <code>github.com/cyrusNuevoDia/capn-hook</code>; Tomaz Bratanic, &quot;Unified Agentic Memory Across Harnesses Using Hooks&quot; (Towards Data Science, 2026-05-08); <code>github.com/openclaw/openclaw</code> <code>docs/concepts/memory.md</code>; <code>github.com/foambubble/foam</code>; <code>github.com/silverbulletmd/silverbullet</code> + LWN review; <code>github.com/logseq/logseq</code> + <code>logseq/docs/db-version.md</code>; <code>github.com/dendronhq/dendron</code>; <code>github.com/kuzudb/kuzu</code> + The Register (2025-10-14); <code>github.com/Kineviz/bighorn</code>; <code>github.com/Vela-Engineering/kuzu</code>; CPython <code>PCbuild/sqlite3.vcxproj</code>; <code>github.com/nex-crm/wuphf</code>; <code>doc.anytype.io</code>; <code>docs.triliumnotes.org</code>; <code>joplinapp.org/help/faq</code>.": {
+    "et": "<strong>Selle jaotise allikad</strong>: <code>docs.cline.bot/prompting/cline-memory-bank</code>; <code>tweag.github.io/agentic-coding-handbook/WORKFLOW_MEMORY_BANK</code>; <code>github.com/jayzeng/agentmemory</code>; <code>github.com/thedotmack/claude-mem</code>; <code>github.com/coleam00/claude-memory-compiler</code>; <code>github.com/obra/episodic-memory</code>; <code>github.com/cyrusNuevoDia/capn-hook</code>; Tomaz Bratanic, „Unified Agentic Memory Across Harnesses Using Hooks“ (Towards Data Science, 2026-05-08); <code>github.com/openclaw/openclaw</code> <code>docs/concepts/memory.md</code>; <code>github.com/foambubble/foam</code>; <code>github.com/silverbulletmd/silverbullet</code> + LWN-i ülevaade; <code>github.com/logseq/logseq</code> + <code>logseq/docs/db-version.md</code>; <code>github.com/dendronhq/dendron</code>; <code>github.com/kuzudb/kuzu</code> + The Register (2025-10-14); <code>github.com/Kineviz/bighorn</code>; <code>github.com/Vela-Engineering/kuzu</code>; CPython <code>PCbuild/sqlite3.vcxproj</code>; <code>github.com/nex-crm/wuphf</code>; <code>doc.anytype.io</code>; <code>docs.triliumnotes.org</code>; <code>joplinapp.org/help/faq</code>."
+  },
+  "What still needs a real trial, not just research": {
+    "et": "Mis vajab veel päris katset, mitte ainult uurimist"
+  },
+  "Which of these actually sticks is not decidable from research alone — Stage 0 already flagged this as &quot;legitimately unclear which wins until you&#39;ve tried logging into one for a few weeks,&quot; and nothing found here overturns that. Two things are decidable now, though: option 1 (built-in memory) costs nothing to keep running regardless of what else gets adopted, since it&#39;s already on; and option 2 (plain journal, already vetoed) is out. The real live fork is between &quot;accept vendor coupling for zero-effort automation&quot; (1), &quot;own the pipeline for stronger independence&quot; (4), and &quot;a real notes/memory tool&quot; (3 or 5, now that Obsidian&#39;s corporate blocker is resolved) — that&#39;s a judgment call on how much the provider-independence constraint and automation-vs-ceremony tradeoff should weigh, not a research question. Preference stated: try an existing, maintained system before building anything custom, rather than picking the &quot;correct&quot; design up front — Obsidian is that first trial (see §3), not a final pick, and trialing more than one option in parallel is fine.": {
+    "et": "Kumb neist päriselt püsima jääb, pole uurimisega otsustatav: 0. etapp märkis juba, et see on „õigustatult ebaselge, kumb võidab, kuni oled mõne nädala ühte logida proovinud“, ja miski siin leitu seda ei kummuta. Kaks asja on siiski praegu otsustatavad: variant 1 (sisseehitatud mälu) ei maksa töös hoidmine midagi, olenemata sellest, mis veel kasutusele võetakse, sest see on juba sees; ja variant 2 (lihtne päevik, juba vetostatud) on väljas. Päris lahtine hargnemine on „võtta tootjaga sidumine nullvaevaga automaatika eest“ (1), „omada torustikku suurema sõltumatuse nimel“ (4) ja „päris märkmete või mälu tööriista“ (3 või 5, nüüd kui Obsidiani ettevõtte takistus on lahendatud) vahel: see on hinnang sellele, kui palju peaksid kaaluma teenusepakkujast sõltumatuse piirang ning automaatika ja tseremoonia kompromiss, mitte uurimisküsimus. Eelistus on öeldud: proovida enne oma asja ehitamist olemasolevat hooldatud süsteemi, mitte valida ette „õiget“ kujundust. Obsidian on see esimene katse (vt §3), mitte lõplik valik, ja mitme variandi paralleelne proovimine sobib."
+  },
+  "Scorecard of the four original candidates on setup, provider independence and automation": {
+    "et": "Nelja algse kandidaadi tulemustabel seadistamise, teenusepakkujast sõltumatuse ja automatiseerimise järgi"
+  },
+  "Built-in memory": {
+    "et": "Sisseehitatud mälu"
+  },
+  "Plain journal": {
+    "et": "Lihtne päevik"
+  },
+  "Notes vault": {
+    "et": "Märkmehoidla"
+  },
+  "Extraction scripts": {
+    "et": "Väljavõtteskriptid"
+  },
+  "Easy setup": {
+    "et": "Lihtne seadistus"
+  },
+  "Provider independence": {
+    "et": "Sõltumatus teenusepakkujast"
+  },
+  "Automation": {
+    "et": "Automatiseerimine"
+  },
+  "vetoed by the user": {
+    "et": "kasutaja vetostatud"
+  },
+  "more dots = better for you": {
+    "et": "rohkem punkte = sulle parem"
+  },
+  "No winner on paper. Trial one, keep the free built-in running regardless.": {
+    "et": "Paberil võitjat pole. Proovi üht, hoia tasuta sisseehitatud niikuinii töös."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "Claude Code official docs (<code>code.claude.com/docs/en/memory</code>); Ian Paterson, &quot;Claude Code Memory System: MEMORY.md &amp; Topic Files&quot;; Claude Directory, &quot;Claude Code&#39;s Auto-Memory&quot; guide; Eric J. Ma, &quot;Mastering Personal Knowledge Management with Obsidian and AI&quot; (2026); multiple 2026 Obsidian+AI/MCP integration write-ups (eesel AI, NxCode, dsebastien.net); <code>codeburn</code> and <code>tokscale</code> GitHub repos (session-log/token tracking across AI coding tools); DEV Community posts on parsing Claude Code/Codex CLI JSONL session logs; labuladong.online on Claude Code session storage locations.": {
+    "et": "Claude Code’i ametlik dokumentatsioon (<code>code.claude.com/docs/en/memory</code>); Ian Paterson, „Claude Code Memory System: MEMORY.md &amp; Topic Files“; Claude Directory, „Claude Code's Auto-Memory“ juhend; Eric J. Ma, „Mastering Personal Knowledge Management with Obsidian and AI“ (2026); mitu 2026. aasta Obsidiani ja AI/MCP liidestamise artiklit (eesel AI, NxCode, dsebastien.net); <code>codeburn</code> ja <code>tokscale</code> GitHubi repod (sessioonilogide ja tokenite jälgimine AI-koodimistööriistades); DEV Community postitused Claude Code’i/Codex CLI JSONL-sessioonilogide parsimisest; labuladong.online Claude Code’i sessioonide salvestuskohtadest."
+  },
+  "<strong>Added 2026-08-23 (storage/vault research pass, §8):</strong> <code>docs.cline.bot/prompting/cline-memory-bank</code>; <code>tweag.github.io/agentic-coding-handbook</code>; <code>github.com/jayzeng/agentmemory</code>; <code>github.com/thedotmack/claude-mem</code>; <code>github.com/coleam00/claude-memory-compiler</code>; <code>github.com/obra/episodic-memory</code>; <code>github.com/cyrusNuevoDia/capn-hook</code>; Tomaz Bratanic (Towards Data Science, 2026-05-08); <code>github.com/openclaw/openclaw</code>; <code>github.com/foambubble/foam</code>; <code>github.com/silverbulletmd/silverbullet</code>; <code>github.com/logseq/logseq</code>; <code>github.com/dendronhq/dendron</code>; <code>github.com/kuzudb/kuzu</code>; The Register (2025-10-14); CPython <code>sqlite3.vcxproj</code>; <code>github.com/nex-crm/wuphf</code>.": {
+    "et": "<strong>Lisatud 2026-08-23 (salvestuse ja hoidla uurimisring, §8):</strong> <code>docs.cline.bot/prompting/cline-memory-bank</code>; <code>tweag.github.io/agentic-coding-handbook</code>; <code>github.com/jayzeng/agentmemory</code>; <code>github.com/thedotmack/claude-mem</code>; <code>github.com/coleam00/claude-memory-compiler</code>; <code>github.com/obra/episodic-memory</code>; <code>github.com/cyrusNuevoDia/capn-hook</code>; Tomaz Bratanic (Towards Data Science, 2026-05-08); <code>github.com/openclaw/openclaw</code>; <code>github.com/foambubble/foam</code>; <code>github.com/silverbulletmd/silverbullet</code>; <code>github.com/logseq/logseq</code>; <code>github.com/dendronhq/dendron</code>; <code>github.com/kuzudb/kuzu</code>; The Register (2025-10-14); CPython <code>sqlite3.vcxproj</code>; <code>github.com/nex-crm/wuphf</code>."
+  },
+  "<strong>Added 2026-08-23:</strong> <code>github.com/mem0ai/mem0</code>; Vectorize.io&#39;s Mem0-vs-Letta and Zep-alternatives comparisons; <code>github.com/topoteretes/cognee</code>; OpenZep community project (unverified repo-health); reporting on Smart Connections&#39; 2026 license change; <code>github.com/Graphify-Labs/graphify</code> (direct repo check, v0.9.48); Graphify&#39;s own CLI docs (<code>save-result</code>/<code>reflect</code>/<code>--code-only</code>/<code>--backend ollama</code>); Alex Dunlop, &quot;CLAUDE.md vs AGENTS.md&quot; (alexdunlop.com, 2026-08-07); Maximiliano Contieri, &quot;Use Nested AGENTS.md Files&quot;; BrainGrid and Actual AI on agent-optimized ADRs; <code>github.com/severity1/claude-code-auto-memory</code>; <code>github.com/BitRaptors/Archie</code> (AGENTS.md generator, unverified repo-health).": {
+    "et": "<strong>Lisatud 2026-08-23:</strong> <code>github.com/mem0ai/mem0</code>; Vectorize.io Mem0 vs Letta ja Zepi alternatiivide võrdlused; <code>github.com/topoteretes/cognee</code>; OpenZepi kogukonnaprojekt (repo tervis kontrollimata); kajastus Smart Connectionsi 2026. aasta litsentsimuudatusest; <code>github.com/Graphify-Labs/graphify</code> (repo otsekontroll, v0.9.48); Graphify enda CLI dokumentatsioon (<code>save-result</code>/<code>reflect</code>/<code>--code-only</code>/<code>--backend ollama</code>); Alex Dunlop, „CLAUDE.md vs AGENTS.md“ (alexdunlop.com, 2026-08-07); Maximiliano Contieri, „Use Nested AGENTS.md Files“; BrainGrid ja Actual AI agendile optimeeritud ADR-idest; <code>github.com/severity1/claude-code-auto-memory</code>; <code>github.com/BitRaptors/Archie</code> (AGENTS.md generaator, repo tervis kontrollimata)."
+  }
+}

@@ -4,6 +4,8 @@ import {
   LIBRARY_DOC_REDIRECTS,
   LIBRARY_FOLDER_PATHS,
 } from '../../shared/library-content/library-index.generated';
+import { LibraryLanguage } from '../../shared/library-content/library-languages.generated';
+import { libraryUrl } from './library-language';
 import { LibraryLayoutStore } from './library-layout.store';
 
 /**
@@ -24,33 +26,34 @@ import { LibraryLayoutStore } from './library-layout.store';
  * there is no param to read — each entry already knows its own path at
  * generation time.
  */
-export const libraryRoutes: Routes = [
+export const libraryRoutesFor = (language: LibraryLanguage): Routes => [
   {
     path: '',
+    data: { language },
     loadComponent: () => import('./library-layout.page').then((m) => m.LibraryLayoutPage),
     providers: [LibraryLayoutStore],
     children: [
       {
         path: '',
         loadComponent: () => import('./library-folder.page').then((m) => m.LibraryFolderPage),
-        data: { libraryPath: '', kind: 'folder' },
+        data: { libraryPath: '', kind: 'folder', language },
         title: 'Library',
       },
       ...LIBRARY_FOLDER_PATHS.map((path) => ({
         path,
         loadComponent: () => import('./library-folder.page').then((m) => m.LibraryFolderPage),
-        data: { libraryPath: path, kind: 'folder' },
+        data: { libraryPath: path, kind: 'folder', language },
         title: 'Library',
       })),
       ...LIBRARY_DOC_PATHS.map((path) => ({
         path,
         loadComponent: () => import('./library-document.page').then((m) => m.LibraryDocumentPage),
-        data: { libraryPath: path, kind: 'doc' },
+        data: { libraryPath: path, kind: 'doc', language },
         title: 'Library',
       })),
       ...LIBRARY_DOC_REDIRECTS.map(({ from, to }) => ({
         path: from,
-        redirectTo: `/library/${to}`,
+        redirectTo: libraryUrl(language, to),
       })),
     ],
   },

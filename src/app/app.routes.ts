@@ -1,5 +1,6 @@
 import { isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
+import { LIBRARY_TRANSLATION_LANGUAGES } from './shared/library-content/library-languages.generated';
 
 /**
  * The specimen parts kit is a development tool, not a page of the site. The
@@ -35,8 +36,14 @@ export const routes: Routes = [
   },
   {
     path: 'library',
-    loadChildren: () => import('./app-shell/library/library.routes').then((m) => m.libraryRoutes),
+    loadChildren: () =>
+      import('./app-shell/library/library.routes').then((m) => m.libraryRoutesFor('en')),
   },
+  ...LIBRARY_TRANSLATION_LANGUAGES.map((language) => ({
+    path: `${language}/library`,
+    loadChildren: () =>
+      import('./app-shell/library/library.routes').then((m) => m.libraryRoutesFor(language)),
+  })),
   {
     path: 'tools',
     loadChildren: () => import('./app-shell/tools/tools.routes').then((m) => m.toolsRoutes),

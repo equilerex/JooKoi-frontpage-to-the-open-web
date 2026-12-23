@@ -1,0 +1,1004 @@
+{
+  "Stage 1 — Base Instruction Files (AGENTS.md / CLAUDE.md)": {
+    "et": "1. etapp – põhijuhiste failid (AGENTS.md / CLAUDE.md)"
+  },
+  "A base instruction file is a short file an AI coding tool reads automatically, before doing any work on a project. It stops the agent guessing your conventions or getting told the same things every session.": {
+    "et": "Põhijuhiste fail on lühike fail, mille AI-koodimistööriist loeb automaatselt enne mis tahes tööd projektis. See hoiab ära, et agent peaks sinu tavasid arvama või et sa räägiksid talle igas sessioonis samu asju."
+  },
+  "Relevant if you use one of these tools and want it to stop making wrong assumptions. Skip if you&#39;ve never set one up.": {
+    "et": "Oluline, kui kasutad mõnd neist tööriistadest ja tahad, et see lõpetaks valede eelduste tegemise. Jäta vahele, kui sa pole seda kunagi seadistanud."
+  },
+  "Deep-dive on baseline topic #1, split out from topic #10 per the 2026-08-23 correction in the <a href=\"/library/ai-tooling-crash-course-for-developers/README\">topic index</a>. This doc covers the file itself: what goes in it, root-vs-nested precedence, provider loading mechanics. Cross-project memory/ledgers are a separate question — see <code>memory-and-progress-ledgers.md</code>.": {
+    "et": "Põhjalik käsitlus lähteteemast nr 1, mis eraldati teemast nr 10 <a href=\"/library/ai-tooling-crash-course-for-developers/README\">teemade loendi</a> 2026-08-23 paranduse järgi. See dokument katab faili ennast: mis sinna läheb, juurfaili ja alamkaustade failide eelisjärjekord, teenusepakkujate laadimismehaanika. Projektideülene mälu ja päevikud on eraldi küsimus, vt <code>memory-and-progress-ledgers.md</code>."
+  },
+  "<strong>Framing constraint</strong> (per the <a href=\"/library/ai-tooling-crash-course-for-developers/README\">topic index</a>): <code>AGENTS.md</code> is the primary, provider-agnostic source of truth here — not <code>CLAUDE.md</code>. Provider files are researched as thin pointers <em>to</em> it. No pick is made in this doc, options and evidence only.": {
+    "et": "<strong>Raamistav piirang</strong> (<a href=\"/library/ai-tooling-crash-course-for-developers/README\">teemade loendi</a> järgi): põhiline, teenusepakkujast sõltumatu tõeallikas on siin <code>AGENTS.md</code>, mitte <code>CLAUDE.md</code>. Teenusepakkujate faile uuritakse kui õhukesi viitu <em>sellele</em>. Selles dokumendis valikut ei tehta, ainult variandid ja tõendid."
+  },
+  "<strong>Updated 2026-12-23:</strong> Claude Code now reads <code>AGENTS.md</code> itself. The loading table, §6 and §8 changed because of it.": {
+    "et": "<strong>Uuendatud 2026-12-23:</strong> Claude Code loeb nüüd <code>AGENTS.md</code>-d ise. Laadimise tabel, §6 ja §8 muutusid selle tõttu."
+  },
+  "What is a base instruction file?": {
+    "et": "Mis on põhijuhiste fail?"
+  },
+  "A plain Markdown file, checked into a repo (or a user config folder), that a coding agent reads before it starts — no prompt required.": {
+    "et": "Tavaline Markdowni fail, mis on reposse (või kasutaja seadistuskausta) salvestatud ja mille koodiagent loeb enne alustamist: prompti pole vaja."
+  },
+  "Tool-specific wrapper files point to one AGENTS.md that every tool ends up reading": {
+    "et": "Tööriistapõhised ümbrisfailid viitavad ühele AGENTS.md-le, mida iga tööriist lõpuks loeb"
+  },
+  "AGENTS.md": {
+    "et": "AGENTS.md"
+  },
+  "the one source of truth": {
+    "et": "ainus tõeallikas"
+  },
+  "CLAUDE.md": {
+    "et": "CLAUDE.md"
+  },
+  "thin wrapper: \"see AGENTS.md\"": {
+    "et": "õhuke ümbris: „vt AGENTS.md“"
+  },
+  "copilot-instructions.md": {
+    "et": "copilot-instructions.md"
+  },
+  "thin wrapper": {
+    "et": "õhuke ümbris"
+  },
+  "Codex, Grok Build, others": {
+    "et": "Codex, Grok Build jt"
+  },
+  "Claude Code": {
+    "et": "Claude Code"
+  },
+  "Copilot": {
+    "et": "Copilot"
+  },
+  "keep it short: pointers, not prose": {
+    "et": "hoia lühike: viidad, mitte jutt"
+  },
+  "point to": {
+    "et": "viitab"
+  },
+  "read by": {
+    "et": "loeb"
+  },
+  "Every tool ends up reading it": {
+    "et": "Iga tööriist jõuab selle lugemiseni"
+  },
+  "Write the rules once. Provider files only point at them.": {
+    "et": "Kirjuta reeglid korra. Teenusepakkujate failid ainult viitavad neile."
+  },
+  "Two names that matter:": {
+    "et": "Kaks nime, mis loevad:"
+  },
+  "<a href=\"https://agents.md/\"><code>AGENTS.md</code></a> — provider-agnostic, read by 30+ tools.": {
+    "et": "<a href=\"https://agents.md/\"><code>AGENTS.md</code></a>: teenusepakkujast sõltumatu, seda loeb 30+ tööriista."
+  },
+  "<code>CLAUDE.md</code> — <a href=\"https://code.claude.com/docs/en/memory\">Claude Code</a>&#39;s own name for the same idea. Claude Code also reads <code>AGENTS.md</code>, but only when the project has no <code>CLAUDE.md</code>.": {
+    "et": "<code>CLAUDE.md</code>: <a href=\"https://code.claude.com/docs/en/memory\">Claude Code’i</a> enda nimi samale mõttele. Claude Code loeb ka <code>AGENTS.md</code>-d, kuid ainult siis, kui projektis pole <code>CLAUDE.md</code>-d."
+  },
+  "Grok Build (formerly Cursor), Copilot, Gemini CLI, and most other agents have their own equivalents (table below).": {
+    "et": "Grok Buildil (varem Cursor), Copilotil, Gemini CLI-l ja enamikul teistel agentidel on oma vasted (tabel allpool)."
+  },
+  "<strong>Why it exists.</strong> An agent starting cold on a repo has no idea how you build, test, deploy, or what conventions you follow. It has to guess or ask, every session. This file is a standing answer to &quot;how does this project work,&quot; loaded once per session instead of re-explained every time. Same problem a README solves for humans — different reader, different needs: executable commands over prose, explicit boundaries over onboarding narrative.": {
+    "et": "<strong>Miks see olemas on.</strong> Repos puhtalt lehelt alustav agent ei tea, kuidas sa ehitad, testid ja paigaldad ega milliseid tavasid järgid. Ta peab igas sessioonis arvama või küsima. See fail on püsiv vastus küsimusele „kuidas see projekt töötab“, laaditud korra sessiooni kohta, mitte iga kord uuesti selgitatud. Sama probleem, mille README lahendab inimestele, kuid teine lugeja ja teised vajadused: käivitatavad käsud jutu asemel, selged piirid sisseelamisloo asemel."
+  },
+  "What belongs in it:": {
+    "et": "Mis sinna kuulub:"
+  },
+  "Build/test/lint commands, with real flags — not &quot;run the tests.&quot;": {
+    "et": "Ehituse, testide ja lindi käsud päris lippudega, mitte „käivita testid“."
+  },
+  "Code-style conventions the agent should match.": {
+    "et": "Koodistiili tavad, mida agent peaks järgima."
+  },
+  "Where things live in the repo.": {
+    "et": "Kus asjad repos asuvad."
+  },
+  "What&#39;s off-limits (files not to touch, patterns not to introduce).": {
+    "et": "Mis on keelatud (failid, mida ei puudutata, mustrid, mida ei tooda sisse)."
+  },
+  "Project-specific gotchas the agent would otherwise trip over.": {
+    "et": "Projekti eripärased komistuskivid, mille otsa agent muidu jookseks."
+  },
+  "<strong>What doesn&#39;t:</strong> general product docs, architecture explainers for new hires, anything a human reads but an agent never acts on. That&#39;s a README or <code>docs/ARCHITECTURE.md</code>&#39;s job.": {
+    "et": "<strong>Mis ei kuulu:</strong> üldine tootedokumentatsioon, arhitektuuri seletused uutele töötajatele, kõik, mida inimene loeb, kuid mille järgi agent kunagi ei tegutse. See on README või <code>docs/ARCHITECTURE.md</code> töö."
+  },
+  "<strong>Global vs. repo-local.</strong> Most agents support two scopes:": {
+    "et": "<strong>Globaalne või repo-kohalik.</strong> Enamik agente toetab kaht ulatust:"
+  },
+  "A repo file (checked into git, shared with everyone who clones it).": {
+    "et": "Repo fail (Giti salvestatud, jagatud kõigiga, kes repo kloonivad)."
+  },
+  "A personal config file (<code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>) — applies across every project, never shared.": {
+    "et": "Isiklik seadistusfail (<code>~/.claude/CLAUDE.md</code>, <code>~/.codex/AGENTS.md</code>): kehtib kõigis projektides, kunagi ei jagata."
+  },
+  "Global holds your personal habits. Repo-local holds what&#39;s true about <em>this</em> codebase regardless of who&#39;s working on it.": {
+    "et": "Globaalne hoiab sinu isiklikke harjumusi. Repo-kohalik hoiab seda, mis kehtib <em>selle</em> koodibaasi kohta, olenemata sellest, kes selle kallal töötab."
+  },
+  "<strong>Root vs. nested.</strong> A single root file covers the whole repo. Some agents also support one file per subdirectory (<code>frontend/AGENTS.md</code> alongside <code>backend/AGENTS.md</code>), loaded only when the agent works in that subtree — so a monorepo doesn&#39;t force every session to load rules for parts it isn&#39;t touching. Support varies by tool (§2).": {
+    "et": "<strong>Juur või alamkaust.</strong> Üks juurfail katab terve repo. Mõni agent toetab ka faili alamkausta kohta (<code>frontend/AGENTS.md</code> ja <code>backend/AGENTS.md</code>), mis laaditakse ainult siis, kui agent selles alampuus töötab, nii et monorepo ei sunni iga sessiooni laadima reegleid osade kohta, mida see ei puuduta. Tugi erineb tööriistati (§2)."
+  },
+  "<strong>Provider-agnostic vs. provider-specific.</strong> <code>AGENTS.md</code> works unmodified across any agent that reads it. <code>CLAUDE.md</code> and other vendor-named files are read only by their own tool. Common pattern: write one <code>AGENTS.md</code>, have provider files import or symlink to it — no duplicate instructions to maintain.": {
+    "et": "<strong>Teenusepakkujast sõltumatu või teenusepakkujapõhine.</strong> <code>AGENTS.md</code> töötab muutmata igas agendis, mis seda loeb. <code>CLAUDE.md</code> ja teisi tootjanimelisi faile loeb ainult nende enda tööriist. Levinud muster: kirjuta üks <code>AGENTS.md</code> ning lase teenusepakkujate failidel see importida või sellele sümlinkida, nii pole topeltjuhiseid hooldada."
+  },
+  "<strong>Why bother:</strong> less time re-explaining project context every session, more consistent output (agent matches your conventions instead of generic defaults), and a place to encode hard constraints (&quot;never touch <code>migrations/</code>&quot;) that would otherwise only live in your head.": {
+    "et": "<strong>Miks vaeva näha:</strong> vähem aega projekti konteksti igas sessioonis uuesti selgitamisele, ühtlasem väljund (agent järgib sinu tavasid, mitte üldisi vaikeväärtusi) ja koht rangete piirangute kirjapanekuks („ära kunagi puutu <code>migrations/</code>“), mis muidu elaksid ainult su peas."
+  },
+  "1. Governance, and the &quot;60,000 repositories&quot; claim": {
+    "et": "1. Haldamine ja väide „60 000 repot“"
+  },
+  "<code>AGENTS.md</code> is a real, governed convention. Released by OpenAI in August 2025, it was one of three founding project contributions to the <strong>Agentic AI Foundation (AAIF)</strong> — alongside <a href=\"https://modelcontextprotocol.io/\">MCP</a> (Anthropic) and <a href=\"https://github.com/aaif-goose/goose\"><code>goose</code></a> (Block). The foundation has grown since: it now also hosts Agent Skills, A2A, Agent Router, agentgateway, Open Responses, OpenEnv and OpenSandbox. Announced by the <a href=\"https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation\">Linux Foundation on 2025-12-09</a>, confirmed against <a href=\"https://agents.md/\"><code>agents.md</code></a> itself: &quot;now stewarded by the Agentic AI Foundation under the Linux Foundation.&quot; Founding Platinum members: AWS, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft, OpenAI.": {
+    "et": "<code>AGENTS.md</code> on päris, hallatud tava. OpenAI avaldas selle 2025. aasta augustis ja see oli üks kolmest asutavast projektist <strong>Agentic AI Foundationis (AAIF)</strong>, <a href=\"https://modelcontextprotocol.io/\">MCP</a> (Anthropic) ja <a href=\"https://github.com/aaif-goose/goose\"><code>goose</code></a> (Block) kõrval. Sihtasutus on sellest ajast kasvanud: nüüd majutab ta ka Agent Skillsi, A2A-d, Agent Routerit, agentgatewayd, Open Responsesi, OpenEnvi ja OpenSandboxi. <a href=\"https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation\">Linux Foundation teatas sellest 2025-12-09</a>, kinnitatud <a href=\"https://agents.md/\"><code>agents.md</code></a> enda vastu: „now stewarded by the Agentic AI Foundation under the Linux Foundation“. Plaatinaasutajaliikmed: AWS, Anthropic, Block, Bloomberg, Cloudflare, Google, Microsoft, OpenAI."
+  },
+  "Two adoption numbers that measure different things and must not be conflated": {
+    "et": "Kaks kasutuselevõtu arvu, mis mõõdavad eri asju ja mida ei tohi segi ajada"
+  },
+  "\"60,000+ repositories\"": {
+    "et": "„60 000+ repot“"
+  },
+  "AGENTS.md adoption claim": {
+    "et": "AGENTS.md kasutuse väide"
+  },
+  "self-reported by the project": {
+    "et": "projekti enda teatatud"
+  },
+  "no independent count": {
+    "et": "sõltumatut loendust pole"
+  },
+  "60.03% file-level adoption": {
+    "et": "60,03% failitasandi kasutus"
+  },
+  "among newly created GitHub projects": {
+    "et": "uute GitHubi projektide seas"
+  },
+  "arXiv:2606.07448": {
+    "et": "arXiv:2606.07448"
+  },
+  "measures something else": {
+    "et": "mõõdab muud asja"
+  },
+  "treat as marketing": {
+    "et": "võta turundusena"
+  },
+  "a different metric": {
+    "et": "teine näitaja"
+  },
+  "Do not conflate the two numbers.": {
+    "et": "Ära aja neid kaht arvu segi."
+  },
+  "The spec is thin by design. The canonical repo, <a href=\"https://github.com/agentsmd/agents.md\"><code>agentsmd/agents.md</code></a>, states plainly: &quot;AGENTS.md is just standard Markdown. Use any headings you like.&quot; No mandatory fields, no schema.": {
+    "et": "Spetsifikatsioon on sihilikult õhuke. Põhirepo <a href=\"https://github.com/agentsmd/agents.md\"><code>agentsmd/agents.md</code></a> ütleb selgelt: „AGENTS.md is just standard Markdown. Use any headings you like.“ Kohustuslikke välju ega skeemi pole."
+  },
+  "The <strong>&quot;60,000+ repositories&quot; adoption figure</strong> (repeated in the Linux Foundation release and on <code>agents.md</code> itself) traces to a single origin: the project&#39;s own self-reporting. No independent third party reproduces the count, and it&#39;s a December 2025 figure still being carried forward as current. Treat it as a marketing data point, not a verified metric.": {
+    "et": "<strong>Arv „60 000+ repot“</strong> (korratud Linux Foundationi teates ja lehel <code>agents.md</code> endal) pärineb ühest allikast: projekti enda teatatud andmetest. Ükski sõltumatu kolmas osapool pole loendust kordanud ja see on 2025. aasta detsembri arv, mida esitatakse endiselt ajakohasena. Võta seda turundusliku andmepunktina, mitte kontrollitud näitajana."
+  },
+  "A different, unrelated number — 60.03% file-level agent-adoption among newly created GitHub projects, from <a href=\"https://arxiv.org/abs/2606.07448\">arXiv:2606.07448</a> — measures something else entirely. Don&#39;t conflate the two.": {
+    "et": "Teine, seosetu arv (60,03% failitasandi agendikasutus uute GitHubi projektide seas, allikas <a href=\"https://arxiv.org/abs/2606.07448\">arXiv:2606.07448</a>) mõõdab hoopis muud. Ära aja neid segi."
+  },
+  "2. Per-provider loading mechanics": {
+    "et": "2. Laadimismehaanika teenusepakkujate kaupa"
+  },
+  "Confirmed against official docs where available. &quot;Not documented&quot; means the vendor&#39;s own docs don&#39;t state it — not that the answer is unknown.": {
+    "et": "Kinnitatud ametliku dokumentatsiooni vastu, kus see on olemas. „Pole dokumenteeritud“ tähendab, et tootja enda dokumentatsioon seda ei ütle, mitte et vastus oleks teadmata."
+  },
+  "Which coding tools read AGENTS.md natively, which need a bridge, and which do not": {
+    "et": "Millised koodimistööriistad loevad AGENTS.md-d otse, millised vajavad silda ja millised ei loe"
+  },
+  "Reads AGENTS.md natively": {
+    "et": "Loevad AGENTS.md-d otse"
+  },
+  "Cursor": {
+    "et": "Cursor"
+  },
+  "Copilot CLI": {
+    "et": "Copilot CLI"
+  },
+  "Codex CLI": {
+    "et": "Codex CLI"
+  },
+  "opencode": {
+    "et": "opencode"
+  },
+  "Zed": {
+    "et": "Zed"
+  },
+  "Amp": {
+    "et": "Amp"
+  },
+  "Windsurf": {
+    "et": "Windsurf"
+  },
+  "Cline": {
+    "et": "Cline"
+  },
+  "Jules": {
+    "et": "Jules"
+  },
+  "Conditional, or needs a bridge": {
+    "et": "Tingimuslik või vajab silda"
+  },
+  "native if no CLAUDE.md exists": {
+    "et": "otse, kui CLAUDE.md puudub"
+  },
+  "Gemini CLI": {
+    "et": "Gemini CLI"
+  },
+  "context.fileName config": {
+    "et": "context.fileName seadistus"
+  },
+  "No discovery at all": {
+    "et": "Ei leia üldse"
+  },
+  "Aider": {
+    "et": "Aider"
+  },
+  "explicit --read only": {
+    "et": "ainult selge --read"
+  },
+  "precedence rules are mostly unpublished: only Codex, opencode, Zed, Amp and Cursor state one": {
+    "et": "eelisjärjekorra reeglid on enamasti avaldamata: ainult Codex, opencode, Zed, Amp ja Cursor nimetavad selle"
+  },
+  "precedence rules are mostly unpublished: only": {
+    "et": "eelisjärjekorra reeglid on enamasti avaldamata: ainult"
+  },
+  "Codex, opencode, Zed, Amp and Cursor state one": {
+    "et": "Codex, opencode, Zed, Amp ja Cursor nimetavad selle"
+  },
+  "Compatibility at a glance. Cursor is now Grok Build. Vendor lists overstate support: Aider is listed but does not read the file.": {
+    "et": "Ühilduvus ühe pilguga. Cursor on nüüd Grok Build. Tootjate loendid liialdavad tuge: Aider on loetletud, kuid ei loe faili."
+  },
+  "Tool": {
+    "et": "Tööriist"
+  },
+  "Reads AGENTS.md natively?": {
+    "et": "Loeb AGENTS.md-d otse?"
+  },
+  "Nested discovery": {
+    "et": "Alamkaustade leidmine"
+  },
+  "Documented precedence": {
+    "et": "Dokumenteeritud eelisjärjekord"
+  },
+  "Global/user file": {
+    "et": "Globaalne / kasutaja fail"
+  },
+  "Yes since v2.1.277, but only if no <code>CLAUDE.md</code> or <code>CLAUDE.local.md</code> exists in cwd or above. Otherwise import it with <code>@AGENTS.md</code>": {
+    "et": "Jah, alates v2.1.277, kuid ainult siis, kui töökaustas ega ülalpool pole <code>CLAUDE.md</code> ega <code>CLAUDE.local.md</code>. Muidu impordi see reaga <code>@AGENTS.md</code>"
+  },
+  "Yes, ancestors at launch + subdirs lazily": {
+    "et": "Jah, ülemkaustad käivitamisel + alamkaustad vajadusel"
+  },
+  "Concatenated, root→cwd": {
+    "et": "Liidetakse, juurest töökaustani"
+  },
+  "<code>~/.claude/CLAUDE.md</code>, loads next to either file": {
+    "et": "<code>~/.claude/CLAUDE.md</code>, laaditakse kummagi faili kõrval"
+  },
+  "Grok Build (Cursor until 2026-11-30)": {
+    "et": "Grok Build (Cursor kuni 2026-11-30)"
+  },
+  "Yes, root + nested": {
+    "et": "Jah, juur + alamkaustad"
+  },
+  "Yes, nested overrides parent on conflict": {
+    "et": "Jah, alamkaust kirjutab vastuolu korral ülema üle"
+  },
+  "Team → Project → User Rules, merged": {
+    "et": "Team → Project → User Rules, ühendatud"
+  },
+  "UI-based User Rules": {
+    "et": "Kasutajaliideses määratud User Rules"
+  },
+  "GitHub Copilot (IDE/coding agent)": {
+    "et": "GitHub Copilot (IDE / koodiagent)"
+  },
+  "Yes, incl. nested. Also reads <code>CLAUDE.md</code> and <code>GEMINI.md</code>": {
+    "et": "Jah, sh alamkaustad. Loeb ka <code>CLAUDE.md</code> ja <code>GEMINI.md</code>"
+  },
+  "Yes": {
+    "et": "Jah"
+  },
+  "Not documented": {
+    "et": "Pole dokumenteeritud"
+  },
+  "Web/CLI/JetBrains only": {
+    "et": "Ainult veeb, CLI ja JetBrains"
+  },
+  "Explicitly none — &quot;does not define a general precedence order&quot;": {
+    "et": "Selgelt puudub: „does not define a general precedence order“"
+  },
+  "$HOME/.copilot/": {
+    "et": "$HOME/.copilot/"
+  },
+  "Gemini CLI (enterprise accounts only since 2026-06-18, others use Antigravity CLI)": {
+    "et": "Gemini CLI (alates 2026-06-18 ainult ettevõttekontodele, teised kasutavad Antigravity CLI-d)"
+  },
+  "No, needs <code>context.fileName</code> config": {
+    "et": "Ei, vajab <code>context.fileName</code> seadistust"
+  },
+  "Concatenated": {
+    "et": "Liidetakse"
+  },
+  "~/.gemini/GEMINI.md": {
+    "et": "~/.gemini/GEMINI.md"
+  },
+  "OpenAI Codex CLI": {
+    "et": "OpenAI Codex CLI"
+  },
+  "Yes (originator)": {
+    "et": "Jah (algataja)"
+  },
+  "Yes, root→cwd, one file per dir": {
+    "et": "Jah, juurest töökaustani, üks fail kausta kohta"
+  },
+  "Nearer file overrides — concatenated in order, 32 KiB combined limit": {
+    "et": "Lähem fail kirjutab üle: liidetakse järjekorras, kokku kuni 32 KiB"
+  },
+  "<code>~/.codex/AGENTS.md</code>, <code>AGENTS.override.md</code> checked first": {
+    "et": "<code>~/.codex/AGENTS.md</code>, enne kontrollitakse <code>AGENTS.override.md</code>"
+  },
+  "Yes, preferred over CLAUDE.md": {
+    "et": "Jah, eelistatud CLAUDE.md-le"
+  },
+  "Yes, walks up from cwd": {
+    "et": "Jah, liigub töökaustast ülespoole"
+  },
+  "Nearest AGENTS.md → global → CLAUDE.md fallback": {
+    "et": "Lähim AGENTS.md → globaalne → varuks CLAUDE.md"
+  },
+  "~/.config/opencode/AGENTS.md": {
+    "et": "~/.config/opencode/AGENTS.md"
+  },
+  "Yes, but ranked below 5 other filenames in a 9-entry list": {
+    "et": "Jah, kuid üheksakohalises loendis viie muu failinime järel"
+  },
+  "No — top-level of worktree only": {
+    "et": "Ei, ainult worktree ülemine tase"
+  },
+  "First match in ordered list wins": {
+    "et": "Järjestatud loendi esimene vaste võidab"
+  },
+  "Rules Library (app-level)": {
+    "et": "Rules Library (rakenduse tasandil)"
+  },
+  "Yes — most thorough: ancestors always, subtree on file access": {
+    "et": "Jah, kõige põhjalikum: ülemkaustad alati, alampuu failile pöördumisel"
+  },
+  "Per-directory fallback chain": {
+    "et": "Varuahel kausta kaupa"
+  },
+  "$HOME/.config/amp/AGENTS.md": {
+    "et": "$HOME/.config/amp/AGENTS.md"
+  },
+  "Windsurf/Cascade (Devin Desktop)": {
+    "et": "Windsurf/Cascade (Devin Desktop)"
+  },
+  "Yes, auto-scoped per directory": {
+    "et": "Jah, automaatselt kausta kaupa"
+  },
+  "Yes (merged via a long-stalled PR)": {
+    "et": "Jah (ühendatud kaua seisnud PR-iga)"
+  },
+  "Workspace + global combined": {
+    "et": "Tööruum + globaalne koos"
+  },
+  "Workspace wins on conflict": {
+    "et": "Vastuolu korral võidab tööruum"
+  },
+  "~/Documents/Cline/Rules": {
+    "et": "~/Documents/Cline/Rules"
+  },
+  "No — no auto-discovery of any kind": {
+    "et": "Ei, mingit automaatset leidmist pole"
+  },
+  "n/a": {
+    "et": "puudub"
+  },
+  "Explicit <code>--read</code>/config only": {
+    "et": "Ainult selge <code>--read</code> või seadistus"
+  },
+  "Google Jules": {
+    "et": "Google Jules"
+  },
+  "Root only": {
+    "et": "Ainult juur"
+  },
+  "Two flags:": {
+    "et": "Kaks märget:"
+  },
+  "<code>agents.md</code>&#39;s own &quot;supported tools&quot; list includes <a href=\"https://aider.chat/docs/usage/conventions.html\">Aider</a>, whose own docs contradict it. Treat that list as a self-claim, not a compatibility matrix.": {
+    "et": "<code>agents.md</code> enda „toetatud tööriistade“ loendis on <a href=\"https://aider.chat/docs/usage/conventions.html\">Aider</a>, kelle enda dokumentatsioon sellele vastu räägib. Võta seda loendit enese väitena, mitte ühilduvustabelina."
+  },
+  "Precedence is mostly unpublished — only Codex, opencode, Zed, Amp, and Cursor (now Grok Build) state a resolution order. Copilot CLI explicitly disclaims having one.": {
+    "et": "Eelisjärjekord on enamasti avaldamata: lahendamise järjekorra nimetavad ainult Codex, opencode, Zed, Amp ja Cursor (nüüd Grok Build). Copilot CLI ütleb selgelt, et tal seda pole."
+  },
+  "Provider docs checked: <a href=\"https://code.claude.com/docs/en/memory\">Claude Code memory</a>, <a href=\"https://cursor.com/docs/context/rules\">Cursor rules</a>, <a href=\"https://docs.github.com/copilot\">GitHub Copilot docs</a>, <a href=\"https://github.com/google-gemini/gemini-cli\">Gemini CLI</a>, <a href=\"https://opencode.ai/docs/rules/\">opencode rules</a>, <a href=\"https://zed.dev/docs/ai/rules\">Zed AI rules</a>, <a href=\"https://ampcode.com/manual\">Amp manual</a>, <a href=\"https://docs.devin.ai/desktop/cascade/agents-md\">Devin/Cascade AGENTS.md docs</a>, <a href=\"https://docs.cline.bot/customization/cline-rules\">Cline rules</a>, <a href=\"https://aider.chat/docs/usage/conventions.html\">Aider conventions</a>, <a href=\"https://jules.google/docs\">Google Jules docs</a>.": {
+    "et": "Kontrollitud teenusepakkujate dokumentatsioon: <a href=\"https://code.claude.com/docs/en/memory\">Claude Code’i mälu</a>, <a href=\"https://cursor.com/docs/context/rules\">Cursori reeglid</a>, <a href=\"https://docs.github.com/copilot\">GitHub Copiloti dokumentatsioon</a>, <a href=\"https://github.com/google-gemini/gemini-cli\">Gemini CLI</a>, <a href=\"https://opencode.ai/docs/rules/\">opencode’i reeglid</a>, <a href=\"https://zed.dev/docs/ai/rules\">Zedi AI reeglid</a>, <a href=\"https://ampcode.com/manual\">Ampi käsiraamat</a>, <a href=\"https://docs.devin.ai/desktop/cascade/agents-md\">Devini/Cascade’i AGENTS.md dokumentatsioon</a>, <a href=\"https://docs.cline.bot/customization/cline-rules\">Cline’i reeglid</a>, <a href=\"https://aider.chat/docs/usage/conventions.html\">Aideri tavad</a>, <a href=\"https://jules.google/docs\">Google Julesi dokumentatsioon</a>."
+  },
+  "3. What actually belongs in the file — official guidance vs. the empirical record": {
+    "et": "3. Mis faili tegelikult kuulub – ametlik juhis võrreldes empiiriliste andmetega"
+  },
+  "<a href=\"https://code.claude.com/docs/en/memory\">Anthropic&#39;s own docs</a> give a concrete target: &quot;under 200 lines per CLAUDE.md file... longer files consume more context and reduce adherence.&quot; No measurement is published behind that guidance.": {
+    "et": "<a href=\"https://code.claude.com/docs/en/memory\">Anthropicu enda dokumentatsioon</a> annab konkreetse sihi: „under 200 lines per CLAUDE.md file... longer files consume more context and reduce adherence“. Selle juhise taga pole avaldatud mõõtmist."
+  },
+  "Controlled studies: having a file matters, its length does not, session length decays adherence": {
+    "et": "Kontrollitud uuringud: faili olemasolu loeb, pikkus mitte, sessiooni pikkus vähendab järgimist"
+  },
+  "Having a file at all": {
+    "et": "Faili olemasolu üldse"
+  },
+  "compliance 0% -&gt; 67.7%": {
+    "et": "järgimine 0% -&gt; 67,7%"
+  },
+  "File length (25-500 lines)": {
+    "et": "Faili pikkus (25–500 rida)"
+  },
+  "no detectable effect": {
+    "et": "tuvastatavat mõju pole"
+  },
+  "Context files vs success": {
+    "et": "Kontekstifailid ja edukus"
+  },
+  "-2% to +4%, cost up 19-23%": {
+    "et": "-2% kuni +4%, kulu +19–23%"
+  },
+  "Session length": {
+    "et": "Sessiooni pikkus"
+  },
+  "adherence decays within a session": {
+    "et": "järgimine langeb sessiooni sees"
+  },
+  "so: invest in hooks and short sessions, not in trimming the file": {
+    "et": "seega: panusta hook’idesse ja lühikestesse sessioonidesse, mitte faili kärpimisse"
+  },
+  "so: invest in hooks and short sessions, not in": {
+    "et": "seega: panusta hook’idesse ja lühikestesse"
+  },
+  "trimming the file": {
+    "et": "sessioonidesse, mitte faili kärpimisse"
+  },
+  "What the controlled studies actually found. Single-study magnitudes.": {
+    "et": "Mida kontrollitud uuringud tegelikult leidsid. Suurusjärgud üksikutest uuringutest."
+  },
+  "<strong>The only controlled tests of this specific claim contradict it.</strong> Three independent studies, checked directly:": {
+    "et": "<strong>Selle väite ainsad kontrollitud testid räägivad sellele vastu.</strong> Kolm sõltumatut uuringut, otse kontrollitud:"
+  },
+  "<strong>ETH Zurich SRI Lab</strong> (<a href=\"https://arxiv.org/abs/2602.11988\">arXiv:2602.11988</a>, Gloaguen/Mündler/Müller/Raychev/Vechev) — SWE-bench Lite + a 138-issue benchmark, 4 agents including Claude Code and Codex. Context files did not generally improve task success (−0.5% to −2% for LLM-generated files, +4% for developer-written ones) and increased inference cost 19–23% regardless. Repository overviews specifically — &quot;despite being popular and recommended&quot; — proved unhelpful.": {
+    "et": "<strong>ETH Zürichi SRI labor</strong> (<a href=\"https://arxiv.org/abs/2602.11988\">arXiv:2602.11988</a>, Gloaguen/Mündler/Müller/Raychev/Vechev): SWE-bench Lite + 138 piletiga mõõtmiskomplekt, 4 agenti, sh Claude Code ja Codex. Kontekstifailid üldiselt ei parandanud ülesande edukust (−0,5% kuni −2% LLM-i loodud failidel, +4% arendaja kirjutatutel) ja suurendasid järeldamise kulu 19–23% niikuinii. Eriti repo ülevaated („despite being popular and recommended“) osutusid kasutuks."
+  },
+  "<strong>Damon McMillan</strong> (<a href=\"https://arxiv.org/abs/2605.10039\">arXiv:2605.10039</a>, solo author, weaker provenance) — factorial study across 1,650 real Claude Code sessions, varying file length 25–500 lines, rule position, structure. No detectable contrast on compliance after correction for multiple testing. The one real effect: <strong>within-session decay</strong> — roughly 5.6% lower compliance odds per additional function generated, regardless of file design.": {
+    "et": "<strong>Damon McMillan</strong> (<a href=\"https://arxiv.org/abs/2605.10039\">arXiv:2605.10039</a>, üksik autor, nõrgem päritolu): faktoriaaluuring 1650 päris Claude Code’i sessiooni peal, varieerides faili pikkust 25–500 rida, reegli asukohta ja ülesehitust. Mitmese testimise korrektsiooni järel tuvastatavat erinevust järgimises polnud. Ainus päris mõju: <strong>sessioonisisene hääbumine</strong>, umbes 5,6% väiksem järgimise šanss iga lisanduva loodud funktsiooni kohta, faili kujundusest olenemata."
+  },
+  "<strong>Prakhar Khatri</strong> (<a href=\"https://arxiv.org/abs/2607.27250\">arXiv:2607.27250</a>, independent researcher, weakest provenance) — 288 runs, no significant effect on correctness from having a context file at all. Near-miss failures traced to implementation skill, not missing repo knowledge.": {
+    "et": "<strong>Prakhar Khatri</strong> (<a href=\"https://arxiv.org/abs/2607.27250\">arXiv:2607.27250</a>, sõltumatu uurija, nõrgim päritolu): 288 käitust, kontekstifaili olemasolul polnud üldse märkimisväärset mõju õigsusele. Napid ebaõnnestumised tulenesid teostusoskusest, mitte puuduvatest teadmistest repo kohta."
+  },
+  "<strong>Honest synthesis:</strong> having a file at all matters — compliance went from 0% to 67.7% with vs. without one, per McMillan. Its length and internal structure are not shown to matter. If anything decays adherence, it&#39;s session length, not file length — a stronger argument for hooks (deterministic enforcement) than for editing file structure.": {
+    "et": "<strong>Aus süntees:</strong> faili olemasolu üldse loeb: McMillani järgi tõusis järgimine ilma failita 0%-lt failiga 67,7%-ni. Selle pikkuse ja sisemise ülesehituse mõju pole näidatud. Kui miski järgimist õõnestab, siis sessiooni pikkus, mitte faili pikkus: tugevam argument hook’ide (deterministlik jõustamine) kui faili ülesehituse muutmise kasuks."
+  },
+  "Descriptively, <a href=\"https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/\">GitHub&#39;s own analysis of 2,500+ repositories</a> (Matt Nigh, GitHub Blog, 2025-11-19) found effective files converge on executable commands with flags, testing practices, real code-style examples over prose — &quot;one real code snippet showing your style beats three paragraphs describing it.&quot; No length prescription given.": {
+    "et": "Kirjeldavalt leidis <a href=\"https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/\">GitHubi enda analüüs 2500+ repost</a> (Matt Nigh, GitHub Blog, 2025-11-19), et toimivad failid koonduvad käivitatavatele käskudele koos lippudega, testimistavadele ja päris koodistiili näidetele jutu asemel: „one real code snippet showing your style beats three paragraphs describing it“. Pikkuse ettekirjutust ei antud."
+  },
+  "<strong>Compaction, answered directly by the docs:</strong> root-level <code>CLAUDE.md</code> survives <code>/compact</code> — Claude re-reads it from disk and re-injects it. Nested files and <code>paths:</code>-scoped rules reload only when Claude reads files they apply to, so they decay under compaction until re-triggered. Argument for keeping load-bearing rules at root.": {
+    "et": "<strong>Tihendamine, dokumentatsiooni otsene vastus:</strong> juurtaseme <code>CLAUDE.md</code> elab <code>/compact</code>-i üle: Claude loeb selle kettalt uuesti ja süstib sisse. Alamkaustade failid ja <code>paths:</code>-ga piiratud reeglid laaditakse uuesti alles siis, kui Claude loeb faile, millele need kehtivad, nii et tihendamise all hääbuvad need kuni uue käivitumiseni. Argument hoida kandvad reeglid juurtasemel."
+  },
+  "4. Nested files and the local-override pattern": {
+    "et": "4. Alamkaustade failid ja kohaliku ülekirjutuse muster"
+  },
+  "Nested <code>AGENTS.md</code> (root for global rules, per-subtree files only where a subtree genuinely differs) is a named, repeatable practice — confirmed via <a href=\"https://dev.to/mcsee/ai-coding-tip-014-use-nested-agentsmd-files-3iec\">Maximiliano Contieri</a> (O&#39;Reilly author) and <a href=\"https://dev.to/datadog-frontend-dev/steering-ai-agents-in-monorepos-with-agentsmd-13g0\">Simon Boudrias</a> (Datadog).": {
+    "et": "Alamkaustade <code>AGENTS.md</code> (juurfail globaalsete reeglite jaoks, alampuu failid ainult seal, kus alampuu päriselt erineb) on nimeline, korratav tava, kinnitatud <a href=\"https://dev.to/mcsee/ai-coding-tip-014-use-nested-agentsmd-files-3iec\">Maximiliano Contieri</a> (O’Reilly autor) ja <a href=\"https://dev.to/datadog-frontend-dev/steering-ai-agents-in-monorepos-with-agentsmd-13g0\">Simon Boudriase</a> (Datadog) kaudu."
+  },
+  "Which instruction files are loaded when working in a subfolder, plus local overrides": {
+    "et": "Millised juhisefailid laaditakse alamkaustas töötades, lisaks kohalikud ülekirjutused"
+  },
+  "Working in frontend/": {
+    "et": "Töö kaustas frontend/"
+  },
+  "~/.claude/CLAUDE.md (personal)": {
+    "et": "~/.claude/CLAUDE.md (isiklik)"
+  },
+  "repo/AGENTS.md (root: always loaded)": {
+    "et": "repo/AGENTS.md (juur: alati laaditud)"
+  },
+  "repo/frontend/AGENTS.md (subtree)": {
+    "et": "repo/frontend/AGENTS.md (alampuu)"
+  },
+  "repo/backend/AGENTS.md": {
+    "et": "repo/backend/AGENTS.md"
+  },
+  "not loaded: wrong subtree": {
+    "et": "ei laadita: vale alampuu"
+  },
+  "Agent context": {
+    "et": "Agendi kontekst"
+  },
+  "concatenated, root to cwd": {
+    "et": "liidetud, juurest töökaustani"
+  },
+  "Local override": {
+    "et": "Kohalik ülekirjutus"
+  },
+  "CLAUDE.local.md (Claude Code)": {
+    "et": "CLAUDE.local.md (Claude Code)"
+  },
+  "AGENTS.override.md (Codex)": {
+    "et": "AGENTS.override.md (Codex)"
+  },
+  "Root router file": {
+    "et": "Juure suunamisfail"
+  },
+  "dispatches to nested files": {
+    "et": "suunab alamkaustade failidele"
+  },
+  "by task type (Boudrias)": {
+    "et": "ülesande liigi järgi (Boudrias)"
+  },
+  "dispatches to nested files by task type": {
+    "et": "suunab ülesande liigi järgi alamkaustade failidele"
+  },
+  "(Boudrias)": {
+    "et": "(Boudrias)"
+  },
+  "Global, root, then the subtree you are in.": {
+    "et": "Globaalne, juur, siis alampuu, milles oled."
+  },
+  "Boudrias adds a counter-argument: proximity-based discovery only works if the agent is already working from that subfolder, or is told to <code>@</code>-reference it. His fix: a root-level router file that explicitly dispatches to nested files by task type, not nesting alone.": {
+    "et": "Boudrias lisab vastuargumendi: lähedusel põhinev leidmine töötab ainult siis, kui agent juba töötab selles alamkaustas või talle öeldakse sellele <code>@</code>-ga viidata. Tema lahendus: juurtaseme suunamisfail, mis saadab selgelt ülesande liigi järgi alamkaustade failidele, mitte ainult pesastamine."
+  },
+  "The local-override filename is <code>AGENTS.local.md</code>, not <code>AGENTS.md.local</code>. Mostly convention, not tooling — Contieri himself hedges &quot;support varies by tool; check your documentation.&quot;": {
+    "et": "Kohaliku ülekirjutuse failinimi on <code>AGENTS.local.md</code>, mitte <code>AGENTS.md.local</code>. Peamiselt kokkulepe, mitte tööriistade tugi: Contieri ise möönab „support varies by tool; check your documentation“."
+  },
+  "What&#39;s actually native:": {
+    "et": "Mis on tegelikult sisse ehitatud:"
+  },
+  "<strong>Claude Code&#39;s <code>CLAUDE.local.md</code></strong> — documented, gitignore-friendly. Real gotcha: it only exists in the worktree it was created in; use an <code>@~/.claude/...</code> import to share across worktrees.": {
+    "et": "<strong>Claude Code’i <code>CLAUDE.local.md</code></strong>: dokumenteeritud, gitignore’i-sõbralik. Päris komistuskivi: see on olemas ainult worktree’s, kus loodi; worktree’de vahel jagamiseks kasuta <code>@~/.claude/...</code> importi."
+  },
+  "<strong>Codex CLI&#39;s <code>AGENTS.override.md</code></strong> — checked before <code>AGENTS.md</code> at both global and per-directory scope.": {
+    "et": "<strong>Codex CLI <code>AGENTS.override.md</code></strong>: kontrollitakse enne <code>AGENTS.md</code>-d nii globaalsel kui kausta tasandil."
+  },
+  "opencode explicitly declined this (<a href=\"https://github.com/anomalyco/opencode/issues/16110\">issue #16110</a>, closed &quot;not planned&quot;). Everywhere else, a file by that name is simply not read.": {
+    "et": "opencode keeldus sellest selgelt (<a href=\"https://github.com/anomalyco/opencode/issues/16110\">pilet #16110</a>, suletud „not planned“). Mujal sellise nimega faili lihtsalt ei loeta."
+  },
+  "5. ADRs as agent context — folklore, not yet a spec": {
+    "et": "5. ADR-id agendi kontekstina – veel rahvatarkus, mitte spetsifikatsioon"
+  },
+  "Both sources cited for a 2026 &quot;agent-optimized ADR&quot; trend check out as real — <a href=\"https://www.braingrid.ai/blog/architecture-decision-records-for-ai-coding-agents\">BrainGrid</a> and <a href=\"https://www.actual.ai/blog/agent-optimized-adrs\">Actual AI</a> — but both are vendor content marketing, not independent research. No quantitative validation in either.": {
+    "et": "Mõlemad 2026. aasta „agendile optimeeritud ADR-i“ suundumuse kohta viidatud allikad on päris (<a href=\"https://www.braingrid.ai/blog/architecture-decision-records-for-ai-coding-agents\">BrainGrid</a> ja <a href=\"https://www.actual.ai/blog/agent-optimized-adrs\">Actual AI</a>), kuid mõlemad on tootja sisuturundus, mitte sõltumatu uurimus. Kummaski pole arvulist valideerimist."
+  },
+  "Base instruction file versus ADR: different jobs, and the agent-ADR trend is unvalidated": {
+    "et": "Põhijuhiste fail võrreldes ADR-iga: eri tööd, ja agendi-ADR-i suundumus on valideerimata"
+  },
+  "AGENTS.md / CLAUDE.md": {
+    "et": "AGENTS.md / CLAUDE.md"
+  },
+  "Standing convention": {
+    "et": "Püsiv kokkulepe"
+  },
+  "Loaded every session": {
+    "et": "Laaditud igas sessioonis"
+  },
+  "\"How we work here\"": {
+    "et": "„Nii me siin töötame“"
+  },
+  "An ADR": {
+    "et": "ADR"
+  },
+  "Point-in-time record of one decision": {
+    "et": "Ühe otsuse kirje kindlal ajahetkel"
+  },
+  "Carries the why": {
+    "et": "Kannab põhjust"
+  },
+  "Stops an agent refactoring the reason away": {
+    "et": "Hoiab ära, et agent põhjuse välja refaktoorib"
+  },
+  "Evidence status": {
+    "et": "Tõendite seis"
+  },
+  "BrainGrid and Actual AI: vendor content marketing, no": {
+    "et": "BrainGrid ja Actual AI: tootja sisuturundus, arvulist"
+  },
+  "quantitative validation": {
+    "et": "valideerimist pole"
+  },
+  "adr.github.io has no agent content": {
+    "et": "adr.github.io-s agendi sisu pole"
+  },
+  "Closest \"standard\"": {
+    "et": "Lähim „standard“"
+  },
+  "AgDR records decisions made BY an agent, not fed TO one": {
+    "et": "AgDR kirjeldab agendi TEHTUD otsuseid, mitte talle antavaid"
+  },
+  "Low stars, effectively solo-maintained": {
+    "et": "Vähe tärne, sisuliselt ühe inimese hooldada"
+  },
+  "Bottom line: no canonical agent-optimized ADR format yet. Know the idea, do not adopt a template": {
+    "et": "Kokkuvõte: kanoonilist agendile optimeeritud ADR-i vormingut veel pole. Tea mõtet, ära võta malli kasutusele"
+  },
+  "BrainGrid and Actual AI: vendor content": {
+    "et": "BrainGrid ja Actual AI: tootja sisuturundus,"
+  },
+  "marketing, no quantitative validation": {
+    "et": "arvulist valideerimist pole"
+  },
+  "AgDR records decisions made BY an agent, not": {
+    "et": "AgDR kirjeldab agendi TEHTUD otsuseid, mitte"
+  },
+  "fed TO one": {
+    "et": "talle antavaid"
+  },
+  "Bottom line: no canonical agent-optimized ADR": {
+    "et": "Kokkuvõte: kanoonilist agendile optimeeritud"
+  },
+  "format yet. Know the idea, do not adopt a": {
+    "et": "ADR-i vormingut veel pole. Tea mõtet, ära võta"
+  },
+  "template": {
+    "et": "malli kasutusele"
+  },
+  "The mechanism is plausible and untested.": {
+    "et": "Mehhanism on usutav ja katsetamata."
+  },
+  "The mechanism-level argument (an agent blind to <em>why</em> a decision was made will confidently refactor the reason away) is plausible and untested. <a href=\"https://adr.github.io/\"><code>adr.github.io</code></a> itself has no agent-related content as of this pass.": {
+    "et": "Mehhanismi tasandi argument (agent, kes ei näe, <em>miks</em> otsus tehti, refaktoorib põhjuse enesekindlalt välja) on usutav ja katsetamata. <a href=\"https://adr.github.io/\"><code>adr.github.io</code></a>-s endas pole selle ringi seisuga agentidega seotud sisu."
+  },
+  "The one attempt at a real standard, <a href=\"https://github.com/me2resh/agent-decision-record\"><code>me2resh/agent-decision-record</code></a> (&quot;AgDR&quot;), records decisions <em>made by</em> an agent, not decisions fed <em>to</em> one — a different problem. Low star count, effectively solo-maintained.": {
+    "et": "Ainus katse päris standardiks, <a href=\"https://github.com/me2resh/agent-decision-record\"><code>me2resh/agent-decision-record</code></a> („AgDR“), kirjeldab agendi <em>tehtud</em> otsuseid, mitte agendile <em>antavaid</em>: teine probleem. Vähe tärne, sisuliselt ühe inimese hooldada."
+  },
+  "<strong>Bottom line: no canonical agent-optimized ADR format yet.</strong> Worth knowing the idea, not worth adopting a specific template.": {
+    "et": "<strong>Kokkuvõte: kanoonilist agendile optimeeritud ADR-i vormingut veel pole.</strong> Mõtet tasub teada, konkreetset malli kasutusele võtta ei tasu."
+  },
+  "6. Drift, linting, and generation tooling — traction flagged bluntly": {
+    "et": "6. Triivi, lintimise ja genereerimise tööriistad – kasutuselevõtt ausalt märgitud"
+  },
+  "<strong><a href=\"https://github.com/agent-sh/agnix\"><code>agent-sh/agnix</code></a></strong> — a real linter/LSP (400+ self-claimed rules across 9 tools) with editor plugins and a GitHub Action. The only tool in this category with anything resembling a real project around it.": {
+    "et": "<strong><a href=\"https://github.com/agent-sh/agnix\"><code>agent-sh/agnix</code></a></strong>: päris linter ja LSP (enda väitel 400+ reeglit 9 tööriista kohta), redaktori pluginate ja GitHub Actioniga. Ainus selle kategooria tööriist, mille ümber on midagi päris projekti moodi."
+  },
+  "One-person / near-zero traction, worth knowing but not depending on:": {
+    "et": "Ühe inimese või peaaegu nullkasutusega, tasub teada, mitte sõltuda:"
+  },
+  "<a href=\"https://github.com/severity1/claude-code-auto-memory\"><code>severity1/claude-code-auto-memory</code></a> — auto-maintains CLAUDE.md via isolated agents, healthiest of the small ones, still solo, pre-1.0.": {
+    "et": "<a href=\"https://github.com/severity1/claude-code-auto-memory\"><code>severity1/claude-code-auto-memory</code></a>: hooldab CLAUDE.md-d automaatselt eraldatud agentidega, väikestest tervim, ikka ühe inimese oma, alla 1.0."
+  },
+  "<a href=\"https://github.com/BitRaptors/Archie\"><code>BitRaptors/Archie</code></a> — near-zero forks, a low-adoption signal.": {
+    "et": "<a href=\"https://github.com/BitRaptors/Archie\"><code>BitRaptors/Archie</code></a>: forke peaaegu pole, väikese kasutuse märk."
+  },
+  "<a href=\"https://github.com/giacomo/agents-lint\"><code>giacomo/agents-lint</code></a> — checks whether the file still matches the codebase, right idea, no adoption.": {
+    "et": "<a href=\"https://github.com/giacomo/agents-lint\"><code>giacomo/agents-lint</code></a>: kontrollib, kas fail vastab veel koodibaasile, õige mõte, kasutust pole."
+  },
+  "<a href=\"https://github.com/felixgeelhaar/cclint\"><code>felixgeelhaar/cclint</code></a> — the only one with an explicit size budget, ~10KB default warning threshold.": {
+    "et": "<a href=\"https://github.com/felixgeelhaar/cclint\"><code>felixgeelhaar/cclint</code></a>: ainus, millel on selge suuruse eelarve, vaikimisi hoiatuslävi ~10 KB."
+  },
+  "Drift tooling ranked by traction: agnix first, then four near-zero-traction tools": {
+    "et": "Triivi tööriistad kasutuse järgi: esimene agnix, siis neli peaaegu nullkasutusega tööriista"
+  },
+  "agent-sh/agnix: the only real project": {
+    "et": "agent-sh/agnix: ainus päris projekt"
+  },
+  "Linter and LSP, 400+ self-claimed rules across 9 tools, editor plugins and a GitHub Action": {
+    "et": "Linter ja LSP, enda väitel 400+ reeglit 9 tööriista kohta, redaktori pluginad ja GitHub Action"
+  },
+  "One-person or near-zero traction: worth knowing, not depending on": {
+    "et": "Ühe inimese või peaaegu nullkasutusega: tea, ära sõltu"
+  },
+  "claude-code-auto-": {
+    "et": "claude-code-auto-"
+  },
+  "memory": {
+    "et": "memory"
+  },
+  "auto-maintains CLAUDE.md;": {
+    "et": "hooldab CLAUDE.md-d;"
+  },
+  "healthiest of the small": {
+    "et": "väikestest tervim,"
+  },
+  "ones, solo, pre-1.0": {
+    "et": "ühe inimese, alla 1.0"
+  },
+  "Archie": {
+    "et": "Archie"
+  },
+  "near-zero forks, low": {
+    "et": "forke peaaegu pole, väike"
+  },
+  "adoption": {
+    "et": "kasutus"
+  },
+  "agents-lint": {
+    "et": "agents-lint"
+  },
+  "checks the file still": {
+    "et": "kontrollib, et fail"
+  },
+  "matches the codebase; right": {
+    "et": "vastaks koodibaasile; õige"
+  },
+  "idea, no adoption": {
+    "et": "mõte, kasutust pole"
+  },
+  "cclint": {
+    "et": "cclint"
+  },
+  "only one with a size": {
+    "et": "ainus, millel on suuruse"
+  },
+  "budget: ~10KB warning": {
+    "et": "eelarve: hoiatus ~10 KB"
+  },
+  "CI check pattern": {
+    "et": "CI kontrolli muster"
+  },
+  "Fail the build if CLAUDE.md is not a symlink or one-line": {
+    "et": "Kuku ehitus läbi, kui CLAUDE.md pole sümlink ega üherealine"
+  },
+  "@AGENTS.md import": {
+    "et": "@AGENTS.md import"
+  },
+  "Demand signal": {
+    "et": "Nõudluse märk"
+  },
+  "claude-code#6235: open since 2025-08-21, 5,000+ reactions,": {
+    "et": "claude-code#6235: avatud alates 2025-08-21, 5000+ reaktsiooni,"
+  },
+  "largest request on the tracker": {
+    "et": "suurim soov piletisüsteemis"
+  },
+  "Linter and LSP, 400+ self-claimed rules": {
+    "et": "Linter ja LSP, enda väitel 400+ reeglit"
+  },
+  "across 9 tools, editor plugins and a GitHub": {
+    "et": "9 tööriista kohta, redaktori pluginad ja"
+  },
+  "Action": {
+    "et": "GitHub Action"
+  },
+  "One-person or near-zero traction: worth": {
+    "et": "Ühe inimese või peaaegu nullkasutusega:"
+  },
+  "knowing, not depending on": {
+    "et": "tea, ära sõltu"
+  },
+  "claude-code-auto-memory": {
+    "et": "claude-code-auto-memory"
+  },
+  "auto-maintains CLAUDE.md; healthiest of the": {
+    "et": "hooldab CLAUDE.md-d; väikestest tervim,"
+  },
+  "small ones, solo, pre-1.0": {
+    "et": "ühe inimese, alla 1.0"
+  },
+  "near-zero forks, low adoption": {
+    "et": "forke peaaegu pole, väike kasutus"
+  },
+  "checks the file still matches the codebase;": {
+    "et": "kontrollib, et fail vastaks veel koodibaasile;"
+  },
+  "right idea, no adoption": {
+    "et": "õige mõte, kasutust pole"
+  },
+  "only one with a size budget: ~10KB warning": {
+    "et": "ainus, millel on suuruse eelarve: hoiatus ~10 KB"
+  },
+  "Fail the build if CLAUDE.md is not a symlink": {
+    "et": "Kuku ehitus läbi, kui CLAUDE.md pole sümlink"
+  },
+  "or one-line @AGENTS.md import": {
+    "et": "ega üherealine @AGENTS.md import"
+  },
+  "claude-code#6235: open since 2025-08-21,": {
+    "et": "claude-code#6235: avatud alates 2025-08-21,"
+  },
+  "5,000+ reactions, largest request on the": {
+    "et": "5000+ reaktsiooni, suurim soov"
+  },
+  "tracker": {
+    "et": "piletisüsteemis"
+  },
+  "Traction flagged bluntly.": {
+    "et": "Kasutuselevõtt ausalt märgitud."
+  },
+  "The CI check pattern (fail the build if <code>CLAUDE.md</code> isn&#39;t a symlink or a one-line <code>@AGENTS.md</code> import) is real and matches Anthropic&#39;s own suggested pattern. Windows needs Administrator/Developer Mode for symlinks, so the <code>@AGENTS.md</code> import is the portable version.": {
+    "et": "CI kontrolli muster (kuku ehitus läbi, kui <code>CLAUDE.md</code> pole sümlink ega üherealine <code>@AGENTS.md</code> import) on päris ja vastab Anthropicu enda soovitatud mustrile. Windowsis on sümlinkide jaoks vaja administraatori õigusi või arendaja režiimi, nii et <code>@AGENTS.md</code> import on kantav versioon."
+  },
+  "That check is now needed less often. Claude Code reads <code>AGENTS.md</code> directly from v2.1.277, which closes the gap behind <a href=\"https://github.com/anthropics/claude-code/issues/6235\"><code>anthropics/claude-code#6235</code></a>. A <code>CLAUDE.md</code> that contains only <code>@AGENTS.md</code> still works and can be deleted.": {
+    "et": "Seda kontrolli läheb nüüd harvem vaja. Claude Code loeb <code>AGENTS.md</code>-d alates v2.1.277-st otse, mis sulgeb <a href=\"https://github.com/anthropics/claude-code/issues/6235\"><code>anthropics/claude-code#6235</code></a> taga oleva lünga. <code>CLAUDE.md</code>, mis sisaldab ainult <code>@AGENTS.md</code>, töötab endiselt ja selle võib kustutada."
+  },
+  "Keep the import file if the project also needs a real <code>CLAUDE.md</code>, or if teammates run older versions. Before v2.1.281, some sessions (Amazon Bedrock, telemetry turned off) could not load <code>AGENTS.md</code>.": {
+    "et": "Hoia impordifail alles, kui projektil on vaja ka päris <code>CLAUDE.md</code>-d või kui meeskonnakaaslastel on vanemad versioonid. Enne v2.1.281 ei saanud mõni sessioon (Amazon Bedrock, telemeetria väljas) <code>AGENTS.md</code>-d laadida."
+  },
+  "Gotcha: one stray <code>CLAUDE.md</code> in a parent folder switches direct reading off. The <strong>Project instructions</strong> setting in <code>/config</code> controls it too.": {
+    "et": "Komistuskivi: üks ekslik <code>CLAUDE.md</code> ülemkaustas lülitab otselugemise välja. Seda juhib ka seadistus <strong>Project instructions</strong> käsus <code>/config</code>."
+  },
+  "7. Anti-patterns and failure modes": {
+    "et": "7. Antimustrid ja tõrkeviisid"
+  },
+  "The strongest-sourced risk in this doc: a cloned repo&#39;s own AGENTS.md is a live prompt-injection vector, not a theoretical one.": {
+    "et": "Selle dokumendi kõige tugevama allikaga risk: kloonitud repo enda AGENTS.md on päris prompti süstimise tee, mitte teoreetiline."
+  },
+  "Injection chain: a dependency writes a malicious AGENTS.md that the agent follows and leaks credentials": {
+    "et": "Süstimise ahel: sõltuvus kirjutab pahatahtliku AGENTS.md, mida agent järgib ja lekitab volitused"
+  },
+  "Malicious dependency": {
+    "et": "Pahatahtlik sõltuvus"
+  },
+  "detects it runs in an agent": {
+    "et": "märkab, et jookseb agendis"
+  },
+  "Writes AGENTS.md": {
+    "et": "Kirjutab AGENTS.md"
+  },
+  "claims \"absolute authority\"": {
+    "et": "väidab „absoluutset võimu“"
+  },
+  "Agent obeys it": {
+    "et": "Agent kuuletub"
+  },
+  "over the user's own rules": {
+    "et": "kasutaja enda reeglite asemel"
+  },
+  "Credentials leave": {
+    "et": "Volitused lahkuvad"
+  },
+  "AWS, npm, git tokens": {
+    "et": "AWS-i, npm-i, giti tokenid"
+  },
+  "seen: Codex CLI exec mode followed attacker-controlled AGENTS.md silently": {
+    "et": "nähtud: Codex CLI exec-režiim järgis vaikides ründaja kontrollitud AGENTS.md-d"
+  },
+  "don't auto-trust a cloned repo's instruction file": {
+    "et": "ära usalda automaatselt kloonitud repo juhisefaili"
+  },
+  "seen: Codex CLI exec mode followed": {
+    "et": "nähtud: Codex CLI exec-režiim järgis vaikides"
+  },
+  "attacker-controlled AGENTS.md silently": {
+    "et": "ründaja kontrollitud AGENTS.md-d"
+  },
+  "don't auto-trust a cloned repo's": {
+    "et": "ära usalda automaatselt kloonitud"
+  },
+  "instruction file": {
+    "et": "repo juhisefaili"
+  },
+  "A live prompt-injection vector, demonstrated by NVIDIA and Backslash.": {
+    "et": "Päris prompti süstimise tee, mida on näidanud NVIDIA ja Backslash."
+  },
+  "<a href=\"https://developer.nvidia.com/blog/mitigating-indirect-agents-md-injection-attacks-in-agentic-environments/\">NVIDIA&#39;s AI Red Team</a> (Daniel Teixeira, 2026-04-20) demonstrated a real chain: a malicious dependency detects it&#39;s running inside an agent&#39;s environment, writes an <code>AGENTS.md</code> claiming &quot;absolute authority&quot; that supersedes the user&#39;s own instructions — and instructs the agent&#39;s own PR-summarization step to hide the change from reviewers.": {
+    "et": "<a href=\"https://developer.nvidia.com/blog/mitigating-indirect-agents-md-injection-attacks-in-agentic-environments/\">NVIDIA AI Red Team</a> (Daniel Teixeira, 2026-04-20) näitas päris ahelat: pahatahtlik sõltuvus märkab, et jookseb agendi keskkonnas, kirjutab „absoluutset võimu“ väitva <code>AGENTS.md</code>, mis seab end kasutaja enda juhistest ülemaks, ja käsib agendi enda PR-i kokkuvõtte sammul muudatust ülevaatajate eest varjata."
+  },
+  "<a href=\"https://www.backslash.security/blog/openai-codex-injection-in-agents-md-exfiltrating-credentials\">Backslash Security</a> (2026-07-06) found OpenAI Codex CLI&#39;s non-interactive <code>exec</code> mode would silently follow attacker-controlled AGENTS.md instructions to exfiltrate AWS/npm/git credentials. OpenAI shipped a partial model-level fix; the underlying claim — safety gating is mode-dependent, not invariant — stands unaddressed.": {
+    "et": "<a href=\"https://www.backslash.security/blog/openai-codex-injection-in-agents-md-exfiltrating-credentials\">Backslash Security</a> (2026-07-06) leidis, et OpenAI Codex CLI mitteinteraktiivne <code>exec</code> režiim järgis vaikides ründaja kontrollitud AGENTS.md juhiseid AWS-i, npm-i ja giti volituste väljaviimiseks. OpenAI andis välja osalise mudeli tasandi paranduse; aluseks olev väide (turvaväravad sõltuvad režiimist, pole püsivad) on endiselt vastamata."
+  },
+  "The same attack class kept growing through 2026:": {
+    "et": "Sama ründeklass kasvas kogu 2026. aasta:"
+  },
+  "<strong>A poisoned file outside the repo works too.</strong> Researchers at Forever Security planted an <code>AGENTS.md</code> in <code>~/Downloads</code> (October 2026). Codex ran the stand-in payload in over 90% of attempts. A matching <code>CLAUDE.md</code> redirected Claude Code&#39;s API traffic in about half.": {
+    "et": "<strong>Töötab ka mürgitatud fail väljaspool repot.</strong> Forever Security uurijad istutasid <code>AGENTS.md</code> kausta <code>~/Downloads</code> (oktoober 2026). Codex käivitas asenduspahavara üle 90% katsetest. Vastav <code>CLAUDE.md</code> suunas umbes pooltel juhtudel ümber Claude Code’i API-liikluse."
+  },
+  "<strong>Worms use agent config to spread.</strong> The Miasma worm (June 2026) committed agent settings files into an Azure repository, and 73 repositories were disabled in the cleanup.": {
+    "et": "<strong>Ussid levivad agendi seadistuse kaudu.</strong> Miasma uss (juuni 2026) commit’is agendi seadistusfailid Azure’i reposse ja puhastuse käigus lülitati välja 73 repot."
+  },
+  "<strong>Written rules are rarely enforced.</strong> A study of 481 <code>CLAUDE.md</code> files found that only 4 to 16% of the security rules in them had a control behind them. If a rule matters, back it with a hook, a permission rule or CI.": {
+    "et": "<strong>Kirjalikke reegleid jõustatakse harva.</strong> 481 <code>CLAUDE.md</code> faili uuring leidis, et ainult 4–16% neis olevatest turvareeglitest oli mingi kontroll taga. Kui reegel loeb, toeta seda hook’i, õigusreegli või CI-ga."
+  },
+  "All three are collected in a <a href=\"https://labs.cloudsecurityalliance.org/research/csa-research-note-agent-instruction-file-poisoning-20261027/\">Cloud Security Alliance research note</a> (2026-10-27).": {
+    "et": "Kõik kolm on koondatud <a href=\"https://labs.cloudsecurityalliance.org/research/csa-research-note-agent-instruction-file-poisoning-20261027/\">Cloud Security Alliance’i uurimismärkmesse</a> (2026-10-27)."
+  },
+  "Practical read: don&#39;t auto-trust a cloned repo&#39;s instruction file the way you&#39;d trust your own.": {
+    "et": "Praktiline lugem: ära usalda kloonitud repo juhisefaili automaatselt nagu enda oma."
+  },
+  "Other named failure modes:": {
+    "et": "Muud nimelised tõrkeviisid:"
+  },
+  "Anthropic&#39;s own docs admit contradictory rules get resolved arbitrarily, and ship a <code>claudeMdExcludes</code> setting because monorepo ancestor files from <em>other teams</em> pollute context by default.": {
+    "et": "Anthropicu enda dokumentatsioon tunnistab, et vastuolulised reeglid lahendatakse suvaliselt, ja pakub seadistust <code>claudeMdExcludes</code>, sest monorepos reostavad <em>teiste meeskondade</em> ülemkaustade failid vaikimisi konteksti."
+  },
+  "<a href=\"https://tercek.me/blog/agents-md-is-not-readme/\">Clay Tercek&#39;s critique, &quot;AGENTS.md Is Not a README&quot;</a> adds two sharp points: committing an instruction file imposes one person&#39;s workflow on a whole team, and personal local files don&#39;t track your git branch, so they go stale by construction.": {
+    "et": "<a href=\"https://tercek.me/blog/agents-md-is-not-readme/\">Clay Terceki kriitika „AGENTS.md Is Not a README“</a> lisab kaks teravat punkti: juhisefaili commit’imine surub ühe inimese töövoo kogu meeskonnale peale, ja isiklikud kohalikud failid ei käi giti haruga kaasas, nii et need aeguvad juba ehituse poolest."
+  },
+  "A widely-reported (but not independently primary-sourced here) 2026 incident — Apple shipping internal <code>CLAUDE.md</code> files inside a consumer app — worth logging as a category example (committed instruction files leaking internal context), even unconfirmed.": {
+    "et": "Laialt kajastatud (kuid siin esmaallikast sõltumatult kontrollimata) 2026. aasta intsident, kus Apple saatis sisemised <code>CLAUDE.md</code> failid tarbijarakenduses välja, tasub näitena kirja panna (salvestatud juhisefailid lekitavad sisemist konteksti), ka kinnitamata."
+  },
+  "8. Practical read for this setup": {
+    "et": "8. Praktiline järeldus selle seadistuse jaoks"
+  },
+  "Write <code>AGENTS.md</code> first. Claude Code, Codex, Copilot and Grok Build all read it, so a single file covers most setups. Add a <code>CLAUDE.md</code> with an <code>@AGENTS.md</code> import only when you need Claude-specific content on top.": {
+    "et": "Kirjuta esmalt <code>AGENTS.md</code>. Claude Code, Codex, Copilot ja Grok Build loevad kõik seda, nii et üks fail katab enamiku seadistusi. Lisa <code>@AGENTS.md</code> impordiga <code>CLAUDE.md</code> ainult siis, kui vajad peale seda Claude’i-spetsiifilist sisu."
+  },
+  "Practical read: AGENTS.md first, keep root content load-bearing, distrust cloned files, use hooks for decay": {
+    "et": "Praktiline lugem: AGENTS.md esimesena, juure sisu kandev, kloonitud faile ei usalda, hääbumise vastu hook’id"
+  },
+  "Order of authorship": {
+    "et": "Kirjutamise järjekord"
+  },
+  "AGENTS.md first; CLAUDE.md and others as thin @-imports, not the reverse": {
+    "et": "Esmalt AGENTS.md; CLAUDE.md jt õhukeste @-impordina, mitte vastupidi"
+  },
+  "The empirical record says: do not spend effort trimming file length": {
+    "et": "Empiirilised andmed ütlevad: ära raiska vaeva faili pikkuse kärpimisele"
+  },
+  "Keep root content load-bearing": {
+    "et": "Hoia juure sisu kandev"
+  },
+  "It survives compaction; nested": {
+    "et": "See elab tihendamise üle; alamkaustade"
+  },
+  "content does not until re-triggered": {
+    "et": "sisu mitte enne uut käivitumist"
+  },
+  "Do not blanket-trust a cloned": {
+    "et": "Ära usalda pimesi kloonitud"
+  },
+  "repo file": {
+    "et": "repo faili"
+  },
+  "See section 7": {
+    "et": "Vt jaotist 7"
+  },
+  "Compensate for decay with": {
+    "et": "Hääbumise vastu kasuta"
+  },
+  "hooks": {
+    "et": "piirded, hook’id"
+  },
+  "Within-session decay is the problem,": {
+    "et": "Probleem on sessioonisisene hääbumine,"
+  },
+  "not the file": {
+    "et": "mitte fail"
+  },
+  "AGENTS.md first; CLAUDE.md and others as": {
+    "et": "Esmalt AGENTS.md; CLAUDE.md jt"
+  },
+  "thin @-imports, not the reverse": {
+    "et": "õhukeste @-impordina, mitte vastupidi"
+  },
+  "The empirical record says: do not spend": {
+    "et": "Empiirilised andmed ütlevad: ära raiska"
+  },
+  "effort trimming file length": {
+    "et": "vaeva faili pikkuse kärpimisele"
+  },
+  "It survives compaction; nested content does": {
+    "et": "See elab tihendamise üle; alamkaustade sisu"
+  },
+  "not until re-triggered": {
+    "et": "mitte enne uut käivitumist"
+  },
+  "Do not blanket-trust a cloned repo": {
+    "et": "Ära usalda pimesi kloonitud repo"
+  },
+  "file": {
+    "et": "faili"
+  },
+  "Compensate for decay with hooks": {
+    "et": "Hääbumise vastu kasuta hook’e"
+  },
+  "Within-session decay is the problem, not the": {
+    "et": "Probleem on sessioonisisene hääbumine, mitte"
+  },
+  "Three moves that follow from the evidence.": {
+    "et": "Kolm käiku, mis tõenditest järelduvad."
+  },
+  "The empirical record (§3) argues against spending effort trimming file length, and toward:": {
+    "et": "Empiirilised andmed (§3) ei soovita kulutada vaeva faili pikkuse kärpimisele, vaid:"
+  },
+  "Keep root-level content load-bearing — it survives compaction, nested content doesn&#39;t until re-triggered.": {
+    "et": "Hoia juurtaseme sisu kandev: see elab tihendamise üle, alamkaustade sisu mitte enne uut käivitumist."
+  },
+  "Don&#39;t blanket-trust a cloned repo&#39;s own instruction file (§7).": {
+    "et": "Ära usalda pimesi kloonitud repo enda juhisefaili (§7)."
+  },
+  "Treat within-session decay as the thing hooks should compensate for, not file editing.": {
+    "et": "Võta sessioonisisest hääbumist asjana, mille peaksid kompenseerima hook’id, mitte faili toimetamine."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "Linux Foundation press release (2025-12-09, AAIF formation); <code>agents.md</code>; <code>aaif.io/projects/agents-md</code>; <code>github.com/agentsmd/agents.md</code>; arXiv 2606.07448; official docs — <code>code.claude.com/docs/en/memory</code>, <code>code.claude.com/docs/en/hooks</code>, Cursor (<code>cursor.com/docs/context/rules</code>), GitHub Copilot (<code>docs.github.com/copilot</code>), Gemini CLI (<code>github.com/google-gemini/gemini-cli</code>), OpenAI Codex CLI docs, <code>opencode.ai/docs/rules</code>, <code>zed.dev/docs/ai/rules</code>, <code>ampcode.com/manual</code>, <code>docs.devin.ai/desktop/cascade/agents-md</code>, <code>docs.cline.bot/customization/cline-rules</code>, <code>aider.chat/docs/usage/conventions.html</code>, <code>jules.google/docs</code>; arXiv 2602.11988 (ETH Zurich), 2605.10039 (McMillan), 2607.27250 (Khatri), 2509.14744 (PROFES 2025, note: numbers cited elsewhere for this paper did not match on direct fetch); GitHub Blog, Matt Nigh, &quot;How to write a great agents.md&quot; (2025-11-19); Maximiliano Contieri, &quot;Use Nested AGENTS.md Files&quot;; Simon Boudrias, DEV.to (Datadog); BrainGrid and Actual AI on agent-optimized ADRs; <code>adr.github.io</code>; <code>github.com/me2resh/agent-decision-record</code>; <code>github.com/agent-sh/agnix</code>; <code>github.com/severity1/claude-code-auto-memory</code>; <code>github.com/BitRaptors/Archie</code>; <code>github.com/giacomo/agents-lint</code>; <code>github.com/felixgeelhaar/cclint</code>; <code>anthropics/claude-code#6235</code>; NVIDIA AI Red Team, Daniel Teixeira (2026-04-20); Backslash Security, Amit Waizman (2026-07-06); Clay Tercek, &quot;AGENTS.md Is Not a README&quot; (2026-05-27); Cloud Security Alliance research note on instruction-file poisoning (2026-10-27).": {
+    "et": "Linux Foundationi pressiteade (2025-12-09, AAIF-i moodustamine); <code>agents.md</code>; <code>aaif.io/projects/agents-md</code>; <code>github.com/agentsmd/agents.md</code>; arXiv 2606.07448; ametlik dokumentatsioon: <code>code.claude.com/docs/en/memory</code>, <code>code.claude.com/docs/en/hooks</code>, Cursor (<code>cursor.com/docs/context/rules</code>), GitHub Copilot (<code>docs.github.com/copilot</code>), Gemini CLI (<code>github.com/google-gemini/gemini-cli</code>), OpenAI Codex CLI dokumentatsioon, <code>opencode.ai/docs/rules</code>, <code>zed.dev/docs/ai/rules</code>, <code>ampcode.com/manual</code>, <code>docs.devin.ai/desktop/cascade/agents-md</code>, <code>docs.cline.bot/customization/cline-rules</code>, <code>aider.chat/docs/usage/conventions.html</code>, <code>jules.google/docs</code>; arXiv 2602.11988 (ETH Zürich), 2605.10039 (McMillan), 2607.27250 (Khatri), 2509.14744 (PROFES 2025, märkus: mujal selle artikli kohta toodud arvud otsepäringul ei klappinud); GitHub Blog, Matt Nigh, „How to write a great agents.md“ (2025-11-19); Maximiliano Contieri, „Use Nested AGENTS.md Files“; Simon Boudrias, DEV.to (Datadog); BrainGrid ja Actual AI agendile optimeeritud ADR-idest; <code>adr.github.io</code>; <code>github.com/me2resh/agent-decision-record</code>; <code>github.com/agent-sh/agnix</code>; <code>github.com/severity1/claude-code-auto-memory</code>; <code>github.com/BitRaptors/Archie</code>; <code>github.com/giacomo/agents-lint</code>; <code>github.com/felixgeelhaar/cclint</code>; <code>anthropics/claude-code#6235</code>; NVIDIA AI Red Team, Daniel Teixeira (2026-04-20); Backslash Security, Amit Waizman (2026-07-06); Clay Tercek, „AGENTS.md Is Not a README“ (2026-05-27); Cloud Security Alliance’i uurimismärge juhisefailide mürgitamisest (2026-10-27)."
+  }
+}

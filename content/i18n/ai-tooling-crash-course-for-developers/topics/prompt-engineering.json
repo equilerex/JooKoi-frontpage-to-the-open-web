@@ -1,0 +1,335 @@
+{
+  "Prompt Engineering — Writing the Actual Words That Go to the Model": {
+    "et": "Promptimine – sõnad, mis mudelile tegelikult lähevad"
+  },
+  "New topic, added 2026-09-05 on the user&#39;s call: high-impact enough to deserve its own doc, not a footnote in something else. Every single thing anyone writes to an LLM, a chat message, a system prompt, a skill file, an <code>AGENTS.md</code>, a tool description, is a prompt. This is the one technique that applies no matter what else surrounds the model: no harness, no agent loop, no tools required. It&#39;s also the cheapest thing to improve, since it costs nothing but rewriting text.": {
+    "et": "Uus teema, lisatud 2026-09-05 kasutaja otsusel: piisavalt suure mõjuga, et väärida oma dokumenti, mitte joonealust märkust mõnes teises. Kõik, mida keegi iganes LLM-ile kirjutab, olgu see vestlussõnum, süsteemiprompt, oskusefail, <code>AGENTS.md</code> või tööriista kirjeldus, on prompt. See on ainus võte, mis kehtib sõltumata sellest, mis mudelit veel ümbritseb: pole vaja harnessi, agenditsüklit ega tööriistu. Seda on ka kõige odavam parandada, sest kulu on vaid teksti ümberkirjutamine."
+  },
+  "<strong>Status: skeleton doc.</strong> Core mechanics below are stable, well-documented practice. The resource list and technique coverage are due a proper research pass (per this repo&#39;s convention, that pass runs through cowork, not inline) before this gets marked complete.": {
+    "et": "<strong>Staatus: karkassdokument.</strong> Allpool toodud põhimehhanismid on püsivad ja hästi dokumenteeritud praktika. Allikate loend ja võtete ülevaade vajavad enne valmis märkimist korralikku uurimisringi (selle repo tava järgi käib see cowork-is, mitte siin)."
+  },
+  "What it actually covers": {
+    "et": "Mida see tegelikult hõlmab"
+  },
+  "Getting the model to reliably produce what you actually want, on a single call, by controlling:": {
+    "et": "Kuidas saada mudel ühe pöördumisega usaldusväärselt tegema seda, mida tegelikult tahad. Selleks juhid järgmist:"
+  },
+  "A vague prompt versus a specific prompt for the same task": {
+    "et": "Ebamäärane ja täpne prompt sama ülesande jaoks"
+  },
+  "Vague": {
+    "et": "Ebamäärane"
+  },
+  "\"Write a good commit message\"": {
+    "et": "„Kirjuta hea commit’i sõnum“"
+  },
+  "average-of-training-data answer": {
+    "et": "treeningandmete keskmine vastus"
+  },
+  "Specific": {
+    "et": "Täpne"
+  },
+  "subject under 50 characters;": {
+    "et": "pealkiri alla 50 märgi;"
+  },
+  "body explains why, not what": {
+    "et": "sisu selgitab miks, mitte mida"
+  },
+  "one changed variable at a time when iterating: instruction, example or format": {
+    "et": "iteratsioonil muuda ühte asja korraga: juhist, näidet või vormingut"
+  },
+  "one changed variable at a time when iterating:": {
+    "et": "iteratsioonil muuda ühte asja korraga:"
+  },
+  "instruction, example or format": {
+    "et": "juhist, näidet või vormingut"
+  },
+  "Vague asks get average answers.": {
+    "et": "Ebamäärane küsimus annab keskpärase vastuse."
+  },
+  "<strong>What you ask for</strong> — the literal task instruction.": {
+    "et": "<strong>Mida sa küsid</strong> – ülesande otsene sõnastus."
+  },
+  "<strong>How you show it what &quot;good&quot; looks like</strong> — examples, format constraints, tone.": {
+    "et": "<strong>Kuidas näitad, milline on „hea“ tulemus</strong> – näited, vormingunõuded, toon."
+  },
+  "<strong>What context you hand it</strong> — background, constraints, prior decisions (this overlaps with context engineering; prompt engineering is the wording, context engineering is the selection — see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary#2-context-engineering--real-gap-or-already-covered\"><code>harness-engineering-vocabulary.md</code></a>).": {
+    "et": "<strong>Millise konteksti annad</strong> – taust, piirangud, varasemad otsused (see kattub kontekstitehnikaga: promptimine on sõnastus, kontekstitehnika on valik, vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary#2-context-engineering--real-gap-or-already-covered\"><code>harness-engineering-vocabulary.md</code></a>)."
+  },
+  "Core techniques worth knowing": {
+    "et": "Põhivõtted, mida tasub teada"
+  },
+  "<strong>Be explicit and specific.</strong> &quot;Write a good commit message&quot; underperforms &quot;write a commit message under 50 characters for the subject, explain why not what in the body.&quot; Vague asks get vague, average-of-training-data answers.": {
+    "et": "<strong>Ole selgesõnaline ja täpne.</strong> „Kirjuta hea commit’i sõnum“ annab kehvema tulemuse kui „kirjuta commit’i sõnum, mille pealkiri on alla 50 märgi ja mille sisu selgitab miks, mitte mida“. Ebamäärane küsimus saab ebamäärase, treeningandmete keskmise vastuse."
+  },
+  "<strong>Show, don&#39;t just tell (few-shot examples).</strong> One or two concrete examples of the input/output shape you want outperforms a paragraph of abstract instruction. Diverse examples beat exhaustive edge-case lists, per Anthropic&#39;s own context-engineering guidance.": {
+    "et": "<strong>Näita, ära ainult räägi (mõne näite meetod).</strong> Üks või kaks konkreetset näidet soovitud sisendi ja väljundi kujust töötavad paremini kui lõik abstraktseid juhiseid. Anthropicu enda kontekstitehnika juhise järgi on mitmekesised näited paremad kui ammendav erijuhtude loend."
+  },
+  "<strong>Give the model a role or persona when it changes the answer shape</strong>, not as decoration. &quot;You are a senior security reviewer&quot; changes what gets flagged; &quot;you are a helpful assistant&quot; changes nothing and is filler.": {
+    "et": "<strong>Anna mudelile roll siis, kui see muudab vastuse kuju</strong>, mitte kaunistuseks. „Sa oled kogenud turvaülevaataja“ muudab seda, mida märgatakse. „Sa oled abivalmis assistent“ ei muuda midagi ja on täitetekst."
+  },
+  "<strong>State the output format explicitly</strong> if it matters (JSON, a specific heading structure, a length limit). The model will guess a reasonable default otherwise, and reasonable defaults don&#39;t match your downstream parser.": {
+    "et": "<strong>Ütle väljundi vorming otse välja</strong>, kui see on oluline (JSON, kindel pealkirjade struktuur, pikkusepiirang). Muidu pakub mudel mõistliku vaikevariandi, mis aga ei sobi sinu parserile."
+  },
+  "<strong>Structure long or multi-part prompts</strong> with clear delimiters, Claude specifically is trained to work well with XML-style tags (<code>&lt;context&gt;</code>, <code>&lt;task&gt;</code>, <code>&lt;examples&gt;</code>) to separate sections a model might otherwise blur together.": {
+    "et": "<strong>Liigenda pikad või mitmeosalised promptid</strong> selgete eraldajatega. Claude on spetsiaalselt treenitud hästi töötama XML-stiilis siltidega (<code>&lt;context&gt;</code>, <code>&lt;task&gt;</code>, <code>&lt;examples&gt;</code>), et eraldada osad, mis muidu võiksid mudeli jaoks kokku sulada."
+  },
+  "<strong>Iterate like debugging, not guessing.</strong> If output is wrong, change one variable (the instruction, an example, the format spec) and re-test, rather than rewriting the whole prompt and losing track of what fixed it.": {
+    "et": "<strong>Itereeri nagu silumisel, mitte pimesi arvates.</strong> Kui väljund on vale, muuda üht asja (juhist, näidet või vormingunõuet) ja proovi uuesti. Kogu prompti ümber kirjutades ei tea sa enam, mis vea parandas."
+  },
+  "<strong>Ask the model to reason before answering, on hard tasks.</strong> This is where prompt engineering touches the &quot;thinking mode&quot; mechanism from <code>0-how-llms-actually-work-under-the-hood.md</code>, more room to work through a problem in text before committing to a final answer measurably helps on math/code/multi-step tasks.": {
+    "et": "<strong>Rasketel ülesannetel palu mudelil enne vastamist arutleda.</strong> Siin puutub promptimine kokku „mõtlemisrežiimiga“ dokumendist <code>0-how-llms-actually-work-under-the-hood.md</code>: kui mudel saab enne lõppvastust probleemi tekstina läbi töötada, aitab see mõõdetavalt matemaatika, koodi ja mitmeastmeliste ülesannete puhul."
+  },
+  "Iterate like debugging: change one variable at a time, re-test, repeat, instead of rewriting everything": {
+    "et": "Itereeri nagu silumisel: muuda üht asja korraga, proovi uuesti ja korda, selle asemel et kõik ümber kirjutada"
+  },
+  "Output is wrong": {
+    "et": "Väljund on vale"
+  },
+  "Change ONE variable": {
+    "et": "Muuda ÜHTE asja"
+  },
+  "Re-test": {
+    "et": "Proovi uuesti"
+  },
+  "the instruction": {
+    "et": "juhist"
+  },
+  "an example": {
+    "et": "näidet"
+  },
+  "the format spec": {
+    "et": "vormingunõuet"
+  },
+  "Rewriting the whole prompt loses track of what fixed it": {
+    "et": "Kogu prompti ümber kirjutades ei tea sa, mis aitas"
+  },
+  "repeat with the next variable": {
+    "et": "korda järgmise muutujaga"
+  },
+  "Rewriting the whole prompt loses track": {
+    "et": "Kõike ümber kirjutades ei tea sa,"
+  },
+  "of what fixed it": {
+    "et": "mis tegelikult aitas"
+  },
+  "Pick one of the three, change it, re-test.": {
+    "et": "Vali üks kolmest, muuda seda ja proovi uuesti."
+  },
+  "Anatomy of a prompt: task, context, examples and output format feeding one model call": {
+    "et": "Prompti anatoomia: ülesanne, kontekst, näited ja väljundi vorming moodustavad ühe mudelipöördumise"
+  },
+  "Role and task": {
+    "et": "Roll ja ülesanne"
+  },
+  "what you want, plainly": {
+    "et": "mida tahad, lihtsalt öeldes"
+  },
+  "Context": {
+    "et": "Kontekst"
+  },
+  "only what the answer needs": {
+    "et": "ainult see, mida vastus vajab"
+  },
+  "Examples": {
+    "et": "Näited"
+  },
+  "show the shape you expect": {
+    "et": "näita oodatud kuju"
+  },
+  "Output format": {
+    "et": "Väljundi vorming"
+  },
+  "JSON, bullets, length": {
+    "et": "JSON, loend, pikkus"
+  },
+  "Model": {
+    "et": "Mudel"
+  },
+  "one call": {
+    "et": "üks pöördumine"
+  },
+  "Answer": {
+    "et": "Vastus"
+  },
+  "prompt engineering stops here: it shapes the words of ONE call. Which text enters the window at all is context engineering.": {
+    "et": "siin promptimine lõpeb: see kujundab ÜHE pöördumise sõnad. Mis tekst aknasse jõuab, on kontekstitehnika."
+  },
+  "prompt engineering stops here: it shapes the": {
+    "et": "siin promptimine lõpeb: see kujundab"
+  },
+  "words of ONE call. Which text enters the window": {
+    "et": "ÜHE pöördumise sõnad. Mis tekst aknasse"
+  },
+  "at all is context engineering.": {
+    "et": "jõuab, on kontekstitehnika."
+  },
+  "The four parts of a well-formed single prompt.": {
+    "et": "Hästi koostatud prompti neli osa."
+  },
+  "What changed with 2026 models": {
+    "et": "Mis muutus 2026. aasta mudelitega"
+  },
+  "Added 2026-12-23, from <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices\">Anthropic&#39;s current prompting guide</a>. Advice written for older models can now make results worse:": {
+    "et": "Lisatud 2026-12-23 <a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices\">Anthropicu praeguse promptimisjuhise</a> põhjal. Vanematele mudelitele kirjutatud nõuanded võivad nüüd tulemust halvendada:"
+  },
+  "<strong>Stop shouting.</strong> &quot;CRITICAL: you MUST use this tool&quot; was a fix for models that ignored tools. Current ones overreact to it. Write &quot;use this tool when...&quot;.": {
+    "et": "<strong>Lõpeta karjumine.</strong> „CRITICAL: you MUST use this tool“ oli lahendus mudelitele, mis tööriistu eirasid. Praegused reageerivad sellele üle. Kirjuta „kasuta seda tööriista, kui ...“."
+  },
+  "<strong>Give the goal, not the steps.</strong> A general &quot;think this through&quot; often beats a hand-written step list.": {
+    "et": "<strong>Anna eesmärk, mitte sammud.</strong> Üldine „mõtle see läbi“ töötab sageli paremini kui käsitsi kirjutatud sammude loend."
+  },
+  "<strong>Drop &quot;check your work&quot; on Opus 5.</strong> It already does, and being told again leads to over-checking. On other models, asking for a check against named criteria still helps.": {
+    "et": "<strong>Jäta Opus 5 puhul „kontrolli oma tööd“ ära.</strong> Ta teeb seda niigi ja uuesti ütlemine viib liigse kontrollimiseni. Teistel mudelitel aitab endiselt, kui palud kontrollida nimetatud kriteeriumide järgi."
+  },
+  "<strong>Prefilling the answer no longer works</strong> on Claude 4.6 and later. The API returns an error. Ask for the format instead.": {
+    "et": "<strong>Vastuse ette täitmine enam ei tööta</strong> alates versioonist Claude 4.6. API annab vea. Küsi hoopis vormingut."
+  },
+  "<strong>Thinking is adaptive.</strong> You set an effort level instead of a thinking budget. Raise effort before you rewrite the prompt.": {
+    "et": "<strong>Mõtlemine on adaptiivne.</strong> Mõtlemise eelarve asemel määrad pingutuse taseme. Tõsta pingutust enne, kui prompti ümber kirjutad."
+  },
+  "Re-test old prompts after a model upgrade, and try deleting lines before adding any.": {
+    "et": "Pärast mudeli uuendamist proovi vanad promptid üle ja katseta enne ridade lisamist nende kustutamist."
+  },
+  "Where it stops being enough": {
+    "et": "Kust alates sellest enam ei piisa"
+  },
+  "Prompt engineering optimizes one call. It has nothing to say about:": {
+    "et": "Promptimine optimeerib ühte pöördumist. Järgmise kohta ei ütle see midagi:"
+  },
+  "Prompt engineering sits between context engineering before it and harness and graph engineering after it": {
+    "et": "Promptimine asub enne seda oleva kontekstitehnika ning sellele järgneva harnessi- ja graafitehnika vahel"
+  },
+  "Context engineering": {
+    "et": "Kontekstitehnika"
+  },
+  "what goes in, before the prompt": {
+    "et": "mis läheb sisse, enne prompti"
+  },
+  "Prompt engineering": {
+    "et": "Promptimine"
+  },
+  "the wording of ONE call": {
+    "et": "ÜHE pöördumise sõnastus"
+  },
+  "Harness / loop engineering": {
+    "et": "Harnessi- ja tsüklitehnika"
+  },
+  "tools, retries, checks, after": {
+    "et": "tööriistad, kordused, kontrollid"
+  },
+  "Graph engineering": {
+    "et": "Graafitehnika"
+  },
+  "coordinating several agents": {
+    "et": "mitme agendi koordineerimine"
+  },
+  "this doc is the base layer, not the whole stack": {
+    "et": "see dokument on aluskiht, mitte kogu virn"
+  },
+  "a perfect prompt in a bad harness still fails; a mediocre prompt in a good harness with verification can land": {
+    "et": "ideaalne prompt kehvas harnessis kukub läbi; keskpärane prompt heas harnessis koos kontrolliga võib õnnestuda"
+  },
+  "this doc is the base layer, not the whole": {
+    "et": "see dokument on aluskiht, mitte kogu"
+  },
+  "stack": {
+    "et": "virn"
+  },
+  "a perfect prompt in a bad harness still fails;": {
+    "et": "ideaalne prompt kehvas harnessis kukub läbi;"
+  },
+  "a mediocre prompt in a good harness with": {
+    "et": "keskpärane prompt heas harnessis koos"
+  },
+  "verification can land": {
+    "et": "kontrolliga võib õnnestuda"
+  },
+  "Where the prompt fits in the pipeline.": {
+    "et": "Kus prompt torustikus asub."
+  },
+  "what happens <em>before</em> the prompt is assembled, curating what data/context even makes it in, that&#39;s context engineering.": {
+    "et": "mis juhtub <em>enne</em> prompti kokkupanekut, ehk milliseid andmeid ja konteksti üldse sisse võetakse: see on kontekstitehnika."
+  },
+  "what happens <em>after</em> the model responds, running tools, retrying, checking work, that&#39;s harness and loop engineering.": {
+    "et": "mis juhtub <em>pärast</em> mudeli vastust, ehk tööriistade käivitamine, kordamine ja töö kontrollimine: see on harnessi- ja tsüklitehnika."
+  },
+  "coordinating more than one agent, that&#39;s graph engineering.": {
+    "et": "mitme agendi koordineerimine: see on graafitehnika."
+  },
+  "A perfectly engineered prompt run through a bad harness still produces bad outcomes at the system level, and a mediocre prompt in a well-designed harness with verification loops can still land. This doc is the base layer, not the whole stack.": {
+    "et": "Ideaalselt koostatud prompt kehvas harnessis annab süsteemi tasandil ikka halva tulemuse, keskpärane prompt hästi kavandatud harnessis koos kontrollitsüklitega võib aga õnnestuda. See dokument on aluskiht, mitte kogu virn."
+  },
+  "Resources (pending full research pass)": {
+    "et": "Allikad (põhjalik uurimisring ootel)"
+  },
+  "<a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices\">Anthropic&#39;s own prompt engineering documentation</a> — first-party, current, covers Claude-specific behavior (XML tags, thinking and effort, system prompt design).": {
+    "et": "<a href=\"https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices\">Anthropicu enda promptimise dokumentatsioon</a> – esmaallikas, ajakohane, käsitleb Claude’ile omast käitumist (XML-sildid, mõtlemine ja pingutus, süsteemiprompti ülesehitus)."
+  },
+  "OpenAI&#39;s prompt engineering guide — first-party equivalent for GPT-family models, useful for contrast on where techniques are model-agnostic vs. provider-specific.": {
+    "et": "OpenAI promptimise juhend – samaväärne esmaallikas GPT-pere mudelitele, kasulik võrdluseks, millised võtted töötavad igal mudelil ja millised on teenusepakkuja-põhised."
+  },
+  "Two first-party prompt engineering resources, with wider curation still pending": {
+    "et": "Kaks promptimise esmaallikat, laiem valik on veel koostamata"
+  },
+  "Anthropic prompt docs": {
+    "et": "Anthropicu juhised"
+  },
+  "first-party and current": {
+    "et": "esmaallikas ja ajakohane"
+  },
+  "Claude-specific behavior: XML tags,": {
+    "et": "Claude’i eripärad: XML-sildid,"
+  },
+  "thinking and effort, system prompts": {
+    "et": "mõtlemine, pingutus, süsteemipromptid"
+  },
+  "OpenAI prompt guide": {
+    "et": "OpenAI juhend"
+  },
+  "first-party, for GPT-family models": {
+    "et": "esmaallikas GPT-pere mudelitele"
+  },
+  "useful for contrast: which techniques": {
+    "et": "kasulik võrdluseks: millised võtted"
+  },
+  "are model-agnostic vs provider-specific": {
+    "et": "on üldised, millised teenusepakkuja omad"
+  },
+  "Pending": {
+    "et": "Ootel"
+  },
+  "Courses, practitioner write-ups, cross-provider comparisons: logged, not done": {
+    "et": "Kursused, praktikute artiklid, pakkujate võrdlused: kirjas, tegemata"
+  },
+  "first-party and current Claude-specific": {
+    "et": "esmaallikas, ajakohane, Claude’i"
+  },
+  "behavior: XML tags, thinking and effort,": {
+    "et": "eripärad: XML-sildid, mõtlemine, pingutus,"
+  },
+  "system prompts": {
+    "et": "süsteemipromptid"
+  },
+  "useful for contrast: which techniques are": {
+    "et": "kasulik võrdluseks: millised võtted on"
+  },
+  "model-agnostic vs provider-specific": {
+    "et": "üldised, millised teenusepakkuja omad"
+  },
+  "Courses, practitioner write-ups,": {
+    "et": "Kursused, praktikute artiklid,"
+  },
+  "cross-provider comparisons: logged, not": {
+    "et": "pakkujate võrdlused: kirjas,"
+  },
+  "done": {
+    "et": "tegemata"
+  },
+  "Two first-party sources so far. The research pass is still open.": {
+    "et": "Seni kaks esmaallikat. Uurimisring on veel lahti."
+  },
+  "<strong>Open item:</strong> proper resource curation (courses, practitioner write-ups, technique comparisons across providers) is still pending.": {
+    "et": "<strong>Lahtine punkt:</strong> korralik allikate valik (kursused, praktikute artiklid, võtete võrdlus teenusepakkujate vahel) on veel tegemata."
+  }
+}

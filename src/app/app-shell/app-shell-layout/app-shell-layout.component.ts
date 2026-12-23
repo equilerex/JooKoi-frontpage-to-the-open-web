@@ -6,6 +6,7 @@ import { SOURCE_COUNT } from '../../shared/curated-websites/source-stats.generat
 import { NavItem } from '../../shared/design-system/navigation/indicator-nav-list/indicator-nav-list.component';
 import { HeadsUpDisplayHeaderComponent } from '../heads-up-display-header/heads-up-display-header.component';
 import { HorizonBackdropComponent } from '../horizon-backdrop/horizon-backdrop.component';
+import { withoutLanguagePrefix } from '../library/library-language';
 
 /**
  * The frame rendered once around every page: the horizon behind everything and
@@ -104,7 +105,7 @@ export class AppShellLayoutComponent {
   }
 
   private matchesRoute(href: string, url: string): boolean {
-    const path = this.appPath(url).split(/[?#]/)[0] ?? '';
+    const path = withoutLanguagePrefix(this.appPath(url)).split(/[?#]/)[0] ?? '';
     if (href === '#') {
       return false;
     }

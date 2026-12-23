@@ -1,0 +1,308 @@
+{
+  "Loop Engineering — Building Agent Loops That Actually Finish": {
+    "et": "Tsüklitehnika – agenditsüklid, mis tõesti lõpuni jõuavad"
+  },
+  "Split out 2026-09-05 from <code>harness-engineering-vocabulary.md</code> on the user&#39;s call: a harness is the surrounding software, a loop is the specific practice of running one agent repeatedly toward a goal, and they deserve separate bite-size docs even though a loop always runs inside some harness. Recent term, possibly short-lived, possibly a lasting category, not yet settled either way.": {
+    "et": "Eraldatud 2026-09-05 dokumendist <code>harness-engineering-vocabulary.md</code> kasutaja otsusel: harness on ümbritsev tarkvara, tsükkel on konkreetne praktika, kus üht agenti käivitatakse eesmärgi poole korduvalt, ja mõlemad väärivad oma lühikest dokumenti, kuigi tsükkel jookseb alati mingi harnessi sees. Termin on värske, võib olla lühiealine või jääda püsivaks kategooriaks, see pole veel selge."
+  },
+  "Not about code review/verification tooling — for that, see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a>. This doc is about the &quot;keep running the agent until the goal condition is met&quot; pattern.": {
+    "et": "Siin pole juttu koodiülevaatuse ja kontrolli tööriistadest, nende kohta vaata <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a>. See dokument on mustrist „käivita agenti, kuni eesmärk on täidetud“."
+  },
+  "What it actually is": {
+    "et": "Mis see tegelikult on"
+  },
+  "Running the same agent in a cycle — see result, decide next step, act again — until a goal condition is met, instead of one single model call. The obvious naive version: just let the model keep going in one long session. In practice this doesn&#39;t hold up past a certain amount of work, which is the actual subject of loop engineering: not &quot;how do you make a loop&quot; (trivial), but &quot;how do you make a loop that reliably finishes instead of drifting or lying about being done.&quot;": {
+    "et": "Sama agendi käivitamine tsüklis (vaata tulemust, otsusta järgmine samm, tegutse uuesti), kuni eesmärk on täidetud, ühe mudelipöördumise asemel. Ilmne naiivne variant: las mudel jätkab ühes pikas sessioonis. Praktikas ei pea see teatud töömahust edasi vastu ja just sellega tsüklitehnika tegelebki: mitte „kuidas tsüklit teha“ (lihtne), vaid „kuidas teha tsükkel, mis lõpetab usaldusväärselt, selle asemel et kõrvale kalduda või valmisolekut valetada“."
+  },
+  "An agent loop: see result, decide, act again, until a goal condition is met; the hard part is making it finish reliably": {
+    "et": "Agenditsükkel: vaata tulemust, otsusta, tegutse uuesti, kuni eesmärk on täidetud; raske on panna see usaldusväärselt lõpetama"
+  },
+  "See the result": {
+    "et": "Vaata tulemust"
+  },
+  "Decide the next step": {
+    "et": "Otsusta järgmine samm"
+  },
+  "Act again": {
+    "et": "Tegutse uuesti"
+  },
+  "repeat until the goal condition is met": {
+    "et": "korda, kuni eesmärk on täidetud"
+  },
+  "Naive version": {
+    "et": "Naiivne variant"
+  },
+  "One long session that keeps going.": {
+    "et": "Üks pikk sessioon, mis aina jätkub."
+  },
+  "Stops holding up past some amount of work.": {
+    "et": "Teatud mahust alates ei pea vastu."
+  },
+  "Loop engineering": {
+    "et": "Tsüklitehnika"
+  },
+  "Not how to make a loop (trivial).": {
+    "et": "Mitte kuidas tsüklit teha (lihtne)."
+  },
+  "How to make it finish, not drift or lie.": {
+    "et": "Vaid kuidas see lõpetab, mitte ei valeta."
+  },
+  "Making a loop is trivial. Making it finish is the subject.": {
+    "et": "Tsükli tegemine on lihtne. Teema on selle lõpetama panemine."
+  },
+  "Why plain looping fails": {
+    "et": "Miks lihtne tsükkel ei toimi"
+  },
+  "A source frequently misattributed on this point: it&#39;s <em>not</em> Anthropic&#39;s <code>effective-harnesses-for-long-running-agents</code> article arguing that looping alone is a core capability — that article argues close to the opposite. Direct quote: &quot;compaction isn&#39;t sufficient. Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short.&quot;": {
+    "et": "Ühte allikat tsiteeritakse selles küsimuses sageli valesti: Anthropicu artikkel <code>effective-harnesses-for-long-running-agents</code> <em>ei</em> väida, et tsükkel üksi on põhivõimekus, vaid peaaegu vastupidist. Otsetsitaat: „compaction isn&#39;t sufficient. Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short.“"
+  },
+  "Two-agent harness: an initializer sets up state files that a coding agent reads in each fresh session": {
+    "et": "Kahe agendiga harness: algataja seab üles olekufailid, mida koodiagent igas uues sessioonis loeb"
+  },
+  "Initializer agent": {
+    "et": "Algataja agent"
+  },
+  "runs once, sets up scaffolding": {
+    "et": "käivitub kord, seab üles karkassi"
+  },
+  "claude-progress.txt": {
+    "et": "claude-progress.txt"
+  },
+  "git commit history": {
+    "et": "git-i commit’ide ajalugu"
+  },
+  "feature list (JSON)": {
+    "et": "funktsioonide loend (JSON)"
+  },
+  "Coding agent": {
+    "et": "Koodiagent"
+  },
+  "each new session, fresh context": {
+    "et": "iga sessioon värske kontekstiga"
+  },
+  "makes incremental progress": {
+    "et": "edeneb sammhaaval"
+  },
+  "state survives in plain files, not in the model's memory or a compaction summary": {
+    "et": "olek püsib tavalistes failides, mitte mudeli mälus ega tihendatud kokkuvõttes"
+  },
+  "state survives in plain files, not in the": {
+    "et": "olek püsib tavalistes failides, mitte"
+  },
+  "model's memory or a compaction summary": {
+    "et": "mudeli mälus ega tihendatud kokkuvõttes"
+  },
+  "Anthropic's proposal: externalize state, then loop with a fresh context each time.": {
+    "et": "Anthropicu ettepanek: vii olek väljapoole ja käivita tsükkel iga kord värske kontekstiga."
+  },
+  "An agent loop that finishes only when an external check passes, not when the agent says so": {
+    "et": "Agenditsükkel, mis lõpeb alles siis, kui väline kontroll läbib, mitte siis, kui agent nii ütleb"
+  },
+  "Do a chunk": {
+    "et": "Tee jupp"
+  },
+  "of work": {
+    "et": "tööd"
+  },
+  "Write state to": {
+    "et": "Kirjuta olek"
+  },
+  "a progress file": {
+    "et": "edenemisfaili"
+  },
+  "Run an external": {
+    "et": "Käivita väline"
+  },
+  "check (tests, verdict)": {
+    "et": "kontroll (testid, otsus)"
+  },
+  "pass?": {
+    "et": "läbis?"
+  },
+  "Stop": {
+    "et": "Stopp"
+  },
+  "yes": {
+    "et": "jah"
+  },
+  "no: loop again with the failure in hand": {
+    "et": "ei: uus ring, viga käes"
+  },
+  "✕ \"I think I am done!\" (self-report)": {
+    "et": "✕ „Vist sai valmis!“ (enesehinnang)"
+  },
+  "the done-condition lives outside the model": {
+    "et": "valmisoleku tingimus on mudelist väljas"
+  },
+  "Do a chunk of work": {
+    "et": "Tee jupp tööd"
+  },
+  "Write state to a progress file": {
+    "et": "Kirjuta olek edenemisfaili"
+  },
+  "Run an external check": {
+    "et": "Käivita väline kontroll"
+  },
+  "tests, verdict": {
+    "et": "testid, otsus"
+  },
+  "yes: Stop": {
+    "et": "jah: Stopp"
+  },
+  "no": {
+    "et": "ei"
+  },
+  "loop again with the": {
+    "et": "alusta uut ringi,"
+  },
+  "failure in hand": {
+    "et": "viga käes"
+  },
+  "Explicit done-condition and an outside check, instead of trusting the agent to say it is finished.": {
+    "et": "Selgesõnaline valmisoleku tingimus ja väline kontroll, mitte usk, et agent teab, millal on valmis."
+  },
+  "Its actual proposal is a <strong>two-agent harness</strong>, not a single loop:": {
+    "et": "Tegelik ettepanek on <strong>kahe agendiga harness</strong>, mitte üks tsükkel:"
+  },
+  "an <strong>Initializer Agent</strong> — runs once, first session, sets up scaffolding": {
+    "et": "<strong>algataja agent</strong> käivitub kord, esimeses sessioonis, ja seab üles karkassi"
+  },
+  "a <strong>Coding Agent</strong> — runs in subsequent sessions, makes incremental progress against state that was externalized by the first agent": {
+    "et": "<strong>koodiagent</strong> käivitub järgmistes sessioonides ja edeneb sammhaaval oleku põhjal, mille esimene agent välja kirjutas"
+  },
+  "The state that survives between fresh context windows lives in plain files, not in the model&#39;s memory or an automatic compaction summary: a <code>claude-progress.txt</code>, git commit history, a JSON feature-completion list.": {
+    "et": "Olek, mis värskete kontekstiakende vahel säilib, on tavalistes failides, mitte mudeli mälus ega automaatses tihenduskokkuvõttes: <code>claude-progress.txt</code>, git-i commit’ide ajalugu, JSON-is valmis funktsioonide loend."
+  },
+  "The stated reason plain loops fail isn&#39;t infrastructure, it&#39;s a specific model behavior: Claude tends to &quot;attempt to one-shot the app&quot; and prematurely declare completion. A loop that trusts the model&#39;s own &quot;I&#39;m done&quot; is a loop that stops early on hard tasks. The fix is giving the harness an explicit, externally-checkable definition of done, so the loop can verify completion itself instead of trusting self-report.": {
+    "et": "Põhjus, miks lihtsad tsüklid läbi kukuvad, pole taristu, vaid mudeli konkreetne käitumine: Claude kipub „attempt to one-shot the app“ ja kuulutab töö enneaegselt valmis. Tsükkel, mis usaldab mudeli enda „valmis“, lõpetab rasketel ülesannetel liiga vara. Lahendus on anda harnessile selge, väljastpoolt kontrollitav valmisoleku määratlus, et tsükkel saaks lõpetamist ise kontrollida, mitte uskuda enesehinnangut."
+  },
+  "Built-in loops in Claude Code": {
+    "et": "Claude Code’i sisseehitatud tsüklid"
+  },
+  "Added 2026-12-23. The external check described above is now a product feature, so try these before writing your own loop:": {
+    "et": "Lisatud 2026-12-23. Ülalkirjeldatud väline kontroll on nüüd toote funktsioon, nii et proovi neid enne oma tsükli kirjutamist:"
+  },
+  "Feature": {
+    "et": "Funktsioon"
+  },
+  "What repeats": {
+    "et": "Mis kordub"
+  },
+  "What stops it": {
+    "et": "Mis selle peatab"
+  },
+  "/goal": {
+    "et": "/goal"
+  },
+  "Claude keeps working turn after turn": {
+    "et": "Claude töötab voor vooru järel edasi"
+  },
+  "A separate model checks your completion condition after every turn": {
+    "et": "Eraldi mudel kontrollib pärast iga vooru sinu lõpetamise tingimust"
+  },
+  "/loop": {
+    "et": "/loop"
+  },
+  "One prompt, on an interval or self-paced": {
+    "et": "Üks prompt, kindla intervalliga või oma tempos"
+  },
+  "You, or the task being done": {
+    "et": "Sina või ülesande valmimine"
+  },
+  "<code>Stop</code> hook": {
+    "et": "<code>Stop</code>-hook"
+  },
+  "Claude is sent back to work when it tries to finish": {
+    "et": "Claude saadetakse tööle tagasi, kui ta üritab lõpetada"
+  },
+  "Your own script, for example tests passing": {
+    "et": "Sinu enda skript, näiteks testide läbimine"
+  },
+  "Scheduled tasks": {
+    "et": "Ajastatud ülesanded"
+  },
+  "A fresh session on a schedule": {
+    "et": "Värske sessioon ajakava järgi"
+  },
+  "The schedule": {
+    "et": "Ajakava"
+  },
+  "<code>/goal</code> is the closest match to this doc: the model doing the work is not the one that decides it is done. The condition still has to be checkable. &quot;All tests in <code>auth/</code> pass&quot; works, &quot;the code is clean&quot; does not. Use a <code>Stop</code> hook when a script can decide, since a script can&#39;t be talked into a yes.": {
+    "et": "<code>/goal</code> sobib selle dokumendiga kõige paremini: tööd tegev mudel ei ole see, kes otsustab, et töö on valmis. Tingimus peab siiski olema kontrollitav. „Kõik testid kaustas <code>auth/</code> läbivad“ toimib, „kood on puhas“ mitte. Kui otsustada saab skript, kasuta <code>Stop</code>-hooki, sest skripti ei saa „jah“-i ütlema veenda."
+  },
+  "The actionable shape": {
+    "et": "Praktiline kuju"
+  },
+  "External progress file plus explicit, machine-checkable completion criteria the agent can&#39;t talk its way past. Cheap to build, no special infrastructure needed, just discipline about where state lives.": {
+    "et": "Väline edenemisfail ja selged, masinaga kontrollitavad valmisoleku kriteeriumid, millest agent ei saa end mööda rääkida. Odav ehitada, eritaristut pole vaja, ainult distsipliini selles, kus olek elab."
+  },
+  "Two ingredients: an external progress file and machine-checkable completion criteria, already used in this repo": {
+    "et": "Kaks koostisosa: väline edenemisfail ja masinaga kontrollitavad valmisoleku kriteeriumid, selles repos juba kasutusel"
+  },
+  "External progress file": {
+    "et": "Väline edenemisfail"
+  },
+  "state lives in plain files,": {
+    "et": "olek on tavalistes failides,"
+  },
+  "not in the model's memory": {
+    "et": "mitte mudeli mälus"
+  },
+  "Machine-checkable done": {
+    "et": "Masinaga kontrollitav valmis"
+  },
+  "explicit criteria the agent": {
+    "et": "selged kriteeriumid, millest"
+  },
+  "can't talk its way past": {
+    "et": "agent mööda rääkida ei saa"
+  },
+  "Cheap: no special infrastructure, just discipline about where state lives": {
+    "et": "Odav: eritaristuta, vaja on vaid distsipliini, kus olek elab"
+  },
+  "Already working in this repo, unnamed:": {
+    "et": "Selles repos juba töötab, nimetuna:"
+  },
+  "_architecture/items.yaml, the live store": {
+    "et": "_architecture/items.yaml, jooksev töönimekiri"
+  },
+  "_architecture/plans/, planning records": {
+    "et": "_architecture/plans/, plaanimärkmed"
+  },
+  "state lives in plain files, not in the": {
+    "et": "olek on tavalistes failides, mitte"
+  },
+  "model's memory": {
+    "et": "mudeli mälus"
+  },
+  "explicit criteria the agent can't talk its": {
+    "et": "selged kriteeriumid, millest agent mööda"
+  },
+  "way past": {
+    "et": "rääkida ei saa"
+  },
+  "Cheap: no special infrastructure, just": {
+    "et": "Odav: eritaristuta, vaja on vaid"
+  },
+  "discipline about where state lives": {
+    "et": "distsipliini, kus olek elab"
+  },
+  "The practice predates the term. The term names something already working.": {
+    "et": "Praktika on vanem kui termin. Termin annab nime millelegi, mis juba toimib."
+  },
+  "This repo already does this at two levels without having named it: the live store in <code>_architecture/items.yaml</code> at the project level, and planning records under <code>_architecture/plans/</code>. The practice predates the term; the term is just a name for something already working here.": {
+    "et": "See repo teeb seda juba kahel tasandil, ilma nime andmata: projekti tasandil jooksev töönimekiri <code>_architecture/items.yaml</code> ja plaanimärkmed kaustas <code>_architecture/plans/</code>. Praktika on vanem kui termin, termin on vaid nimi millelegi, mis siin juba toimib."
+  },
+  "Open questions / weak sourcing": {
+    "et": "Lahtised küsimused ja nõrgad allikad"
+  },
+  "Anthropic&#39;s context-engineering article and the long-running-agents article were both fetched and quoted directly during the original research pass — high confidence on the quotes above.": {
+    "et": "Anthropicu kontekstitehnika artikkel ja pikalt töötavate agentide artikkel toodi algse uurimisringi käigus mõlemad alla ja neid tsiteeriti otse: ülaltoodud tsitaatides võib üsna kindel olla."
+  },
+  "A prior version of this research (from a secondary &quot;dump&quot; source) attributed &quot;the agent loop as a core runtime capability&quot; to that same Anthropic article — checked directly and found inaccurate, corrected above. Worth remembering that AI-search summaries sometimes misattribute a claim to a real source that actually argues something adjacent but different.": {
+    "et": "Selle uurimuse varasem versioon (teisesest kogumisallikast) omistas samale Anthropicu artiklile väite „agenditsükkel kui käituskeskkonna põhivõimekus“. Otse kontrollides osutus see ebatäpseks ja on ülal parandatud. Tasub meeles pidada, et AI-otsingu kokkuvõtted omistavad väite vahel päris allikale, mis tegelikult ütleb midagi sarnast, kuid teistsugust."
+  },
+  "Whether &quot;loop engineering&quot; survives as a distinct named term or gets folded back into general harness/agent design is unresolved as of this writing (2026-09).": {
+    "et": "Kas „tsüklitehnika“ jääb eraldi terminiks või sulandub tagasi üldisesse harnessi ja agendi disaini, on kirjutamise ajal (2026-09) lahtine."
+  }
+}

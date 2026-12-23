@@ -1,0 +1,395 @@
+{
+  "Stage 1 — Review Discipline: Off-the-Shelf Tooling Survey": {
+    "et": "1. etapp – ülevaatuse distsipliin: valmistööriistade ülevaade"
+  },
+  "Scope: not the custom compound-review-skill pattern (already well understood — preprocessing scripts, blast-radius flagging, ticket context pulls). <strong>Updated 2026-12-23.</strong> This covers what exists ready-made: IDE-native review features, Claude Code&#39;s own baseline, and open-source review agents worth knowing rather than rebuilding.": {
+    "et": "Ulatus: mitte kohandatud mitmeosaline ülevaatuse oskus (see on juba hästi mõistetud: eeltöötlusskriptid, mõjuulatuse märkimine, piletite konteksti toomine). <strong>Uuendatud 2026-12-23.</strong> See katab valmis olemasolevat: IDE-de sisseehitatud ülevaatus, Claude Code’i enda baastase ja avatud lähtekoodiga ülevaatusagendid, mida tasub teada, mitte uuesti ehitada."
+  },
+  "Not about agent execution loops — for that, see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a>. This doc is about reviewing/verifying code output, not the &quot;run the agent again until done&quot; pattern.": {
+    "et": "Siin pole juttu agendi täitmistsüklitest, nende kohta vaata <a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a>. See dokument räägib koodiväljundi ülevaatamisest ja kontrollimisest, mitte mustrist „käivita agenti uuesti, kuni valmis“."
+  },
+  "1. IDE-native / built-in features": {
+    "et": "1. IDE-desse sisseehitatud võimalused"
+  },
+  "GitHub Copilot code review, JetBrains IDEs (including WebStorm).": {
+    "et": "GitHub Copiloti koodiülevaatus, JetBrainsi IDE-d (sh WebStorm)."
+  },
+  "Timeline of Copilot code review in JetBrains from September 2025 to WebStorm 2026.2, plus Cursor and JetBrains notes": {
+    "et": "Copiloti koodiülevaatuse ajajoon JetBrainsis 2025. a septembrist WebStorm 2026.2-ni, lisaks märkmed Cursori ja JetBrainsi kohta"
+  },
+  "Sep 2025": {
+    "et": "sept 2025"
+  },
+  "Copilot review ships in": {
+    "et": "Copiloti ülevaatus jõuab"
+  },
+  "JetBrains and Visual Studio": {
+    "et": "JetBrainsi ja Visual Studiosse"
+  },
+  "Feb 2026": {
+    "et": "veebr 2026"
+  },
+  "Feature updates": {
+    "et": "Copiloti uuendused"
+  },
+  "to Copilot in JetBrains": {
+    "et": "JetBrainsis"
+  },
+  "Jul 2026": {
+    "et": "juuli 2026"
+  },
+  "WebStorm 2026.2: Copilot": {
+    "et": "WebStorm 2026.2: Copilot"
+  },
+  "native, no separate plugin": {
+    "et": "sisseehitatud, pluginata"
+  },
+  "Cursor": {
+    "et": "Cursor"
+  },
+  "No distinct review feature found": {
+    "et": "Eraldi ülevaatust ei leitud"
+  },
+  "AI Code Tracking API is audit, not review": {
+    "et": "AI Code Tracking API on audit, mitte ülevaatus"
+  },
+  "JetBrains own review tooling": {
+    "et": "JetBrainsi enda ülevaatus"
+  },
+  "Nothing distinct from Copilot found": {
+    "et": "Copilotist erinevat ei leitud"
+  },
+  "AI investment routes through Copilot": {
+    "et": "AI-panus käib Copiloti kaudu"
+  },
+  "Copilot review ships in JetBrains and": {
+    "et": "Copiloti ülevaatus jõuab JetBrainsi ja"
+  },
+  "Visual Studio": {
+    "et": "Visual Studiosse"
+  },
+  "Feature updates to Copilot in JetBrains": {
+    "et": "Copiloti uuendused JetBrainsis"
+  },
+  "WebStorm 2026.2: Copilot native, no": {
+    "et": "WebStorm 2026.2: Copilot sisseehitatud,"
+  },
+  "separate plugin": {
+    "et": "eraldi pluginata"
+  },
+  "Copilot is a single-pass first catch. Cursor folds review into the agent loop.": {
+    "et": "Copilot on ühekordne esmane püüdja. Cursor paneb ülevaatuse agenditsükli sisse."
+  },
+  "Review tools placed on a spectrum from single-pass to fresh-context to different-model": {
+    "et": "Ülevaatustööriistad skaalal ühekordsest läbivaatusest värske kontekstini ja teise mudelini"
+  },
+  "how independent is the reviewer?": {
+    "et": "kui sõltumatu on ülevaataja?"
+  },
+  "Copilot code review": {
+    "et": "Copiloti ülevaatus"
+  },
+  "single pass": {
+    "et": "üks läbivaatus"
+  },
+  "PR-Agent, CodeRabbit": {
+    "et": "PR-Agent, CodeRabbit"
+  },
+  "automated PR review": {
+    "et": "automaatne PR-i ülevaatus"
+  },
+  "Claude Code": {
+    "et": "Claude Code"
+  },
+  "code-reviewer subagent: fresh context": {
+    "et": "code-reviewer alamagent: värske kontekst"
+  },
+  "second-opinion plugin": {
+    "et": "teise arvamuse plugin"
+  },
+  "other model family (unproven, 1 star)": {
+    "et": "teine mudelipere (tõestamata, 1 tärn)"
+  },
+  "a first-pass catch is not a cold-start critic. Check whether your tool does it before rebuilding it.": {
+    "et": "esmane läbivaatus pole puhta lehega kriitik. Uuri, kas su tööriist teeb seda, enne kui ise ehitad."
+  },
+  "a first-pass catch is not a cold-start critic.": {
+    "et": "esmane läbivaatus pole puhta lehega kriitik."
+  },
+  "Check whether your tool does it before": {
+    "et": "Uuri, kas su tööriist teeb seda, enne kui"
+  },
+  "rebuilding it.": {
+    "et": "ise ehitad."
+  },
+  "Where common review tools sit on independence.": {
+    "et": "Kus levinud ülevaatustööriistad sõltumatuse skaalal asuvad."
+  },
+  "Shipped to JetBrains and Visual Studio in September 2025, feature updates through Feb 2026 (<a href=\"https://github.blog/changelog/2025-09-18-copilot-code-review-now-in-jetbrains-ides-and-visual-studio/\">Sep 2025 changelog</a>, <a href=\"https://github.blog/changelog/2026-02-13-new-features-and-improvements-in-github-copilot-in-jetbrains-ides-2/\">Feb 2026 changelog</a>).": {
+    "et": "Jõudis JetBrainsi ja Visual Studiosse 2025. aasta septembris, uuendusi lisandus 2026. aasta veebruarini (<a href=\"https://github.blog/changelog/2025-09-18-copilot-code-review-now-in-jetbrains-ides-and-visual-studio/\">muudatuste logi, sept 2025</a>, <a href=\"https://github.blog/changelog/2026-02-13-new-features-and-improvements-in-github-copilot-in-jetbrains-ides-2/\">muudatuste logi, veebr 2026</a>)."
+  },
+  "Invoke from the PR context menu (Copilot → Request a Review) to self-review before opening a PR. Feedback lands inline: logic, security, performance issues.": {
+    "et": "Käivita PR-i kontekstimenüüst (Copilot → Request a Review), et enne PR-i avamist ise üle vaadata. Tagasiside tuleb reakommentaaridena: loogika, turvalisus, jõudlus."
+  },
+  "WebStorm 2026.2 onward: Copilot is natively integrated, no separate plugin (<a href=\"https://blog.jetbrains.com/webstorm/2026/07/webstorm-2026-2/\">JetBrains blog, Jul 2026</a>). Agent Skills support is in preview inside the JetBrains Copilot plugin.": {
+    "et": "Alates WebStorm 2026.2-st on Copilot sisseehitatud, eraldi pluginat pole vaja (<a href=\"https://blog.jetbrains.com/webstorm/2026/07/webstorm-2026-2/\">JetBrainsi blogi, juuli 2026</a>). Agent Skillsi tugi on JetBrainsi Copiloti pluginas eelvaates."
+  },
+  "Versus cold-start-critic: single-pass reviewer, not confirmed to run with a fresh isolated context. Sourcing describes what it flags, not its isolation guarantees. Treat as a useful first-pass catch, not a substitute for a real fresh-context critic.": {
+    "et": "Võrreldes puhta lehega kriitikuga: üks läbivaatus, pole kinnitatud, et töötab värske eraldatud kontekstiga. Allikad kirjeldavad, mida ta märgib, mitte eraldatuse garantiisid. Võta seda kasuliku esmase püüdjana, mitte päris värske kontekstiga kriitiku asendajana."
+  },
+  "<strong>Cursor (renamed Grok Build on 2026-11-30).</strong> As of the August pass: no distinct review feature comparable to Copilot&#39;s. 2026 coverage centers on agent/autonomous-loop capabilities instead — Background Agents on separate branches opening PRs, Cloud Agents running in parallel. Enterprise plan has an &quot;AI Code Tracking API&quot; (attribution/audit logging of which model wrote which line) — an audit tool, not a review tool. If self-review happens, it&#39;s folded into the agent loop, not a separate reviewer role. Sourcing here is thinner than for Copilot.": {
+    "et": "<strong>Cursor (2026-11-30 nimetati ümber Grok Buildiks).</strong> Augustikuise ringi seisuga Copiloti omaga võrreldavat eraldi ülevaatust polnud. 2026. aasta kajastus keskendub hoopis agentide ja autonoomsete tsüklite võimalustele: Background Agents eraldi harudel, mis avavad PR-e, ja paralleelselt töötavad Cloud Agents. Enterprise-paketis on „AI Code Tracking API“ (logib, milline mudel millise rea kirjutas): see on audititööriist, mitte ülevaatus. Kui enesekontroll toimub, on see agenditsükli sees, mitte eraldi ülevaataja roll. Allikaid on siin vähem kui Copiloti kohta."
+  },
+  "<strong>JetBrains&#39; own AI review tooling independent of Copilot</strong> — nothing distinct turned up; JetBrains&#39; 2026 AI investment in WebStorm appears to route through the Copilot integration rather than a separate native reviewer.": {
+    "et": "<strong>JetBrainsi enda, Copilotist sõltumatu AI-ülevaatus</strong>: eraldi asja ei leitud. JetBrainsi 2026. aasta AI-panus WebStormis näib käivat Copiloti liidestuse, mitte eraldi oma ülevaataja kaudu."
+  },
+  "2. Claude Code&#39;s own baseline (this session&#39;s harness)": {
+    "et": "2. Claude Code’i enda baastase (selle sessiooni harness)"
+  },
+  "The most-documented fresh-context-critic implementation available, per <a href=\"https://code.claude.com/docs/en/code-review\">Claude Code docs</a>:": {
+    "et": "Kõige paremini dokumenteeritud värske kontekstiga kriitiku teostus <a href=\"https://code.claude.com/docs/en/code-review\">Claude Code’i dokumentatsiooni</a> järgi:"
+  },
+  "Three Claude Code review surfaces and the two 2026 launch dates": {
+    "et": "Claude Code’i kolm ülevaatuse võimalust ja kaks 2026. aasta avaldamiskuupäeva"
+  },
+  "/code-review": {
+    "et": "/code-review"
+  },
+  "Reviews a local diff": {
+    "et": "Vaatab üle kohaliku diffi"
+  },
+  "Code Review on PRs": {
+    "et": "PR-ide Code Review"
+  },
+  "Team and Enterprise plans": {
+    "et": "Team- ja Enterprise-paketid"
+  },
+  "Fleet of specialized agents": {
+    "et": "Spetsialiseeritud agentide parv"
+  },
+  "code-reviewer subagent": {
+    "et": "code-reviewer alamagent"
+  },
+  "Own system prompt": {
+    "et": "Oma süsteemiprompt"
+  },
+  "Fresh context, cold start": {
+    "et": "Värske kontekst, puhas leht"
+  },
+  "Mar 2026": {
+    "et": "märts 2026"
+  },
+  "Official Code Review ships": {
+    "et": "Ametlik Code Review"
+  },
+  "Apr 2026": {
+    "et": "apr 2026"
+  },
+  "Cloud review, now /code-review ultra": {
+    "et": "Pilveülevaatus, nüüd /code-review ultra"
+  },
+  "The cold-start critic is productized here, so check before rebuilding it.": {
+    "et": "Puhta lehega kriitik on siin juba toode, uuri enne kui ise ehitad."
+  },
+  "<code>/code-review</code> reviews a local diff, on any plan. It takes an effort level, and <code>--stack</code> reviews a stack of branches.": {
+    "et": "<code>/code-review</code> vaatab üle kohaliku diffi, igas paketis. Sellele saab anda pingutuse taseme ja <code>--stack</code> vaatab üle harude virna."
+  },
+  "<code>/code-review ultra</code> runs a deeper multi-agent review in the cloud (research preview). This is what used to be called <code>/ultrareview</code>, which still works as an alias.": {
+    "et": "<code>/code-review ultra</code> teeb pilves põhjalikuma mitme agendiga ülevaatuse (uurimuslik eelvaade). Varem oli selle nimi <code>/ultrareview</code>, mis töötab endiselt aliasena."
+  },
+  "Team/Enterprise: <strong>Code Review</strong> runs on GitHub PRs and posts inline comments on logic errors, security issues, broken edge cases and regressions. It has three levels (Quick, Standard, Deep), reads a <code>REVIEW.md</code> for your own rules, and can be called with <code>@claude review</code>.": {
+    "et": "Team/Enterprise: <strong>Code Review</strong> töötab GitHubi PR-idel ja lisab reakommentaare loogikavigade, turvaprobleemide, katkiste erijuhtude ja regressioonide kohta. Sellel on kolm taset (Quick, Standard, Deep), ta loeb sinu reegleid failist <code>REVIEW.md</code> ja teda saab kutsuda käsuga <code>@claude review</code>."
+  },
+  "The <code>code-reviewer</code> subagent type runs with its own focused system prompt and fresh context — built around the cold-start pattern, not self-review.": {
+    "et": "<code>code-reviewer</code> tüüpi alamagent töötab oma keskendunud süsteemiprompti ja värske kontekstiga: ehitatud puhta lehe mustri, mitte enesekontrolli ümber."
+  },
+  "Official Code Review shipped March 2026; the cloud review shipped April 2026 as <code>/ultrareview</code>.": {
+    "et": "Ametlik Code Review avaldati 2026. aasta märtsis, pilveülevaatus aprillis 2026 nime all <code>/ultrareview</code>."
+  },
+  "Confirms the cold-start-critic pattern is productized here, not just a DIY technique — check for it elsewhere before rebuilding it.": {
+    "et": "Kinnitab, et puhta lehega kriitiku muster on siin toode, mitte ainult isetehtud võte: enne ise ehitamist uuri, kas see on mujal olemas."
+  },
+  "3. Open-source review agents": {
+    "et": "3. Avatud lähtekoodiga ülevaatusagendid"
+  },
+  "<strong>PR-Agent (<a href=\"https://github.com/The-PR-Agent/pr-agent\">The-PR-Agent/pr-agent</a>, started by Qodo, now community-owned).</strong> The clear leader by adoption: 17.2k GitHub stars, 2.3k forks, MIT licensed. Self-hostable as a GitHub Action, provider-agnostic (Anthropic, OpenAI, Google, others behind a unified interface), triggered via slash commands (<code>/review</code>, <code>/describe</code>, <code>/improve</code>, <code>/ask</code>) on GitHub, GitLab, Bitbucket, or Azure DevOps. This is the one genuinely worth trying for a single-developer setup — real repo health, self-hostable, not locked to one model vendor, which fits the provider-independence constraint.": {
+    "et": "<strong>PR-Agent (<a href=\"https://github.com/The-PR-Agent/pr-agent\">The-PR-Agent/pr-agent</a>, alustas Qodo, nüüd kogukonna käes).</strong> Kasutuse järgi selge liider: 17,2k GitHubi tärni, 2,3k forki, MIT-litsents. Saab ise majutada GitHub Actionina, ei sõltu teenusepakkujast (Anthropic, OpenAI, Google ja teised ühtse liidese taga), käivitub kaldkriipsukäskudega (<code>/review</code>, <code>/describe</code>, <code>/improve</code>, <code>/ask</code>) GitHubis, GitLabis, Bitbucketis või Azure DevOpsis. Üksikule arendajale on see ainus, mida tasub päriselt proovida: repo on heas korras, saab ise majutada, pole seotud ühe mudelitootjaga, mis sobib teenusepakkujast sõltumatuse nõudega."
+  },
+  "PR-Agent adoption and commands compared with the commercial CodeRabbit and Sourcery": {
+    "et": "PR-Agendi kasutus ja käsud võrreldes kommertsteenustega CodeRabbit ja Sourcery"
+  },
+  "PR-Agent (The-PR-Agent/pr-agent)": {
+    "et": "PR-Agent (The-PR-Agent/pr-agent)"
+  },
+  "17.2k stars": {
+    "et": "17,2k tärni"
+  },
+  "2.3k forks": {
+    "et": "2,3k forki"
+  },
+  "/review": {
+    "et": "/review"
+  },
+  "/describe": {
+    "et": "/describe"
+  },
+  "/improve": {
+    "et": "/improve"
+  },
+  "/ask": {
+    "et": "/ask"
+  },
+  "GitHub, GitLab, Bitbucket, Azure DevOps": {
+    "et": "GitHub, GitLab, Bitbucket, Azure DevOps"
+  },
+  "Self-hostable Action, Anthropic, OpenAI, Google and more": {
+    "et": "Ise majutatav Action, Anthropic, OpenAI, Google jt"
+  },
+  "CodeRabbit": {
+    "et": "CodeRabbit"
+  },
+  "Commercial SaaS, not open source": {
+    "et": "Kommerts-SaaS, pole avatud kood"
+  },
+  "Free tier covers private repos": {
+    "et": "Tasuta pakett katab privaatrepod"
+  },
+  "Sourcery": {
+    "et": "Sourcery"
+  },
+  "Commercial SaaS, Python-refactor lean": {
+    "et": "Kommerts-SaaS, Pythoni refaktooring"
+  },
+  "Free tier: open-source projects only": {
+    "et": "Tasuta ainult avatud koodi projektidele"
+  },
+  "Self-hostable Action, Anthropic, OpenAI,": {
+    "et": "Ise majutatav Action, Anthropic, OpenAI,"
+  },
+  "Google and more": {
+    "et": "Google jt"
+  },
+  "The one worth trying solo: self-hostable and not tied to one model vendor.": {
+    "et": "Üksi proovimiseks: saab ise majutada ja pole seotud ühe mudelitootjaga."
+  },
+  "<strong>CodeRabbit / Sourcery</strong> — both commercial SaaS, not self-hosted open-source. CodeRabbit has a free tier covering private repos; Sourcery&#39;s free tier is limited to open-source projects and is more Python-refactoring-focused. Neither is open-source in the way PR-Agent is; noted for completeness, not recommended over PR-Agent for this use case.": {
+    "et": "<strong>CodeRabbit / Sourcery</strong>: mõlemad on kommerts-SaaS, mitte ise majutatav avatud kood. CodeRabbiti tasuta pakett katab privaatrepod; Sourcery tasuta pakett on ainult avatud koodi projektidele ja keskendub rohkem Pythoni refaktooringule. Kumbki pole avatud samas mõttes kui PR-Agent; mainitud täielikkuse huvides, selleks kasutuseks ei soovitata neid PR-Agendi asemel."
+  },
+  "4. Reusable &quot;second opinion&quot; / cold-start-critic implementations": {
+    "et": "4. Korduskasutatavad „teise arvamuse“ ehk puhta lehega kriitiku teostused"
+  },
+  "One direct hit: <strong><code>pghqdev/second-opinion</code></strong> — a Claude Code plugin/skill that intercepts risky plans (migrations, auth changes, production deploys, destructive ops) via a <code>PreToolUse</code> hook, routes them to a different-lineage model (Codex, Gemini, Opencode) for adversarial review, returns <code>SHIP</code> / <code>REVISE</code> / <code>RECONSIDER</code>. Exactly the cross-provider cold-start pattern the user&#39;s own review-discipline principle calls for.": {
+    "et": "Üks otsene leid: <strong><code>pghqdev/second-opinion</code></strong>, Claude Code’i plugin ja oskus, mis püüab <code>PreToolUse</code>-hook’iga kinni riskantsed plaanid (migratsioonid, autentimise muudatused, toodangusse paigaldused, hävitavad toimingud), saadab need teisest perest mudelile (Codex, Gemini, Opencode) vastanduvaks ülevaatuseks ja tagastab <code>SHIP</code> / <code>REVISE</code> / <code>RECONSIDER</code>. Täpselt see teenusepakkujate ülene puhta lehe muster, mida kasutaja enda ülevaatuse põhimõte nõuab."
+  },
+  "A writer hands a diff and real command output to a fresh-context critic that returns a typed verdict": {
+    "et": "Kirjutaja annab diffi ja käskude päris väljundi värske kontekstiga kriitikule, kes tagastab kindla vormiga otsuse"
+  },
+  "Writer agent": {
+    "et": "Kirjutav agent"
+  },
+  "wrote the code": {
+    "et": "kirjutas koodi"
+  },
+  "Diff + pasted": {
+    "et": "Diff + kleebitud"
+  },
+  "command output": {
+    "et": "käsu väljund"
+  },
+  "Critic agent": {
+    "et": "Kriitik-agent"
+  },
+  "fresh context, other model": {
+    "et": "värske kontekst, teine mudel"
+  },
+  "Typed verdict": {
+    "et": "Kindel otsus"
+  },
+  "PASS / FAIL": {
+    "et": "PASS / FAIL"
+  },
+  "✕ same context grades its own homework": {
+    "et": "✕ sama kontekst hindab oma kodutööd"
+  },
+  "✕ 3 agents voting: correlated errors": {
+    "et": "✕ 3 agenti hääletab: vead korreleeruvad"
+  },
+  "evidence over claims": {
+    "et": "tõendid, mitte väited"
+  },
+  "Diff + pasted command output": {
+    "et": "Diff + kleebitud käsu väljund"
+  },
+  "Cold-start critic, ideally another model family, forced into a verdict with evidence.": {
+    "et": "Puhta lehega kriitik, soovitavalt teisest mudeliperest, sunnitud tõenditega otsust andma."
+  },
+  "<strong>Flagged, not recommended as-is:</strong> 1 star, 0 forks — a solo, unproven prototype. Worth reading as a working example (install script, hook mechanism, fallback-to-self-review when no external reviewer is configured), not worth adopting sight-unseen. If the pattern is wanted, building a small version directly may be more solid than depending on this unmaintained one-person repo.": {
+    "et": "<strong>Märgitud, sellisel kujul ei soovitata:</strong> 1 tärn, 0 forki, ühe inimese tõestamata prototüüp. Tasub lugeda toimiva näitena (paigaldusskript, hook’i mehhanism, tagavaraks enesekontroll, kui välist ülevaatajat pole seadistatud), kuid mitte pimesi kasutusele võtta. Kui mustrit on vaja, võib väikese versiooni ise ehitamine olla kindlam kui sõltuda sellest hooldamata ühe inimese repost."
+  },
+  "No other standalone reusable cold-start-critic tool turned up. The pattern mostly lives as <em>guidance</em> (Anthropic&#39;s best-practices docs, Augment Code&#39;s &quot;adversarial code review&quot; writeups) rather than a mature ecosystem of ready tools. <code>pghqdev/second-opinion</code> is the only concrete implementation found, and it&#39;s early.": {
+    "et": "Teisi eraldiseisvaid korduskasutatavaid puhta lehega kriitiku tööriistu ei leitud. Muster elab peamiselt <em>juhistena</em> (Anthropicu parimate tavade dokumendid, Augment Code’i „vastanduva koodiülevaatuse“ artiklid), mitte küpse valmistööriistade ökosüsteemina. <code>pghqdev/second-opinion</code> on ainus leitud konkreetne teostus ja see on varajane."
+  },
+  "What this leaves open": {
+    "et": "Mis jääb lahtiseks"
+  },
+  "The gap between &quot;IDE gives you a review button&quot; and &quot;a fresh, different-lineage critic reviews this&quot; is still mostly closed by DIY — either Claude Code&#39;s built-in subagent pattern (solid, documented, in-house) or a self-built cross-provider hook similar to <code>second-opinion</code>&#39;s approach. PR-Agent is the one mature, self-hostable, provider-agnostic option worth trying for day-to-day PR review; nothing else in the open-source space matched it on repo health.": {
+    "et": "Lõhe „IDE annab ülevaatuse nupu“ ja „värske, teisest perest kriitik vaatab selle üle“ vahel täidetakse endiselt peamiselt ise: kas Claude Code’i sisseehitatud alamagendi mustriga (kindel, dokumenteeritud, majasisene) või ise ehitatud teenusepakkujate ülese hook’iga <code>second-opinion</code> eeskujul. PR-Agent on ainus küps, ise majutatav ja teenusepakkujast sõltumatu variant, mida tasub igapäevaseks PR-ide ülevaatuseks proovida; repo tervise poolest ei küündinud avatud koodi maailmas miski muu samale tasemele."
+  },
+  "Which tool closes which review gap: PR-Agent, the Claude Code subagent, or a self-built cross-provider hook": {
+    "et": "Milline tööriist millise lünga täidab: PR-Agent, Claude Code’i alamagent või ise ehitatud hook"
+  },
+  "Day-to-day PR review": {
+    "et": "Igapäevane PR-ide ülevaatus"
+  },
+  "PR-Agent": {
+    "et": "PR-Agent"
+  },
+  "mature, self-hostable, provider-agnostic": {
+    "et": "küps, ise majutatav, sõltumatu"
+  },
+  "Fresh-context critic": {
+    "et": "Värske kontekstiga kriitik"
+  },
+  "Claude Code subagent": {
+    "et": "Claude Code’i alamagent"
+  },
+  "solid, documented, in-house": {
+    "et": "kindel, dokumenteeritud, majasisene"
+  },
+  "Different-lineage critic": {
+    "et": "Teisest perest kriitik"
+  },
+  "Self-built hook": {
+    "et": "Ise ehitatud hook"
+  },
+  "in the style of second-opinion": {
+    "et": "second-opinion’i eeskujul"
+  },
+  "The gap between a review button and a fresh, different-lineage critic is mostly DIY.": {
+    "et": "Lõhe ülevaatuse nupu ja värske, teisest perest kriitiku vahel täidetakse ise."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "GitHub Changelog — Copilot code review in JetBrains IDEs and Visual Studio": {
+    "et": "GitHubi muudatuste logi – Copiloti koodiülevaatus JetBrainsi IDE-des ja Visual Studios"
+  },
+  "GitHub Changelog — Copilot in JetBrains IDEs, Feb 2026 update": {
+    "et": "GitHubi muudatuste logi – Copilot JetBrainsi IDE-des, veebruari 2026 uuendus"
+  },
+  "JetBrains blog — WebStorm 2026.2 release notes": {
+    "et": "JetBrainsi blogi – WebStorm 2026.2 väljalaskemärkmed"
+  },
+  "Claude Code Docs — Code Review": {
+    "et": "Claude Code’i dokumentatsioon – Code Review"
+  },
+  "<a href=\"https://github.com/The-PR-Agent/pr-agent\">The-PR-Agent/pr-agent on GitHub</a> — star/fork counts checked directly": {
+    "et": "<a href=\"https://github.com/The-PR-Agent/pr-agent\">The-PR-Agent/pr-agent GitHubis</a> – tärnide ja forkide arv otse kontrollitud"
+  },
+  "<a href=\"https://github.com/pghqdev/second-opinion\">pghqdev/second-opinion on GitHub</a> — fetched directly, repo stats confirmed": {
+    "et": "<a href=\"https://github.com/pghqdev/second-opinion\">pghqdev/second-opinion GitHubis</a> – otse alla toodud, repo andmed kinnitatud"
+  },
+  "General 2026 coverage of Cursor&#39;s agent/review capabilities (multiple review-aggregator sites — directional, not primary-sourced; weaker than the above)": {
+    "et": "Üldine 2026. aasta kajastus Cursori agendi ja ülevaatuse võimalustest (mitu koondsaiti: suunav, mitte esmaallikatel; nõrgem kui ülaltoodu)"
+  }
+}

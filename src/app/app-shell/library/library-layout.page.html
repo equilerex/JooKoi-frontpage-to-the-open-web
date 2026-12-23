@@ -1,9 +1,18 @@
-<joo-breadcrumb-trail [crumbs]="crumbs()" />
+<div class="library-head">
+  <joo-breadcrumb-trail [crumbs]="crumbs()" />
+  <joo-segment-selector
+    class="library-language"
+    [ariaLabel]="strings.languageSelector"
+    [options]="languageOptions"
+    [value]="language"
+    (valueChange)="onLanguageChange($event)"
+  />
+</div>
 
 <button
   type="button"
   class="edge-handle"
-  aria-label="Open library files"
+  [attr.aria-label]="strings.openFiles"
   [attr.aria-expanded]="isMobileDrawerOpen()"
   (click)="isMobileDrawerOpen.set(true)"
 >
@@ -21,23 +30,23 @@
 <p-drawer
   [(visible)]="isMobileDrawerOpen"
   position="left"
-  header="Files"
+  [header]="strings.files"
   [blockScroll]="true"
   appendTo="body"
-  ariaCloseLabel="Close file tree"
+  [ariaCloseLabel]="strings.closeFiles"
   styleClass="joo-library-drawer"
 >
   @if (isMobileDrawerOpen()) {
     <joo-console-input
       class="library-tree-filter"
       size="compact"
-      placeholder="Filter files"
+      [placeholder]="strings.filterFiles"
       [value]="treeFilter()"
       (valueChange)="onTreeFilter($event)"
     />
     <joo-topic-tree
       [nodes]="treeNodes()"
-      ariaLabel="Library files"
+      [ariaLabel]="strings.libraryFiles"
       [selectionKeys]="selectionKeys()"
       [filterText]="treeFilter()"
       (nodeActivate)="onNodeActivate($event)"
@@ -48,17 +57,17 @@
 
 <div class="library-split">
   <aside class="library-tree" #treePanel (scroll)="onTreeScroll($event)">
-    <joo-readout-panel label="Files" led="cyan">
+    <joo-readout-panel [label]="strings.files" led="cyan">
       <joo-console-input
         class="library-tree-filter"
         size="compact"
-        placeholder="Filter files"
+        [placeholder]="strings.filterFiles"
         [value]="treeFilter()"
         (valueChange)="onTreeFilter($event)"
       />
       <joo-topic-tree
         [nodes]="treeNodes()"
-        ariaLabel="Library files"
+        [ariaLabel]="strings.libraryFiles"
         [selectionKeys]="selectionKeys()"
         [filterText]="treeFilter()"
         (nodeActivate)="onNodeActivate($event)"

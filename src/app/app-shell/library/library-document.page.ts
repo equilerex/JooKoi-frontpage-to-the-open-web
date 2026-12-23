@@ -7,7 +7,7 @@ import {
   linkedSignal,
   resource,
 } from '@angular/core';
-import { DatePipe, Location } from '@angular/common';
+import { Location } from '@angular/common';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -15,7 +15,18 @@ import { PaperSheetComponent } from '../../shared/design-system/surfaces/paper-s
 import { ProseContentComponent } from '../../shared/design-system/data-display/prose-content/prose-content.component';
 import { PagerComponent } from '../../shared/design-system/navigation/pager/pager.component';
 import { LIBRARY_DOCS } from '../../shared/library-content/library-index.generated';
-import { loadLibraryDocHtml } from '../../shared/library-content/library-lookup';
+import {
+  findLibraryDoc,
+  hasLibraryTranslation,
+  loadLibraryDocHtml,
+} from '../../shared/library-content/library-lookup';
+import {
+  injectLibraryLanguage,
+  libraryCommands,
+  libraryUrl,
+  withoutLanguagePrefix,
+} from './library-language';
+import { LIBRARY_STRINGS } from '../../shared/library-content/library-strings.generated';
 
 /** Links the content pipeline emits: `/library/...` between documents, `#id` within one. */
 const INTERNAL_LINK = /(<a\b[^>]*?\shref=")((?:\/library(?:\/|#)|#)[^"]*)"/g;
@@ -23,7 +34,7 @@ const INTERNAL_LINK = /(<a\b[^>]*?\shref=")((?:\/library(?:\/|#)|#)[^"]*)"/g;
 /** Document pane to the right of the persistent file tree. */
 @Component({
   selector: 'joo-library-document-page',
-  imports: [DatePipe, PaperSheetComponent, ProseContentComponent, PagerComponent, RouterLink],
+  imports: [PaperSheetComponent, ProseContentComponent, PagerComponent, RouterLink],
   templateUrl: './library-document.page.html',
   styleUrl: './library-document.page.css',
   host: { '(click)': 'onClick($event)' },
@@ -34,6 +45,9 @@ export class LibraryDocumentPage {
   private readonly host = inject(ElementRef<HTMLElement>);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly location = inject(Location);
+  private readonly language = injectLibraryLanguage();
+  protected readonly strings = LIBRARY_STRINGS[this.language];
+  protected readonly libraryLink = libraryCommands(this.language);
 
   private readonly routeData = toSignal(this.route.data, {
     initialValue: this.route.snapshot.data,
@@ -44,6 +58,21 @@ export class LibraryDocumentPage {
 
   protected readonly path = computed(() => (this.routeData()['libraryPath'] as string) ?? '');
   protected readonly doc = computed(() => LIBRARY_DOCS.find((d) => d.path === this.path()));
+
+  protected readonly isTranslated = computed(() =>
+    hasLibraryTranslation(this.path(), this.language),
+  );
+  /** Language of the text on screen, which is English when untranslated. */
+  protected readonly contentLanguage = computed(() => (this.isTranslated() ? this.language : 'en'));
+
+  protected readonly lastEdited = computed(() => {
+    const date = findLibraryDoc(this.path())?.lastEdited;
+    if (!date) return '';
+    const locale = this.language === 'en' ? 'en-GB' : this.language;
+    return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
+      new Date(date),
+    );
+  });
 
   private readonly folderPath = computed(() => this.path().split('/').slice(0, -1).join('/'));
 
@@ -69,7 +98,7 @@ export class LibraryDocumentPage {
    */
   protected readonly html = resource({
     params: () => this.path(),
-    loader: ({ params }) => loadLibraryDocHtml(params),
+    loader: ({ params }) => loadLibraryDocHtml(params, this.language),
     defaultValue: '',
     id: 'library-doc-html',
   });
@@ -91,10 +120,16 @@ export class LibraryDocumentPage {
     const content = this.displayedHtml().replace(
       INTERNAL_LINK,
       (_match, open: string, href: string) =>
-        `${open}${this.location.prepareExternalUrl(href.startsWith('#') ? `/library/${this.path()}${href}` : href)}"`,
+        `${open}${this.location.prepareExternalUrl(this.localizedHref(href))}"`,
     );
     return this.doc()?.trusted ? this.sanitizer.bypassSecurityTrustHtml(content) : content;
   });
+
+  /** `#id` points into this document; `/library...` gets the language prefix. */
+  private localizedHref(href: string): string {
+    if (href.startsWith('#')) return `${libraryUrl(this.language, this.path())}${href}`;
+    return this.language === 'en' ? href : `/${this.language}${href}`;
+  }
 
   private readonly mermaidEffect = afterRenderEffect(() => {
     const content = this.displayedHtml();
@@ -123,10 +158,11 @@ export class LibraryDocumentPage {
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link || link.target === '_blank' || link.origin !== window.location.origin) return;
     const path = this.location.normalize(link.pathname);
-    if (path !== '/library' && !path.startsWith('/library/')) return;
+    const libraryPath = withoutLanguagePrefix(path);
+    if (libraryPath !== '/library' && !libraryPath.startsWith('/library/')) return;
 
     event.preventDefault();
-    if (link.hash && path === `/library/${this.path()}`) {
+    if (link.hash && path === libraryUrl(this.language, this.path())) {
       this.location.go(`${path}${link.hash}`);
       this.scrollToHeading(decodeURIComponent(link.hash.slice(1)));
       return;
@@ -142,7 +178,7 @@ export class LibraryDocumentPage {
   protected onPageChange(page: number): void {
     const target = this.siblingDocs()[page - 1];
     if (target) {
-      void this.router.navigate(['/library', ...target.path.split('/')]);
+      void this.router.navigate(libraryCommands(this.language, target.path));
     }
   }
 }

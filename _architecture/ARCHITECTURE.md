@@ -152,6 +152,10 @@ scripts/build-library-content.mjs       # reads content/library/, emits the comm
 
 **Organising rule** (angular.dev style guide, ADR 005): group by feature or theme, never by code type. There are no `components/`, `pages/`, `services/` or `stores/` folders anywhere. A component's `.ts`, `.html`, `.css` and `.spec.ts` sit together.
 
+### Library translations
+
+Library content is translated through JSON files mapping each English text to all its translations (`content/i18n/`, `scripts/library-i18n.mjs`). The content build keeps their keys in step with the English, applies them to the built HTML and emits `docs/*.<lang>.generated.ts`. Any AI can fill the empty values. No i18n library or service: the text is generated HTML, and the audience is small.
+
 ## Page components vs normal components
 
 |                   | Page component                                                                                      | Normal component                                                        |

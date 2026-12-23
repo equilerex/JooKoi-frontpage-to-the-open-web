@@ -655,3 +655,79 @@ export const LIBRARY_DOC_LOADERS: Record<string, () => Promise<{ HTML: string }>
   'ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification': () => import('./docs/ai-tooling-crash-course-for-developers__topics__skill-scanning-and-verification.generated'),
   'ai-tooling-crash-course-for-developers/topics/subagents-and-delegation': () => import('./docs/ai-tooling-crash-course-for-developers__topics__subagents-and-delegation.generated'),
 };
+
+export interface LibraryLabels {
+  readonly titles: Readonly<Record<string, string>>;
+  readonly summaries: Readonly<Record<string, string>>;
+  readonly introHtml: Readonly<Record<string, string>>;
+}
+
+/** Keyed by language. A path that is absent has no translation yet. */
+export const LIBRARY_LABELS: Readonly<Record<string, LibraryLabels>> = {
+  "et": {
+    "titles": {
+      "": "Raamatukogu",
+      "ai-tooling-crash-course-for-developers": "AI-tööriistade kiirkursus arendajatele",
+      "ai-tooling-crash-course-for-developers/topics": "Teemad",
+      "ai-tooling-crash-course-for-developers/_ai-tooling-recommendations": "AI-tööriistade soovitused",
+      "ai-tooling-crash-course-for-developers/_inspiration-and-staying-current": "Inspiratsioon ja kursis püsimine",
+      "ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood": "0 Kuidas LLM-id tegelikult töötavad",
+      "ai-tooling-crash-course-for-developers/topics/agent-sandboxing": "Agendi liivakast",
+      "ai-tooling-crash-course-for-developers/topics/base-instruction-files": "Põhijuhiste failid",
+      "ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag": "Arendaja teine aju (RAG)",
+      "ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination": "Graafitehnika ja mitme agendi koordineerimine",
+      "ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary": "Harnessi sõnavara",
+      "ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit": "Kohalikud mudelid ja riistvara",
+      "ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops": "Agendi tsüklite ehitamine",
+      "ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol": "MCP (Model Context Protocol)",
+      "ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers": "Mälu ja edenemispäevikud",
+      "ai-tooling-crash-course-for-developers/topics/personal-harness-architecture": "Isikliku harnessi arhitektuur",
+      "ai-tooling-crash-course-for-developers/topics/planning-before-implementation": "Plaanimine enne teostust",
+      "ai-tooling-crash-course-for-developers/topics/prompt-engineering": "Promptimine",
+      "ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a": "Protokollid: ACP ja A2A",
+      "ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling": "Ülevaatuse ja kontrolli tööriistad",
+      "ai-tooling-crash-course-for-developers/topics/security-and-supply-chain": "Turvalisus ja tarneahel",
+      "ai-tooling-crash-course-for-developers/topics/session-and-token-economics": "Sessioonide ja tokenite ökonoomika",
+      "ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces": "Oskuste kogud ja turuplatsid",
+      "ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification": "Oskuste skannimine ja kontroll",
+      "ai-tooling-crash-course-for-developers/topics/subagents-and-delegation": "Alamagendid ja delegeerimine"
+    },
+    "summaries": {
+      "ai-tooling-crash-course-for-developers": "AI-tööriistade kiirkursus ja teemamärkmed.",
+      "ai-tooling-crash-course-for-developers/topics": "Süvaülevaated, lihtsaimad ja kasulikumad eespool."
+    },
+    "introHtml": {
+      "ai-tooling-crash-course-for-developers": "<p>Märkmed ja süvaülevaated AI abil arendamisest. Ava fail puust või sirvi kausta <code>topics/</code>.</p>\n"
+    }
+  }
+};
+
+export const LIBRARY_TRANSLATED_LOADERS: Readonly<
+  Record<string, Readonly<Record<string, () => Promise<{ HTML: string }>>>>
+> = {
+  et: {
+    'ai-tooling-crash-course-for-developers/_ai-tooling-recommendations': () => import('./docs/ai-tooling-crash-course-for-developers___ai-tooling-recommendations.et.generated'),
+    'ai-tooling-crash-course-for-developers/_inspiration-and-staying-current': () => import('./docs/ai-tooling-crash-course-for-developers___inspiration-and-staying-current.et.generated'),
+    'ai-tooling-crash-course-for-developers/0-how-llms-actually-work-under-the-hood': () => import('./docs/ai-tooling-crash-course-for-developers__0-how-llms-actually-work-under-the-hood.et.generated'),
+    'ai-tooling-crash-course-for-developers/README': () => import('./docs/ai-tooling-crash-course-for-developers__README.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/agent-sandboxing': () => import('./docs/ai-tooling-crash-course-for-developers__topics__agent-sandboxing.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/base-instruction-files': () => import('./docs/ai-tooling-crash-course-for-developers__topics__base-instruction-files.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag': () => import('./docs/ai-tooling-crash-course-for-developers__topics__dev-scoped-second-brain-rag.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/graph-engineering-multi-agent-coordination': () => import('./docs/ai-tooling-crash-course-for-developers__topics__graph-engineering-multi-agent-coordination.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary': () => import('./docs/ai-tooling-crash-course-for-developers__topics__harness-engineering-vocabulary.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit': () => import('./docs/ai-tooling-crash-course-for-developers__topics__local-model-hardware-fit.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops': () => import('./docs/ai-tooling-crash-course-for-developers__topics__loop-engineering-agent-loops.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol': () => import('./docs/ai-tooling-crash-course-for-developers__topics__mcp-model-context-protocol.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers': () => import('./docs/ai-tooling-crash-course-for-developers__topics__memory-and-progress-ledgers.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/personal-harness-architecture': () => import('./docs/ai-tooling-crash-course-for-developers__topics__personal-harness-architecture.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/planning-before-implementation': () => import('./docs/ai-tooling-crash-course-for-developers__topics__planning-before-implementation.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/prompt-engineering': () => import('./docs/ai-tooling-crash-course-for-developers__topics__prompt-engineering.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a': () => import('./docs/ai-tooling-crash-course-for-developers__topics__protocol-landscape-acp-a2a.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling': () => import('./docs/ai-tooling-crash-course-for-developers__topics__review-and-verification-tooling.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/security-and-supply-chain': () => import('./docs/ai-tooling-crash-course-for-developers__topics__security-and-supply-chain.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/session-and-token-economics': () => import('./docs/ai-tooling-crash-course-for-developers__topics__session-and-token-economics.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces': () => import('./docs/ai-tooling-crash-course-for-developers__topics__skill-libraries-and-marketplaces.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/skill-scanning-and-verification': () => import('./docs/ai-tooling-crash-course-for-developers__topics__skill-scanning-and-verification.et.generated'),
+    'ai-tooling-crash-course-for-developers/topics/subagents-and-delegation': () => import('./docs/ai-tooling-crash-course-for-developers__topics__subagents-and-delegation.et.generated'),
+  },
+};

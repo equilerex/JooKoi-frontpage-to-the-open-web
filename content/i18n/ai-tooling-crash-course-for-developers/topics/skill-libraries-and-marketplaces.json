@@ -1,0 +1,827 @@
+{
+  "Stage 1 — Prompt &amp; Skill Libraries (Stage 0 topic #2)": {
+    "et": "1. etapp – promptide ja oskuste teegid (0. etapi teema nr 2)"
+  },
+  "An AI coding assistant is like a new hire who&#39;s smart but doesn&#39;t know your habits yet. A &quot;skill&quot; is a laminated instruction card for a recurring job — hand it over once, get the same result every time instead of re-explaining. A &quot;library&quot; or &quot;marketplace&quot; is a shelf of cards other people wrote, so you can grab one instead of writing your own. Useful if you use an assistant regularly and keep retyping the same instructions. Skip if you only ask one-off questions.": {
+    "et": "AI-koodiabiline on nagu uus töötaja, kes on nutikas, kuid ei tunne veel su harjumusi. „Oskus“ on korduva töö lamineeritud juhisekaart: anna see korra kätte ja saad iga kord sama tulemuse, selle asemel et uuesti selgitada. „Teek“ või „turg“ on riiul teiste kirjutatud kaartidega, nii et saad võtta valmis kaardi, selle asemel et ise kirjutada. Kasulik, kui kasutad abilist regulaarselt ja trükid samu juhiseid üha uuesti. Jäta vahele, kui küsid ainult ühekordseid küsimusi."
+  },
+  "Survey, not a pick. Covers what a skill is, current <code>SKILL.md</code> spec, authoring anti-patterns, distribution, and what&#39;s broadly adopted. Nothing here is adopted by this stage — read and choose.": {
+    "et": "Ülevaade, mitte valik. Katab, mis on oskus, praeguse <code>SKILL.md</code> spetsifikatsiooni, kirjutamise antimustrid, levitamise ja selle, mis on laialt kasutusel. Selles etapis midagi siit kasutusele ei võeta: loe ja vali."
+  },
+  "1. Skill basics": {
+    "et": "1. Oskuste põhitõed"
+  },
+  "<strong>What is it?</strong> A packaged, reusable set of instructions (and optionally code) an agent loads on demand for a specific kind of task. Save it once, invoke it by name whenever the task matches.": {
+    "et": "<strong>Mis see on?</strong> Pakendatud, korduskasutatav juhiste (ja valikuliselt koodi) komplekt, mille agent laadib vajadusel kindlat laadi ülesande jaoks. Salvesta korra, kutsu nime järgi alati, kui ülesanne sobib."
+  },
+  "A skill folder and the three levels at which its contents are loaded into context": {
+    "et": "Oskuse kaust ja kolm tasandit, millel selle sisu konteksti laaditakse"
+  },
+  "my-skill/": {
+    "et": "my-skill/"
+  },
+  "SKILL.md": {
+    "et": "SKILL.md"
+  },
+  "scripts/": {
+    "et": "scripts/"
+  },
+  "references/": {
+    "et": "references/"
+  },
+  "Always loaded: name + description": {
+    "et": "Alati laaditud: nimi + kirjeldus"
+  },
+  "tens of tokens, so the agent knows it exists": {
+    "et": "kümned tokenid, et agent teaks selle olemasolu"
+  },
+  "On trigger: SKILL.md body": {
+    "et": "Käivitumisel: SKILL.md sisu"
+  },
+  "loaded only when the task matches": {
+    "et": "laaditakse ainult sobiva ülesande korral"
+  },
+  "On demand: scripts and reference files": {
+    "et": "Vajadusel: skriptid ja viitefailid"
+  },
+  "pulled in only if needed": {
+    "et": "võetakse ainult siis, kui vaja"
+  },
+  "Loaded in three levels:": {
+    "et": "Laaditakse kolmel tasandil:"
+  },
+  "Progressive disclosure: pay tokens only for what the task needs.": {
+    "et": "Järkjärguline avamine: maksad tokeneid ainult selle eest, mida ülesanne vajab."
+  },
+  "<strong>What&#39;s inside?</strong> A folder with a <code>SKILL.md</code>:": {
+    "et": "<strong>Mis seal sees on?</strong> Kaust failiga <code>SKILL.md</code>:"
+  },
+  "YAML frontmatter — at minimum a <code>description</code> (what it does, when to use it). <code>name</code> is optional, defaults to the folder name.": {
+    "et": "YAML-päis: vähemalt <code>description</code> (mida see teeb ja millal kasutada). <code>name</code> on valikuline, vaikimisi kausta nimi."
+  },
+  "Markdown body — the instructions.": {
+    "et": "Markdowni põhiosa: juhised."
+  },
+  "Optionally: reference docs, example collections, a <code>scripts/</code> folder.": {
+    "et": "Valikuliselt: viitedokumendid, näidete kogud, <code>scripts/</code> kaust."
+  },
+  "Minimal working example:": {
+    "et": "Väikseim toimiv näide:"
+  },
+  "That&#39;s a complete skill.": {
+    "et": "See on täielik oskus."
+  },
+  "<strong>Skill vs. prompt.</strong> A prompt is one-off — typed, used, gone. A skill is reusable and <em>discoverable</em>: named, and its <code>description</code> tells the agent when it applies, so it surfaces on future matching tasks without you re-explaining.": {
+    "et": "<strong>Oskus või prompt.</strong> Prompt on ühekordne: kirjutatud, kasutatud, kadunud. Oskus on korduskasutatav ja <em>leitav</em>: sel on nimi ning <code>description</code> ütleb agendile, millal see kehtib, nii et see tuleb sobivate ülesannete juures esile ilma uuesti selgitamata."
+  },
+  "<strong>Skill vs. <code>AGENTS.md</code>/<code>CLAUDE.md</code>.</strong> A base instruction file loads in full, every session, regardless of task. A skill&#39;s full body loads only when relevant — only its <code>description</code> sits in context at session start. This is <strong>progressive disclosure</strong>: dozens of skills can exist without bloating every session.": {
+    "et": "<strong>Oskus või <code>AGENTS.md</code>/<code>CLAUDE.md</code>.</strong> Põhijuhiste fail laaditakse tervikuna igas sessioonis, ülesandest olenemata. Oskuse põhiosa laaditakse ainult siis, kui see on asjakohane: sessiooni alguses on kontekstis vaid selle <code>description</code>. See on <strong>järkjärguline avamine</strong>: olla võib kümneid oskusi ilma iga sessiooni paisutamata."
+  },
+  "<strong>How does the agent know when to use one?</strong> By matching the task against each skill&#39;s <code>description</code>. This is the actual retrieval mechanism, not decoration. &quot;Helps with commits&quot; competes poorly against &quot;stage changes and write a Conventional Commits message from the diff; use when asked to commit.&quot;": {
+    "et": "<strong>Kuidas agent teab, millal üht kasutada?</strong> Sobitades ülesannet iga oskuse <code>description</code>-iga. See ongi tegelik leidmise mehhanism, mitte kaunistus. „Aitab commit’idega“ konkureerib kehvasti kirjeldusega „lisa muudatused lavastusse ja kirjuta diffi põhjal Conventional Commits sõnum; kasuta, kui palutakse commit’ida“."
+  },
+  "<strong>Explicit invocation:</strong> yes. Skills double as slash commands — <code>/skill-name</code> runs it directly, bypassing the agent&#39;s own judgment.": {
+    "et": "<strong>Otsene väljakutsumine:</strong> jah. Oskused toimivad ka kaldkriipskäskudena: <code>/skill-name</code> käivitab selle otse, agendi enda otsustust vahele jättes."
+  },
+  "<strong>Where do they live (Claude Code)?</strong> Per <a href=\"https://code.claude.com/docs/en/skills\">its docs</a>:": {
+    "et": "<strong>Kus need asuvad (Claude Code)?</strong> <a href=\"https://code.claude.com/docs/en/skills\">Selle dokumentatsiooni</a> järgi:"
+  },
+  "Personal/global: <code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code> (every project)": {
+    "et": "Isiklik ja globaalne: <code>~/.claude/skills/&lt;skill-name&gt;/SKILL.md</code> (igas projektis)"
+  },
+  "Project-specific: <code>.claude/skills/&lt;skill-name&gt;/SKILL.md</code> (shared via version control)": {
+    "et": "Projektipõhine: <code>.claude/skills/&lt;skill-name&gt;/SKILL.md</code> (jagatud versioonihalduse kaudu)"
+  },
+  "Format is an open standard — <a href=\"https://agentskills.io\">Agent Skills</a> — so the same <code>SKILL.md</code> shape works across multiple tools.": {
+    "et": "Vorming on avatud standard (<a href=\"https://agentskills.io\">Agent Skills</a>), nii et sama kujuga <code>SKILL.md</code> töötab mitmes tööriistas."
+  },
+  "<strong>Simple vs. complex.</strong> As simple as the one-file example above. As complex as a <code>SKILL.md</code> overview linking out to <code>reference.md</code>, <code>examples.md</code>, a <code>scripts/</code> folder — each loaded only when needed, keeping the always-in-context part tiny.": {
+    "et": "<strong>Lihtne või keeruline.</strong> Nii lihtne kui ülaltoodud ühefailine näide. Nii keeruline kui <code>SKILL.md</code> ülevaade, mis viitab failidele <code>reference.md</code>, <code>examples.md</code> ja <code>scripts/</code> kaustale: igaüks laaditakse ainult vajadusel, nii et alati kontekstis olev osa jääb tillukeseks."
+  },
+  "<strong>What are scripts/resources for?</strong> Two jobs: (1) offload fragile/deterministic logic to real code instead of prose the model re-derives every time, (2) keep large reference material off-context until actually read.": {
+    "et": "<strong>Milleks skriptid ja ressursid?</strong> Kaks tööd: (1) anda habras või deterministlik loogika päris koodile, selle asemel et mudel tuletaks selle tekstist iga kord uuesti, (2) hoida suur viitematerjal kontekstist väljas, kuni seda päriselt loetakse."
+  },
+  "<strong>Compound/workflow skills.</strong> Some orchestrate a multi-step procedure or delegate to a subagent or other skills — still just <code>SKILL.md</code> files, complexity lives in the instructions and bundled scripts.": {
+    "et": "<strong>Liit- ja töövoo oskused.</strong> Mõned juhivad mitmeastmelist protseduuri või delegeerivad alamagendile või teistele oskustele: ikka lihtsalt <code>SKILL.md</code> failid, keerukus on juhistes ja kaasasolevates skriptides."
+  },
+  "<strong>When to write one?</strong> When a specific need actually repeats — not because a marketplace listing looks useful. Trigger: you&#39;ve typed the same instruction three times, or a section of your base instruction file has grown into a multi-step procedure.": {
+    "et": "<strong>Millal oma oskus kirjutada?</strong> Kui kindel vajadus päriselt kordub, mitte sellepärast, et turu kirje tundub kasulik. Märk: oled sama juhise kolm korda trükkinud või su põhijuhiste faili jaotis on kasvanud mitmeastmeliseks protseduuriks."
+  },
+  "<strong>Can AI write one for you?</strong> Yes — Anthropic ships <code>skill-creator</code> in <a href=\"https://github.com/anthropics/skills\"><code>anthropics/skills</code></a>, scaffolds a <code>SKILL.md</code>, tightens the <code>description</code>, helps write eval scenarios. Reading its source doubles as a format example.": {
+    "et": "<strong>Kas AI saab selle sinu eest kirjutada?</strong> Jah: Anthropicu repos <a href=\"https://github.com/anthropics/skills\"><code>anthropics/skills</code></a> on <code>skill-creator</code>, mis loob <code>SKILL.md</code> karkassi, teritab <code>description</code>-it ja aitab koostada hindamisstsenaariume. Selle lähtekoodi lugemine on ühtlasi vormingu näide."
+  },
+  "2. Less is more": {
+    "et": "2. Vähem on rohkem"
+  },
+  "Every installed skill&#39;s <code>description</code> sits in context on every turn, even when the body never loads — a recurring token cost, and another chance the agent picks the wrong skill for an ambiguous task.": {
+    "et": "Iga paigaldatud oskuse <code>description</code> on kontekstis igal voorul, isegi kui põhiosa kunagi ei laadita: korduv tokenikulu ja veel üks võimalus, et agent valib ebaselge ülesande jaoks vale oskuse."
+  },
+  "A few skills cost little; a large unused collection adds descriptions to every turn": {
+    "et": "Paar oskust maksavad vähe; suur kasutamata kogu lisab igale voorule kirjeldusi"
+  },
+  "A few skills you use": {
+    "et": "Paar kasutatavat oskust"
+  },
+  "A big collection \"just in case\"": {
+    "et": "Suur kogu „igaks juhuks“"
+  },
+  "skill 1": {
+    "et": "oskus 1"
+  },
+  "skill 2": {
+    "et": "oskus 2"
+  },
+  "skill 3": {
+    "et": "oskus 3"
+  },
+  "skill 4": {
+    "et": "oskus 4"
+  },
+  "small standing cost, clear choice for the agent": {
+    "et": "väike püsikulu, agendil selge valik"
+  },
+  "every description sits in context on every turn, more wrong picks": {
+    "et": "iga kirjeldus on igal voorul kontekstis, rohkem valesid valikuid"
+  },
+  "adapt an existing skill before writing a new one. write your own when the workflow is specific.": {
+    "et": "kohanda olemasolevat oskust enne uue kirjutamist. kirjuta oma, kui töövoog on spetsiifiline."
+  },
+  "small standing cost, clear choice for": {
+    "et": "väike püsikulu,"
+  },
+  "the agent": {
+    "et": "agendil selge valik"
+  },
+  "every description sits in context on": {
+    "et": "iga kirjeldus on igal voorul"
+  },
+  "every turn, more wrong picks": {
+    "et": "kontekstis, rohkem valesid valikuid"
+  },
+  "adapt an existing skill before writing a new": {
+    "et": "kohanda olemasolevat oskust enne uue"
+  },
+  "one. write your own when the workflow is": {
+    "et": "kirjutamist. kirjuta oma, kui töövoog"
+  },
+  "specific.": {
+    "et": "on spetsiifiline."
+  },
+  "Every installed skill pays a small tax on every turn.": {
+    "et": "Iga paigaldatud oskus võtab igal voorul väikese maksu."
+  },
+  "Keep a small set you actually invoke, not a collection you might need someday.": {
+    "et": "Hoia väikest komplekti, mida päriselt kasutad, mitte kogu, mida võib-olla kunagi vaja läheb."
+  },
+  "A precise, narrow skill beats a general one that half-fits several needs.": {
+    "et": "Täpne, kitsas oskus on parem kui üldine, mis sobib poolikult mitmele vajadusele."
+  },
+  "Check if adapting an existing skill gets you there before writing a new one.": {
+    "et": "Enne uue kirjutamist kontrolli, kas olemasoleva kohandamine viib kohale."
+  },
+  "Write your own when a workflow is specific enough — don&#39;t wait for someone else to publish one. A five-minute need justifies a five-line <code>SKILL.md</code>.": {
+    "et": "Kirjuta oma, kui töövoog on piisavalt spetsiifiline: ära oota, et keegi teine selle avaldaks. Viieminutiline vajadus õigustab viierealist <code>SKILL.md</code>-d."
+  },
+  "3. Current spec state": {
+    "et": "3. Spetsifikatsiooni praegune seis"
+  },
+  "Open format: <a href=\"https://agentskills.io\">Agent Skills</a>, hosted by the Agentic AI Foundation since 2026; Claude Code&#39;s extensions at <a href=\"https://code.claude.com/docs/en/skills\">code.claude.com/docs/en/skills</a>.": {
+    "et": "Avatud vorming: <a href=\"https://agentskills.io\">Agent Skills</a>, alates 2026. aastast majutab seda Agentic AI Foundation; Claude Code’i laiendused: <a href=\"https://code.claude.com/docs/en/skills\">code.claude.com/docs/en/skills</a>."
+  },
+  "References one level deep are fully read; nested references may be partly read": {
+    "et": "Ühe tasandi sügavused viited loetakse täielikult; pesastatud viiteid võidakse lugeda osaliselt"
+  },
+  "One level deep: fully read": {
+    "et": "Üks tasand: loetakse täielikult"
+  },
+  "reference/finance.md": {
+    "et": "reference/finance.md"
+  },
+  "reference/sales.md": {
+    "et": "reference/sales.md"
+  },
+  "Nested references: may be only partly read": {
+    "et": "Pesastatud viited: võidakse lugeda osaliselt"
+  },
+  "a.md": {
+    "et": "a.md"
+  },
+  "b.md": {
+    "et": "b.md"
+  },
+  "SKILL.md body: under 500 lines": {
+    "et": "SKILL.md põhiosa: alla 500 rea"
+  },
+  "description: third person": {
+    "et": "kirjeldus: kolmandas isikus"
+  },
+  "high freedom for judgment, low for fragile": {
+    "et": "otsustuseks suur vabadus, habrasteks väike"
+  },
+  "Keep references flat and the body short.": {
+    "et": "Hoia viited lamedad ja põhiosa lühike."
+  },
+  "<strong>Frontmatter:</strong> the open spec requires <code>name</code> (max 64 characters) and <code>description</code> (max 1,024). Claude Code is looser: <code>name</code> is optional and a missing <code>description</code> falls back to the first line of the body. Fill in both if the skill should work in other tools. Write <code>description</code> in third person — it&#39;s injected straight into the system prompt, and inconsistent point-of-view breaks discovery.": {
+    "et": "<strong>Päis:</strong> avatud spetsifikatsioon nõuab <code>name</code> (kuni 64 märki) ja <code>description</code> (kuni 1024). Claude Code on leebem: <code>name</code> on valikuline ja puuduva <code>description</code> asemel võetakse põhiosa esimene rida. Täida mõlemad, kui oskus peaks töötama ka teistes tööriistades. Kirjuta <code>description</code> kolmandas isikus: see süstitakse otse süsteemiprompti ja ebaühtlane vaatepunkt rikub leidmise."
+  },
+  "<strong>Progressive disclosure:</strong> only <code>name</code>+<code>description</code> load at session start. Full body loads when relevant or invoked directly. Referenced files load only when actually read — zero cost until touched.": {
+    "et": "<strong>Järkjärguline avamine:</strong> sessiooni alguses laaditakse ainult <code>name</code> ja <code>description</code>. Põhiosa laaditakse, kui see on asjakohane või otse kutsutud. Viidatud failid laaditakse alles päriselt lugemisel: puutumata maksavad nad null."
+  },
+  "<strong>Size discipline:</strong> keep <code>SKILL.md</code> body under 500 lines; split into reference files beyond that. Keep reference files <strong>one level deep</strong> — an agent may only partially read a file referenced from another referenced file.": {
+    "et": "<strong>Suuruse distsipliin:</strong> hoia <code>SKILL.md</code> põhiosa alla 500 rea; sealt edasi jaga viitefailideks. Hoia viitefailid <strong>ühe tasandi sügavusel</strong>: agent võib teisest viidatud failist viidatud faili lugeda vaid osaliselt."
+  },
+  "<strong>Degrees of freedom:</strong> high freedom (prose heuristics) for judgment calls, low freedom (exact script, no deviation) for fragile/sequential operations like migrations.": {
+    "et": "<strong>Vabadusastmed:</strong> suur vabadus (tekstilised rusikareeglid) otsustamist nõudvateks asjadeks, väike vabadus (täpne skript, kõrvalekaldeta) habrasteks või järjestikusteks toiminguteks nagu migratsioonid."
+  },
+  "4. Anti-patterns": {
+    "et": "4. Antimustrid"
+  },
+  "Two sources converge: <strong>build from your own repeated need, not from a marketplace browse.</strong>": {
+    "et": "Kaks allikat jõuavad samale: <strong>ehita oma korduvast vajadusest, mitte turu sirvimisest.</strong>"
+  },
+  "Progression ladder from direct prompt to slash command to skill": {
+    "et": "Arenguredel otsesest promptist kaldkriipskäsu kaudu oskuseni"
+  },
+  "Direct prompt": {
+    "et": "Otsene prompt"
+  },
+  "ask each time": {
+    "et": "küsid iga kord"
+  },
+  "Small skill": {
+    "et": "Väike oskus"
+  },
+  "after you repeat it ~3 times": {
+    "et": "pärast ~3-kordset kordamist"
+  },
+  "Full skill": {
+    "et": "Täisoskus"
+  },
+  "when it needs scripts or files": {
+    "et": "kui vajab skripte või faile"
+  },
+  "anti-pattern: skipping straight to \"download a skill for this\" before the need is proven": {
+    "et": "antimuster: hüpata kohe „lae selleks oskus alla“ juurde, enne kui vajadus on tõestatud"
+  },
+  "anti-pattern: skipping straight to": {
+    "et": "antimuster: hüpata kohe"
+  },
+  "\"download a skill for this\" before the": {
+    "et": "„lae selleks oskus alla“ juurde, enne kui"
+  },
+  "need is proven": {
+    "et": "vajadus on tõestatud"
+  },
+  "Earn the skill by repeating the need first.": {
+    "et": "Teeni oskus välja, kordudes enne vajadust."
+  },
+  "Don&#39;t build a skill for something the model already knows or that rarely changes. Skills earn their cost loading <em>current</em> knowledge the model lacks — fast-moving APIs, your team&#39;s conventions, a fragile procedure — not re-explaining fundamentals.": {
+    "et": "Ära ehita oskust millegi jaoks, mida mudel juba teab või mis harva muutub. Oskused teenivad oma kulu tagasi, kui laadivad <em>ajakohast</em> teadmist, mida mudelil pole (kiiresti muutuvad API-d, meeskonna tavad, habras protseduur), mitte põhitõdesid uuesti selgitades."
+  },
+  "Progression ladder: direct prompt → (repeat 3x) → skill. Claude Code merged custom slash commands into skills, so there is no step in between anymore. Skipping straight to &quot;download a skill for this&quot; before hitting that threshold is the anti-pattern.": {
+    "et": "Arenguredel: otsene prompt → (kordub 3x) → oskus. Claude Code liitis kohandatud kaldkriipskäsud oskustega, nii et vaheastet enam pole. Antimuster on hüpata enne selle läve ületamist kohe „lae selleks oskus alla“ juurde."
+  },
+  "One clear default with an escape hatch beats multiple options (&quot;use pdfplumber... for scanned PDFs use X&quot; beats listing five libraries).": {
+    "et": "Üks selge vaikevalik koos varuväljapääsuga on parem kui mitu varianti („kasuta pdfplumberit... skannitud PDF-ide jaoks X-i“ on parem kui viie teegi loetlemine)."
+  },
+  "Scripts: handle errors explicitly, justify every numeric constant — same discipline as normal code review.": {
+    "et": "Skriptid: käsitle vead selgelt, põhjenda iga arvkonstant: sama distsipliin mis tavalises koodiülevaatuses."
+  },
+  "Evaluation-first workflow: run a real task without the skill, note actual gaps, write a few eval scenarios against those gaps, <em>then</em> write minimal instructions to pass them. Skills built by imagining requirements instead of observing failures are the anti-pattern this workflow prevents.": {
+    "et": "Hindamine-ennekõike töövoog: tee päris ülesanne ilma oskuseta, märgi tegelikud lüngad, kirjuta nende kohta paar hindamisstsenaariumi ja <em>alles siis</em> väikseimad juhised nende läbimiseks. Kujutletud nõuete, mitte täheldatud tõrgete põhjal ehitatud oskused ongi antimuster, mida see töövoog väldib."
+  },
+  "Source: Anthropic&#39;s official best-practices doc (primary), cross-checked against a practitioner substack post on newcomer anti-patterns.": {
+    "et": "Allikas: Anthropicu ametlik parimate tavade dokument (esmane), võrreldud praktiku Substacki postitusega uustulnukate antimustritest."
+  },
+  "5. Distribution": {
+    "et": "5. Levitamine"
+  },
+  "No longer manual-copy-only:": {
+    "et": "Enam mitte ainult käsitsi kopeerimine:"
+  },
+  "Skills install at user or project scope, bundle into plugins, and are distributed through marketplaces": {
+    "et": "Oskused paigaldatakse kasutaja või projekti ulatuses, pakitakse pluginatesse ja levitatakse turgude kaudu"
+  },
+  "User scope": {
+    "et": "Kasutaja ulatus"
+  },
+  "~/.claude/skills/": {
+    "et": "~/.claude/skills/"
+  },
+  "every project": {
+    "et": "igas projektis"
+  },
+  "Project scope": {
+    "et": "Projekti ulatus"
+  },
+  ".claude/skills/": {
+    "et": ".claude/skills/"
+  },
+  "team, via version control": {
+    "et": "meeskonnale, versioonihaldusega"
+  },
+  "Plugin (/plugin)": {
+    "et": "Plugin (/plugin)"
+  },
+  "skills": {
+    "et": "oskusi"
+  },
+  "hooks": {
+    "et": "piirded, hook’id"
+  },
+  "MCP servers": {
+    "et": "MCP-serverid"
+  },
+  "Marketplaces": {
+    "et": "Turud"
+  },
+  "official: hundreds of plugins": {
+    "et": "ametlikul: sadu pluginaid"
+  },
+  "Community lists": {
+    "et": "Kogukonna loendid"
+  },
+  "low thousands of skills": {
+    "et": "mõni tuhat oskust"
+  },
+  "From manual copying to plugins and marketplaces.": {
+    "et": "Käsitsi kopeerimisest pluginate ja turgudeni."
+  },
+  "<strong>Claude Code plugins</strong> bundle skills plus optional hooks/MCP servers into one installable package, via <code>/plugin</code>. Since v2.1.337 a plugin can be installed straight from a git address.": {
+    "et": "<strong>Claude Code’i pluginad</strong> pakivad oskused koos valikuliste hook’ide ja MCP-serveritega üheks paigaldatavaks paketiks, käsuga <code>/plugin</code>. Alates v2.1.337-st saab plugina paigaldada otse Giti aadressilt."
+  },
+  "<strong>MCP servers can ship skills too</strong>, so connecting a server may also add instructions. Review both.": {
+    "et": "<strong>Ka MCP-serverid saavad oskusi kaasa tuua</strong>, nii et serveri ühendamine võib lisada ka juhiseid. Vaata mõlemad üle."
+  },
+  "<strong>Scope at install:</strong> user-scope → <code>~/.claude/skills/</code> (every project); project-scope → <code>.claude/skills/</code> (team, via VCS).": {
+    "et": "<strong>Ulatus paigaldamisel:</strong> kasutaja ulatus → <code>~/.claude/skills/</code> (igas projektis); projekti ulatus → <code>.claude/skills/</code> (meeskonnale versioonihalduse kaudu)."
+  },
+  "<strong>Scale, mid-2026:</strong> official Anthropic marketplace lists hundreds of plugins; community marketplaces list low thousands of skills, individual repos bundling hundreds each. The open directory skills.sh was flooded with thousands of malicious skills in December 2026, see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a>.": {
+    "et": "<strong>Mastaap 2026. aasta keskel:</strong> Anthropicu ametlikul turul on sadu pluginaid; kogukonna turgudel mõni tuhat oskust, üksikutes repodes sadu. Avatud kataloog skills.sh ujutati 2026. aasta detsembris tuhandete pahatahtlike oskustega üle, vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a>."
+  },
+  "Manual copying still works for a one-off personal skill. For anything reused across machines or shared, the plugin/marketplace path is now the real option.": {
+    "et": "Käsitsi kopeerimine töötab ühekordse isikliku oskuse puhul endiselt. Kõige puhul, mida kasutatakse mitmes masinas või jagatakse, on nüüd päris valik plugina- ja turutee."
+  },
+  "6. Recommended skills": {
+    "et": "6. Soovitatud oskused"
+  },
+  "Narrow on purpose — only one entry with clear, checkable, broad adoption. Broader adoption follows this stack&#39;s discipline: adopt only from demonstrated personal need, start small, and avoid importing multi-skill libraries wholesale.": {
+    "et": "Sihilikult kitsas: ainult üks selge, kontrollitava ja laia kasutusega kirje. Laiem kasutuselevõtt järgib selle pinu distsipliini: võta kasutusele ainult näidatud isikliku vajaduse põhjal, alusta väikeselt ja väldi mitme oskusega teekide hulgiimporti."
+  },
+  "anthropics/skills: 211k stars, 24.6k forks, 17 top-level skills in five categories": {
+    "et": "anthropics/skills: 211k tärni, 24,6k forki, 17 ülemise taseme oskust viies kategoorias"
+  },
+  "211k": {
+    "et": "211k"
+  },
+  "stars": {
+    "et": "tärni"
+  },
+  "24.6k": {
+    "et": "24,6k"
+  },
+  "forks": {
+    "et": "forki"
+  },
+  "anthropics/skills": {
+    "et": "anthropics/skills"
+  },
+  "17 top-level skills": {
+    "et": "17 ülemise taseme oskust"
+  },
+  "Document processing": {
+    "et": "Dokumenditöötlus"
+  },
+  "Design and art": {
+    "et": "Disain ja kunst"
+  },
+  "Web artifacts": {
+    "et": "Veebitulemid"
+  },
+  "Writing": {
+    "et": "Kirjutamine"
+  },
+  "Dev tooling": {
+    "et": "Arendustööriistad"
+  },
+  "incl. skill-creator": {
+    "et": "sh skill-creator"
+  },
+  "incl. frontend-design": {
+    "et": "sh frontend-design"
+  },
+  "The one entry with unambiguous provenance and adoption numbers.": {
+    "et": "Ainus kirje, mille päritolu ja kasutusarvud on üheselt selged."
+  },
+  "<strong><a href=\"https://github.com/anthropics/skills\"><code>anthropics/skills</code></a></strong> — official Anthropic repo, 211k stars, 24.6k forks. 17 top-level skills (document processing, design/art, web artifacts, writing, dev tooling), including <code>skill-creator</code> and <code>frontend-design</code>. The one entry here with unambiguous provenance and adoption numbers — reasonable default to browse first.": {
+    "et": "<strong><a href=\"https://github.com/anthropics/skills\"><code>anthropics/skills</code></a></strong>: Anthropicu ametlik repo, 211k tärni, 24,6k forki. 17 ülemise taseme oskust (dokumenditöötlus, disain ja kunst, veebitulemid, kirjutamine, arendustööriistad), sh <code>skill-creator</code> ja <code>frontend-design</code>. Siinne ainus kirje, mille päritolu ja kasutusarvud on üheselt selged: mõistlik koht, kust sirvimist alustada."
+  },
+  "Beyond it, dozens of community marketplaces exist (section 5) — evaluate like any third-party dependency: who maintains it, how recently touched, does it solve a need you actually have. Star count alone isn&#39;t an adoption signal.": {
+    "et": "Peale selle on kümneid kogukonna turge (jaotis 5): hinda neid nagu iga kolmanda osapoole sõltuvust: kes hooldab, kui hiljuti muudetud, kas lahendab vajadust, mis sul päriselt on. Tärnide arv üksi pole kasutuselevõtu märk."
+  },
+  "7. Reference examples for writing a good skill": {
+    "et": "7. Näited hea oskuse kirjutamiseks"
+  },
+  "Anthropic&#39;s best-practices doc uses <strong><code>pdf-processing</code></strong> and a <strong>BigQuery domain-organized skill</strong> as worked examples — both demonstrate the one-level-deep reference pattern and domain-split reference files (<code>reference/finance.md</code>, <code>reference/sales.md</code>). Beyond the docs, read <a href=\"https://github.com/anthropics/skills/tree/main/skill-creator\"><code>anthropics/skills/skill-creator</code></a> itself — a working example and a generation tool at once.": {
+    "et": "Anthropicu parimate tavade dokument kasutab läbitöötatud näidetena <strong><code>pdf-processing</code></strong>-ut ja <strong>valdkonniti korraldatud BigQuery oskust</strong>: mõlemad näitavad ühe tasandi sügavuste viidete mustrit ja valdkonniti jagatud viitefaile (<code>reference/finance.md</code>, <code>reference/sales.md</code>). Lisaks dokumentatsioonile loe <a href=\"https://github.com/anthropics/skills/tree/main/skill-creator\"><code>anthropics/skills/skill-creator</code></a>-it ennast: toimiv näide ja loomistööriist korraga."
+  },
+  "File layout of the pdf-processing example with domain-split reference files, plus two further worked examples": {
+    "et": "pdf-processing näite failipaigutus valdkonniti jagatud viitefailidega ja veel kaks näidet"
+  },
+  "pdf-processing/": {
+    "et": "pdf-processing/"
+  },
+  "reference/": {
+    "et": "reference/"
+  },
+  "finance.md": {
+    "et": "finance.md"
+  },
+  "sales.md": {
+    "et": "sales.md"
+  },
+  "BigQuery domain-organized skill": {
+    "et": "BigQuery oskus valdkonniti"
+  },
+  "Same one-level-deep pattern": {
+    "et": "Sama ühe tasandi muster"
+  },
+  "Reference files split by domain": {
+    "et": "Viitefailid valdkonna kaupa"
+  },
+  "anthropics/skills/skill-creator": {
+    "et": "anthropics/skills/skill-creator"
+  },
+  "A working example and a generation tool": {
+    "et": "Toimiv näide ja loomistööriist"
+  },
+  "Read its source as the format reference": {
+    "et": "Loe lähtekoodi vormingu näitena"
+  },
+  "The reference layout from Anthropic best-practices: SKILL.md links out, one level deep.": {
+    "et": "Anthropicu parimate tavade viidete paigutus: SKILL.md viitab edasi ühe tasandi võrra."
+  },
+  "8. Individual skills in wide use — front-end focus": {
+    "et": "8. Laialt kasutatavad oskused – rõhk esirakendusel"
+  },
+  "These are <em>libraries</em> (many skills), not atomic skills. Normal usage: cherry-pick a handful, don&#39;t install wholesale — section 8a names specific picks. Numbers below are from direct GitHub API checks (stars/forks/last-push), not aggregator claims.": {
+    "et": "Need on <em>teegid</em> (palju oskusi), mitte aatomoskused. Tavakasutus: nopi välja käputäis, ära paigalda kõike: jaotis 8a nimetab konkreetsed valikud. Allpool olevad arvud on GitHubi API otsepäringutest (tärnid, forkid, viimane push), mitte koondsaitide väidetest."
+  },
+  "Chrome DevTools adoption sits at the MCP server layer; the skill wrapper layer stays thin": {
+    "et": "Chrome DevToolsi kasutus on MCP-serveri kihis; oskuse ümbrise kiht jääb õhukeseks"
+  },
+  "MCP server layer: where adoption sits": {
+    "et": "MCP-serveri kiht: siin on kasutus"
+  },
+  "ChromeDevTools/chrome-devtools-mcp, official Google org": {
+    "et": "ChromeDevTools/chrome-devtools-mcp, Google’i ametlik org"
+  },
+  "DOM inspection, network capture, performance tracing, viewport emulation": {
+    "et": "DOM-i uurimine, võrgu jäädvustus, jõudluse jälgimine, vaateakna emuleerimine"
+  },
+  "64.2k stars": {
+    "et": "64,2k tärni"
+  },
+  "27 tools": {
+    "et": "27 tööriista"
+  },
+  "Skill layer: thin wrapper, not independently popular": {
+    "et": "Oskuse kiht: õhuke ümbris, eraldi pole populaarne"
+  },
+  "Listing sites republish the same wrapper. Write your own thin SKILL.md if needed.": {
+    "et": "Loendisaidid avaldavad sama ümbrist. Vajadusel kirjuta oma õhuke SKILL.md."
+  },
+  "ChromeDevTools/chrome-devtools-mcp, official": {
+    "et": "ChromeDevTools/chrome-devtools-mcp, Google’i"
+  },
+  "Google org": {
+    "et": "ametlik org"
+  },
+  "DOM inspection, network capture, performance": {
+    "et": "DOM-i uurimine, võrgu jäädvustus, jõudluse"
+  },
+  "tracing, viewport emulation": {
+    "et": "jälgimine, vaateakna emuleerimine"
+  },
+  "Skill layer: thin wrapper, not": {
+    "et": "Oskuse kiht: õhuke ümbris, eraldi"
+  },
+  "independently popular": {
+    "et": "pole populaarne"
+  },
+  "Listing sites republish the same wrapper.": {
+    "et": "Loendisaidid avaldavad sama ümbrist."
+  },
+  "Write your own thin SKILL.md if needed.": {
+    "et": "Vajadusel kirjuta oma õhuke SKILL.md."
+  },
+  "Install the MCP server first; the skill is optional glue.": {
+    "et": "Paigalda enne MCP-server; oskus on valikuline liim."
+  },
+  "Star counts for five front-end skill collections on a log scale": {
+    "et": "Viie esirakenduse oskustekogu tärnide arvud logaritmskaalal"
+  },
+  "GitHub stars (log scale)": {
+    "et": "GitHubi tärnid (logaritmskaala)"
+  },
+  "ConardLi/garden-skills": {
+    "et": "ConardLi/garden-skills"
+  },
+  "MiniMax-AI/skills": {
+    "et": "MiniMax-AI/skills"
+  },
+  "microsoft/skills": {
+    "et": "microsoft/skills"
+  },
+  "finfin/awesome-frontend-skills": {
+    "et": "finfin/awesome-frontend-skills"
+  },
+  "colbymchenry/frontend-audit-skill": {
+    "et": "colbymchenry/frontend-audit-skill"
+  },
+  "no thriving standalone front-end skill ecosystem: skills ship inside broader multi-skill repos": {
+    "et": "õitsvat eraldi esirakenduse oskuste ökosüsteemi pole: oskused on laiemates mitme oskusega repodes"
+  },
+  "no thriving standalone front-end skill ecosystem:": {
+    "et": "õitsvat eraldi esirakenduse oskuste ökosüsteemi pole:"
+  },
+  "skills ship inside broader multi-skill repos": {
+    "et": "oskused on laiemates mitme oskusega repodes"
+  },
+  "Repo health differs by orders of magnitude. Star count alone is not an adoption signal.": {
+    "et": "Repode tervis erineb suurusjärkudes. Tärnide arv üksi pole kasutuselevõtu märk."
+  },
+  "<strong>Chrome DevTools — adoption sits at the MCP-server layer, not the skill layer.</strong> <a href=\"https://github.com/ChromeDevTools/chrome-devtools-mcp\"><code>ChromeDevTools/chrome-devtools-mcp</code></a> — official Google org, 64.2k stars, 27 DevTools tools (DOM inspection, network capture, performance tracing, viewport emulation). That&#39;s what front-end devs actually install. A standalone SKILL.md wrapping it isn&#39;t independently popular — marketplace-listing hits (mcpservers.org, claudeskills.info, awesomeskill.ai, mcpmarket.com) just republish the same thin wrapper. Current practice: install the MCP server, write your own thin <code>SKILL.md</code> around it if needed.": {
+    "et": "<strong>Chrome DevTools: kasutus on MCP-serveri, mitte oskuse kihis.</strong> <a href=\"https://github.com/ChromeDevTools/chrome-devtools-mcp\"><code>ChromeDevTools/chrome-devtools-mcp</code></a>: Google’i ametlik org, 64,2k tärni, 27 DevToolsi tööriista (DOM-i uurimine, võrgu jäädvustus, jõudluse jälgimine, vaateakna emuleerimine). Just selle esirakenduse arendajad paigaldavad. Seda ümbritsev eraldi SKILL.md pole iseseisvalt populaarne: turgude loendite vasted (mcpservers.org, claudeskills.info, awesomeskill.ai, mcpmarket.com) avaldavad lihtsalt sama õhukese ümbrise. Praegune tava: paigalda MCP-server ja kirjuta vajadusel selle ümber oma õhuke <code>SKILL.md</code>."
+  },
+  "Small-team/individual-maintained collections, ranked by repo-health signal (all confirmed live, not archived):": {
+    "et": "Väikeste meeskondade ja üksikisikute hooldatud kogud, järjestatud repo tervise järgi (kõik kinnitatud elusaks, arhiveerimata):"
+  },
+  "<strong><a href=\"https://github.com/MiniMax-AI/skills\"><code>MiniMax-AI/skills</code></a></strong> — 14k stars, 1.2k forks, active. Dedicated <code>frontend-dev</code> skill. Backed by MiniMax (named commercial lab).": {
+    "et": "<strong><a href=\"https://github.com/MiniMax-AI/skills\"><code>MiniMax-AI/skills</code></a></strong>: 14k tärni, 1,2k forki, aktiivne. Eraldi oskus <code>frontend-dev</code>. Taga MiniMax (nimeline ärilabor)."
+  },
+  "<strong><a href=\"https://github.com/ConardLi/garden-skills\"><code>ConardLi/garden-skills</code></a></strong> — 17k stars, 1.9k forks, active. Maintained by Conard Li (named practitioner). Covers web design, image generation, knowledge retrieval alongside front-end skills — broader than pure front-end.": {
+    "et": "<strong><a href=\"https://github.com/ConardLi/garden-skills\"><code>ConardLi/garden-skills</code></a></strong>: 17k tärni, 1,9k forki, aktiivne. Hooldab Conard Li (nimeline praktik). Katab veebidisaini, pildiloomet ja teadmiste otsingut esirakenduse oskuste kõrval: laiem kui puhas esirakendus."
+  },
+  "<strong><a href=\"https://github.com/microsoft/skills\"><code>microsoft/skills</code></a></strong> — 3.4k stars, 397 forks. Official Microsoft org. Scoped to skills/MCP servers/custom agents/AGENTS.md for grounding coding agents — includes Playwright testing/visual-regression guidance (cross-ref <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a>).": {
+    "et": "<strong><a href=\"https://github.com/microsoft/skills\"><code>microsoft/skills</code></a></strong>: 3,4k tärni, 397 forki. Microsofti ametlik org. Piiritletud oskustele, MCP-serveritele, kohandatud agentidele ja AGENTS.md-le koodiagentide maandamiseks: sisaldab Playwrighti testimise ja visuaalse regressiooni juhiseid (vt ka <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a>)."
+  },
+  "<strong><a href=\"https://github.com/finfin/awesome-frontend-skills\"><code>finfin/awesome-frontend-skills</code></a></strong> — 280 stars, 43 forks. Small, but scoped exactly to this (curated, <code>npx skills add</code>, front-end only). New-but-promising: low absolute signal, scope matches directly.": {
+    "et": "<strong><a href=\"https://github.com/finfin/awesome-frontend-skills\"><code>finfin/awesome-frontend-skills</code></a></strong>: 280 tärni, 43 forki. Väike, kuid täpselt sellele piiritletud (kureeritud, <code>npx skills add</code>, ainult esirakendus). Uus, kuid paljulubav: absoluutne signaal nõrk, ulatus sobib otse."
+  },
+  "<strong><a href=\"https://github.com/colbymchenry/frontend-audit-skill\"><code>colbymchenry/frontend-audit-skill</code></a></strong> — 27 stars, 11 forks. One person&#39;s visual-regression auditing skill (compares live renders against design PNGs) — same category as Anthropic&#39;s own worked example (section 7). Low stars, not confirmed wide adoption.": {
+    "et": "<strong><a href=\"https://github.com/colbymchenry/frontend-audit-skill\"><code>colbymchenry/frontend-audit-skill</code></a></strong>: 27 tärni, 11 forki. Ühe inimese visuaalse regressiooni auditi oskus (võrdleb elavat renderdust disaini PNG-dega): sama kategooria mis Anthropicu enda näide (jaotis 7). Vähe tärne, lai kasutus kinnitamata."
+  },
+  "<code>anthropics/skills</code> (<code>web-artifacts-builder</code>, <code>frontend-design</code>, <code>webapp-testing</code>) is already covered in section 6 — the highest-confidence single source for front-end skills.": {
+    "et": "<code>anthropics/skills</code> (<code>web-artifacts-builder</code>, <code>frontend-design</code>, <code>webapp-testing</code>) on juba kaetud jaotises 6: kõige kindlam üksik allikas esirakenduse oskuste jaoks."
+  },
+  "<strong>Bottom line:</strong> no thriving standalone &quot;popular front-end skill&quot; ecosystem separate from these collections. A handful of named orgs/practitioners (MiniMax, Conard Li, Microsoft) ship front-end skills inside broader multi-skill repos, plus a couple of small, narrowly-scoped, low-star projects. Chrome DevTools is the clearest example: real adoption sits at the MCP-server layer, skill-wrapping stays thin.": {
+    "et": "<strong>Kokkuvõte:</strong> nendest kogudest eraldi õitsvat „populaarsete esirakenduse oskuste“ ökosüsteemi pole. Käputäis nimelisi organisatsioone ja praktikuid (MiniMax, Conard Li, Microsoft) pakub esirakenduse oskusi laiemates mitme oskusega repodes, lisaks paar väikest, kitsalt piiritletud, väheste tärnidega projekti. Chrome DevTools on selgeim näide: päris kasutus on MCP-serveri kihis, oskuse ümbris jääb õhukeseks."
+  },
+  "8a. Cherry-pick list — top individual front-end skills": {
+    "et": "8a. Noppimise loend – parimad üksikud esirakenduse oskused"
+  },
+  "Exact folder/skill names, checked against each repo&#39;s README. Install just the one skill, not the whole library.": {
+    "et": "Täpsed kausta- ja oskusenimed, kontrollitud iga repo README vastu. Paigalda ainult see üks oskus, mitte kogu teek."
+  },
+  "Cherry-pick list of front-end skills grouped by source repository": {
+    "et": "Esirakenduse oskuste noppimise loend lähterepo järgi rühmitatuna"
+  },
+  "de facto standard": {
+    "et": "de facto standard"
+  },
+  "frontend-design": {
+    "et": "frontend-design"
+  },
+  "web-artifacts-builder": {
+    "et": "web-artifacts-builder"
+  },
+  "webapp-testing": {
+    "et": "webapp-testing"
+  },
+  "3.4k stars": {
+    "et": "3,4k tärni"
+  },
+  "frontend-design-review": {
+    "et": "frontend-design-review"
+  },
+  "frontend-ui-dark-ts": {
+    "et": "frontend-ui-dark-ts"
+  },
+  "azure-microsoft-playwright-testing-ts": {
+    "et": "azure-microsoft-playwright-testing-ts"
+  },
+  "react-flow-node-ts": {
+    "et": "react-flow-node-ts"
+  },
+  "zustand-store-ts": {
+    "et": "zustand-store-ts"
+  },
+  "14k stars": {
+    "et": "14k tärni"
+  },
+  "frontend-dev": {
+    "et": "frontend-dev"
+  },
+  "17k stars": {
+    "et": "17k tärni"
+  },
+  "web-design-engineer": {
+    "et": "web-design-engineer"
+  },
+  "Pull only the one relevant skill from each mixed-purpose repo. Skip the rest.": {
+    "et": "Võta igast segarepost ainult üks asjakohane oskus. Ülejäänud jäta."
+  },
+  "Pull only the one relevant skill from each": {
+    "et": "Võta igast segarepost ainult üks"
+  },
+  "mixed-purpose repo. Skip the rest.": {
+    "et": "asjakohane oskus. Ülejäänud jäta."
+  },
+  "Install the single skill, not the library.": {
+    "et": "Paigalda üksik oskus, mitte teek."
+  },
+  "<strong>From <a href=\"https://github.com/anthropics/skills\"><code>anthropics/skills</code></a></strong> (de facto standard):": {
+    "et": "<strong>Repost <a href=\"https://github.com/anthropics/skills\"><code>anthropics/skills</code></a></strong> (de facto standard):"
+  },
+  "<code>frontend-design</code> — general front-end UI/layout generation.": {
+    "et": "<code>frontend-design</code>: üldine esirakenduse liidese ja paigutuse loomine."
+  },
+  "<code>web-artifacts-builder</code> — React 18 + TypeScript + Tailwind + shadcn/ui multi-component builds.": {
+    "et": "<code>web-artifacts-builder</code>: mitme komponendiga ehitused (React 18 + TypeScript + Tailwind + shadcn/ui)."
+  },
+  "<code>webapp-testing</code> — pairs with the above for testing.": {
+    "et": "<code>webapp-testing</code>: käib ülaltoodutega testimiseks kokku."
+  },
+  "<strong>From <a href=\"https://github.com/microsoft/skills\"><code>microsoft/skills</code></a></strong> (3.4k★, official Microsoft):": {
+    "et": "<strong>Repost <a href=\"https://github.com/microsoft/skills\"><code>microsoft/skills</code></a></strong> (3,4k★, ametlik Microsoft):"
+  },
+  "<code>frontend-design-review</code> — the front-end-design counterpart to Anthropic&#39;s, worth comparing rather than assuming duplication.": {
+    "et": "<code>frontend-design-review</code>: Anthropicu oma esirakenduse disaini vaste, tasub võrrelda, mitte eeldada dubleerimist."
+  },
+  "<code>frontend-ui-dark-ts</code> — dark-mode-aware UI patterns in TypeScript.": {
+    "et": "<code>frontend-ui-dark-ts</code>: tumeda režiimi teadlikud liidesemustrid TypeScriptis."
+  },
+  "<code>azure-microsoft-playwright-testing-ts</code> — Playwright-based automated browser testing.": {
+    "et": "<code>azure-microsoft-playwright-testing-ts</code>: Playwrightil põhinev automaatne brauseritestimine."
+  },
+  "<code>react-flow-node-ts</code> — React Flow node/diagram UI components.": {
+    "et": "<code>react-flow-node-ts</code>: React Flow sõlmede ja diagrammide liidesekomponendid."
+  },
+  "<code>zustand-store-ts</code> — Zustand state-management patterns.": {
+    "et": "<code>zustand-store-ts</code>: Zustandi olekuhalduse mustrid."
+  },
+  "<strong>From <a href=\"https://github.com/MiniMax-AI/skills\"><code>MiniMax-AI/skills</code></a></strong> (14k★):": {
+    "et": "<strong>Repost <a href=\"https://github.com/MiniMax-AI/skills\"><code>MiniMax-AI/skills</code></a></strong> (14k★):"
+  },
+  "<code>frontend-dev</code> — React/Next.js UI, animation, generative-art-asset workflows. The one relevant skill in the repo — the rest (mobile-native, PDF/DOCX/PPTX, music/voice) is out of scope here.": {
+    "et": "<code>frontend-dev</code>: React/Next.js liidese, animatsiooni ja generatiivsete kunstivarade töövood. Repo ainus asjakohane oskus: ülejäänu (mobiili natiiv, PDF/DOCX/PPTX, muusika ja hääl) on siin ulatusest väljas."
+  },
+  "<strong>From <a href=\"https://github.com/ConardLi/garden-skills\"><code>ConardLi/garden-skills</code></a></strong> (17k★):": {
+    "et": "<strong>Repost <a href=\"https://github.com/ConardLi/garden-skills\"><code>ConardLi/garden-skills</code></a></strong> (17k★):"
+  },
+  "<code>web-design-engineer</code> — front-end design for web pages, dashboards, prototypes, mockups. Again the one relevant skill in a mixed-purpose repo — pull this one, skip the rest.": {
+    "et": "<code>web-design-engineer</code>: veebilehtede, töölaudade, prototüüpide ja maketite esirakenduse disain. Jälle segarepo üks asjakohane oskus: võta see, ülejäänud jäta."
+  },
+  "<strong>Design-specific, not full design systems:</strong> <code>microsoft/skills/frontend-design-review</code> and <code>anthropics/skills/frontend-design</code> are the only two named, checkable, narrowly-scoped design-critique/generation skills found — both single-job, neither a full design-token suite. No standalone atomic repo doing only design-critique or token-enforcement at meaningful adoption exists beyond these two — a real, modest gap.": {
+    "et": "<strong>Disainispetsiifilised, mitte täisdisainisüsteemid:</strong> <code>microsoft/skills/frontend-design-review</code> ja <code>anthropics/skills/frontend-design</code> on ainsad kaks leitud nimelist, kontrollitavat ja kitsalt piiritletud disaini kriitika või loomise oskust: mõlemal üks töö, kumbki pole täielik disainitokenite komplekt. Peale nende kahe pole eraldi aatomrepot, mis teeks ainult disaini kriitikat või tokenite jõustamist ja oleks märkimisväärses kasutuses: päris, tagasihoidlik lünk."
+  },
+  "9. Individual atomic skills (single SKILL.md, not libraries)": {
+    "et": "9. Üksikud aatomoskused (üks SKILL.md, mitte teegid)"
+  },
+  "&quot;Atomic&quot; = does one coherent job, not one trivial thing — &quot;run a Chrome DevTools responsive-breakpoint check and report results&quot; counts; a whole planning/testing workflow system doesn&#39;t, however good.": {
+    "et": "„Aatom“ = teeb ühe tervikliku töö, mitte ühe tühise asja: „käivita Chrome DevToolsi responsiivsete murdepunktide kontroll ja anna tulemus“ loeb; terve plaanimise ja testimise töövoo süsteem ei loe, kui hea see ka poleks."
+  },
+  "Standalone atomic skill repos versus self-reported marketplace listings, and why a 24-skill collection does not count": {
+    "et": "Eraldiseisvad aatomoskuste repod võrreldes ise teatatud turukirjetega ja miks 24 oskusega kogu ei loe"
+  },
+  "Standalone repos (GitHub API)": {
+    "et": "Eraldi repod (GitHubi API)"
+  },
+  "lufox-digital/context7-skill": {
+    "et": "lufox-digital/context7-skill"
+  },
+  "98 stars, 8 forks": {
+    "et": "98 tärni, 8 forki"
+  },
+  "mgifford/accessibility-skills": {
+    "et": "mgifford/accessibility-skills"
+  },
+  "color-contrast: 68 stars, 5 forks": {
+    "et": "color-contrast: 68 tärni, 5 forki"
+  },
+  "softaworks/agent-toolkit": {
+    "et": "softaworks/agent-toolkit"
+  },
+  "commit-work: 2.8k stars, 268 forks": {
+    "et": "commit-work: 2,8k tärni, 268 forki"
+  },
+  "Marketplace-listed (self-reported)": {
+    "et": "Turul loetletud (ise teatatud)"
+  },
+  "agensi.io git-commit-writer": {
+    "et": "agensi.io git-commit-writer"
+  },
+  "most downloaded, own dashboard": {
+    "et": "enim allalaaditud, enda töölaual"
+  },
+  "agensi.io pr-description-writer": {
+    "et": "agensi.io pr-description-writer"
+  },
+  "same caveat": {
+    "et": "sama möönus"
+  },
+  "mcpmarket.com leaderboard": {
+    "et": "mcpmarket.com edetabel"
+  },
+  "ranked by repo stars, #1 diagram-maker-visualizer": {
+    "et": "repo tärnide järgi, nr 1 diagram-maker-visualizer"
+  },
+  "Does not hold up: addyosmani/agent-skills (126k stars) is a 24-skill collection": {
+    "et": "Ei pea vett: addyosmani/agent-skills (126k tärni) on 24 oskusega kogu"
+  },
+  "At the top of the adoption curve, named practitioners ship libraries, not atomic skills": {
+    "et": "Kasutuse tipus pakuvad nimelised praktikud teeke, mitte aatomoskusi"
+  },
+  "ranked by repo stars, #1": {
+    "et": "repo tärnide järgi, nr 1"
+  },
+  "diagram-maker-visualizer": {
+    "et": "diagram-maker-visualizer"
+  },
+  "Does not hold up:": {
+    "et": "Ei pea vett:"
+  },
+  "addyosmani/agent-skills (126k stars) is": {
+    "et": "addyosmani/agent-skills (126k tärni) on"
+  },
+  "a 24-skill collection": {
+    "et": "24 oskusega kogu"
+  },
+  "At the top of the adoption curve, named": {
+    "et": "Kasutuse tipus pakuvad nimelised"
+  },
+  "practitioners ship libraries, not atomic": {
+    "et": "praktikud teeke, mitte aatomoskusi"
+  },
+  "The atomic layer is real but small. Self-reported counts are weaker evidence.": {
+    "et": "Aatomkiht on päris, kuid väike. Ise teatatud arvud on nõrgem tõend."
+  },
+  "Genuinely standalone single-skill repos with real star-based adoption are rare. Most atomic skills live as one subfolder inside a larger collection (section 8). Where standalone repos exist, stars are mostly low-to-modest. Marketplace listings (mcpmarket.com, agensi.io) give each skill its own page and install count — but that&#39;s a self-reported metric, weaker sourcing, labeled as such below.": {
+    "et": "Päriselt eraldiseisvaid ühe oskusega ja tärnidel põhineva päris kasutusega reposid on vähe. Enamik aatomoskusi on suurema kogu alamkaustad (jaotis 8). Kus eraldi repod on, on tärne enamasti vähe kuni mõõdukalt. Turu loendid (mcpmarket.com, agensi.io) annavad igale oskusele oma lehe ja paigaldusarvu, kuid see on ise teatatud näitaja, nõrgem allikas, allpool nii märgitud."
+  },
+  "Standalone single-purpose repos (confirmed via GitHub API):": {
+    "et": "Eraldiseisvad üheotstarbelised repod (kinnitatud GitHubi API kaudu):"
+  },
+  "<strong><a href=\"https://github.com/lufox-digital/context7-skill\"><code>lufox-digital/context7-skill</code></a></strong> (moved from <code>netresearch</code>) — wraps Context7 docs lookup as a lightweight REST call, no MCP overhead. 98 stars, 8 forks. New owner since the first check (it was netresearch, a named German dev agency), so re-vet it. Cleanest &quot;one repo = one atomic skill&quot; example found, modest adoption.": {
+    "et": "<strong><a href=\"https://github.com/lufox-digital/context7-skill\"><code>lufox-digital/context7-skill</code></a></strong> (kolis <code>netresearch</code> alt): pakib Context7 dokumentatsiooni otsingu kergeks REST-kutseks ilma MCP lisakoormuseta. 98 tärni, 8 forki. Alates esimesest kontrollist uus omanik (varem netresearch, nimeline Saksa arendusagentuur), seega kontrolli uuesti. Puhtaim leitud näide „üks repo = üks aatomoskus“, tagasihoidlik kasutus."
+  },
+  "<strong><a href=\"https://github.com/mgifford/accessibility-skills\"><code>mgifford/accessibility-skills</code></a></strong> → <code>skills/color-contrast/SKILL.md</code> — repo is small (68 stars, 5 forks), but this subfolder specifically: a narrow WCAG contrast-check skill by Mike Gifford (named accessibility practitioner). Cite the skill, not the whole repo.": {
+    "et": "<strong><a href=\"https://github.com/mgifford/accessibility-skills\"><code>mgifford/accessibility-skills</code></a></strong> → <code>skills/color-contrast/SKILL.md</code>: repo on väike (68 tärni, 5 forki), kuid just see alamkaust: Mike Giffordi (nimeline ligipääsetavuse praktik) kitsas WCAG kontrasti kontrolli oskus. Viita oskusele, mitte tervele repole."
+  },
+  "<strong><a href=\"https://github.com/softaworks/agent-toolkit\"><code>softaworks/agent-toolkit</code></a></strong> → <code>skills/commit-work/SKILL.md</code> — repo (2.8k stars, 268 forks) is a library, but <code>commit-work</code> (stage changes, split into logical commits, write Conventional Commits) is single-job — cite at the subfolder level.": {
+    "et": "<strong><a href=\"https://github.com/softaworks/agent-toolkit\"><code>softaworks/agent-toolkit</code></a></strong> → <code>skills/commit-work/SKILL.md</code>: repo (2,8k tärni, 268 forki) on teek, kuid <code>commit-work</code> (lisa lavastusse, jaga loogilisteks commit’ideks, kirjuta Conventional Commits) teeb ühe töö: viita alamkausta tasandil."
+  },
+  "Marketplace-listed atomic skills — real, self-reported adoption:": {
+    "et": "Turul loetletud aatomoskused: päris, ise teatatud kasutus:"
+  },
+  "<strong><a href=\"https://agensi.io\"><code>agensi.io</code></a><code>/skills/git-commit-writer</code></strong> — staged-diff → Conventional Commits message. Agensi&#39;s most-downloaded skill by their own dashboard — not independently auditable.": {
+    "et": "<strong><a href=\"https://agensi.io\"><code>agensi.io</code></a><code>/skills/git-commit-writer</code></strong>: lavastatud diffist Conventional Commits sõnum. Agensi enda töölaua järgi enim allalaaditud oskus: sõltumatult auditeerida ei saa."
+  },
+  "<strong><code>agensi.io/skills/pr-description-writer</code></strong> — same marketplace, same caveat, PR-description generation from a diff.": {
+    "et": "<strong><code>agensi.io/skills/pr-description-writer</code></strong>: sama turg, sama möönus, PR-i kirjelduse loomine diffist."
+  },
+  "<strong><a href=\"https://mcpmarket.com\"><code>mcpmarket.com</code></a><code>/tools/skills/leaderboard</code></strong> — real, ranked by GitHub stars of each skill&#39;s underlying repo (confirmed, not a self-reported install count). Confirmed entries: <strong>#1 <code>diagram-maker-visualizer</code></strong> (standalone SVG/HTML/Excalidraw diagrams, zero deps), plus <code>next-js-turbopack-optimizer</code>, <code>frontend-slides</code>, <code>react-flow-implementation</code>, <code>frontend-performance-optimizer</code>, <code>context7-documentation-lookup</code>, <code>react-performance-optimization</code>, <code>react-code-fix-linter</code>.": {
+    "et": "<strong><a href=\"https://mcpmarket.com\"><code>mcpmarket.com</code></a><code>/tools/skills/leaderboard</code></strong>: päris, järjestatud iga oskuse aluseks oleva repo GitHubi tärnide järgi (kinnitatud, mitte ise teatatud paigaldusarv). Kinnitatud kirjed: <strong>nr 1 <code>diagram-maker-visualizer</code></strong> (eraldiseisvad SVG, HTML ja Excalidraw’ diagrammid, sõltuvusteta), lisaks <code>next-js-turbopack-optimizer</code>, <code>frontend-slides</code>, <code>react-flow-implementation</code>, <code>frontend-performance-optimizer</code>, <code>context7-documentation-lookup</code>, <code>react-performance-optimization</code>, <code>react-code-fix-linter</code>."
+  },
+  "<strong>What doesn&#39;t hold up:</strong> even a high-profile, checkable maintainer — <a href=\"https://github.com/addyosmani/agent-skills\"><code>addyosmani/agent-skills</code></a> (Addy Osmani, Chrome/web-perf work, 126k stars, active) — ships a 24-skill collection, not an atomic skill. Reinforces section 8: at the top of the adoption curve, named practitioners ship libraries, not single skills. The atomic layer is real but stays at modest scale.": {
+    "et": "<strong>Mis ei pea vett:</strong> isegi tuntud, kontrollitav hooldaja <a href=\"https://github.com/addyosmani/agent-skills\"><code>addyosmani/agent-skills</code></a> (Addy Osmani, Chrome’i ja veebi jõudluse töö, 126k tärni, aktiivne) pakub 24 oskusega kogu, mitte aatomoskust. Kinnitab jaotist 8: kasutuse tipus pakuvad nimelised praktikud teeke, mitte üksikuid oskusi. Aatomkiht on päris, kuid jääb tagasihoidlikku mahtu."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "<a href=\"https://code.claude.com/docs/en/skills\"><code>code.claude.com/docs/en/skills</code></a> — primary source for spec, frontmatter, locations, anti-patterns, progressive disclosure": {
+    "et": "<a href=\"https://code.claude.com/docs/en/skills\"><code>code.claude.com/docs/en/skills</code></a>: esmaallikas spetsifikatsiooni, päise, asukohtade, antimustrite ja järkjärgulise avamise jaoks"
+  },
+  "<a href=\"https://agentskills.io\"><code>agentskills.io</code></a> — the open Agent Skills spec": {
+    "et": "<a href=\"https://agentskills.io\"><code>agentskills.io</code></a>: avatud Agent Skillsi spetsifikatsioon"
+  },
+  "<code>aiforsystems.substack.com</code> post on Claude Code newcomer anti-patterns — cross-check": {
+    "et": "<code>aiforsystems.substack.com</code> postitus Claude Code’i uustulnukate antimustritest: ristkontroll"
+  },
+  "<a href=\"https://github.com/anthropics/skills\"><code>github.com/anthropics/skills</code></a> — direct fetch, confirmed stars/forks/structure": {
+    "et": "<a href=\"https://github.com/anthropics/skills\"><code>github.com/anthropics/skills</code></a>: otse alla toodud, tärnid, forkid ja struktuur kinnitatud"
+  },
+  "Search aggregation across <code>alirezarezvani.github.io</code>, <code>agensi.io</code>, <code>hidekazu-konishi.com</code>, <code>designrevision.com</code>, <code>firecrawl.dev</code> — cross-checked for scale/mechanics, not independent sourcing on their own": {
+    "et": "Koondotsing saitidelt <code>alirezarezvani.github.io</code>, <code>agensi.io</code>, <code>hidekazu-konishi.com</code>, <code>designrevision.com</code>, <code>firecrawl.dev</code>: võrreldud mastaabi ja mehaanika osas, üksi pole sõltumatud allikad"
+  },
+  "<a href=\"https://github.com/ChromeDevTools/chrome-devtools-mcp\"><code>github.com/ChromeDevTools/chrome-devtools-mcp</code></a> — checked directly, 64.2k stars (2026-12-23)": {
+    "et": "<a href=\"https://github.com/ChromeDevTools/chrome-devtools-mcp\"><code>github.com/ChromeDevTools/chrome-devtools-mcp</code></a>: kontrollitud otse, 64,2k tärni (2026-12-23)"
+  },
+  "<a href=\"https://github.com/MiniMax-AI/skills\"><code>github.com/MiniMax-AI/skills</code></a>, <a href=\"https://github.com/ConardLi/garden-skills\"><code>github.com/ConardLi/garden-skills</code></a>, <a href=\"https://github.com/microsoft/skills\"><code>github.com/microsoft/skills</code></a>, <a href=\"https://github.com/finfin/awesome-frontend-skills\"><code>github.com/finfin/awesome-frontend-skills</code></a>, <a href=\"https://github.com/colbymchenry/frontend-audit-skill\"><code>github.com/colbymchenry/frontend-audit-skill</code></a> — all direct GitHub API checks": {
+    "et": "<a href=\"https://github.com/MiniMax-AI/skills\"><code>github.com/MiniMax-AI/skills</code></a>, <a href=\"https://github.com/ConardLi/garden-skills\"><code>github.com/ConardLi/garden-skills</code></a>, <a href=\"https://github.com/microsoft/skills\"><code>github.com/microsoft/skills</code></a>, <a href=\"https://github.com/finfin/awesome-frontend-skills\"><code>github.com/finfin/awesome-frontend-skills</code></a>, <a href=\"https://github.com/colbymchenry/frontend-audit-skill\"><code>github.com/colbymchenry/frontend-audit-skill</code></a>: kõik otse GitHubi API-ga kontrollitud"
+  },
+  "Marketplace/SEO listing sites (<code>mcpservers.org</code>, <code>claudeskills.info</code>, <code>awesomeskill.ai</code>, <code>mcpmarket.com</code>) — surfaced in search, explicitly NOT treated as adoption-signal sources": {
+    "et": "Turgude ja SEO loendisaidid (<code>mcpservers.org</code>, <code>claudeskills.info</code>, <code>awesomeskill.ai</code>, <code>mcpmarket.com</code>): tulid otsingus välja, selgelt MITTE kasutuselevõtu signaali allikana"
+  }
+}

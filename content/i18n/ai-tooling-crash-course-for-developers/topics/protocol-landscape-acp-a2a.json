@@ -1,0 +1,650 @@
+{
+  "Stage 1 — Protocol Landscape: ACP, A2A, and CLI-vs-MCP": {
+    "et": "1. etapp – protokollide maastik: ACP, A2A ja CLI või MCP"
+  },
+  "Different rulesets for how an AI agent talks to other things: the files/programs it operates on, the editor it runs in, or agents built by someone else. Skim this if you&#39;re curious how these plug together. Skip it if you only use one and don&#39;t care how it&#39;s wired.": {
+    "et": "Eri reeglistikud selle kohta, kuidas AI-agent suhtleb muude asjadega: failide ja programmidega, millega ta töötab, redaktoriga, milles ta jookseb, või teiste loodud agentidega. Sirvi, kui tahad teada, kuidas need omavahel haakuvad. Jäta vahele, kui kasutad ainult üht ja ühendusviis sind ei huvita."
+  },
+  "0. What problem is this solving?": {
+    "et": "0. Millist probleemi see lahendab?"
+  },
+  "An AI coding agent needs to talk to several different things — files/APIs it operates on, the editor/terminal a person uses, sometimes other agents. Each is a separate integration problem, standardized separately rather than with one protocol:": {
+    "et": "AI-koodiagent peab suhtlema mitme eri asjaga: failid ja API-d, millega ta töötab, redaktor või terminal, mida inimene kasutab, vahel teised agendid. Igaüks on eraldi liidestamise probleem, standardiseeritud eraldi, mitte ühe protokolliga:"
+  },
+  "Four options, what each connects, and where a developer meets it": {
+    "et": "Neli varianti, mida igaüks ühendab ja kus arendaja sellega kokku puutub"
+  },
+  "MCP": {
+    "et": "MCP"
+  },
+  "agent ↔ tools / data": {
+    "et": "agent ↔ tööriistad ja andmed"
+  },
+  "Installing a tool integration for a coding agent": {
+    "et": "Koodiagendile tööriistaliidestuse paigaldamine"
+  },
+  "ACP": {
+    "et": "ACP"
+  },
+  "agent ↔ editor": {
+    "et": "agent ↔ redaktor"
+  },
+  "An editor advertises \"bring your own agent\"": {
+    "et": "Redaktor reklaamib „too oma agent“"
+  },
+  "A2A": {
+    "et": "A2A"
+  },
+  "agent ↔ agent": {
+    "et": "agent ↔ agent"
+  },
+  "Multi-agent products; rarely solo dev": {
+    "et": "Mitme agendiga tooted; üksikul arendajal harva"
+  },
+  "CLI": {
+    "et": "CLI"
+  },
+  "agent ↔ local machine": {
+    "et": "agent ↔ kohalik masin"
+  },
+  "\"MCP server, or just write a script?\"": {
+    "et": "„MCP-server või lihtsalt skript?“"
+  },
+  "Not a ranking: they solve different problems and coexist in one session": {
+    "et": "See pole pingerida: nad lahendavad eri probleeme ja elavad ühes sessioonis koos"
+  },
+  "Installing a tool integration for a coding": {
+    "et": "Koodiagendile tööriistaliidestuse"
+  },
+  "agent": {
+    "et": "agent"
+  },
+  "Not a ranking: they solve different": {
+    "et": "Pole pingerida: nad lahendavad eri"
+  },
+  "problems and coexist in one session": {
+    "et": "probleeme ja elavad ühes sessioonis koos"
+  },
+  "MCP for tools and data, ACP for the editor, A2A for other vendors' agents, a plain CLI when no protocol is needed.": {
+    "et": "MCP tööriistade ja andmete jaoks, ACP redaktorile, A2A teiste tootjate agentidele, tavaline CLI, kui protokolli pole vaja."
+  },
+  "<strong><a href=\"https://modelcontextprotocol.io/specification\">Model Context Protocol (MCP)</a></strong> — agent ↔ tools/data. Defines how an AI app (the &quot;host,&quot; e.g. an IDE or CLI agent) gets context (files, DB rows, search results) and calls functions (&quot;tools&quot;) exposed by a separate server. The protocol a developer is most likely to touch directly — installing an MCP server for GitHub, Postgres, Slack, etc.": {
+    "et": "<strong><a href=\"https://modelcontextprotocol.io/specification\">Model Context Protocol (MCP)</a></strong>: agent ↔ tööriistad ja andmed. Määrab, kuidas AI-rakendus („host“, nt IDE või käsurea agent) saab konteksti (faile, andmebaasi ridu, otsingutulemusi) ja kutsub funktsioone („tööriistu“), mida pakub eraldi server. Protokoll, millega arendaja puutub kõige tõenäolisemalt otse kokku: MCP-serveri paigaldamine GitHubi, Postgresi, Slacki jne jaoks."
+  },
+  "<strong><a href=\"https://agentclientprotocol.com\">Agent Client Protocol (ACP)</a></strong> — agent ↔ editor. Standardizes how a coding agent talks to the editor/IDE hosting it (diffs, open files, plans), so one editor can plug in any ACP-compliant agent instead of custom per-pairing integration.": {
+    "et": "<strong><a href=\"https://agentclientprotocol.com\">Agent Client Protocol (ACP)</a></strong>: agent ↔ redaktor. Standardib, kuidas koodiagent suhtleb teda majutava redaktori või IDE-ga (diffid, avatud failid, plaanid), nii et üks redaktor saab ühendada iga ACP-ga ühilduva agendi ilma iga paari jaoks eraldi liidestuseta."
+  },
+  "<strong><a href=\"https://a2a-protocol.org/latest/\">Agent-to-Agent (A2A)</a></strong> — agent ↔ agent, across separately-built systems. Lets independently-owned agents (different vendors, different frameworks) discover each other&#39;s capabilities and hand off tasks without knowing each other&#39;s internals.": {
+    "et": "<strong><a href=\"https://a2a-protocol.org/latest/\">Agent-to-Agent (A2A)</a></strong>: agent ↔ agent eraldi ehitatud süsteemide vahel. Laseb sõltumatute omanike agentidel (eri tootjad, eri raamistikud) teineteise võimekused avastada ja ülesandeid edasi anda, teadmata teineteise sisemust."
+  },
+  "Rough mental model: MCP = &quot;give my agent tools and data.&quot; ACP = &quot;let my agent plug into any editor.&quot; A2A = &quot;let my agent talk to someone else&#39;s agent.&quot;": {
+    "et": "Jäme mõttemudel: MCP = „anna mu agendile tööriistad ja andmed“. ACP = „las mu agent ühendub iga redaktoriga“. A2A = „las mu agent räägib kellegi teise agendiga“."
+  },
+  "A fourth, non-protocol option shows up constantly alongside these: for something small and local, just run a <strong>CLI</strong> command — no protocol, no standing server. That&#39;s the &quot;do I even need a protocol here&quot; question, and it&#39;s often the right answer for one repo, one machine, one-off work.": {
+    "et": "Nende kõrval tuleb pidevalt ette neljas, protokollita variant: millegi väikese ja kohaliku jaoks käivita lihtsalt <strong>CLI</strong> käsk, ilma protokolli ja püsiserverita. See on küsimus „kas mul on siin üldse protokolli vaja“ ja ühe repo, ühe masina ja ühekordse töö puhul on see sageli õige vastus."
+  },
+  "Where each shows up for a developer:": {
+    "et": "Kus arendaja igaühega kokku puutub:"
+  },
+  "MCP — installing a tool integration for a coding agent.": {
+    "et": "MCP: koodiagendile tööriistaliidestuse paigaldamine."
+  },
+  "ACP — an editor advertises &quot;bring your own agent&quot; support.": {
+    "et": "ACP: redaktor reklaamib „too oma agent“ tuge."
+  },
+  "A2A — mostly multi-agent <em>products</em> (a company&#39;s agents calling a partner&#39;s agent), not solo dev.": {
+    "et": "A2A: peamiselt mitme agendiga <em>tooted</em> (ettevõtte agendid kutsuvad partneri agenti), mitte üksikarendus."
+  },
+  "CLI-vs-MCP — every time &quot;should I build an MCP server for this, or just write a script&quot; comes up.": {
+    "et": "CLI või MCP: iga kord, kui tekib küsimus „kas ehitada selleks MCP-server või kirjutada lihtsalt skript“."
+  },
+  "Not a ranking — these solve different problems and normally coexist in one system (MCP to reach a database, ACP to talk to the editor, a CLI for a quick local check, all in the same session).": {
+    "et": "See pole pingerida: need lahendavad eri probleeme ja elavad tavaliselt ühes süsteemis koos (MCP andmebaasini, ACP redaktoriga suhtlemiseks, CLI kiireks kohalikuks kontrolliks, kõik samas sessioonis)."
+  },
+  "New topic surfaced from a ChatGPT-sourced dump (quarantine trail resolved and removed once processed). Covers the interface layer one level above individual tools — what connects to what, and when a protocol is even the right answer vs. a plain script. No pick — this is a map, not a recommendation to adopt any of these now.": {
+    "et": "Uus teema ChatGPT-st pärit kogumikust (karantiinijälg lahendati ja eemaldati pärast töötlemist). Katab üksikutest tööriistadest taseme võrra kõrgema liidesekihi: mis millega ühendub ja millal on protokoll üldse õige vastus võrreldes tavalise skriptiga. Valikut pole: see on kaart, mitte soovitus midagi neist praegu kasutusele võtta."
+  },
+  "<strong>Updated 2026-08-23</strong> (cowork research pass): ACP and A2A sections refreshed below. Both prior gaps (ACP&#39;s unnamed maintainer, A2A&#39;s unconfirmed 403&#39;d source) are now resolved. This doc&#39;s own MCP framing was checked against the 2026-07-28 stateless-protocol revision documented in <code>mcp-model-context-protocol.md</code> — §4&#39;s security citation already references that revision correctly, nothing else here needs correcting.": {
+    "et": "<strong>Uuendatud 2026-08-23</strong> (cowork-uurimisring): ACP ja A2A jaotised allpool värskendatud. Mõlemad varasemad lüngad (ACP nimetamata hooldaja, A2A kinnitamata, 403-ga blokeeritud allikas) on nüüd lahendatud. Dokumendi enda MCP raamistust võrreldi 2026-07-28 olekuta protokolli versiooniga, mis on dokumenteeritud failis <code>mcp-model-context-protocol.md</code>: §4 turvaviide osutab sellele versioonile juba õigesti, muu siin parandamist ei vaja."
+  },
+  "<strong>Updated 2026-12-23:</strong> Agent Skills is now an AAIF project, ACP has a v2 preview, A2A numbers refreshed.": {
+    "et": "<strong>Uuendatud 2026-12-23:</strong> Agent Skills on nüüd AAIF-i projekt, ACP-l on v2 eelvaade, A2A arvud värskendatud."
+  },
+  "1. The four-layer picture": {
+    "et": "1. Neljakihiline pilt"
+  },
+  "<strong>Agent ↔ tools/data</strong> — MCP (covered in depth in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a>).": {
+    "et": "<strong>Agent ↔ tööriistad ja andmed</strong>: MCP (põhjalikult dokumendis <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a>)."
+  },
+  "<strong>Agent ↔ editor/IDE</strong> — Agent Client Protocol (ACP).": {
+    "et": "<strong>Agent ↔ redaktor või IDE</strong>: Agent Client Protocol (ACP)."
+  },
+  "<strong>Agent ↔ agent</strong> — A2A (Agent-to-Agent).": {
+    "et": "<strong>Agent ↔ agent</strong>: A2A (Agent-to-Agent)."
+  },
+  "<strong>Agent ↔ local machine, small one-off ops</strong> — increasingly just a CLI script, no protocol.": {
+    "et": "<strong>Agent ↔ kohalik masin, väikesed ühekordsed toimingud</strong>: üha sagedamini lihtsalt CLI skript, protokollita."
+  },
+  "ACP connects editor to agent, MCP connects agent to tools, A2A connects agent to agent": {
+    "et": "ACP ühendab redaktori agendiga, MCP agendi tööriistadega, A2A agendi agendiga"
+  },
+  "Editor / IDE": {
+    "et": "Redaktor / IDE"
+  },
+  "Agent": {
+    "et": "Agent"
+  },
+  "Tools and data": {
+    "et": "Tööriistad ja andmed"
+  },
+  "Another agent": {
+    "et": "Teine agent"
+  },
+  "editor talks to agent": {
+    "et": "redaktor räägib agendiga"
+  },
+  "agent uses tools": {
+    "et": "agent kasutab tööriistu"
+  },
+  "A2A: agent talks to agent": {
+    "et": "A2A: agent räägib agendiga"
+  },
+  "Skills: know-how loaded into context": {
+    "et": "Skills: konteksti laaditud oskusteave"
+  },
+  "(not a wire protocol)": {
+    "et": "(mitte võrguprotokoll)"
+  },
+  "talks to the agent over ACP": {
+    "et": "räägib agendiga ACP kaudu"
+  },
+  "agent talks to agent": {
+    "et": "agent räägib agendiga"
+  },
+  "Skills: know-how loaded into context (not a": {
+    "et": "Skills: konteksti laaditud oskusteave (mitte"
+  },
+  "wire protocol)": {
+    "et": "võrguprotokoll)"
+  },
+  "Three different connections, easy to confuse because they all have three letters.": {
+    "et": "Kolm eri ühendust, mida on lihtne segi ajada, sest kõigil on kolmetäheline nimi."
+  },
+  "Genuinely different layers, not competing standards. Treating &quot;ACP vs MCP&quot; or &quot;CLI vs MCP&quot; as one winner-take-all choice is the wrong frame — each answers a different question.": {
+    "et": "Tõesti eri kihid, mitte konkureerivad standardid. „ACP või MCP“ või „CLI või MCP“ käsitlemine valikuna, kus võitja saab kõik, on vale raam: igaüks vastab eri küsimusele."
+  },
+  "2. Agent Client Protocol (ACP)": {
+    "et": "2. Agent Client Protocol (ACP)"
+  },
+  "<strong>What it is:</strong> standardizes communication between editors/IDEs and coding agents (confirmed from <a href=\"https://agentclientprotocol.com\"><code>agentclientprotocol.com</code></a>). Explicitly LSP-shaped: LSP let one editor speak to any language server without custom per-pairing work; ACP aims for the same with coding agents. Reuses MCP&#39;s JSON representations where possible, adds agentic-coding-specific types (e.g. structured diff display) MCP doesn&#39;t have.": {
+    "et": "<strong>Mis see on:</strong> standardib suhtlust redaktorite või IDE-de ja koodiagentide vahel (kinnitatud lehelt <a href=\"https://agentclientprotocol.com\"><code>agentclientprotocol.com</code></a>). Selgelt LSP eeskujul: LSP lasi ühel redaktoril rääkida iga keeleserveriga ilma iga paari jaoks eraldi tööta; ACP sihib sama koodiagentidega. Kasutab võimalusel MCP JSON-esitusi ja lisab agentsele koodimisele omased tüübid (nt struktureeritud diffi kuvamine), mida MCP-s pole."
+  },
+  "ACP maturity scorecard: governance, adoption, repository, transport": {
+    "et": "ACP küpsuse ülevaade: juhtimine, kasutuselevõtt, repo, transport"
+  },
+  "Zed + JetBrains": {
+    "et": "Zed + JetBrains"
+  },
+  "joint governance,": {
+    "et": "ühine juhtimine,"
+  },
+  "not an AAIF project": {
+    "et": "mitte AAIF-i projekt"
+  },
+  "foundation move: no date": {
+    "et": "sihtasutusse kolimine: kuupäeva pole"
+  },
+  "listed agents,": {
+    "et": "loetletud agenti,"
+  },
+  "self-listed: claims": {
+    "et": "ise lisatud: väidetav"
+  },
+  "support, not verified": {
+    "et": "tugi, kontrollimata"
+  },
+  "4.9k stars": {
+    "et": "4,9k tärni"
+  },
+  "598 forks; SDKs in Rust,": {
+    "et": "598 forki; SDK-d: Rust,"
+  },
+  "TypeScript, Python,": {
+    "et": "TypeScript, Python,"
+  },
+  "Java, Kotlin": {
+    "et": "Java, Kotlin"
+  },
+  "stdio only": {
+    "et": "ainult stdio"
+  },
+  "remote transport still": {
+    "et": "kaugtransport on endiselt"
+  },
+  "a draft proposal; working": {
+    "et": "mustand; töörühm"
+  },
+  "group formed 2026-04-22": {
+    "et": "loodud 2026-04-22"
+  },
+  "joint governance, not an AAIF project": {
+    "et": "ühine juhtimine, mitte AAIF-i projekt"
+  },
+  "listed agents, self-listed: claims support,": {
+    "et": "loetletud agenti, ise lisatud: väidetav"
+  },
+  "not verified": {
+    "et": "tugi, kontrollimata"
+  },
+  "598 forks; SDKs in Rust, TypeScript, Python,": {
+    "et": "598 forki; SDK-d: Rust, TypeScript, Python,"
+  },
+  "remote transport still a draft proposal;": {
+    "et": "kaugtransport on endiselt mustand;"
+  },
+  "working group formed 2026-04-22": {
+    "et": "töörühm loodud 2026-04-22"
+  },
+  "Real breadth across agents and editors, but remote-agent support has not shipped.": {
+    "et": "Päris laius agentide ja redaktorite seas, kuid kaugagentide tugi pole veel valmis."
+  },
+  "Without ACP every editor-agent pair needs custom work; with ACP one protocol sits in the middle": {
+    "et": "Ilma ACP-ta vajab iga redaktori ja agendi paar eraldi tööd; ACP-ga on keskel üks protokoll"
+  },
+  "Before: every pair needs custom work": {
+    "et": "Enne: iga paar vajab eraldi tööd"
+  },
+  "After: one protocol in the middle": {
+    "et": "Pärast: keskel üks protokoll"
+  },
+  "Editor 1": {
+    "et": "Redaktor 1"
+  },
+  "Agent 1": {
+    "et": "Agent 1"
+  },
+  "Editor 2": {
+    "et": "Redaktor 2"
+  },
+  "Agent 2": {
+    "et": "Agent 2"
+  },
+  "Editor 3": {
+    "et": "Redaktor 3"
+  },
+  "Agent 3": {
+    "et": "Agent 3"
+  },
+  "same idea as LSP: one editor, any language server. ACP: one editor, any coding agent.": {
+    "et": "sama mõte mis LSP-l: üks redaktor, iga keeleserver. ACP: üks redaktor, iga koodiagent."
+  },
+  "same idea as LSP: one editor, any language": {
+    "et": "sama mõte mis LSP-l: üks redaktor, iga"
+  },
+  "server. ACP: one editor, any coding agent.": {
+    "et": "keeleserver. ACP: üks redaktor, iga koodiagent."
+  },
+  "ACP does for coding agents what LSP did for language servers.": {
+    "et": "ACP teeb koodiagentidele sama, mida LSP tegi keeleserveritele."
+  },
+  "<strong>What it is not:</strong> doesn&#39;t replace MCP or Skills. MCP is agent↔tools; ACP is editor↔agent — an agent using ACP to talk to your editor still uses MCP (or CLI scripts) to talk to your filesystem, GitHub, etc.": {
+    "et": "<strong>Mis see ei ole:</strong> ei asenda MCP-d ega Skillsi. MCP on agent ↔ tööriistad; ACP on redaktor ↔ agent: agent, mis räägib ACP kaudu sinu redaktoriga, kasutab failisüsteemi, GitHubi jne jaoks endiselt MCP-d (või CLI skripte)."
+  },
+  "Maturity — both prior gaps resolved (2026-08-23 pass):": {
+    "et": "Küpsus: mõlemad varasemad lüngad lahendatud (ring 2026-08-23):"
+  },
+  "Jointly governed by <strong>Zed Industries and JetBrains</strong> (not Zed alone) — confirmed via the spec&#39;s <code>/community/governance</code> page.": {
+    "et": "Juhivad ühiselt <strong>Zed Industries ja JetBrains</strong> (mitte ainult Zed): kinnitatud spetsifikatsiooni lehelt <code>/community/governance</code>."
+  },
+  "Two lead maintainers hold veto authority: Ben Brandt (Zed), Sergey Ignatov (JetBrains, appointed 2026-02-18).": {
+    "et": "Vetoõigus on kahel juhtival hooldajal: Ben Brandt (Zed), Sergey Ignatov (JetBrains, määratud 2026-02-18)."
+  },
+  "Canonical repo moved to <a href=\"https://github.com/agentclientprotocol/agent-client-protocol\"><code>github.com/agentclientprotocol/agent-client-protocol</code></a> (out from under <code>zed-industries</code>), 4.9k★/598 forks, published <code>MAINTAINERS.md</code>/<code>GOVERNANCE.md</code>, official SDKs (Rust, TypeScript, Python, Java, Kotlin).": {
+    "et": "Põhirepo kolis aadressile <a href=\"https://github.com/agentclientprotocol/agent-client-protocol\"><code>github.com/agentclientprotocol/agent-client-protocol</code></a> (<code>zed-industries</code> alt välja), 4,9k★/598 forki, avaldatud <code>MAINTAINERS.md</code>/<code>GOVERNANCE.md</code>, ametlikud SDK-d (Rust, TypeScript, Python, Java, Kotlin)."
+  },
+  "<strong>Not</strong> an AAIF project, despite both maintaining orgs being AAIF members — governance page says they&#39;re &quot;working toward transitioning to an independent foundation,&quot; no date given.": {
+    "et": "<strong>Ei ole</strong> AAIF-i projekt, kuigi mõlemad hooldavad organisatsioonid on AAIF-i liikmed: juhtimise leht ütleb, et nad „working toward transitioning to an independent foundation“, kuupäeva pole."
+  },
+  "Adoption — real and broad, not Zed-only:": {
+    "et": "Kasutuselevõtt: päris ja lai, mitte ainult Zed:"
+  },
+  "~40 listed agents (Claude Agent, Codex CLI, Gemini CLI, GitHub Copilot, Cline, Goose, OpenCode, Cursor (now Grok Build), others).": {
+    "et": "~40 loetletud agenti (Claude Agent, Codex CLI, Gemini CLI, GitHub Copilot, Cline, Goose, OpenCode, Cursor (nüüd Grok Build) jt)."
+  },
+  "Editor/client support: JetBrains IDEs, Neovim, Emacs, VS Code extensions, Qt Creator, more (<code>/get-started/clients</code>, <code>/get-started/agents</code>).": {
+    "et": "Redaktorite ja klientide tugi: JetBrainsi IDE-d, Neovim, Emacs, VS Code’i laiendused, Qt Creator ja muud (<code>/get-started/clients</code>, <code>/get-started/agents</code>)."
+  },
+  "Caveat: self-listed directory pages — &quot;claims support,&quot; not verified conformance depth.": {
+    "et": "Möönus: need on ise täidetavad kataloogilehed: „väidetav tugi“, mitte kontrollitud vastavuse ulatus."
+  },
+  "Remote-agent support not shipped: stdio is still the only standard transport. A Transports Working Group formed 2026-04-22, and its <a href=\"https://agentclientprotocol.com/rfds/streamable-http-websocket-transport\">draft</a> covers Streamable HTTP plus WebSocket.": {
+    "et": "Kaugagentide tugi pole valmis: stdio on endiselt ainus standardne transport. 2026-04-22 loodi transpordi töörühm ja selle <a href=\"https://agentclientprotocol.com/rfds/streamable-http-websocket-transport\">mustand</a> katab Streamable HTTP ja WebSocketi."
+  },
+  "Other 2026 developments: an ACP Registry for cross-client agent discovery/install; Rust/TypeScript SDKs hit 1.0 on 2026-06-25. <strong>ACP v2 has been in preview since 2026-11-20</strong> and adds background work. Subagent sessions and session options are stable.": {
+    "et": "Muud 2026. aasta arengud: ACP register agentide leidmiseks ja paigaldamiseks eri klientides; Rusti ja TypeScripti SDK-d jõudsid 2026-06-25 versioonini 1.0. <strong>ACP v2 on eelvaates alates 2026-11-20</strong> ja lisab taustatöö. Alamagentide sessioonid ja sessiooni valikud on stabiilsed."
+  },
+  "3. Agent-to-Agent (A2A)": {
+    "et": "3. Agent-to-Agent (A2A)"
+  },
+  "<strong>What it is:</strong> protocol for agent↔agent communication — distinct from MCP (agent↔tool) and ACP (agent↔editor). Announced by Google (April 2025), donated to the Linux Foundation with founding orgs AWS, Cisco, Google, Microsoft, Salesforce, SAP, ServiceNow.": {
+    "et": "<strong>Mis see on:</strong> protokoll agentide omavaheliseks suhtluseks, erineb MCP-st (agent ↔ tööriist) ja ACP-st (agent ↔ redaktor). Google teatas sellest (aprill 2025) ja annetas Linux Foundationile koos asutajaliikmetega AWS, Cisco, Google, Microsoft, Salesforce, SAP, ServiceNow."
+  },
+  "Timeline of ACP and A2A milestones from April 2025 to August 2026": {
+    "et": "ACP ja A2A verstapostide ajajoon aprillist 2025 augustini 2026"
+  },
+  "Apr 2025": {
+    "et": "apr 2025"
+  },
+  "A2A announced by Google": {
+    "et": "Google teatab A2A-st"
+  },
+  "Feb 2026": {
+    "et": "veebr 2026"
+  },
+  "JetBrains maintainer joins ACP": {
+    "et": "JetBrainsi hooldaja liitub ACP-ga"
+  },
+  "Mar 2026": {
+    "et": "märts 2026"
+  },
+  "A2A v1.0 stable": {
+    "et": "A2A v1.0 stabiilne"
+  },
+  "Apr 2026": {
+    "et": "apr 2026"
+  },
+  "ACP transports WG; A2A: 150+ orgs": {
+    "et": "ACP transpordirühm; A2A: 150+ org"
+  },
+  "Jun 2026": {
+    "et": "juuni 2026"
+  },
+  "ACP SDKs hit 1.0": {
+    "et": "ACP SDK-d jõuavad 1.0-ni"
+  },
+  "Aug 2026": {
+    "et": "aug 2026"
+  },
+  "A2A joins AAIF": {
+    "et": "A2A liitub AAIF-iga"
+  },
+  "cyan = A2A violet = ACP amber = both": {
+    "et": "tsüaan = A2A, violetne = ACP, merevaik = mõlemad"
+  },
+  "Both are real and moving. Neither is urgent for a solo developer.": {
+    "et": "Mõlemad on päris ja liiguvad. Üksikarendajale pole kumbki kiireloomuline."
+  },
+  "<strong>Governance update, confirmed 2026-08-23</strong> (previously-blocked Axios source now superseded by primary sources): on <strong>2026-08-17</strong> — six days before this pass — <strong>A2A joined the Agentic AI Foundation (AAIF)</strong>, the same Linux Foundation entity hosting MCP, <code>goose</code>, and <code>AGENTS.md</code>. Confirmed directly against AAIF&#39;s blog/project pages (<a href=\"https://aaif.io/blog/a2a-joins-aaif\"><code>aaif.io/blog/a2a-joins-aaif</code></a>, <code>aaif.io/projects/agent2agent</code>). The protocol&#39;s own site (<a href=\"https://a2a-protocol.org/latest/\"><code>a2a-protocol.org</code></a>) hadn&#39;t been updated to mention AAIF as of this pass — stale, not wrong, since AAIF is itself a Linux Foundation body.": {
+    "et": "<strong>Juhtimise uuendus, kinnitatud 2026-08-23</strong> (varem blokeeritud Axiose allika asendavad nüüd esmaallikad): <strong>2026-08-17</strong>, kuus päeva enne seda ringi, <strong>liitus A2A Agentic AI Foundationiga (AAIF)</strong>, sama Linux Foundationi üksusega, mis majutab MCP-d, <code>goose</code>-i ja <code>AGENTS.md</code>-d. Kinnitatud otse AAIF-i blogi ja projektilehtede vastu (<a href=\"https://aaif.io/blog/a2a-joins-aaif\"><code>aaif.io/blog/a2a-joins-aaif</code></a>, <code>aaif.io/projects/agent2agent</code>). Protokolli enda sait (<a href=\"https://a2a-protocol.org/latest/\"><code>a2a-protocol.org</code></a>) polnud selle ringi ajaks veel AAIF-i mainima uuendatud: aegunud, mitte vale, sest AAIF ise on Linux Foundationi üksus."
+  },
+  "A2A hit <strong>v1.0</strong> (first stable spec) in March 2026: multi-tenancy, modernized security flows, signed Agent Cards for cryptographic identity. Linux Foundation&#39;s press release (2026-04-09) reports <strong>150+ participating organizations</strong> and enterprise production use — named implementers include Google Cloud, Microsoft (Azure AI Foundry, Copilot Studio), AWS (Bedrock AgentCore Runtime), Cisco, IBM, Salesforce, SAP, ServiceNow, plus LangGraph/CrewAI framework integration. Treat &quot;150+ organizations&quot; as a self-reported foundation participation count, not an audited deployment count.": {
+    "et": "A2A jõudis 2026. aasta märtsis <strong>versioonini v1.0</strong> (esimene stabiilne spetsifikatsioon): mitme rentniku tugi, ajakohastatud turvavood, allkirjastatud Agent Cardid krüptograafiliseks identiteediks. Linux Foundationi pressiteade (2026-04-09) teatab <strong>150+ osalevast organisatsioonist</strong> ja ettevõtete toodangukasutusest: nimeliste teostajate seas Google Cloud, Microsoft (Azure AI Foundry, Copilot Studio), AWS (Bedrock AgentCore Runtime), Cisco, IBM, Salesforce, SAP, ServiceNow ning LangGraphi ja CrewAI raamistike liidestus. Võta „150+ organisatsiooni“ sihtasutuse enda teatatud osalejate arvuna, mitte auditeeritud juurutuste arvuna."
+  },
+  "<strong>Relevance to this stack, honestly assessed:</strong> still low — a solo developer isn&#39;t building a multi-agent <em>product</em> where independently-owned agents negotiate with each other. The adoption breadth above changes &quot;is this real,&quot; not &quot;is this relevant to me.&quot; A2A matters when the multi-agent system <em>is</em> the product (comparable to when CrewAI/LangGraph/AutoGen becomes relevant — see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a> §&quot;Third-party orchestration frameworks&quot;). Not a near-term concern here.": {
+    "et": "<strong>Asjakohasus sellele pinule, ausalt hinnatuna:</strong> endiselt väike: üksikarendaja ei ehita mitme agendiga <em>toodet</em>, kus eri omanike agendid omavahel läbi räägivad. Ülaltoodud kasutuselevõtu laius muudab vastust küsimusele „kas see on päris“, mitte „kas see puudutab mind“. A2A loeb siis, kui mitme agendiga süsteem <em>ongi</em> toode (võrreldav sellega, millal CrewAI, LangGraph või AutoGen muutuvad oluliseks, vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a> §„Third-party orchestration frameworks“). Lähiajal siin mure pole."
+  },
+  "<strong>2026-12-23:</strong> still v1.0. The project now lists 170+ partner organizations, 27k★ and six official SDKs.": {
+    "et": "<strong>2026-12-23:</strong> endiselt v1.0. Projekt loetleb nüüd 170+ partnerorganisatsiooni, 27k★ ja kuus ametlikku SDK-d."
+  },
+  "4. CLI-scripts vs. MCP for local capabilities": {
+    "et": "4. CLI skriptid või MCP kohalike võimekuste jaoks"
+  },
+  "The practical decision that actually matters for a personal setup, more than either protocol above.": {
+    "et": "Praktiline otsus, mis isiklikus seadistuses tegelikult loeb, rohkem kui kumbki ülaltoodud protokoll."
+  },
+  "Decision flow between a CLI script and an MCP server, with least privilege applying to both": {
+    "et": "Otsustusvoog CLI skripti ja MCP-serveri vahel, vähimate õiguste põhimõte kehtib mõlemale"
+  },
+  "Small, local,": {
+    "et": "Väike, kohalik,"
+  },
+  "single-purpose?": {
+    "et": "üheotstarbeline?"
+  },
+  "Plain CLI script": {
+    "et": "Tavaline CLI skript"
+  },
+  "versioned with the repo": {
+    "et": "versioonitud koos repoga"
+  },
+  "yes": {
+    "et": "jah"
+  },
+  "External, reusable,": {
+    "et": "Väline, korduskasutatav,"
+  },
+  "multi-client?": {
+    "et": "mitmele kliendile?"
+  },
+  "no / unsure": {
+    "et": "ei / pole kindel"
+  },
+  "MCP server": {
+    "et": "MCP-server"
+  },
+  "worth the standing cost": {
+    "et": "püsikulu väärt"
+  },
+  "Either way": {
+    "et": "Mõlemal juhul"
+  },
+  "least privilege, explicit approval,": {
+    "et": "vähimad õigused, selge kinnitus,"
+  },
+  "sandboxing, auditability.": {
+    "et": "liivakast, auditeeritavus."
+  },
+  "\"Script\" is not automatically safer.": {
+    "et": "„Skript“ pole iseenesest turvalisem."
+  },
+  "Small, local, single-purpose?": {
+    "et": "Väike, kohalik, üheotstarbeline?"
+  },
+  "yes: Plain CLI script": {
+    "et": "jah: tavaline CLI skript"
+  },
+  "External, reusable, multi-client?": {
+    "et": "Väline, korduskasutatav, mitmele kliendile?"
+  },
+  "yes: MCP server": {
+    "et": "jah: MCP-server"
+  },
+  "sandboxing, auditability. \"Script\" is not": {
+    "et": "liivakast, auditeeritavus. „Skript“ pole"
+  },
+  "automatically safer.": {
+    "et": "iseenesest turvalisem."
+  },
+  "The decision that matters more than ACP versus A2A.": {
+    "et": "Otsus, mis loeb rohkem kui ACP või A2A."
+  },
+  "<strong>The pattern:</strong> for small, repo-local operations (<code>npm run test:affected</code>, a lint-and-report script, a &quot;find component context&quot; helper), an ordinary shell command a coding agent can already run is often simpler than standing up a dedicated MCP server:": {
+    "et": "<strong>Muster:</strong> väikeste, repo-siseste toimingute puhul (<code>npm run test:affected</code>, lindi ja raporti skript, „leia komponendi kontekst“ abiline) on tavaline shelli käsk, mida koodiagent juba käivitada saab, sageli lihtsam kui eraldi MCP-serveri püstitamine:"
+  },
+  "No extra server process or protocol layer to keep alive.": {
+    "et": "Pole lisaserveri protsessi ega protokollikihti, mida töös hoida."
+  },
+  "Already versioned with the repo, already familiar, already testable normally.": {
+    "et": "Juba koos repoga versioonitud, juba tuttav, juba tavapäraselt testitav."
+  },
+  "Works with any coding agent that can run a shell command — no MCP client support required.": {
+    "et": "Töötab iga koodiagendiga, mis saab shelli käsku käivitada: MCP-kliendi tuge pole vaja."
+  },
+  "Permissions are whatever your existing shell/sandbox already enforces.": {
+    "et": "Õigused on need, mida su olemasolev shell või liivakast juba jõustab."
+  },
+  "<strong>Where this doesn&#39;t apply:</strong> MCP earns its cost for genuinely <em>external</em>, <em>reusable</em>, <em>multi-client</em> integrations — a database connector, a GitHub API wrapper, anything meant to be discovered and called the same way from Claude Code, Cursor, and a teammate&#39;s IDE alike. <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a> §4a and §5 cover the same decision from the opposite direction (Skill-wrapping-a-CLI as the low-cost MCP alternative). General rule: CLI-first for anything local and single-purpose, MCP when it needs to be a standing, multi-client, discoverable service.": {
+    "et": "<strong>Kus see ei kehti:</strong> MCP tasub end ära päriselt <em>väliste</em>, <em>korduskasutatavate</em> ja <em>mitme kliendiga</em> liidestuste puhul: andmebaasi liidestus, GitHubi API ümbris, kõik, mida peaks ühtmoodi avastama ja kutsuma nii Claude Code’ist, Cursorist kui ka meeskonnakaaslase IDE-st. <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a> §4a ja §5 käsitlevad sama otsust vastassuunast (CLI-d ümbritsev oskus kui odav MCP alternatiiv). Üldreegel: kõige kohaliku ja üheotstarbelise puhul esmalt CLI, MCP siis, kui vaja on püsivat, mitme kliendiga, avastatavat teenust."
+  },
+  "<strong>The security correction:</strong> &quot;use a CLI script instead of MCP&quot; isn&#39;t automatically safer. A shell command with broad filesystem/network access isn&#39;t inherently more contained than a narrowly-scoped MCP tool. The real principle is least privilege, explicit approval, sandboxing, auditability — regardless of mechanism.": {
+    "et": "<strong>Turvalisuse parandus:</strong> „kasuta MCP asemel CLI skripti“ pole iseenesest turvalisem. Laia failisüsteemi- ja võrguligipääsuga shelli käsk pole loomu poolest rohkem piiratud kui kitsalt määratletud MCP-tööriist. Päris põhimõte on vähimad õigused, selge kinnitus, liivakast ja auditeeritavus, mehhanismist olenemata."
+  },
+  "MCP&#39;s own current security docs (<a href=\"https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices\"><code>modelcontextprotocol.io</code></a>, <code>2026-07-28</code>, fetched directly) confirm this:": {
+    "et": "MCP enda ajakohased turvadokumendid (<a href=\"https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices\"><code>modelcontextprotocol.io</code></a>, <code>2026-07-28</code>, otse alla toodud) kinnitavad seda:"
+  },
+  "<strong>Local MCP Server Compromise</strong> — a malicious local MCP server binary runs with the same privileges as the client, capable of data exfiltration or destructive commands exactly like an unreviewed shell script.": {
+    "et": "<strong>Kohaliku MCP-serveri kompromiteerimine</strong>: pahatahtlik kohalik MCP-serveri programm töötab kliendiga samade õigustega ning suudab andmeid välja viia või hävitavaid käske käivitada täpselt nagu üle vaatamata shelli skript."
+  },
+  "<strong>Confused deputy problem</strong> — a proxy server with a static client ID can be tricked into leaking an authorization code to an attacker.": {
+    "et": "<strong>Segaduses asetäitja probleem</strong>: staatilise kliendi-ID-ga puhverserveri saab panna lekitama autoriseerimiskoodi ründajale."
+  },
+  "<strong>Token passthrough</strong> — a server forwards a client&#39;s token to a downstream API without validating it was issued for that server.": {
+    "et": "<strong>Tokeni edasiandmine</strong>: server saadab kliendi tokeni allavoolu API-le, kontrollimata, et see anti välja just sellele serverile."
+  },
+  "Both confused-deputy and token-passthrough are explicit <code>MUST</code>/<code>MUST NOT</code> requirements in the current spec, not informal guidance. The source dump&#39;s other two claimed risks — prompt injection and untrusted tool metadata (&quot;tool poisoning&quot;) — are real but come from a different part of MCP&#39;s security story, already covered in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a> §4 via Cloud Security Alliance research. This page&#39;s scope is mostly OAuth/SSRF/local-execution risk — broader and more detailed than what&#39;s currently cited there (SSRF, state-handle hijacking, localhost redirect impersonation, mix-up attacks). That doc&#39;s §4 now cites this page too.": {
+    "et": "Nii segaduses asetäitja kui tokeni edasiandmine on praeguses spetsifikatsioonis selged <code>MUST</code>/<code>MUST NOT</code> nõuded, mitte mitteametlik juhis. Kogumiku ülejäänud kaks väidetud riski, prompti süstimine ja usaldamatud tööriista metaandmed („tööriista mürgitamine“), on päris, kuid tulevad MCP turvaloo teisest osast, mida katab juba <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a> §4 Cloud Security Alliance’i uurimuse kaudu. Selle lehe ulatus on peamiselt OAuthi, SSRF-i ja kohaliku käivitamise risk, laiem ja üksikasjalikum kui seal seni viidatud (SSRF, olekuviida kaaperdamine, localhost’i ümbersuunamise võltsimine, mix-up-ründed). Selle dokumendi §4 viitab nüüd ka sellele lehele."
+  },
+  "5. Agent Skills as an open standard — one claim checked": {
+    "et": "5. Agent Skills avatud standardina – üks väide kontrollitud"
+  },
+  "The source dump cited <a href=\"https://github.com/agentskills/agentskills\"><code>github.com/agentskills/agentskills</code></a> as &quot;the Agent Skills specification released as an open standard.&quot; Worth scrutinizing since <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> already establishes <code>platform.claude.com/docs</code> as the canonical spec source — a second repo claiming to be &quot;the standard&quot; could be overstatement or an unofficial fork.": {
+    "et": "Kogumik viitas repole <a href=\"https://github.com/agentskills/agentskills\"><code>github.com/agentskills/agentskills</code></a> kui „avatud standardina avaldatud Agent Skillsi spetsifikatsioonile“. Tasub uurida, sest <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> nimetab spetsifikatsiooni põhiallikaks juba <code>platform.claude.com/docs</code>: teine repo, mis väidab end olevat „standard“, võib olla liialdus või mitteametlik fork."
+  },
+  "Claim check of the agentskills repo: verdict not a rival, plus star counts for August and December": {
+    "et": "agentskills repo väite kontroll: otsus, et pole konkurent, ning tärnide arvud augustis ja detsembris"
+  },
+  "The claim": {
+    "et": "Väide"
+  },
+  "agentskills/agentskills is": {
+    "et": "agentskills/agentskills on"
+  },
+  "\"the spec released as an": {
+    "et": "„avatud standardina avaldatud"
+  },
+  "open standard\"": {
+    "et": "spetsifikatsioon“"
+  },
+  "The check": {
+    "et": "Kontroll"
+  },
+  "Direct fetch of the README,": {
+    "et": "README otse alla toodud,"
+  },
+  "compared with the canonical": {
+    "et": "võrreldud põhidokumentidega"
+  },
+  "platform.claude.com docs": {
+    "et": "platform.claude.com-is"
+  },
+  "The verdict": {
+    "et": "Otsus"
+  },
+  "Not a rival: same standard,": {
+    "et": "Pole konkurent: sama standard,"
+  },
+  "Anthropic-originated,": {
+    "et": "Anthropicult pärit,"
+  },
+  "now an AAIF project": {
+    "et": "nüüd AAIF-i projekt"
+  },
+  "Star count over time": {
+    "et": "Tärnide arv ajas"
+  },
+  "August 2026: 24.6k stars": {
+    "et": "august 2026: 24,6k tärni"
+  },
+  "December 2026: 28.4k stars": {
+    "et": "detsember 2026: 28,4k tärni"
+  },
+  "agentskills/agentskills is \"the spec": {
+    "et": "agentskills/agentskills on „avatud"
+  },
+  "released as an open standard\"": {
+    "et": "standardina avaldatud spetsifikatsioon“"
+  },
+  "Direct fetch of the README, compared with": {
+    "et": "README otse alla toodud, võrreldud"
+  },
+  "the canonical platform.claude.com docs": {
+    "et": "platform.claude.com-i põhidokumentidega"
+  },
+  "Anthropic-originated, now an AAIF": {
+    "et": "Anthropicult pärit, nüüd AAIF-i"
+  },
+  "project": {
+    "et": "projekt"
+  },
+  "August 2026": {
+    "et": "arhiveeritud august 2026"
+  },
+  "24.6k stars": {
+    "et": "24,6k tärni"
+  },
+  "December 2026": {
+    "et": "detsember 2026"
+  },
+  "28.4k stars": {
+    "et": "28,4k tärni"
+  },
+  "Same standard, now hosted by a neutral foundation.": {
+    "et": "Sama standard, mida nüüd majutab neutraalne sihtasutus."
+  },
+  "Direct fetch confirms it&#39;s not a rival: the repo&#39;s own README says the format &quot;was originally developed by Anthropic, released as an open standard, and has been adopted by a growing number of agent products.&quot; It frames itself as the open-ecosystem home for that same standard, and shows real activity — 28.4k stars and 2.1k forks as of 2026-12-23. Consistent with, not contradicting, <code>skill-libraries-and-marketplaces.md</code>. No correction needed there.": {
+    "et": "Otse alla toomine kinnitab, et see pole konkurent: repo enda README ütleb, et vorming „was originally developed by Anthropic, released as an open standard, and has been adopted by a growing number of agent products“. Repo esitleb end sama standardi avatud ökosüsteemi koduna ja näitab päris tegevust: 2026-12-23 seisuga 28,4k tärni ja 2,1k forki. Kooskõlas dokumendiga <code>skill-libraries-and-marketplaces.md</code>, mitte vastuolus. Seal pole parandust vaja."
+  },
+  "<strong>Governance changed in 2026:</strong> Agent Skills is now a project of the Agentic AI Foundation, next to MCP, A2A and <code>AGENTS.md</code>. Anthropic wrote the format, the foundation hosts it. The spec stays small: <code>name</code> (64 characters) and <code>description</code> (1,024 characters) are required, <code>license</code>, <code>compatibility</code>, <code>metadata</code> and an experimental <code>allowed-tools</code> are optional.": {
+    "et": "<strong>Juhtimine muutus 2026. aastal:</strong> Agent Skills on nüüd Agentic AI Foundationi projekt MCP, A2A ja <code>AGENTS.md</code> kõrval. Anthropic kirjutas vormingu, sihtasutus majutab seda. Spetsifikatsioon on endiselt väike: kohustuslikud on <code>name</code> (64 märki) ja <code>description</code> (1024 märki), valikulised <code>license</code>, <code>compatibility</code>, <code>metadata</code> ja katseline <code>allowed-tools</code>."
+  },
+  "6. Practical read for this setup": {
+    "et": "6. Praktiline järeldus selle seadistuse jaoks"
+  },
+  "Given this user&#39;s actual context — solo home developer, Angular-monorepo-adjacent work, already running Claude Code with subagents and MCP research done separately:": {
+    "et": "Arvestades selle kasutaja tegelikku olukorda (üksik koduarendaja, Angulari monorepo lähedane töö, juba kasutusel Claude Code alamagentidega ja eraldi tehtud MCP uurimus):"
+  },
+  "Traffic-light reading: act on CLI-first, know about ACP, ignore A2A for now": {
+    "et": "Valgusfoori lugem: tegutse CLI-eelistuse järgi, tea ACP-d, jäta A2A praegu kõrvale"
+  },
+  "Act on now": {
+    "et": "Tegutse kohe"
+  },
+  "CLI-first for small repo-local operations": {
+    "et": "CLI ennekõike väikeste repo-siseste toimingute jaoks"
+  },
+  "Know about": {
+    "et": "Tea"
+  },
+  "ACP: ~40 agents, Zed + JetBrains governance": {
+    "et": "ACP: ~40 agenti, Zedi ja JetBrainsi juhtimine"
+  },
+  "Not relevant yet": {
+    "et": "Veel mitte asjakohane"
+  },
+  "A2A: only when independently-owned agents must negotiate": {
+    "et": "A2A: ainult kui eri omanike agendid peavad läbi rääkima"
+  },
+  "A2A: only when independently-owned agents": {
+    "et": "A2A: ainult kui eri omanike agendid peavad"
+  },
+  "must negotiate": {
+    "et": "läbi rääkima"
+  },
+  "What this means for a solo developer.": {
+    "et": "Mida see üksikarendajale tähendab."
+  },
+  "<strong>Worth acting on now:</strong> CLI-first instinct for small repo-local operations. Before reaching for a new MCP server scoped to one repo, check whether a plain script does the job.": {
+    "et": "<strong>Tasub kohe järgida:</strong> väikeste repo-siseste toimingute puhul esmalt CLI. Enne ühe repoga piiratud uue MCP-serveri poole pöördumist kontrolli, kas tavaline skript teeb töö ära."
+  },
+  "<strong>Worth knowing about, not urgent to build around:</strong> ACP now has real breadth (~40 agents, multiple editors, joint Zed/JetBrains governance) — not a single-vendor experiment. Worth a look if a future editor switch or multi-agent-in-one-IDE need arises. Remote-agent/HTTP transport still isn&#39;t shipped, so nothing changes for a local stdio-only setup today.": {
+    "et": "<strong>Tasub teada, pole kiire selle ümber ehitada:</strong> ACP-l on nüüd päris laius (~40 agenti, mitu redaktorit, Zedi ja JetBrainsi ühine juhtimine): pole ühe tootja katsetus. Tasub vaadata, kui tulevikus tekib redaktori vahetus või vajadus mitme agendi järele ühes IDE-s. Kaugagentide ehk HTTP transport pole veel valmis, nii et ainult kohaliku stdio seadistuse jaoks täna midagi ei muutu."
+  },
+  "<strong>Not relevant yet:</strong> A2A. Revisit only if a future project&#39;s product architecture involves independently-owned agents negotiating with each other.": {
+    "et": "<strong>Veel mitte asjakohane:</strong> A2A. Vaata uuesti ainult siis, kui mõne tulevase projekti tootearhitektuuris peavad eri omanike agendid omavahel läbi rääkima."
+  },
+  "Open questions / weak sourcing": {
+    "et": "Lahtised küsimused ja nõrgad allikad"
+  },
+  "<strong>Resolved 2026-08-23:</strong> ACP&#39;s maintainers (Zed + JetBrains, named leads) and the A2A governance/adoption picture — both previously flagged unconfirmed, now sourced from primary pages (§2, §3).": {
+    "et": "<strong>Lahendatud 2026-08-23:</strong> ACP hooldajad (Zed ja JetBrains, nimelised juhid) ning A2A juhtimise ja kasutuselevõtu pilt: mõlemad varem kinnitamata, nüüd esmastelt lehtedelt (§2, §3)."
+  },
+  "ACP Registry&#39;s release date is unresolved — spec&#39;s <code>/updates</code> page dates it 2026-03-09, Zed&#39;s announcement blog dates it 2026-01-28. Possibly two distinct events (launch vs. stabilization) — don&#39;t cite a single date without rechecking.": {
+    "et": "ACP registri avaldamise kuupäev on lahtine: spetsifikatsiooni leht <code>/updates</code> dateerib selle 2026-03-09, Zedi teadaande blogi 2026-01-28. Võib-olla kaks eri sündmust (käivitus ja stabiliseerimine): ära viita ühele kuupäevale uuesti kontrollimata."
+  },
+  "ACP&#39;s stated goal of an independent foundation has no timeline — not confirmed whether it&#39;s active work or aspiration.": {
+    "et": "ACP väljaöeldud eesmärgil luua sõltumatu sihtasutus pole ajakava: pole kinnitatud, kas see on aktiivne töö või soov."
+  },
+  "A2A&#39;s partner count is self-reported, like the 150+ figure before it.": {
+    "et": "A2A partnerite arv on ise teatatud, nagu ka varasem 150+."
+  }
+}

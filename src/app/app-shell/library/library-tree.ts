@@ -1,15 +1,16 @@
 import type { TreeNode } from 'primeng/api';
+import { LibraryLanguage } from '../../shared/library-content/library-languages.generated';
 import { findLibraryDoc, findLibraryFolder } from '../../shared/library-content/library-lookup';
 
 /** Build a PrimeNG tree node for a library folder path. */
-export function folderToNode(path: string, expanded = false): TreeNode {
-  const folder = findLibraryFolder(path);
+export function folderToNode(path: string, language: LibraryLanguage, expanded = false): TreeNode {
+  const folder = findLibraryFolder(path, language);
   if (!folder) return { key: path, label: path, leaf: true };
 
   // Docs follow reading order (index.md `reading-order`), ties A–Z; then subfolders A–Z.
   const docs = [...folder.docs]
     .map((docPath) => {
-      const doc = findLibraryDoc(docPath);
+      const doc = findLibraryDoc(docPath, language);
       return {
         key: docPath,
         label: doc?.title ?? docPath,
@@ -25,9 +26,11 @@ export function folderToNode(path: string, expanded = false): TreeNode {
 
   const childFolders = [...folder.childFolders]
     .sort((a, b) =>
-      folderLabel(a).localeCompare(folderLabel(b), undefined, { sensitivity: 'base' }),
+      folderLabel(a, language).localeCompare(folderLabel(b, language), language, {
+        sensitivity: 'base',
+      }),
     )
-    .map((child) => folderToNode(child, false));
+    .map((child) => folderToNode(child, language, false));
 
   return {
     key: folder.path,
@@ -43,17 +46,23 @@ export function folderToNode(path: string, expanded = false): TreeNode {
  * folder and every descendant folder; otherwise only ancestors of
  * `focusPath` open.
  */
-export function buildFullLibraryTree(focusPath = '', expandFolder = ''): TreeNode[] {
+export function buildFullLibraryTree(
+  language: LibraryLanguage,
+  focusPath = '',
+  expandFolder = '',
+): TreeNode[] {
   const root = findLibraryFolder('');
   const tops = [...(root?.childFolders ?? [])].sort((a, b) =>
-    folderLabel(a).localeCompare(folderLabel(b), undefined, { sensitivity: 'base' }),
+    folderLabel(a, language).localeCompare(folderLabel(b, language), language, {
+      sensitivity: 'base',
+    }),
   );
   const focusTop = focusPath.split('/')[0] ?? '';
   const expandTop = expandFolder.split('/')[0] ?? '';
 
   return tops.map((path) => {
     const openTop = path === focusTop || path === expandTop;
-    const node = folderToNode(path, openTop);
+    const node = folderToNode(path, language, openTop);
 
     if (expandFolder && path === expandTop) {
       expandAncestors([node], expandFolder);
@@ -129,8 +138,8 @@ export function expandDescendants(node: TreeNode): void {
   }
 }
 
-function folderLabel(path: string): string {
-  return findLibraryFolder(path)?.title ?? path;
+function folderLabel(path: string, language: LibraryLanguage): string {
+  return findLibraryFolder(path, language)?.title ?? path;
 }
 
 function findNodeByKey(nodes: readonly TreeNode[], key: string): TreeNode | undefined {

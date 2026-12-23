@@ -1,15 +1,13 @@
 @if (folder(); as f) {
   @if (isRoot()) {
     <div class="library-landing stack">
-      <p class="eyebrow">Your writing · entryway</p>
-      <h1 class="library-title">Library</h1>
-      <p class="library-lede">
-        Open a collection to its index notes, or pick any file from the tree.
-      </p>
+      <p class="eyebrow">{{ strings.eyebrow }}</p>
+      <h1 class="library-title">{{ strings.library }}</h1>
+      <p class="library-lede">{{ strings.lede }}</p>
       <joo-keycap-grid class="library-tiles">
         @for (collection of collections(); track collection.path) {
           <joo-keycap
-            [fn]="collection.summary || 'Collection'"
+            [fn]="collection.summary || strings.collection"
             [label]="collection.title"
             [count]="collection.docCount"
             (click)="openCollection(collection.path)"
@@ -17,7 +15,7 @@
         }
       </joo-keycap-grid>
       @if (collections().length === 0) {
-        <p class="library-empty">No collections yet.</p>
+        <p class="library-empty">{{ strings.noCollections }}</p>
       }
     </div>
   } @else {
@@ -28,16 +26,14 @@
         <h1 class="library-title">{{ f.title }}</h1>
       }
 
-      @if (entryDoc(); as entry) {
+      @if (entryDocLink(); as entryLink) {
         <p class="library-entry-doc-action">
-          <a class="library-read-link" [routerLink]="['/library', ...entry.split('/')]">
-            Read index document &rarr;
-          </a>
+          <a class="library-read-link" [routerLink]="entryLink"> {{ strings.readIndex }} &rarr; </a>
         </p>
       }
 
       @if (filterChips().length > 0) {
-        <div class="library-filters" aria-label="Filters">
+        <div class="library-filters" [attr.aria-label]="strings.filters">
           @for (chip of filterChips(); track chip) {
             <span class="library-filter-chip">{{ chip }}</span>
           }
@@ -46,5 +42,5 @@
     </div>
   }
 } @else {
-  <p class="library-empty">Not found.</p>
+  <p class="library-empty">{{ strings.notFound }}</p>
 }

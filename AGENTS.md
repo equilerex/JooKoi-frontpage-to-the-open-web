@@ -114,6 +114,7 @@ Use the pinned python interpreter or direct CLI:
 - A call made outside a planning session, with reasoning, goes in `_architecture/plans/decision-history/NNN-slug.md` via the script's `new-decision`, numbered, never reused. Multi-part planning-session docs go in `_architecture/plans/YYYY-MM-DD-topic.md` (`new-plan`). Ship either in the same commit as the pattern it constrains.
 - Skills live in `.agents/skills/<name>/SKILL.md` — provider-agnostic, plain markdown.
 - Deterministic work goes in `scripts/`, not into a model's turn.
+- After editing library content, run `pnpm run content`: it lists translations that need filling (`content/i18n/README.md`).
 - `sources/` is human-authored data (editorial clock). `data/` is machine-observed data (fast clock).
 - Log completed work to `llm-progress-complete.jsonl`; track outstanding work in the items store (`_architecture/items.yaml`).
 - **Internal navigation must use Angular Router tooling (`RouterLink` / `Router.navigate`), never raw `href`.** Raw `<a href="/...">` triggers a full browser page load, wipes application and signal state, and breaks deployments on subpaths (like GitHub Pages) where root-relative URLs bypass `<base href>`. Raw `href` is reserved strictly for external outbound links (with `target="_blank"`).

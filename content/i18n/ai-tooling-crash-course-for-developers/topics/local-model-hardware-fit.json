@@ -1,0 +1,560 @@
+{
+  "Stage 1 — Local Model Use": {
+    "et": "1. etapp – kohalike mudelite kasutamine"
+  },
+  "Normally, chatting with an AI sends your words to a company&#39;s servers and back. Running a model &quot;locally&quot; puts a smaller version of that AI on your own machine instead — works offline, nothing you type leaves the computer.": {
+    "et": "Tavaliselt saadab AI-ga vestlemine su sõnad ettevõtte serveritesse ja tagasi. Mudeli käitamine „kohapeal“ paneb selle AI väiksema versiooni sinu enda masinasse: töötab võrguta ja miski, mida kirjutad, arvutist ei lahku."
+  },
+  "Worth knowing if you own a decent gaming PC and care about privacy, offline use, or avoiding per-use fees. Skip if you&#39;re happy using AI through a website or app and don&#39;t own powerful hardware.": {
+    "et": "Tasub teada, kui sul on korralik mänguriarvuti ja hoolid privaatsusest, võrguta kasutamisest või sellest, et ei peaks kasutuse eest maksma. Jäta vahele, kui sulle sobib AI veebilehel või rakenduses ja võimsat riistvara pole."
+  },
+  "Builds on Stage 0&#39;s consensus framing (8GB-class GPUs are an opportunistic batch tier, not a coding-assistant tier) with what&#39;s actually realistic on this specific rig — RTX 3070, 8GB VRAM, 64GB system RAM — and what else is worth knowing given hands-on 27B runs are already happening. No pick made; these are options.": {
+    "et": "Toetub 0. etapi üksmeelele (8 GB klassi GPU-d on juhuslike partiitööde, mitte koodiabilise tase) ja lisab, mis on just selles masinas päriselt teostatav (RTX 3070, 8 GB VRAM, 64 GB muutmälu) ning mida veel tasub teada, kui 27B mudeleid juba praktikas jooksutatakse. Valikut pole, need on variandid."
+  },
+  "<strong>Updated 2026-12-23:</strong> named models added for this hardware.": {
+    "et": "<strong>Uuendatud 2026-12-23:</strong> lisatud sellele riistvarale sobivad nimelised mudelid."
+  },
+  "What &quot;running a model locally&quot; means": {
+    "et": "Mida tähendab „mudelit kohapeal käitada“"
+  },
+  "A model is two things: a file of <strong>weights</strong> (the trained numbers — a few GB to hundreds of GB depending on size and quantization) and a <strong>runtime</strong> that loads those weights and executes them. &quot;Running locally&quot; means both live on your machine — the runtime does the inference (the forward pass that turns your prompt into a response) on your own CPU/GPU instead of over the network. No API key, no per-request call, no data leaving the machine unless you send it somewhere yourself.": {
+    "et": "Mudel on kaks asja: <strong>kaalude</strong> fail (treenitud arvud, mõnest GB-st sadade GB-deni olenevalt suurusest ja kvantimisest) ja <strong>käitusmootor</strong>, mis need kaalud laadib ja käivitab. „Kohapeal käitamine“ tähendab, et mõlemad on sinu masinas: mootor teeb järeldamise (läbimi, mis muudab prompti vastuseks) sinu enda protsessoril või GPU-l, mitte üle võrgu. Pole API-võtit ega päringupõhist kutset, andmed masinast ei lahku, kui sa neid ise kuhugi ei saada."
+  },
+  "Hosted API versus local weights and runtime, and the two scales of local use": {
+    "et": "Majutatud API võrreldes kohalike kaalude ja mootoriga ning kohaliku kasutuse kaks mõõtkava"
+  },
+  "Hosted API": {
+    "et": "Majutatud API"
+  },
+  "Running locally": {
+    "et": "Kohapeal"
+  },
+  "Provider servers": {
+    "et": "Teenusepakkuja serverid"
+  },
+  "weights + runtime": {
+    "et": "kaalud + mootor"
+  },
+  "Your text": {
+    "et": "Sinu tekst"
+  },
+  "over HTTP": {
+    "et": "üle HTTP"
+  },
+  "Weights file": {
+    "et": "Kaalude fail"
+  },
+  "a few GB to 100s of GB": {
+    "et": "mõnest GB-st sadadeni"
+  },
+  "Runtime": {
+    "et": "Käitusmootor"
+  },
+  "loads and executes it": {
+    "et": "laadib ja käivitab"
+  },
+  "Inline completion": {
+    "et": "Reasisene täiendus"
+  },
+  "under ~1-3B params, fast, modest hardware": {
+    "et": "alla ~1–3B parameetrit, kiire, tagasihoidlik riistvara"
+  },
+  "Full local chat / coding model": {
+    "et": "Täismahus kohalik vestlus- või koodimudel"
+  },
+  "7B-70B+, this is what the doc is about": {
+    "et": "7B–70B+, sellest see dokument räägib"
+  },
+  "Two scales of local use": {
+    "et": "Kohaliku kasutuse kaks mõõtkava"
+  },
+  "Weights plus runtime, on your machine.": {
+    "et": "Kaalud ja mootor sinu masinas."
+  },
+  "Different from a hosted API (Claude, GPT, Gemini) where weights and runtime live entirely on the provider&#39;s infrastructure and you only send/receive text over HTTP.": {
+    "et": "Erineb majutatud API-st (Claude, GPT, Gemini), kus kaalud ja mootor on täielikult teenusepakkuja taristus ning sina ainult saadad ja saad HTTP kaudu teksti."
+  },
+  "Two different scales of &quot;local&quot;": {
+    "et": "„Kohaliku“ kaks eri mõõtkava"
+  },
+  "Worth separating these, since they get lumped together but are very different in practice:": {
+    "et": "Neid tasub eristada, sest neid aetakse kokku, kuid praktikas on need väga erinevad:"
+  },
+  "<strong>Local inline code completion</strong> — small, fast models (often under 1-3B parameters) doing tab-completion or short suggestions inside an editor. Low latency requirement, low VRAM requirement, runs fine on modest hardware including laptops without a dedicated GPU.": {
+    "et": "<strong>Kohalik reasisene koodi täiendamine</strong>: väikesed kiired mudelid (sageli alla 1–3B parameetri), mis teevad redaktoris tabeldusklahviga täiendusi või lühikesi soovitusi. Vaja on väikest latentsust ja vähe VRAM-i, töötab hästi tagasihoidlikul riistvaral, sh eraldi GPU-ta sülearvutitel."
+  },
+  "<strong>A full local chat/coding model</strong> — a general-purpose model (commonly 7B-70B+ parameters) handling multi-turn conversations, larger context, or agentic tool use. This is the scale the rest of this document is about — it&#39;s a much heavier ask on VRAM and system RAM, and the practical ceiling on consumer hardware is the main subject below.": {
+    "et": "<strong>Täismahus kohalik vestlus- või koodimudel</strong>: üldotstarbeline mudel (tavaliselt 7B–70B+ parameetrit) mitmevoorulisteks vestlusteks, suurema konteksti või agentse tööriistakasutuse jaoks. Ülejäänud dokument räägib sellest mõõtkavast: see nõuab palju rohkem VRAM-i ja muutmälu ning allpool on põhiteema tarbijariistvara praktiline lagi."
+  },
+  "Why bother, given cloud frontier models are usually faster and better": {
+    "et": "Milleks vaeva näha, kui pilve tippmudelid on tavaliselt kiiremad ja paremad"
+  },
+  "For most coding tasks, a hosted frontier model outperforms anything on a single consumer GPU, and responds faster too. Local is worth it for specific situations, not as a general replacement:": {
+    "et": "Enamiku koodiülesannete puhul ületab majutatud tippmudel kõike, mis ühel tarbija-GPU-l jookseb, ja vastab ka kiiremini. Kohalik tasub end ära kindlates olukordades, mitte üldise asendusena:"
+  },
+  "Six situations where running a model locally is worth it": {
+    "et": "Kuus olukorda, kus mudeli kohapeal käitamine tasub"
+  },
+  "Cloud frontier models are usually faster and better. Local wins for specific reasons:": {
+    "et": "Pilve tippmudelid on tavaliselt kiiremad ja paremad. Kohalik võidab kindlatel põhjustel:"
+  },
+  "Privacy": {
+    "et": "Privaatsus"
+  },
+  "code that must not leave": {
+    "et": "kood, mis ei tohi lahkuda"
+  },
+  "Offline": {
+    "et": "Võrguta"
+  },
+  "no network wanted": {
+    "et": "võrku pole tarvis"
+  },
+  "Predictable cost": {
+    "et": "Ennustatav kulu"
+  },
+  "electricity, not tokens": {
+    "et": "elekter, mitte tokenid"
+  },
+  "Experiments": {
+    "et": "Katsetused"
+  },
+  "try quantization freely": {
+    "et": "proovi kvantimist vabalt"
+  },
+  "Batch jobs": {
+    "et": "Partiitööd"
+  },
+  "latency does not matter": {
+    "et": "latentsus pole oluline"
+  },
+  "Idle hardware": {
+    "et": "Jõude riistvara"
+  },
+  "overnight bulk work": {
+    "et": "öised suured tööd"
+  },
+  "Cloud frontier models are usually faster": {
+    "et": "Pilve tippmudelid on tavaliselt kiiremad"
+  },
+  "and better. Local wins for specific": {
+    "et": "ja paremad. Kohalik võidab kindlatel"
+  },
+  "reasons:": {
+    "et": "põhjustel:"
+  },
+  "code that must not": {
+    "et": "kood, mis ei tohi"
+  },
+  "leave": {
+    "et": "lahkuda"
+  },
+  "electricity, not": {
+    "et": "elekter, mitte"
+  },
+  "tokens": {
+    "et": "tokenid"
+  },
+  "try quantization": {
+    "et": "proovi kvantimist"
+  },
+  "freely": {
+    "et": "vabalt"
+  },
+  "latency does not": {
+    "et": "latentsus pole"
+  },
+  "matter": {
+    "et": "oluline"
+  },
+  "Reasons, not a general replacement.": {
+    "et": "Põhjused, mitte üldine asendus."
+  },
+  "<strong>Privacy/sensitive data</strong> — content that shouldn&#39;t leave the machine regardless of relative model quality (proprietary code, regulated data, anything under an NDA).": {
+    "et": "<strong>Privaatsed või tundlikud andmed</strong>: sisu, mis ei tohi masinast lahkuda, olgu mudeli kvaliteet milline tahes (ärisaladusega kood, reguleeritud andmed, kõik NDA all olev)."
+  },
+  "<strong>Offline use</strong> — no network connection available or wanted.": {
+    "et": "<strong>Võrguta kasutus</strong>: võrguühendust pole või seda ei soovita."
+  },
+  "<strong>Predictable cost</strong> — no per-token API billing; once the hardware is paid for, running the model costs electricity, not a metered bill. Matters most at high volume.": {
+    "et": "<strong>Ennustatav kulu</strong>: tokenipõhist API-arvet pole; kui riistvara on makstud, maksab mudeli käitamine elektrit, mitte mõõdetud arvet. Loeb enim suure mahu puhul."
+  },
+  "<strong>Experimentation</strong> — trying quantization, fine-tuning, or prompt techniques without burning API spend on every iteration.": {
+    "et": "<strong>Katsetamine</strong>: kvantimise, peenhäälestuse või promptimise võtete proovimine ilma igal korral API raha kulutamata."
+  },
+  "<strong>Batch/background jobs where latency doesn&#39;t matter</strong> — a job that runs for hours is fine if nobody&#39;s waiting on it synchronously.": {
+    "et": "<strong>Partii- ja taustatööd, kus latentsus ei loe</strong>: tunde kestev töö sobib, kui keegi seda otse ei oota."
+  },
+  "<strong>Using spare/idle hardware</strong> — a GPU that would otherwise sit idle overnight can run a bulk job for free instead of paying per-token for the same job on a hosted API.": {
+    "et": "<strong>Vaba riistvara kasutamine</strong>: öösel muidu jõude seisev GPU võib teha suure töö tasuta, selle asemel et sama töö eest majutatud API-s tokenite kaupa maksta."
+  },
+  "The rest of this document covers the hardware/software choices for the second scale above — a full local model, not inline completion.": {
+    "et": "Ülejäänud dokument käsitleb ülaltoodud teise mõõtkava riist- ja tarkvaravalikuid: täismahus kohalikku mudelit, mitte reasisest täiendamist."
+  },
+  "Runner: Ollama vs. alternatives": {
+    "et": "Käitaja: Ollama ja alternatiivid"
+  },
+  "<a href=\"https://github.com/ggml-org/llama.cpp\">llama.cpp</a> is the actual inference engine underneath — both <a href=\"https://ollama.com/\">Ollama</a> and <a href=\"https://lmstudio.ai/\">LM Studio</a> run llama.cpp (or an LM Studio fork of it) rather than competing with it. The pure inference-speed gap between them on identical <a href=\"https://github.com/ggml-org/ggml/blob/master/docs/gguf.md\">GGUF</a> weights is small on NVIDIA hardware (roughly 3-5%), so the choice is really about workflow, not raw speed:": {
+    "et": "<a href=\"https://github.com/ggml-org/llama.cpp\">llama.cpp</a> on tegelik järeldusmootor all: nii <a href=\"https://ollama.com/\">Ollama</a> kui <a href=\"https://lmstudio.ai/\">LM Studio</a> kasutavad llama.cpp-d (või LM Studio oma haru), mitte ei võistle sellega. Puhta järelduskiiruse vahe samade <a href=\"https://github.com/ggml-org/ggml/blob/master/docs/gguf.md\">GGUF</a>-kaalude puhul on NVIDIA riistvaral väike (umbes 3–5%), nii et valik on töövoo, mitte toore kiiruse küsimus:"
+  },
+  "Ollama and LM Studio both run llama.cpp; evaluate in one, serve with the other; vLLM does not fit": {
+    "et": "Ollama ja LM Studio kasutavad mõlemad llama.cpp-d; hinda ühes, teeninda teisega; vLLM ei sobi"
+  },
+  "llama.cpp: the inference engine underneath both": {
+    "et": "llama.cpp: mõlema all olev järeldusmootor"
+  },
+  "Ollama": {
+    "et": "Ollama"
+  },
+  "daemon, REST on :11434": {
+    "et": "taustateenus, REST pordil :11434"
+  },
+  "best for scripting": {
+    "et": "parim skriptimiseks"
+  },
+  "LM Studio": {
+    "et": "LM Studio"
+  },
+  "GUI to compare models": {
+    "et": "graafiline mudelite võrdlus"
+  },
+  "headless daemon too": {
+    "et": "ka peata teenus"
+  },
+  "vLLM": {
+    "et": "vLLM"
+  },
+  "built for concurrent users": {
+    "et": "mõeldud paljudele kasutajatele"
+  },
+  "not a fit here": {
+    "et": "siia ei sobi"
+  },
+  "evaluate in LM Studio -&gt; serve the winner with Ollama": {
+    "et": "hinda LM Studios -&gt; teeninda võitjat Ollamaga"
+  },
+  "llama.cpp: the inference engine": {
+    "et": "llama.cpp: mõlema all olev"
+  },
+  "underneath both": {
+    "et": "järeldusmootor"
+  },
+  "evaluate in LM Studio -&gt; serve the": {
+    "et": "hinda LM Studios -&gt; teeninda"
+  },
+  "winner with Ollama": {
+    "et": "võitjat Ollamaga"
+  },
+  "They coexist fine.": {
+    "et": "Need saavad hästi koos eksisteerida."
+  },
+  "<strong>Ollama</strong> (current tool) — a single background daemon, REST API on <code>localhost:11434</code>, model pulls via an OCI-style registry, headless by default. Best fit for scripting and automation — an overnight batch job calling a local endpoint fits this naturally.": {
+    "et": "<strong>Ollama</strong> (praegune tööriist): üks taustateenus, REST API aadressil <code>localhost:11434</code>, mudelid tõmmatakse OCI-laadsest registrist, vaikimisi ilma liideseta. Sobib kõige paremini skriptimiseks ja automatiseerimiseks, näiteks öine partiitöö, mis kutsub kohalikku otspunkti."
+  },
+  "<strong>LM Studio</strong> — polished GUI for browsing and comparing models side by side, plus a headless daemon (<code>llmster</code>, driven by an <code>lms</code> CLI) if scripting is wanted later. Better for <em>finding and evaluating</em> a model before committing to it than for daily automated use.": {
+    "et": "<strong>LM Studio</strong>: viimistletud graafiline liides mudelite sirvimiseks ja kõrvuti võrdlemiseks, lisaks peata teenus (<code>llmster</code>, mida juhib <code>lms</code> käsurida), kui hiljem on skriptimist vaja. Parem mudeli <em>leidmiseks ja hindamiseks</em> enne valikut kui igapäevaseks automaatkasutuseks."
+  },
+  "<strong>llama.cpp directly</strong> — only worth reaching for when something Ollama/LM Studio don&#39;t expose is needed: an exotic quantization format, a backend not yet wrapped, or a feature that landed upstream in the last few weeks and hasn&#39;t trickled down yet.": {
+    "et": "<strong>llama.cpp otse</strong>: tasub ainult siis, kui vaja on midagi, mida Ollama ja LM Studio ei paku: eksootiline kvantimisvorming, veel pakendamata taustamootor või viimastel nädalatel lisandunud funktsioon, mis pole veel edasi jõudnud."
+  },
+  "Practical middle ground several sources converge on: use LM Studio to evaluate/compare candidate models, Ollama to actually serve the winner for scripted/automated use. They coexist fine, at the cost of each keeping its own separate copy of downloaded weights.": {
+    "et": "Praktiline kesktee, millele mitu allikat jõuavad: kasuta LM Studiot kandidaatmudelite hindamiseks ja võrdlemiseks ning Ollamat võitja teenindamiseks skriptides ja automaatikas. Need sobivad koos, hinnaks on see, et kumbki hoiab allalaaditud kaaludest eraldi koopiat."
+  },
+  "<strong><a href=\"https://github.com/vllm-project/vllm\">vLLM</a></strong> is not a good fit here — it&#39;s built for serving concurrent users at production throughput (multi-request batching, <a href=\"https://blog.vllm.ai/2023/06/20/vllm.html\">PagedAttention</a> for GPU memory efficiency across many simultaneous requests). For a single person running jobs sequentially on one card, it adds real setup complexity without a matching benefit. Skip it unless multi-user serving becomes an actual requirement.": {
+    "et": "<strong><a href=\"https://github.com/vllm-project/vllm\">vLLM</a></strong> siia ei sobi: see on mõeldud paljude samaaegsete kasutajate teenindamiseks toodangu läbilaskevõimega (päringute partiistamine, <a href=\"https://blog.vllm.ai/2023/06/20/vllm.html\">PagedAttention</a> GPU mälu tõhusaks kasutamiseks paljude päringute korral). Ühele inimesele, kes jooksutab töid ühel kaardil järjest, lisab see seadistamise keerukust ilma vastava kasuta. Jäta vahele, kuni mitme kasutaja teenindamine päriselt vajalikuks saab."
+  },
+  "What&#39;s realistic on this hardware": {
+    "et": "Mis on sellel riistvaral realistlik"
+  },
+  "The reported 27B runs are almost certainly <strong>partially offloaded to system RAM</strong>, not fully in VRAM — that&#39;s what explains the multi-hour runtime. A 27B model at Q4_K_M quantization is roughly 17GB, well past the 3070&#39;s 8GB.": {
+    "et": "Kirjeldatud 27B käitused on peaaegu kindlasti <strong>osaliselt muutmällu tõstetud</strong>, mitte täielikult VRAM-is, see seletab mitmetunnist käitusaega. 27B mudel Q4_K_M kvantimisega on umbes 17 GB, palju üle 3070 8 GB."
+  },
+  "Model sizes against an 8 GB VRAM line: 9B fits, 27B spills to RAM, 70B is far out of reach": {
+    "et": "Mudelite suurused 8 GB VRAM-i piiri suhtes: 9B mahub, 27B valgub muutmällu, 70B on kaugel üle piiri"
+  },
+  "Model size at 4-bit (approximate)": {
+    "et": "Mudeli suurus 4-bitisena (umbkaudu)"
+  },
+  "~9B model": {
+    "et": "~9B mudel"
+  },
+  "7 GB fits in VRAM, fast": {
+    "et": "7 GB mahub VRAM-i, kiire"
+  },
+  "~27B model": {
+    "et": "~27B mudel"
+  },
+  "17 GB spills to system RAM, slow": {
+    "et": "17 GB valgub muutmällu, aeglane"
+  },
+  "~70B model": {
+    "et": "~70B mudel"
+  },
+  "40 GB far beyond one consumer GPU": {
+    "et": "40 GB, kaugel üle ühe tarbija-GPU"
+  },
+  "8 GB VRAM card": {
+    "et": "8 GB VRAM-iga kaart"
+  },
+  "~9B model: 7 GB": {
+    "et": "~9B mudel: 7 GB"
+  },
+  "fits in VRAM, fast": {
+    "et": "mahub VRAM-i, kiire"
+  },
+  "~27B model: 17 GB": {
+    "et": "~27B mudel: 17 GB"
+  },
+  "spills to system RAM, slow": {
+    "et": "valgub muutmällu, aeglane"
+  },
+  "~70B model: 40 GB": {
+    "et": "~70B mudel: 40 GB"
+  },
+  "far beyond one consumer GPU": {
+    "et": "kaugel üle ühe tarbija-GPU"
+  },
+  "Rough sizes. What fits in VRAM runs fast; the rest crawls through system RAM.": {
+    "et": "Umbkaudsed suurused. Mis mahub VRAM-i, on kiire; ülejäänu roomab läbi muutmälu."
+  },
+  "Fully-in-VRAM ceiling for this card: around a 9B model (Q4_K_M fits at ~7GB, 50+ tokens/sec). Anything larger spills layers to system RAM over PCIe — the slowdown already being traded off for overnight bulk work.": {
+    "et": "Selle kaardi täielikult VRAM-i mahtuv lagi: umbes 9B mudel (Q4_K_M mahub ~7 GB-sse, 50+ tokenit sekundis). Kõik suurem tõstab kihte PCIe kaudu muutmällu: see aeglustus, mida juba öiste suurte tööde nimel talutakse."
+  },
+  "So it&#39;s a real, unnamed choice: <strong>stay at ~9B for full-VRAM speed</strong>, or <strong>go 27B+ and accept the RAM-offload slowdown</strong> because the job&#39;s bulk/overnight and latency doesn&#39;t matter. Both are legitimate depending on the job — 9B is fine for straightforward classification/extraction, a slower 27B might produce better output for content curation or synthesis. Decide per task, not once for the whole setup.": {
+    "et": "Seega on see päris, nimetamata valik: <strong>jää ~9B juurde täie VRAM-i kiiruse nimel</strong> või <strong>võta 27B+ ja lepi muutmällu tõstmise aeglustusega</strong>, sest töö on suur ja öine ning latentsus ei loe. Mõlemad on olenevalt tööst õigustatud: 9B sobib lihtsaks liigitamiseks ja väljavõtteks, aeglasem 27B võib anda parema tulemuse sisu kureerimisel või sünteesil. Otsusta ülesande kaupa, mitte üks kord kogu seadistusele."
+  },
+  "Which models to try (December 2026)": {
+    "et": "Milliseid mudeleid proovida (detsember 2026)"
+  },
+  "Model": {
+    "et": "Mudel"
+  },
+  "Fits in 8GB VRAM?": {
+    "et": "Mahub 8 GB VRAM-i?"
+  },
+  "Use it for": {
+    "et": "Milleks kasutada"
+  },
+  "<a href=\"https://ollama.com/library/qwen3.5\">Qwen3.5 9B</a>, Q4": {
+    "et": "<a href=\"https://ollama.com/library/qwen3.5\">Qwen3.5 9B</a>, Q4"
+  },
+  "Barely: a 6.6GB download, leaving little room for context": {
+    "et": "Napilt: 6,6 GB allalaadimine, kontekstile jääb vähe ruumi"
+  },
+  "The usual first pick for this class of card": {
+    "et": "Tavaline esimene valik selle klassi kaardile"
+  },
+  "Gemma 4 E4B": {
+    "et": "Gemma 4 E4B"
+  },
+  "Yes": {
+    "et": "Jah"
+  },
+  "Smaller and faster runner-up": {
+    "et": "Väiksem ja kiirem teine valik"
+  },
+  "Qwen3.6 35B-A3B (mixture of experts)": {
+    "et": "Qwen3.6 35B-A3B (ekspertide segu)"
+  },
+  "No, offloads to RAM": {
+    "et": "Ei, läheb muutmällu"
+  },
+  "Overnight jobs. Only a small part of the model is active per token, so it slows down much less than a normal 27B": {
+    "et": "Öised tööd. Iga tokeni puhul töötab vaid väike osa mudelist, nii et aeglustub palju vähem kui tavaline 27B"
+  },
+  "For the last one, llama.cpp&#39;s <code>--n-cpu-moe</code> option keeps the expert layers in system RAM and the rest on the GPU. The picks come from community hardware guides, not a benchmark run here, so test them on your own task.": {
+    "et": "Viimase puhul hoiab llama.cpp valik <code>--n-cpu-moe</code> eksperdikihid muutmälus ja ülejäänu GPU-l. Valikud pärinevad kogukonna riistvarajuhenditest, mitte siin tehtud mõõtmisest, nii et proovi neid oma ülesandel."
+  },
+  "Ollama can also start a coding harness against a local model, for example <code>ollama launch claude --model qwen3.5</code>. It works, but a 9B model struggles with long agent sessions. Real local coding agents start around 24GB of VRAM with ~30B models.": {
+    "et": "Ollama saab käivitada ka koodiharnessi kohaliku mudeli peal, näiteks <code>ollama launch claude --model qwen3.5</code>. See töötab, kuid 9B mudel jääb pikkades agendisessioonides hätta. Päris kohalikud koodiagendid algavad umbes 24 GB VRAM-ist ja ~30B mudelitest."
+  },
+  "64GB system RAM gives real headroom for offloading — general guidance suggests ~2x the GPU&#39;s VRAM in system RAM as a comfortable minimum, and this rig is well past that ratio.": {
+    "et": "64 GB muutmälu annab ümbertõstmiseks päris varu: üldine juhis soovitab mugavaks miinimumiks umbes kahekordset GPU VRAM-i muutmälu ja see masin on sellest suhtest kaugel üle."
+  },
+  "Good-fit use cases, and which ones actually benefit from local": {
+    "et": "Sobivad kasutused ja millised neist saavad kohapealsusest päriselt kasu"
+  },
+  "Beyond what&#39;s already being tried (bulk content generation for curated lists):": {
+    "et": "Peale selle, mida juba proovitakse (kureeritud loendite sisu masstootmine):"
+  },
+  "Four use cases and whether local actually beats cloud for each": {
+    "et": "Neli kasutust ja kas kohalik tõesti võidab pilve"
+  },
+  "Metadata extraction,": {
+    "et": "Metaandmete väljavõte,"
+  },
+  "classification": {
+    "et": "liigitamine"
+  },
+  "Local wins on cost at volume and privacy, not quality.": {
+    "et": "Võidab hinnalt suure mahu puhul ja privaatsuses, mitte kvaliteedis."
+  },
+  "A cloud batch API is often cheaper and faster otherwise.": {
+    "et": "Muidu on pilve partii-API sageli odavam ja kiirem."
+  },
+  "Privacy-sensitive": {
+    "et": "Privaatsustundlik"
+  },
+  "processing": {
+    "et": "töötlus"
+  },
+  "The clearest case: local is the right choice,": {
+    "et": "Kõige selgem juhtum: kohalik on õige,"
+  },
+  "not just the cheaper one.": {
+    "et": "mitte lihtsalt odavam valik."
+  },
+  "Repo analysis,": {
+    "et": "Repo analüüs,"
+  },
+  "repetitive review": {
+    "et": "korduv ülevaatus"
+  },
+  "Good enough, free and slow for overnight runs.": {
+    "et": "Piisavalt hea, tasuta ja aeglane öisteks töödeks."
+  },
+  "Frontier cloud models still reason better about code.": {
+    "et": "Pilve tippmudelid arutlevad koodi üle endiselt paremini."
+  },
+  "Content curation,": {
+    "et": "Sisu kureerimine,"
+  },
+  "generation at scale": {
+    "et": "loomine suures mahus"
+  },
+  "Trade-off is latency (hours are fine) against": {
+    "et": "Kompromiss: latentsus (tunnid sobivad) võrreldes"
+  },
+  "cloud API cost at that volume.": {
+    "et": "pilve API kuluga selles mahus."
+  },
+  "Metadata extraction, classification": {
+    "et": "Metaandmete väljavõte, liigitamine"
+  },
+  "Local wins on cost at volume and privacy, not": {
+    "et": "Võidab hinnalt suurel mahul ja privaatsuses, mitte"
+  },
+  "quality. A cloud batch API is often cheaper": {
+    "et": "kvaliteedis. Pilve partii-API on sageli odavam"
+  },
+  "and faster otherwise.": {
+    "et": "ja kiirem."
+  },
+  "Privacy-sensitive processing": {
+    "et": "Privaatsustundlik töötlus"
+  },
+  "Repo analysis, repetitive review": {
+    "et": "Repo analüüs, korduv ülevaatus"
+  },
+  "Good enough, free and slow for overnight": {
+    "et": "Piisavalt hea, tasuta ja aeglane öisteks"
+  },
+  "runs. Frontier cloud models still reason": {
+    "et": "töödeks. Pilve tippmudelid arutlevad koodi"
+  },
+  "better about code.": {
+    "et": "üle paremini."
+  },
+  "Content curation, generation at scale": {
+    "et": "Sisu kureerimine ja loomine suures mahus"
+  },
+  "Local is the right call for privacy. For the rest it is a cost and latency trade.": {
+    "et": "Privaatsuse jaoks on kohalik õige. Muul juhul on see kulu ja latentsuse kompromiss."
+  },
+  "<strong>Metadata extraction / classification</strong> — genuinely benefits from local when done over a large volume of small, structurally similar inputs (e.g. tagging hundreds of URLs). A cloud API batch endpoint is often cheaper and faster for the same job unless privacy or offline availability specifically matters — local wins here on cost-at-volume and data-never-leaves-the-machine, not on raw quality.": {
+    "et": "<strong>Metaandmete väljavõte ja liigitamine</strong>: saab kohapealsusest päriselt kasu, kui töödelda on suur hulk väikeseid sarnase ülesehitusega sisendeid (nt sadade URL-ide sildistamine). Pilve partii-API on sama töö jaoks sageli odavam ja kiirem, kui privaatsus või võrguta kasutus pole eraldi oluline: kohalik võidab siin suure mahu hinnas ja selles, et andmed ei lahku masinast, mitte kvaliteedis."
+  },
+  "<strong>Privacy-sensitive processing</strong> — the clearest case where local is the <em>right</em> choice rather than just the cheaper one: content that shouldn&#39;t leave the machine regardless of relative model quality.": {
+    "et": "<strong>Privaatsustundlik töötlus</strong>: kõige selgem juhtum, kus kohalik on <em>õige</em>, mitte lihtsalt odavam valik: sisu, mis ei tohi masinast lahkuda, olgu mudelite kvaliteet milline tahes."
+  },
+  "<strong>Repository/codebase analysis, repetitive review passes</strong> — plausible fit for overnight batch runs, but frontier cloud models will likely still produce meaningfully better output for anything requiring real reasoning about code; treat local here as &quot;good enough, free, and slow&quot; rather than a quality upgrade.": {
+    "et": "<strong>Repo ja koodibaasi analüüs, korduvad ülevaatused</strong>: sobib ilmselt öisteks partiitöödeks, kuid pilve tippmudelid annavad kõige puhul, mis nõuab päris arutlust koodi üle, tõenäoliselt endiselt märgatavalt parema tulemuse; võta kohalikku siin kui „piisavalt hea, tasuta ja aeglane“, mitte kvaliteedi tõusu."
+  },
+  "<strong>Content curation/generation at scale</strong> — matches what&#39;s already being run; the tradeoff is genuinely about acceptable latency (hours are fine) vs. cloud API cost at that volume, not about local being categorically better.": {
+    "et": "<strong>Sisu kureerimine ja loomine suures mahus</strong>: vastab sellele, mida juba tehakse; kompromiss on tõesti lubatava latentsuse (tunnid sobivad) ja selle mahu pilve API kulu vahel, mitte see, et kohalik oleks põhimõtteliselt parem."
+  },
+  "New-but-promising, labeled as unverified": {
+    "et": "Uus, kuid paljulubav, märgitud kontrollimata"
+  },
+  "Search turned up claims of new 2026 quantization techniques (an &quot;APEX MoE quantization&quot; and &quot;FastDMS&quot; KV-cache compression, reportedly used to run a 27B model competitive with cloud frontier models) from a single low-traffic source (a Japanese-language blog on note.com) with no corroboration found elsewhere. <strong>This does not meet the evidence bar</strong> — flagging it only because it&#39;s the kind of claim worth a skeptical look later if it resurfaces from a more credible source, not as something to act on now.": {
+    "et": "Otsing tõi välja väited uute 2026. aasta kvantimisvõtete kohta („APEX MoE quantization“ ja KV-vahemälu tihendus „FastDMS“, mille abil olevat 27B mudel pilve tippmudelitega võrdväärselt tööle pandud) ühest vähekäidud allikast (jaapanikeelne blogi note.com-is), mujalt kinnitust ei leitud. <strong>See ei küüni tõendusnõude tasemele</strong>: märgin ainult seetõttu, et sellist väidet tasub hiljem kahtlevalt uurida, kui see usaldusväärsemast allikast uuesti välja tuleb, mitte praegu selle järgi tegutseda."
+  },
+  "Unverified single-source quantization claims versus firmer ground, and the practical default for the 3070": {
+    "et": "Kontrollimata ühe allika kvantimisväited võrreldes kindlama pinnaga ja 3070 praktiline vaikevalik"
+  },
+  "Unverified, do not act on": {
+    "et": "Kontrollimata, ära tegutse"
+  },
+  "APEX MoE quantization": {
+    "et": "APEX MoE kvantimine"
+  },
+  "FastDMS KV-cache compression": {
+    "et": "FastDMS KV-vahemälu tihendus"
+  },
+  "one low-traffic note.com blog": {
+    "et": "üks vähekäidud note.com blogi"
+  },
+  "no corroboration found": {
+    "et": "kinnitust ei leitud"
+  },
+  "Firmer ground": {
+    "et": "Kindlam pind"
+  },
+  "FP8 and NVFP4: standard for": {
+    "et": "FP8 ja NVFP4: tõhusa teenindamise"
+  },
+  "efficient serving on Hopper-class": {
+    "et": "standard Hopper-klassi riistvaral"
+  },
+  "6-bit: middle ground between": {
+    "et": "6-bitine: kesktee"
+  },
+  "4-bit and 8-bit": {
+    "et": "4- ja 8-bitise vahel"
+  },
+  "For the RTX 3070 today": {
+    "et": "RTX 3070 jaoks täna"
+  },
+  "Q4_K_M GGUF stays the default: ~1-2% perplexity loss, ~4x memory savings": {
+    "et": "Q4_K_M GGUF jääb vaikevalikuks: ~1–2% perplexity kadu, ~4x mälusääst"
+  },
+  "FP8 and NVFP4: standard for efficient serving": {
+    "et": "FP8 ja NVFP4: tõhusa teenindamise standard"
+  },
+  "on Hopper-class": {
+    "et": "Hopper-klassi riistvaral"
+  },
+  "6-bit: middle ground between 4-bit and 8-bit": {
+    "et": "6-bitine: kesktee 4- ja 8-bitise vahel"
+  },
+  "Q4_K_M GGUF stays the default: ~1-2%": {
+    "et": "Q4_K_M GGUF jääb vaikevalikuks: ~1–2%"
+  },
+  "perplexity loss, ~4x memory savings": {
+    "et": "perplexity kadu, ~4x mälusääst"
+  },
+  "Evidence bar: one uncorroborated blog is not enough.": {
+    "et": "Tõendusnõue: ühest kinnituseta blogist ei piisa."
+  },
+  "On firmer ground: FP8 and NVFP4 are becoming the standard for efficient serving on newer (Hopper-class) hardware, and 6-bit quantization is gaining traction as a quality/efficiency middle ground over the traditional 4-bit vs. 8-bit split — relevant mainly if a future hardware upgrade is on the table, less so for the 3070 today, where Q4_K_M GGUF remains the practical default (roughly 1-2% perplexity loss vs. full precision, ~4x memory savings).": {
+    "et": "Kindlamal pinnal: FP8 ja NVFP4 on muutumas uuema (Hopper-klassi) riistvara tõhusa teenindamise standardiks ning 6-bitine kvantimine kogub poolehoidu kvaliteedi ja tõhususe keskteena tavapärase 4- ja 8-bitise jaotuse kõrval. Oluline peamiselt siis, kui riistvara uuendamine on plaanis, 3070 puhul vähem, kus Q4_K_M GGUF jääb praktiliseks vaikevalikuks (umbes 1–2% perplexity kadu täistäpsusega võrreldes, ~4x mälusääst)."
+  },
+  "Sources": {
+    "et": "Allikad"
+  },
+  "codersera.com, appscale.blog, popularai.org, digitalapplied.com — 2026 Ollama/LM Studio/llama.cpp/vLLM comparison coverage": {
+    "et": "codersera.com, appscale.blog, popularai.org, digitalapplied.com – 2026. aasta Ollama, LM Studio, llama.cpp ja vLLM-i võrdlused"
+  },
+  "localllm.in, willitrunai.com — 8GB VRAM real-hardware benchmark coverage (RTX 3070 specifically)": {
+    "et": "localllm.in, willitrunai.com – 8 GB VRAM-i päris riistvara mõõtmised (just RTX 3070)"
+  },
+  "pinggy.io, compute-market.com — 2026 consumer-GPU local-LLM hardware guides (VRAM/system-RAM ratio guidance)": {
+    "et": "pinggy.io, compute-market.com – 2026. aasta tarbija-GPU kohalike LLM-ide riistvarajuhendid (VRAM-i ja muutmälu suhte juhised)"
+  },
+  "zylos.ai, patsnap.com — 2026 quantization-method survey coverage (FP8/NVFP4/6-bit)": {
+    "et": "zylos.ai, patsnap.com – 2026. aasta kvantimismeetodite ülevaated (FP8, NVFP4, 6-bitine)"
+  },
+  "note.com (APEX/FastDMS claim) — single-source, uncorroborated, explicitly flagged as unverified above": {
+    "et": "note.com (APEX-i ja FastDMS-i väide) – üks allikas, kinnituseta, ülal selgelt kontrollimata märgitud"
+  }
+}

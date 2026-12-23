@@ -1,0 +1,392 @@
+{
+  "Stage 1 — Harness Engineering, Context Engineering, Repository Legibility": {
+    "et": "1. etapp – harnessi tehnika, kontekstitehnika, repo loetavus"
+  },
+  "New topic (not covered by any prior stage-1 doc), surfaced via a ChatGPT-sourced breakdown (quarantine trail resolved and removed once processed). Covers what a harness actually is, how information flows through it, and what makes the surrounding codebase usable by it. No pick, practices to consider adopting, not a mandate.": {
+    "et": "Uus teema (ükski varasem 1. etapi dokument seda ei katnud), üles kerkinud ChatGPT-st pärit ülevaatest (karantiinijälg lahendati ja eemaldati pärast töötlemist). Katab, mis harness tegelikult on, kuidas info sellest läbi liigub ja mis teeb ümbritseva koodibaasi sellele kasutatavaks. Valikut pole, need on tavad, mida kaaluda, mitte kohustus."
+  },
+  "<strong>Split 2026-09-05:</strong> agent loops moved out to their own doc, <a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a> — a loop always runs inside some harness, but building one is a distinct enough topic to stand alone.": {
+    "et": "<strong>Jagatud 2026-09-05:</strong> agenditsüklid viidi eraldi dokumenti, <a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a>. Tsükkel jookseb alati mingi harnessi sees, kuid selle ehitamine on piisavalt eraldi teema."
+  },
+  "1. Harness engineering — what it actually means": {
+    "et": "1. Harnessi tehnika – mida see tegelikult tähendab"
+  },
+  "Per OpenAI&#39;s own framing (<code>openai.com/index/harness-engineering/</code> — confirmed real via independent secondary coverage; the page itself blocks direct fetching but three independent write-ups, including InfoQ and Milvus&#39;s technical blog, converge on the same content): a harness is the designed environment around an agent. The primary engineering job shifts from writing code to &quot;designing environments, specifying intent, and building feedback loops.&quot;": {
+    "et": "OpenAI enda sõnastuses (<code>openai.com/index/harness-engineering/</code>, olemasolu kinnitas sõltumatu teisene kajastus; leht ise ei lase end otse alla tõmmata, kuid kolm sõltumatut artiklit, sh InfoQ ja Milvuse tehnikablogi, jõuavad sama sisuni): harness on agendi ümber kavandatud keskkond. Inseneri põhitöö nihkub koodi kirjutamiselt „keskkondade kavandamisele, kavatsuse täpsustamisele ja tagasisideahelate ehitamisele“."
+  },
+  "Nested layers: model inside context, inside harness, inside repository legibility": {
+    "et": "Pesastatud kihid: mudel konteksti sees, see harnessi sees, see repo loetavuse sees"
+  },
+  "Repository legibility: a codebase an agent can navigate": {
+    "et": "Repo loetavus: koodibaas, milles agent orienteerub"
+  },
+  "Harness: tools, loop, guardrails, hooks": {
+    "et": "Harness: tööriistad, tsükkel, piirded, hook’id"
+  },
+  "Context: what is in the window right now": {
+    "et": "Kontekst: mis on praegu aknas"
+  },
+  "Model": {
+    "et": "Mudel"
+  },
+  "guesses next words": {
+    "et": "arvab järgmisi sõnu"
+  },
+  "Repository legibility: a codebase an": {
+    "et": "Repo loetavus: koodibaas, milles"
+  },
+  "agent can navigate": {
+    "et": "agent orienteerub"
+  },
+  "Harness: tools, loop, guardrails,": {
+    "et": "Harness: tööriistad, tsükkel,"
+  },
+  "hooks": {
+    "et": "piirded, hook’id"
+  },
+  "Context: what is in the window": {
+    "et": "Kontekst: mis on praegu"
+  },
+  "right now": {
+    "et": "aknas"
+  },
+  "Each layer is something you can engineer. The model is only the middle.": {
+    "et": "Igat kihti saab kujundada. Mudel on ainult keskel."
+  },
+  "OpenAI&#39;s own worked example: over one million lines of a real product generated with zero manually-written code, by:": {
+    "et": "OpenAI enda näide: üle miljoni rea päris toodet, ühtegi rida käsitsi kirjutamata, nii et:"
+  },
+  "making the repository structurally legible to agents,": {
+    "et": "repo tehti agentidele struktuurselt loetavaks,"
+  },
+  "encoding the project&#39;s core principles/conventions directly into the repo,": {
+    "et": "projekti põhimõtted ja tavad kirjutati otse reposse,"
+  },
+  "running scheduled background agent tasks that scan for convention deviations and submit their own refactoring PRs.": {
+    "et": "ajastatud taustaagendid otsisid tavadest kõrvalekaldeid ja esitasid ise refaktooringu PR-e."
+  },
+  "The dump&#39;s list of what a harness covers — tool access, permissions/sandboxing, context loading, planning/task state, retries/recovery, test execution, verification, subagents, compaction/memory, logging, stop conditions — is a reasonable inventory. But the <em>level</em> matters: this project already has real harness components without naming them as such.": {
+    "et": "Kogumiku loend sellest, mida harness katab (juurdepääs tööriistadele, õigused ja liivakast, konteksti laadimine, plaani ja ülesande olek, korduskatsed ja taastumine, testide käivitamine, kontroll, alamagendid, tihendamine ja mälu, logimine, peatumistingimused), on mõistlik inventuur. Kuid oluline on <em>tase</em>: selles projektis on päris harnessi osad juba olemas, lihtsalt neid ei nimetata nii."
+  },
+  "<code>AGENTS.md</code> files are context loading.": {
+    "et": "<code>AGENTS.md</code> failid on konteksti laadimine."
+  },
+  "<code>_architecture/items.yaml</code> and <code>llm-progress-complete.jsonl</code> are task state and logging.": {
+    "et": "<code>_architecture/items.yaml</code> ja <code>llm-progress-complete.jsonl</code> on ülesannete olek ja logimine."
+  },
+  "The Superpowers skill framework already active in this Claude Code session is a planning/verification layer.": {
+    "et": "Selles Claude Code’i sessioonis juba aktiivne Superpowersi oskuste raamistik on plaanimise ja kontrolli kiht."
+  },
+  "Naming it &quot;harness engineering&quot; doesn&#39;t change any of that. The value of the term: it names the <em>whole system</em> as one design surface, so a change to one part (adding a new skill) gets evaluated against how it affects the others (context budget, verification coverage) rather than in isolation.": {
+    "et": "Selle „harnessi tehnikaks“ nimetamine ei muuda midagi. Termini väärtus: see nimetab <em>kogu süsteemi</em> üheks disainipinnaks, nii et ühe osa muudatust (uue oskuse lisamist) hinnatakse selle järgi, kuidas see mõjutab teisi (konteksti eelarve, kontrolli katvus), mitte eraldi."
+  },
+  "2. Context engineering — real gap or already covered?": {
+    "et": "2. Kontekstitehnika – päris lünk või juba kaetud?"
+  },
+  "Checked against <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a> directly. That doc covers cost/economics of context (caching pricing, linear cost growth, compaction-vs-fresh tradeoffs) — a financial/mechanical framing.": {
+    "et": "Võrreldud otse dokumendiga <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a>. See katab konteksti kulu ja ökonoomikat (vahemälu hinnad, lineaarne kulu kasv, tihendamise ja uue alustamise kompromissid): rahaline ja mehaaniline vaade."
+  },
+  "Session economics asks about cost; context engineering asks whether the window holds the right things": {
+    "et": "Sessiooni ökonoomika küsib kulu; kontekstitehnika küsib, kas aknas on õiged asjad"
+  },
+  "Session economics": {
+    "et": "Sessiooni ökonoomika"
+  },
+  "does it cost too much?": {
+    "et": "kas see maksab liiga palju?"
+  },
+  "is quality degrading?": {
+    "et": "kas kvaliteet langeb?"
+  },
+  "Context engineering": {
+    "et": "Kontekstitehnika"
+  },
+  "is the right information in the window?": {
+    "et": "kas aknas on õige info?"
+  },
+  "is irrelevant material crowding it out?": {
+    "et": "kas ebaoluline tõrjub selle välja?"
+  },
+  "minimal, non-overlapping tool sets": {
+    "et": "väikesed, kattumatud tööriistakomplektid"
+  },
+  "just-in-time retrieval, not front-loading": {
+    "et": "otsi siis, kui vaja, mitte ette"
+  },
+  "structured notes as external memory": {
+    "et": "struktureeritud märkmed välismäluna"
+  },
+  "diverse examples over edge-case lists": {
+    "et": "mitmekesised näited, mitte erijuhtude loend"
+  },
+  "Context engineering practices": {
+    "et": "Kontekstitehnika tavad"
+  },
+  "Complementary, not the same discipline.": {
+    "et": "Täiendavad teineteist, pole sama distsipliin."
+  },
+  "Anthropic&#39;s <code>effective-context-engineering-for-ai-agents</code> article (fetched directly) defines a <strong>different, complementary</strong> discipline: &quot;the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference,&quot; guided by finding &quot;the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome.&quot; This is about <em>what</em> goes in the window, not what it costs once it&#39;s there.": {
+    "et": "Anthropicu artikkel <code>effective-context-engineering-for-ai-agents</code> (otse alla toodud) määratleb <strong>teise, täiendava</strong> distsipliini: „the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference“, mille eesmärk on leida „the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome“. Jutt on sellest, <em>mis</em> aknasse läheb, mitte mida see seal maksab."
+  },
+  "Concrete practices from the source, genuinely not covered in the existing session-economics doc:": {
+    "et": "Allika konkreetsed tavad, mida sessiooni ökonoomika dokument tõesti ei kata:"
+  },
+  "<strong>Minimal, non-overlapping tool sets</strong> that return token-efficient information. Tool bloat and ambiguous tool overlap actively confuses the model, independent of any cost concern.": {
+    "et": "<strong>Väikesed, kattumatud tööriistakomplektid</strong>, mis tagastavad tokeneid säästvalt infot. Tööriistade paisumine ja ebaselge kattuvus ajab mudelit segadusse ka siis, kui kulu pole mureks."
+  },
+  "<strong>&quot;Just-in-time&quot; context</strong> — agents dynamically retrieve data via tools at the moment it&#39;s needed (file paths, stored queries, links as lightweight identifiers) instead of front-loading everything into the system prompt. Same principle Agent Skills&#39; progressive disclosure already implements at the skill level (covered in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>) — repeats at the tool-design level too.": {
+    "et": "<strong>Kontekst „just õigel ajal“</strong>: agendid toovad andmed tööriistadega siis, kui neid vaja on (failiteed, salvestatud päringud, lingid kergete tunnustena), mitte ei laadi kõike ette süsteemiprompti. Sama põhimõtet, mida Agent Skillsi järkjärguline avamine rakendab juba oskuse tasandil (vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>), saab korrata ka tööriistade disainis."
+  },
+  "<strong>Structured note-taking as persistent external memory</strong> — distinct from compaction (compaction summarizes what happened; note-taking is the agent deliberately writing durable facts to a file as it works, meant to be read back later). Close to, but not identical to, the Topic #10 memory-ledger question — cross-reference when that pick is made.": {
+    "et": "<strong>Struktureeritud märkmed püsiva välismäluna</strong>: erineb tihendamisest (tihendamine võtab toimunu kokku; märkmete puhul kirjutab agent töö käigus teadlikult püsivaid fakte faili, et neid hiljem lugeda). Lähedane, kuid mitte sama mis teema nr 10 mälupäeviku küsimus, lisa viide, kui see valik tehakse."
+  },
+  "<strong>Diverse canonical examples over exhaustive edge-case lists</strong> — a prompt-writing guideline, applies directly to how skills and <code>AGENTS.md</code> files should be written.": {
+    "et": "<strong>Mitmekesised tüüpnäited ammendavate erijuhtude loendite asemel</strong>: promptide kirjutamise juhis, mis kehtib otse oskuste ja <code>AGENTS.md</code> failide kohta."
+  },
+  "Net: real, complementary gap. Session-economics answers &quot;does this cost too much and is quality degrading.&quot; Context engineering answers &quot;is the right information in the window at all, and is there too much irrelevant material crowding it.&quot; Both matter, neither substitutes for the other.": {
+    "et": "Kokkuvõte: päris, täiendav lünk. Sessiooni ökonoomika vastab küsimusele „kas see maksab liiga palju ja kas kvaliteet langeb“. Kontekstitehnika vastab küsimusele „kas aknas on üldse õige info ja kas seda ei tõrju välja liiga palju ebaolulist“. Mõlemad loevad, kumbki ei asenda teist."
+  },
+  "3. Repository legibility": {
+    "et": "3. Repo loetavus"
+  },
+  "Named explicitly in OpenAI&#39;s harness-engineering piece as one of three pillars of their million-line experiment: a structured repository, with the project&#39;s conventions encoded directly into it (not left as tribal knowledge), so an agent starting fresh can discover what it needs from the repo itself rather than a person&#39;s memory or a Slack thread.": {
+    "et": "OpenAI harnessi tehnika artiklis nimetatud otse üheks kolmest miljonirealise katse sambast: struktureeritud repo, kuhu projekti tavad on otse sisse kirjutatud (mitte suulise pärimusena), nii et nullist alustav agent leiab vajaliku repost endast, mitte inimese mälust või Slacki lõimest."
+  },
+  "OpenAI's harness loop: a legible repo, agents, scheduled deviation scans, self-opened refactor PRs": {
+    "et": "OpenAI harnessi tsükkel: loetav repo, agendid, ajastatud kõrvalekallete otsing, ise avatud PR-id"
+  },
+  "Structured repo": {
+    "et": "Struktureeritud repo"
+  },
+  "conventions encoded in it": {
+    "et": "tavad on sinna kirjutatud"
+  },
+  "Agents work": {
+    "et": "Agendid töötavad"
+  },
+  "1M lines, zero hand-written": {
+    "et": "1M rida, käsitsi mitte ühtki"
+  },
+  "Scheduled agents scan": {
+    "et": "Ajastatud agendid otsivad"
+  },
+  "for convention deviations": {
+    "et": "tavadest kõrvalekaldeid"
+  },
+  "Open own refactor PRs": {
+    "et": "Avavad ise PR-e"
+  },
+  "the loop closes": {
+    "et": "ring sulgub"
+  },
+  "executable checks live in the system of record, not only in written docs": {
+    "et": "käivitatavad kontrollid elavad põhiallikas, mitte ainult kirjalikes dokumentides"
+  },
+  "then back to the structured repo": {
+    "et": "siis tagasi repo juurde"
+  },
+  "executable checks live in the system of": {
+    "et": "käivitatavad kontrollid elavad põhiallikas,"
+  },
+  "record, not only in written docs": {
+    "et": "mitte ainult kirjalikes dokumentides"
+  },
+  "The worked example behind the term, as OpenAI describes it.": {
+    "et": "Termini taga olev näide, nagu OpenAI seda kirjeldab."
+  },
+  "The dump&#39;s list — architecture notes, decision records, explicit test commands, known-failure documentation, generated codebase maps, schemas, executable validation, small coherent files — maps almost one-to-one onto conventions this repo and the JooKoi product repo already commit to: <code>JooKoi-frontpage-to-the-open-web/AGENTS.md</code> states &quot;Decisions are ADR-lite... one file per decision,&quot; names <code>ARCHITECTURE.md</code> as the whole-system doc (deferred to Stage 5, not built yet — a legibility gap by its own admission, not an oversight), and separates <code>sources/</code> (human-authored) from <code>data/</code> (machine-observed) explicitly so an agent can tell which clock governs which files without being told in conversation.": {
+    "et": "Kogumiku loend (arhitektuurimärkmed, otsuste kirjed, selged testikäsud, teadaolevate tõrgete dokumentatsioon, genereeritud koodibaasi kaardid, skeemid, käivitatav valideerimine, väikesed tervikfailid) vastab peaaegu üks ühele tavadele, mida see repo ja JooKoi tooterepo juba järgivad: <code>JooKoi-frontpage-to-the-open-web/AGENTS.md</code> ütleb „Decisions are ADR-lite... one file per decision“, nimetab <code>ARCHITECTURE.md</code> kogu süsteemi dokumendiks (lükatud 5. etappi, veel ehitamata: enda tunnistusel loetavuse lünk, mitte möödavaatamine) ja eraldab selgelt <code>sources/</code> (inimese kirjutatud) ja <code>data/</code> (masina vaadeldud), et agent teaks ilma vestluses ütlemata, milline kell millistele failidele kehtib."
+  },
+  "<strong>One real gap in this repo&#39;s own practice:</strong> executable checks as part of the system of record, not just written docs. OpenAI&#39;s background-agent pattern (scheduled tasks scanning for convention deviations, submitting their own fixes) is a step beyond what&#39;s here — this repo&#39;s conventions are currently enforced by whoever reads <code>AGENTS.md</code> before acting, not by anything that runs and checks. Given this repo&#39;s own stated anti-speculative-infrastructure stance (<code>docs/reasoning.md</code>), building a scheduled deviation-scanner now would be premature — not enough accumulated convention yet to make automated drift-checking worth the setup cost. A real future step once <code>skills/</code>/<code>prompts/</code> have real content, not something to build today.": {
+    "et": "<strong>Üks päris lünk selle repo enda praktikas:</strong> käivitatavad kontrollid põhiallika osana, mitte ainult kirjalikud dokumendid. OpenAI taustaagentide muster (ajastatud ülesanded, mis otsivad tavadest kõrvalekaldeid ja esitavad ise parandusi) on sammu võrra siinsest ees: selle repo tavasid jõustab praegu see, kes enne tegutsemist <code>AGENTS.md</code> loeb, mitte miski, mis käivitub ja kontrollib. Arvestades repo enda hoiakut spekulatiivse taristu vastu (<code>docs/reasoning.md</code>) oleks ajastatud kõrvalekallete otsija ehitamine praegu enneaegne: tavasid pole veel nii palju, et automaatne kontroll tasuks seadistamise vaeva. Päris tulevane samm, kui <code>skills/</code> ja <code>prompts/</code> saavad päris sisu, mitte tänane ülesanne."
+  },
+  "4. Cross-reference check — verification loops and subagents": {
+    "et": "4. Ristkontroll – kontrollitsüklid ja alamagendid"
+  },
+  "Per the source dump&#39;s overlap flags:": {
+    "et": "Kogumiku kattuvusmärgete järgi:"
+  },
+  "Two claims from the source dump, each already covered by an existing doc, so no new doc is needed": {
+    "et": "Kaks kogumiku väidet, mõlemad juba olemasoleva dokumendiga kaetud, nii et uut pole vaja"
+  },
+  "Claim in the dump": {
+    "et": "Väide kogumikus"
+  },
+  "Verification loops,": {
+    "et": "Kontrollitsüklid,"
+  },
+  "eval-driven development": {
+    "et": "hindamisel põhinev arendus"
+  },
+  "Already covered by": {
+    "et": "Juba kaetud dokumendis"
+  },
+  "review-and-verification-tooling": {
+    "et": "review-and-verification-tooling"
+  },
+  "/code-review, PR-Agent, critic": {
+    "et": "/code-review, PR-Agent, kriitik"
+  },
+  "No gap": {
+    "et": "Lünka pole"
+  },
+  "same framing": {
+    "et": "sama vaade"
+  },
+  "Parallel agents,": {
+    "et": "Paralleelsed agendid,"
+  },
+  "subagent delegation": {
+    "et": "alamagentidele delegeerimine"
+  },
+  "subagents-and-delegation": {
+    "et": "subagents-and-delegation"
+  },
+  "and session economics, section B": {
+    "et": "ja sessiooni ökonoomika, osa B"
+  },
+  "same pattern": {
+    "et": "sama muster"
+  },
+  "Make correctness machine-checkable. Primary agent owns the task, integrates and verifies.": {
+    "et": "Tee õigsus masinaga kontrollitavaks. Põhiagent vastutab, ühendab ja kontrollib."
+  },
+  "Verification loops, eval-driven development": {
+    "et": "Kontrollitsüklid, hindamisel põhinev arendus"
+  },
+  "Parallel agents, subagent delegation": {
+    "et": "Paralleelsed agendid, delegeerimine"
+  },
+  "Make correctness machine-checkable.": {
+    "et": "Tee õigsus masinaga kontrollitavaks."
+  },
+  "Primary agent owns the task, integrates": {
+    "et": "Põhiagent vastutab ülesande eest, ühendab"
+  },
+  "and verifies.": {
+    "et": "ja kontrollib."
+  },
+  "Both overlap flags resolve to existing docs. No new doc needed.": {
+    "et": "Mõlemad kattuvused lahenevad olemasolevate dokumentidega. Uut pole vaja."
+  },
+  "&quot;Verification loops / eval-driven development&quot; is already covered by <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a> (IDE review tooling, Claude Code&#39;s own <code>/code-review</code>, PR-Agent, the cold-start-critic pattern) — no meaningful gap found, the framing is consistent (make correctness machine-checkable, don&#39;t trust self-report).": {
+    "et": "„Kontrollitsüklid ja hindamisel põhinev arendus“ on juba kaetud dokumendiga <a href=\"/library/ai-tooling-crash-course-for-developers/topics/review-and-verification-tooling\"><code>review-and-verification-tooling.md</code></a> (IDE ülevaatustööriistad, Claude Code’i enda <code>/code-review</code>, PR-Agent, puhta lehega kriitiku muster). Sisulist lünka ei leitud, vaade on kooskõlas (tee õigsus masinaga kontrollitavaks, ära usalda enesehinnangut)."
+  },
+  "&quot;Parallel agents / subagent delegation&quot; is covered by <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a> and <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a> §B — the &quot;primary agent owns the task, specialized agents produce bounded findings, primary agent integrates and verifies&quot; pattern the dump describes is exactly the fork-based pattern already in active use across this whole curation project (the parent conversation dispatching bounded research forks and merging their results).": {
+    "et": "„Paralleelsed agendid ja alamagentidele delegeerimine“ on kaetud dokumentidega <a href=\"/library/ai-tooling-crash-course-for-developers/topics/subagents-and-delegation\"><code>subagents-and-delegation.md</code></a> ja <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a> §B: kogumikus kirjeldatud muster „põhiagent vastutab ülesande eest, spetsialiseerunud agendid annavad piiritletud leide, põhiagent ühendab ja kontrollib“ on täpselt see hargnemisel põhinev muster, mida kogu selles kureerimisprojektis juba kasutatakse (põhivestlus saadab välja piiritletud uurimisharusid ja ühendab tulemused)."
+  },
+  "No new doc needed for either.": {
+    "et": "Kummagi jaoks uut dokumenti pole vaja."
+  },
+  "Connection to existing conventions": {
+    "et": "Seos olemasolevate tavadega"
+  },
+  "Nothing here contradicts or requires changing <code>JooKoi-frontpage-to-the-open-web/AGENTS.md</code> or this repo&#39;s own structure — it&#39;s a vocabulary and completeness check, not a redesign. One concrete forward-looking note: when <code>ARCHITECTURE.md</code> in the JooKoi product repo eventually gets written (Stage 5, per its own roadmap), it&#39;s the direct repository-legibility artifact this research describes — write it with an agent&#39;s-eye view (what would a fresh-context agent need to discover here) rather than as human-facing documentation, per OpenAI&#39;s framing.": {
+    "et": "Miski siin ei lähe vastuollu <code>JooKoi-frontpage-to-the-open-web/AGENTS.md</code> või selle repo struktuuriga ega nõua nende muutmist: see on sõnavara ja täielikkuse kontroll, mitte ümberkujundus. Üks konkreetne märkus tulevikuks: kui JooKoi tooterepo <code>ARCHITECTURE.md</code> lõpuks kirjutatakse (5. etapp tema enda teekaardi järgi), on see otseselt siin kirjeldatud repo loetavuse artefakt. Kirjuta see agendi pilguga (mida peab värske kontekstiga agent siit leidma), mitte inimesele mõeldud dokumentatsioonina, nagu OpenAI seda raamib."
+  },
+  "This research changes nothing now; when ARCHITECTURE.md is written at Stage 5 it should be written for a fresh-context agent": {
+    "et": "See uurimus ei muuda praegu midagi; kui ARCHITECTURE.md 5. etapis kirjutatakse, tuleks see kirjutada värske kontekstiga agendile"
+  },
+  "Now": {
+    "et": "Praegu"
+  },
+  "No change to AGENTS.md": {
+    "et": "AGENTS.md ja repo struktuur"
+  },
+  "or repo structure": {
+    "et": "ei muutu"
+  },
+  "Stage 5": {
+    "et": "5. etapp"
+  },
+  "ARCHITECTURE.md gets": {
+    "et": "tooterepole kirjutatakse"
+  },
+  "written for the product repo": {
+    "et": "ARCHITECTURE.md"
+  },
+  "How to write it": {
+    "et": "Kuidas kirjutada"
+  },
+  "from an agent's-eye view": {
+    "et": "agendi pilguga,"
+  },
+  "not as human-facing docs": {
+    "et": "mitte inimese dokumendina"
+  },
+  "No change to AGENTS.md or repo structure": {
+    "et": "AGENTS.md ja repo struktuur ei muutu"
+  },
+  "ARCHITECTURE.md gets written for the product": {
+    "et": "Tooterepole kirjutatakse"
+  },
+  "repo": {
+    "et": "ARCHITECTURE.md"
+  },
+  "from an agent's-eye view, not as human-facing": {
+    "et": "agendi pilguga, mitte inimesele mõeldud"
+  },
+  "docs": {
+    "et": "dokumendina"
+  },
+  "A vocabulary check, not a redesign. One forward-looking note.": {
+    "et": "Sõnavara kontroll, mitte ümberkujundus. Üks märkus tulevikuks."
+  },
+  "Open questions / weak sourcing": {
+    "et": "Lahtised küsimused ja nõrgad allikad"
+  },
+  "OpenAI&#39;s harness-engineering page itself returned HTTP 403 on direct fetch (likely bot-blocking, not a content issue) — content confirmed via three independent secondary sources (InfoQ, Milvus&#39;s technical blog, a Medium write-up) converging on the same specifics, not via the primary page directly. Treat as high-confidence but not verbatim-sourced.": {
+    "et": "OpenAI harnessi tehnika leht vastas otsepäringule HTTP 403-ga (ilmselt robotite blokeerimine, mitte sisu probleem): sisu kinnitati kolme sõltumatu teisese allikaga (InfoQ, Milvuse tehnikablogi, Mediumi artikkel), mis jõuavad samade üksikasjadeni, mitte otse esmaselt lehelt. Võta kui üsna kindlat, kuid mitte sõnasõnalist."
+  },
+  "The dump&#39;s individual claim-to-source mappings aren&#39;t fully reliable even when the underlying links are real (see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a> for a caught example, a misattribution about agent loops) — consistent with this project&#39;s broader finding that AI-search summaries sometimes misattribute specific claims to real sources that say something adjacent but different.": {
+    "et": "Kogumiku üksikute väidete ja allikate seosed pole täielikult usaldusväärsed isegi siis, kui lingid on päris (näide tabatud valest omistamisest agenditsüklite kohta: <a href=\"/library/ai-tooling-crash-course-for-developers/topics/loop-engineering-agent-loops\"><code>loop-engineering-agent-loops.md</code></a>). See klapib projekti laiema leiuga, et AI-otsingu kokkuvõtted omistavad vahel väiteid päris allikatele, mis ütlevad midagi sarnast, kuid teistsugust."
+  },
+  "Anthropic&#39;s context-engineering article was fetched successfully and its claims quoted directly — high confidence.": {
+    "et": "Anthropicu kontekstitehnika artikkel toodi edukalt alla ja selle väiteid tsiteeriti otse: kindlus on suur."
+  },
+  "ACP and A2A (also new topics from the same Batch 5 dump) are covered in a separate document by a parallel research pass — not duplicated here.": {
+    "et": "ACP ja A2A (samuti uued teemad samast 5. partiist) on eraldi dokumendis, mille koostas paralleelne uurimisring, neid siin ei dubleerita."
+  },
+  "Sourcing confidence: OpenAI page confirmed secondhand, Anthropic article quoted directly, dump mappings unreliable": {
+    "et": "Allikate kindlus: OpenAI leht kinnitatud kaudselt, Anthropicu artikkel tsiteeritud otse, kogumiku seosed ebakindlad"
+  },
+  "Not verbatim-sourced": {
+    "et": "Mitte sõnasõnaline"
+  },
+  "OpenAI harness page: HTTP 403 on fetch": {
+    "et": "OpenAI harnessi leht: HTTP 403"
+  },
+  "Confirmed via InfoQ, Milvus, Medium": {
+    "et": "Kinnitatud: InfoQ, Milvus, Medium"
+  },
+  "High confidence, not a direct quote": {
+    "et": "Suur kindlus, mitte otsetsitaat"
+  },
+  "Quoted directly": {
+    "et": "Tsiteeritud otse"
+  },
+  "Anthropic's context-engineering article": {
+    "et": "Anthropicu kontekstitehnika artikkel"
+  },
+  "Fetched, claims quoted as written": {
+    "et": "Alla toodud, väited tsiteeritud täpselt"
+  },
+  "High confidence": {
+    "et": "Suur kindlus"
+  },
+  "Treat with care": {
+    "et": "Ole ettevaatlik"
+  },
+  "The dump's claim-to-source mappings, even when the links are real": {
+    "et": "Kogumiku väidete ja allikate seosed, isegi kui lingid on päris"
+  },
+  "The dump's claim-to-source mappings, even": {
+    "et": "Kogumiku väidete ja allikate seosed, isegi"
+  },
+  "when the links are real": {
+    "et": "kui lingid on päris"
+  },
+  "Confidence differs by source. Only the Anthropic quotes are first-hand.": {
+    "et": "Kindlus sõltub allikast. Otse on ainult Anthropicu tsitaadid."
+  }
+}

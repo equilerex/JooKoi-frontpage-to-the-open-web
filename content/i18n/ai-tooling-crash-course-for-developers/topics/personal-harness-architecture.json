@@ -1,0 +1,452 @@
+{
+  "Stage 1 — Personal Harness Architecture: Context Bundling, Capability Lifecycle, Task Graphs": {
+    "et": "1. etapp – isikliku harnessi arhitektuur: kontekstikimbud, võimekuste elutsükkel, ülesannete graafid"
+  },
+  "Companion to <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> but different in kind: that doc checks vocabulary against industry terms. This one is build-oriented — four concrete architecture pieces for a personal <strong>agent harness</strong> (confirmed industry term: &quot;Agent = Model + Harness,&quot; the tool-access/memory/state/feedback-loop layer around a model). This repo brands that harness &quot;developer stack&quot; — that&#39;s identity, not a competing term; use &quot;harness&quot; in technical writing. No pick here, just patterns to consider.": {
+    "et": "Kaaslane dokumendile <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a>, kuid teist laadi: see kontrollib sõnavara valdkonna terminite vastu. Siinne on ehitusele suunatud: neli konkreetset arhitektuuriosa isikliku <strong>agendiharnessi</strong> jaoks (kinnitatud valdkonnatermin: „Agent = Model + Harness“, mudeli ümber olev tööriistade, mälu, oleku ja tagasisideahela kiht). See repo nimetab oma harnessi „arenduspinuks“: see on identiteet, mitte konkureeriv termin; tehnilises tekstis kasuta „harness“. Valikut pole, ainult kaalumiseks mustrid."
+  },
+  "Surfaced from a ChatGPT conversation, reframed from Angular-specific advice to a project-agnostic personal harness. Three ideas the user flagged for follow-up, plus a fourth (async execution) from their own idea.": {
+    "et": "Kerkis üles ChatGPT vestlusest, sõnastatud Angulari-spetsiifilisest nõuandest ümber projektist sõltumatuks isiklikuks harnessiks. Kolm ideed, mille kasutaja märkis edasiseks, pluss neljas (asünkroonne käivitamine) tema enda ideest."
+  },
+  "1. Deterministic context bundling before model calls": {
+    "et": "1. Deterministlik konteksti kokkupanek enne mudeli kutseid"
+  },
+  "<strong>The idea.</strong> Instead of the agent burning early turns on exploratory discovery (read this file, grep that, list this dir), a script generates a compact fact-bundle up front — project facts, architecture map, relevant files, constraints, commands, task state — and the model reasons over that.": {
+    "et": "<strong>Idee.</strong> Selle asemel et agent kulutaks esimesed voorud uurivale avastamisele (loe see fail, otsi sealt, loetle see kaust), koostab skript ette kompaktse faktikimbu (projekti faktid, arhitektuuri kaart, asjakohased failid, piirangud, käsud, ülesande olek) ja mudel arutleb selle üle."
+  },
+  "A collector, normalizer and renderer turn noisy raw data into a compact task bundle": {
+    "et": "Koguja, normaliseerija ja vormindaja teevad mürarikkast toorandmestikust kompaktse ülesandekimbu"
+  },
+  "Raw project data": {
+    "et": "Projekti toorandmed"
+  },
+  "git diff, build log, deps": {
+    "et": "git diff, ehituslogi, sõltuvused"
+  },
+  "Collector": {
+    "et": "Koguja"
+  },
+  "runs the command": {
+    "et": "käivitab käsu"
+  },
+  "Normalized result": {
+    "et": "Normaliseeritud tulemus"
+  },
+  "JSON / JSONL / SQLite": {
+    "et": "JSON / JSONL / SQLite"
+  },
+  "Renderer": {
+    "et": "Vormindaja"
+  },
+  "concise Markdown or XML": {
+    "et": "kokkuvõtlik Markdown või XML"
+  },
+  "Task bundle": {
+    "et": "Ülesandekimp"
+  },
+  "to agent or subagent": {
+    "et": "agendile või alamagendile"
+  },
+  "5,000 lines of build log": {
+    "et": "5000 rida ehituslogi"
+  },
+  "what the agent used to read": {
+    "et": "mida agent varem luges"
+  },
+  "{ exitCode: 1, errors: [TS2339 ...], affectedFiles: [2] }": {
+    "et": "{ exitCode: 1, errors: [TS2339 ...], affectedFiles: [2] }"
+  },
+  "raw log stays on disk": {
+    "et": "toorlogi jääb kettale"
+  },
+  "{ exitCode: 1, errors: [TS2339 ...],": {
+    "et": "{ exitCode: 1, errors: [TS2339 ...],"
+  },
+  "affectedFiles: [2] }": {
+    "et": "affectedFiles: [2] }"
+  },
+  "Front-load facts with a script instead of letting the agent explore.": {
+    "et": "Anna faktid skriptiga ette, selle asemel et lasta agendil uurida."
+  },
+  "<strong>Not just context engineering restated.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> §2 already covers context engineering as a discipline. This is a specific <em>mechanism</em> for the front-loading half of it: a deterministic, scriptable step, not a prompting technique. Testable and versionable in a way &quot;write a good system prompt&quot; isn&#39;t — it&#39;s code with inputs/outputs, reviewable on its own.": {
+    "et": "<strong>Pole lihtsalt kontekstitehnika uue nimega.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> §2 katab juba kontekstitehnika kui distsipliini. See on konkreetne <em>mehhanism</em> selle ette laadimise poole jaoks: deterministlik, skriptitav samm, mitte promptimise võte. Testitav ja versioonitav viisil, mida „kirjuta hea süsteemiprompt“ pole: see on sisendite ja väljunditega kood, eraldi ülevaadatav."
+  },
+  "<strong>Prior art.</strong> The user already has an informal version of this for their &quot;review utils&quot; and finds it works — that&#39;s the reference design, not a from-scratch build. (No details given here — don&#39;t invent them.)": {
+    "et": "<strong>Varasem eeskuju.</strong> Kasutajal on oma „ülevaatuse utiliitide“ jaoks juba mitteametlik versioon ja see töötab: see on eeskujudisain, mitte nullist ehitamine. (Üksikasju siin pole antud: ära mõtle neid välja.)"
+  },
+  "What the bundle would hold, for this repo:": {
+    "et": "Mida kimp selle repo jaoks sisaldaks:"
+  },
+  "Which stage-1 docs exist + one-line scope": {
+    "et": "Millised 1. etapi dokumendid on olemas + üherealine ulatus"
+  },
+  "What&#39;s already in <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> (avoid re-verifying promoted items)": {
+    "et": "Mis on juba failis <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> (et edutatud kirjeid uuesti mitte kontrollida)"
+  },
+  "Claims already checked and discarded (see that doc&#39;s &quot;Checked and discarded&quot; notes)": {
+    "et": "Juba kontrollitud ja kõrvale jäetud väited (vt selle dokumendi märkusi „Checked and discarded“)"
+  },
+  "Open items from <code>_architecture/items.yaml</code>": {
+    "et": "Avatud kirjed failist <code>_architecture/items.yaml</code>"
+  },
+  "<strong>MCP vs. CLI script.</strong> Per <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a>: this is a CLI-script job, not an MCP server — deterministic, local, versioned with the repo.": {
+    "et": "<strong>MCP või CLI skript.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/mcp-model-context-protocol\"><code>mcp-model-context-protocol.md</code></a> järgi on see CLI skripti töö, mitte MCP-server: deterministlik, kohalik, koos repoga versioonitud."
+  },
+  "The concrete design: a &quot;context compiler&quot; / tool shelf": {
+    "et": "Konkreetne disain: „konteksti kompilaator“ ehk tööriistariiul"
+  },
+  "<strong>Attribution correction.</strong> This design was attributed to Martin Fowler&#39;s &quot;Context Engineering for Coding Agents&quot; (Birgitta Böckeler, 5 Feb 2026 — real article). Fetched directly: <strong>attribution doesn&#39;t hold.</strong> That article covers context <em>configuration features</em> (CLAUDE.md, Rules, Skills, Subagents, MCP, Hooks, Plugins) and &quot;keep context small&quot; generally — no collector/normalizer/renderer pipeline, no structured subagent contracts. Treat the design below as a proposal from conversation, not a sourced pattern.": {
+    "et": "<strong>Omistamise parandus.</strong> See disain omistati Martin Fowleri artiklile „Context Engineering for Coding Agents“ (Birgitta Böckeler, 5. veebr 2026, päris artikkel). Otse alla toodud: <strong>omistus ei pea paika.</strong> Artikkel katab konteksti <em>seadistamise võimalusi</em> (CLAUDE.md, Rules, Skills, Subagents, MCP, Hooks, Plugins) ja üldist „hoia kontekst väike“: koguja, normaliseerija ja vormindaja torustikku ega struktureeritud alamagendi lepinguid seal pole. Võta allolevat disaini vestlusest tulnud ettepanekuna, mitte allikaga mustrina."
+  },
+  "Task-shaped contexts and role-specific subagent contracts": {
+    "et": "Ülesande järgi kujundatud kontekstid ja rollipõhised alamagendi lepingud"
+  },
+  "Contexts are task-shaped, not one universal bundle": {
+    "et": "Kontekst kujuneb ülesande järgi, mitte ühe universaalse kimbuna"
+  },
+  "repo-orientation": {
+    "et": "repo-orientation"
+  },
+  "implementation": {
+    "et": "implementation"
+  },
+  "build-failure": {
+    "et": "build-failure"
+  },
+  "change-review": {
+    "et": "change-review"
+  },
+  "dependency-impact": {
+    "et": "dependency-impact"
+  },
+  "test-failure": {
+    "et": "test-failure"
+  },
+  "Subagents get different contracts": {
+    "et": "Alamagendid saavad eri lepingud"
+  },
+  "Repo scout: read-only search, no edits": {
+    "et": "Repo luuraja: ainult lugemine, muudatusi ei tee"
+  },
+  "Implementer: target files, conventions, tests": {
+    "et": "Teostaja: sihtfailid, tavad, testid"
+  },
+  "Reviewer: the diff, the spec, quality gates": {
+    "et": "Ülevaataja: diff, spetsifikatsioon, kvaliteediväravad"
+  },
+  "a context.yaml manifest per context makes token cost measurable": {
+    "et": "iga konteksti context.yaml manifest teeb tokenikulu mõõdetavaks"
+  },
+  "Contexts are task-shaped, not one": {
+    "et": "Kontekst kujuneb ülesande järgi, mitte"
+  },
+  "universal bundle": {
+    "et": "ühe universaalse kimbuna"
+  },
+  "a context.yaml manifest per context makes": {
+    "et": "iga konteksti context.yaml manifest teeb"
+  },
+  "token cost measurable": {
+    "et": "tokenikulu mõõdetavaks"
+  },
+  "Implementer: target files, conventions,": {
+    "et": "Teostaja: sihtfailid, tavad,"
+  },
+  "tests": {
+    "et": "testid"
+  },
+  "Reviewer: the diff, the spec, quality": {
+    "et": "Ülevaataja: diff, spetsifikatsioon,"
+  },
+  "gates": {
+    "et": "kvaliteediväravad"
+  },
+  "Narrow bundles per situation, not one dump for everyone.": {
+    "et": "Kitsad kimbud iga olukorra jaoks, mitte üks hunnik kõigile."
+  },
+  "The pipeline:": {
+    "et": "Torustik:"
+  },
+  "<strong>Collector</strong> — reads a build log, runs <code>git diff</code>, queries a dependency graph.": {
+    "et": "<strong>Koguja</strong>: loeb ehituslogi, käivitab <code>git diff</code>-i, pärib sõltuvusgraafi."
+  },
+  "<strong>Normalized result</strong> — JSON/JSONL/SQLite, not prose.": {
+    "et": "<strong>Normaliseeritud tulemus</strong>: JSON, JSONL või SQLite, mitte vaba tekst."
+  },
+  "<strong>Renderer</strong> — turns that into concise Markdown/XML sized for the target agent.": {
+    "et": "<strong>Vormindaja</strong>: teeb sellest sihtagendi jaoks paraja suurusega kokkuvõtliku Markdowni või XML-i."
+  },
+  "<strong>Prompt</strong> — task + interpretation rules, not a manual dump of logs/source.": {
+    "et": "<strong>Prompt</strong>: ülesanne + tõlgendamise reeglid, mitte logide või lähtekoodi käsitsi mahapanek."
+  },
+  "<strong>Proposed layout</strong> (starting point, not a spec):": {
+    "et": "<strong>Pakutud ülesehitus</strong> (lähtepunkt, mitte spetsifikatsioon):"
+  },
+  "<strong>Worked example — build failure.</strong> Instead of 5,000 lines of raw output:": {
+    "et": "<strong>Näide: ehituse tõrge.</strong> 5000 rea toorväljundi asemel:"
+  },
+  "Raw log stays on disk if a follow-up needs it. Applies to any noisy command: keep exit code, duration, errors, warnings, affected files, test counts, failed-test names, artifact path, short tail of raw output — not the full scrollback.": {
+    "et": "Toorlogi jääb kettale, kui jätkupäring seda vajab. Kehtib iga mürarikka käsu kohta: hoia väljumiskood, kestus, vead, hoiatused, mõjutatud failid, testide arvud, ebaõnnestunud testide nimed, artefakti tee ja lühike lõpuosa toorväljundist, mitte kogu kerimisajalugu."
+  },
+  "<strong>Use structured reporters, not scraping.</strong> <code>tsc --pretty false</code>, <code>jest --json</code>, <code>playwright test --reporter=json</code>, <code>eslint --format=json</code> — parse JSON where available, scrape text only when nothing else exists.": {
+    "et": "<strong>Kasuta struktureeritud raporteerijaid, mitte kraapimist.</strong> <code>tsc --pretty false</code>, <code>jest --json</code>, <code>playwright test --reporter=json</code>, <code>eslint --format=json</code>: parsi JSON-i, kus see on olemas, kraabi teksti ainult siis, kui muud pole."
+  },
+  "<strong>Contexts are task-shaped, not universal.</strong> <code>repo-orientation</code>, <code>implementation-context</code>, <code>build-failure</code>, <code>change-review</code>, <code>dependency-impact</code>, <code>test-failure</code>, <code>architecture-investigation</code> — each answers a different question, needs different inputs.": {
+    "et": "<strong>Kontekst kujuneb ülesande järgi, pole universaalne.</strong> <code>repo-orientation</code>, <code>implementation-context</code>, <code>build-failure</code>, <code>change-review</code>, <code>dependency-impact</code>, <code>test-failure</code>, <code>architecture-investigation</code>: igaüks vastab eri küsimusele ja vajab eri sisendeid."
+  },
+  "<strong>Subagents get different contracts, not copies of one bundle.</strong> A &quot;repo scout&quot; gets read-only search, no edits. An &quot;implementation agent&quot; gets target files, conventions, tests, acceptance criteria. A &quot;review agent&quot; gets the diff, spec, quality gates. Each returns a structured result — <code>{status, confidence, summary, evidence: [{file, line, reason}], recommendedNextAction, needsMoreContext}</code> — not a full transcript. This matches <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> §4&#39;s already-documented &quot;primary owns the task, specialists produce bounded findings&quot; pattern, already in live use in this project&#39;s own fork-dispatch-and-merge workflow. It&#39;s a refinement (typed result shape, per-role permissions), not a new discovery.": {
+    "et": "<strong>Alamagendid saavad eri lepingud, mitte ühe kimbu koopiad.</strong> „Repo luuraja“ saab ainult lugemisõigusega otsingu, muudatusi ei tee. „Teostaja“ saab sihtfailid, tavad, testid ja vastuvõtukriteeriumid. „Ülevaataja“ saab diffi, spetsifikatsiooni ja kvaliteediväravad. Igaüks tagastab struktureeritud tulemuse (<code>{status, confidence, summary, evidence: [{file, line, reason}], recommendedNextAction, needsMoreContext}</code>), mitte kogu vestluse ärakirja. See klapib mustriga „põhiagent vastutab ülesande eest, spetsialistid annavad piiritletud leide“, mida dokumenteerib juba <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> §4 ja mida selle projekti hargnemise, väljasaatmise ja ühendamise töövoos juba päriselt kasutatakse. See on täpsustus (tüübitud tulemuse kuju, rollipõhised õigused), mitte uus avastus."
+  },
+  "<strong>Manifest per context.</strong> A <code>context.yaml</code> (name, version, description, inputs, output schema, limits like <code>maxSourceExcerptLines</code>/<code>maxErrors</code>, activation mode) makes token cost measurable — logs context name, inputs, output bytes, estimated tokens, model, task, result. Shows which context builders are actually worth keeping.": {
+    "et": "<strong>Manifest iga konteksti jaoks.</strong> <code>context.yaml</code> (nimi, versioon, kirjeldus, sisendid, väljundi skeem, piirangud nagu <code>maxSourceExcerptLines</code>/<code>maxErrors</code>, aktiveerimisviis) teeb tokenikulu mõõdetavaks: logib konteksti nime, sisendid, väljundi baidid, hinnangulised tokenid, mudeli, ülesande ja tulemuse. Näitab, milliseid kontekstikoostajaid tegelikult alles hoida tasub."
+  },
+  "<strong>Not Repomix.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> already lists <code>yamadashy/repomix</code> — a broad repo-packager, pack-everything-into-one-file. This design is the opposite: narrow, task-specific bundles. Different job.": {
+    "et": "<strong>Pole Repomix.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> loetleb juba <code>yamadashy/repomix</code>: lai repo pakkija, kõik ühte faili. See disain on vastupidine: kitsad, ülesandepõhised kimbud. Teine töö."
+  },
+  "<strong>Starter tool-shelf:</strong> <code>repo-map</code>, <code>git-diff-context</code>, <code>build-summary</code>, <code>test-summary</code>, <code>changed-symbols</code>, <code>dependency-impact</code>, <code>source-excerpt</code>, <code>project-context</code>, <code>task-state</code>. Skills/prompts become thin adapters over these.": {
+    "et": "<strong>Alustav tööriistariiul:</strong> <code>repo-map</code>, <code>git-diff-context</code>, <code>build-summary</code>, <code>test-summary</code>, <code>changed-symbols</code>, <code>dependency-impact</code>, <code>source-excerpt</code>, <code>project-context</code>, <code>task-state</code>. Oskused ja promptid muutuvad nende peal õhukesteks adapteriteks."
+  },
+  "2. Capability lifecycle management": {
+    "et": "2. Võimekuste elutsükli haldus"
+  },
+  "<strong>The idea.</strong> Treat skills/tools as managed packages, not files that just exist or don&#39;t:": {
+    "et": "<strong>Idee.</strong> Käsitle oskusi ja tööriistu hallatavate pakettidena, mitte failidena, mis lihtsalt on või pole:"
+  },
+  "Capability lifecycle from discovery through trust review to removal": {
+    "et": "Võimekuse elutsükkel avastamisest usalduse ülevaatuse kaudu eemaldamiseni"
+  },
+  "discover": {
+    "et": "avasta"
+  },
+  "review": {
+    "et": "vaata üle"
+  },
+  "trust": {
+    "et": "usalda"
+  },
+  "install": {
+    "et": "paigalda"
+  },
+  "scope": {
+    "et": "võimalik"
+  },
+  "activate": {
+    "et": "aktiveeri"
+  },
+  "update": {
+    "et": "tavaline uuendus"
+  },
+  "disable / remove": {
+    "et": "lülita välja / eemalda"
+  },
+  "minimal version: one REGISTRY.md with source, date, trust note, pinned version, scope": {
+    "et": "väikseim versioon: üks REGISTRY.md allika, kuupäeva, usaldusmärke, versiooni ja ulatusega"
+  },
+  "minimal version: one REGISTRY.md with source,": {
+    "et": "väikseim versioon: üks REGISTRY.md allika,"
+  },
+  "date, trust note, pinned version, scope": {
+    "et": "kuupäeva, usaldusmärke, versiooni ja ulatusega"
+  },
+  "Treat skills as managed packages, not files that happen to exist.": {
+    "et": "Käsitle oskusi hallatavate pakettidena, mitte failidena, mis juhtumisi olemas on."
+  },
+  "Metadata per capability: owner/source, version, trust level, supported agents/runtimes, project-or-global scope, activation conditions, dependencies, removal path.": {
+    "et": "Iga võimekuse metaandmed: omanik või allikas, versioon, usaldustase, toetatud agendid ja käituskeskkonnad, projekti või globaalne ulatus, aktiveerimistingimused, sõltuvused, eemaldamise tee."
+  },
+  "<strong>Why it&#39;s a real gap.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> covers what a skill <em>is</em>; <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> has a growing candidate list. Neither covers what happens <em>after</em> a skill is picked — tracked as trusted, version bumps noticed, safe removal. This repo already lives the gap: an early design-skill trial recorded candidate picks with no trust level, no version pin, no removal path. That&#39;s steps 1-2 (discover, informally review) done ad hoc — the rest isn&#39;t tracked.": {
+    "et": "<strong>Miks see on päris lünk.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> katab, mis oskus <em>on</em>; <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a> kandidaatide loend kasvab. Kumbki ei kata, mis juhtub <em>pärast</em> oskuse valimist: usaldatuna jälgimine, versioonimuutuste märkamine, turvaline eemaldamine. See repo elab selles lüngas juba praegu: varajane disainioskuse katsetus pani kirja kandidaatide valikud ilma usaldustaseme, kinnitatud versiooni ja eemaldamise teeta. Sammud 1–2 (avasta, vaata mitteametlikult üle) on tehtud juhuslikult, ülejäänut ei jälgita."
+  },
+  "<strong>Ties to security research.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a> already covers why &quot;trust&quot; can&#39;t be assumed — the ClawHub/OpenClaw poisoning (real, 30+ malicious skills at peak) is exactly what a &quot;review → trust&quot; gate exists to catch.": {
+    "et": "<strong>Seos turvauurimusega.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a> katab juba, miks „usaldust“ ei saa eeldada: ClawHubi ja OpenClaw’ mürgitamine (päris, tipphetkel 30+ pahatahtlikku oskust) on täpselt see, mille püüdmiseks on värav „ülevaatus → usaldus“."
+  },
+  "<strong>Minimal version to try first:</strong> a single <code>skills/REGISTRY.md</code> (or small JSON/YAML) per installed capability — source URL, date added, trust note, version/commit pinned at install, scope (global vs. project). Not a package manager — just a trace of &quot;discover → review → trust&quot; so &quot;update → disable/remove&quot; has something to act on.": {
+    "et": "<strong>Esimene väikseim versioon proovimiseks:</strong> üks <code>skills/REGISTRY.md</code> (või väike JSON/YAML) iga paigaldatud võimekuse kohta: allika URL, lisamise kuupäev, usaldusmärge, paigaldamisel kinnitatud versioon või commit, ulatus (globaalne või projekt). Pole paketihaldur, vaid jälg „avasta → vaata üle → usalda“, et sammudel „uuenda → lülita välja / eemalda“ oleks millega töötada."
+  },
+  "3. Task state as a dependency graph, not a flat list": {
+    "et": "3. Ülesannete olek sõltuvusgraafina, mitte lameda loendina"
+  },
+  "<strong>The idea and source.</strong> <a href=\"https://github.com/gastownhall/beads\"><code>gastownhall/beads</code></a> (29.8k stars, 2k forks — real, active) replaces flat task lists with a dependency graph: <code>task A blocks task B and task C</code>, agent works the next unblocked item instead of one giant linear plan. Maintainer: Steve Yegge, also behind &quot;Gas Town&quot; (his org <code>gastownhall</code>) — an orchestration experiment the user was correctly advised not to prioritize. Beads is a smaller, more useful idea than Gas Town&#39;s scope — separate, lighter-weight, not tied to that &quot;don&#39;t start here&quot; verdict.": {
+    "et": "<strong>Idee ja allikas.</strong> <a href=\"https://github.com/gastownhall/beads\"><code>gastownhall/beads</code></a> (29,8k tärni, 2k forki, päris ja aktiivne) asendab lamedad ülesandeloendid sõltuvusgraafiga: <code>ülesanne A blokeerib ülesandeid B ja C</code>, agent töötab järgmise blokeerimata kirje kallal, mitte ühe hiigelsuure lineaarse plaani järgi. Hooldaja: Steve Yegge, ka „Gas Towni“ taga (tema organisatsioon <code>gastownhall</code>): orkestreerimiskatse, mida kasutajal soovitati õigesti mitte eelistada. Beads on väiksem ja kasulikum mõte kui Gas Towni ulatus: eraldiseisev, kergem, pole seotud hinnanguga „ära sealt alusta“."
+  },
+  "A flat task list versus a dependency graph where A blocks B and C": {
+    "et": "Lame ülesandeloend võrreldes sõltuvusgraafiga, kus A blokeerib B ja C"
+  },
+  "Flat list": {
+    "et": "Lame loend"
+  },
+  "Dependency graph": {
+    "et": "Sõltuvusgraaf"
+  },
+  "task A": {
+    "et": "ülesanne A"
+  },
+  "task B": {
+    "et": "ülesanne B"
+  },
+  "task C": {
+    "et": "ülesanne C"
+  },
+  "task D": {
+    "et": "ülesanne D"
+  },
+  "A": {
+    "et": "A"
+  },
+  "B": {
+    "et": "B"
+  },
+  "C": {
+    "et": "C"
+  },
+  "D": {
+    "et": "D"
+  },
+  "A blocks B and C. The agent works the next unblocked task.": {
+    "et": "A blokeerib B ja C. Agent võtab järgmise blokeerimata ülesande."
+  },
+  "durable external state beats trusting the model to remember the plan": {
+    "et": "püsiv väline olek on parem kui lootus, et mudel plaani meelde jätab"
+  },
+  "A blocks B and C. The agent works the next": {
+    "et": "A blokeerib B ja C. Agent võtab järgmise"
+  },
+  "unblocked task.": {
+    "et": "blokeerimata ülesande."
+  },
+  "durable external state beats trusting the": {
+    "et": "püsiv väline olek on parem kui lootus, et"
+  },
+  "model to remember the plan": {
+    "et": "mudel plaani meelde jätab"
+  },
+  "Beads-style task graph, hand-maintainable at small scale.": {
+    "et": "Beadsi stiilis ülesandegraaf, väikeses mahus käsitsi hooldatav."
+  },
+  "<strong>Beyond Topic #10&#39;s research.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers\"><code>memory-and-progress-ledgers.md</code></a> evaluates four ledger options (Claude Code memory, dated journals, Obsidian, JSONL extraction) — all linear/append-only, a record of what happened. None model dependencies between <em>not-yet-done</em> work, which is Beads&#39; whole point. A ledger answers &quot;what happened and why,&quot; a task graph answers &quot;what can I work on now.&quot; A real harness plausibly wants both.": {
+    "et": "<strong>Läheb teema nr 10 uurimusest kaugemale.</strong> <a href=\"/library/ai-tooling-crash-course-for-developers/topics/memory-and-progress-ledgers\"><code>memory-and-progress-ledgers.md</code></a> hindab nelja päeviku varianti (Claude Code’i mälu, kuupäevalised päevikud, Obsidian, JSONL-i väljavõte): kõik lineaarsed või ainult lisatavad, kirje sellest, mis juhtus. Ükski ei modelleeri sõltuvusi <em>veel tegemata</em> töö vahel, mis ongi Beadsi kogu mõte. Päevik vastab küsimusele „mis juhtus ja miks“, ülesandegraaf küsimusele „mille kallal saan praegu töötada“. Päris harness tahab ilmselt mõlemat."
+  },
+  "<strong>Worth borrowing without adopting Beads.</strong> Minimal version at this repo&#39;s scale: a JSON or SQLite file with per-task status, dependencies, completion condition, files/decisions touched — small enough to hand-maintain. Same &quot;durable external state beats trusting the model to remember&quot; pattern already in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> §2 — the graph structure is what&#39;s new.": {
+    "et": "<strong>Tasub laenata ka Beadsi kasutusele võtmata.</strong> Väikseim versioon selle repo mahus: JSON- või SQLite-fail ülesande oleku, sõltuvuste, valmimistingimuse ning puudutatud failide ja otsustega: piisavalt väike, et käsitsi hooldada. Sama muster „püsiv väline olek on parem kui lootus, et mudel meelde jätab“, mis on juba <a href=\"/library/ai-tooling-crash-course-for-developers/topics/harness-engineering-vocabulary\"><code>harness-engineering-vocabulary.md</code></a> §2-s; uus on graafi struktuur."
+  },
+  "4. Asynchronous, non-blocking long-running commands": {
+    "et": "4. Asünkroonsed, mitteblokeerivad pikad käsud"
+  },
+  "<strong>The gap.</strong> Confirmed via grep across <code>planning/*.md</code> — nothing covers this. Real, uncovered.": {
+    "et": "<strong>Lünk.</strong> Kinnitatud otsinguga üle <code>planning/*.md</code>: miski ei kata seda. Päris ja katmata."
+  },
+  "A blocking test run versus a detached run that injects a short result when it finishes": {
+    "et": "Blokeeriv testikäivitus võrreldes eraldatud käivitusega, mis toob lõpus lühikese tulemuse"
+  },
+  "Synchronous: agent waits": {
+    "et": "Sünkroonne: agent ootab"
+  },
+  "run tests": {
+    "et": "käivita testid"
+  },
+  "blocked on a long command; most output is noise": {
+    "et": "pika käsu taga kinni; enamik väljundist on müra"
+  },
+  "continue": {
+    "et": "jätka"
+  },
+  "Async: launch detached, work continues": {
+    "et": "Asünkroonne: käivita eraldi, töö jätkub"
+  },
+  "launch": {
+    "et": "käivita"
+  },
+  "agent keeps working": {
+    "et": "agent töötab edasi"
+  },
+  "test process runs in the background": {
+    "et": "testiprotsess jookseb taustal"
+  },
+  "short structured result injected on exit": {
+    "et": "lõppemisel lisatakse lühike struktureeritud tulemus"
+  },
+  "Claude Code can do this today (run_in_background); a portable cross-vendor version is still open": {
+    "et": "Claude Code oskab seda juba (run_in_background); tootjateülene kantav versioon on lahtine"
+  },
+  "Only the pass or fail and the why should come back.": {
+    "et": "Tagasi peaks tulema ainult see, kas läbis ja miks."
+  },
+  "<strong>The idea.</strong> Running a test suite synchronously blocks the agent for the full duration, and most of the output is noise (only pass/fail + why matters). Proposal: launch detached, let the agent keep working or go idle, inject a concise result back on completion — event-driven, not polled, not blocked.": {
+    "et": "<strong>Idee.</strong> Testikomplekti sünkroonne käivitamine blokeerib agendi kogu ajaks ja enamik väljundist on müra (loeb ainult läbis/kukkus + miks). Ettepanek: käivita eraldi, lase agendil edasi töötada või jõude jääda ja lisa lõppemisel kokkuvõtlik tulemus: sündmuspõhine, mitte pidev pärimine ega blokeerimine."
+  },
+  "<strong>Already happening in Claude Code.</strong> Bash&#39;s <code>run_in_background</code> runs a command detached; on completion the harness delivers a <code>&lt;task-notification&gt;</code> on a later turn instead of blocking the tool call. <code>ScheduleWakeup</code> (check in later without polling) and <code>Monitor</code> (stream events from a background process) are the same family. Every fork in this whole project used exactly this pattern.": {
+    "et": "<strong>Claude Code’is juba toimib.</strong> Bashi <code>run_in_background</code> käivitab käsu eraldi; lõppemisel toob harness hilisemal voorul <code>&lt;task-notification&gt;</code>-i, selle asemel et tööriistakutset blokeerida. <code>ScheduleWakeup</code> (vaata hiljem üle ilma pärimata) ja <code>Monitor</code> (voogedasta taustaprotsessi sündmusi) on samast perest. Iga haru kogu selles projektis kasutas täpselt seda mustrit."
+  },
+  "<strong>Correction — not yet solved cross-vendor.</strong> The user&#39;s own corporate-environment observation: an agent running tests via Copilot or Gemini just blocks and waits, even though Gemini CLI&#39;s interface does expose background-process management (see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a>). The primitive exists but isn&#39;t used — likely an instruction/skill gap (never told to prefer async), not proof the capability is Claude-only. Copilot&#39;s async story specifically is untested.": {
+    "et": "<strong>Parandus: tootjateüleselt veel lahendamata.</strong> Kasutaja enda tähelepanek töökeskkonnast: Copiloti või Gemini kaudu teste käivitav agent lihtsalt blokeerub ja ootab, kuigi Gemini CLI liides pakub taustaprotsesside haldust (vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/session-and-token-economics\"><code>session-and-token-economics.md</code></a>). Ehituskivi on olemas, kuid seda ei kasutata: tõenäoliselt juhise või oskuse lünk (keegi pole öelnud, et eelista asünkroonset), mitte tõend, et võimekus on ainult Claude’il. Copiloti asünkroonsust pole eraldi katsetatud."
+  },
+  "<strong>Design implication:</strong> don&#39;t build this as &quot;wrap Claude Code&#39;s <code>run_in_background</code>&quot; — that&#39;s single-vendor, not portable. Needed instead: (1) confirm what each target agent (Claude Code, Copilot CLI, Gemini CLI) actually exposes; (2) where a primitive exists, write the instruction telling the agent to prefer it; (3) where none exists or is confirmed, build a fallback — a detached-process wrapper plus a hook/poll outside the agent&#39;s own tool schema. Goal: a harness-level capability, not a vendor dependency.": {
+    "et": "<strong>Järeldus disainile:</strong> ära ehita seda „Claude Code’i <code>run_in_background</code>-i ümbrisena“: see on ühe tootja oma, mitte kantav. Vaja on: (1) kinnitada, mida iga sihtagent (Claude Code, Copilot CLI, Gemini CLI) tegelikult pakub; (2) kus ehituskivi on olemas, kirjutada juhis, mis käsib agendil seda eelistada; (3) kus seda pole või pole kinnitatud, ehitada varuvariant: eraldatud protsessi ümbris koos hook’i või pärimisega väljaspool agendi enda tööriistaskeemi. Eesmärk: harnessi tasandi võimekus, mitte sõltuvus tootjast."
+  },
+  "Connects to:": {
+    "et": "Seos järgmisega:"
+  },
+  "Structured reporters (section 1) — the right shape for what gets injected on completion: a <code>test-summary</code> JSON object, not raw scrollback.": {
+    "et": "Struktureeritud raporteerijad (jaotis 1): õige kuju sellele, mis lõppemisel lisatakse: <code>test-summary</code> JSON-objekt, mitte toores kerimisajalugu."
+  },
+  "Hooks (settled category per <a href=\"/library/ai-tooling-crash-course-for-developers/README\">topic index</a>) — a plausible trigger point for generating that summary the moment a background process exits.": {
+    "et": "Hook’id (väljakujunenud kategooria, vt <a href=\"/library/ai-tooling-crash-course-for-developers/README\">teemade loendit</a>): sobiv koht, kust selle kokkuvõtte koostamine käivitada kohe, kui taustaprotsess lõpeb."
+  },
+  "<strong>Practical shape:</strong> an async-run wrapper for long commands that (a) launches detached, (b) pipes through a structured summarizer where available, (c) writes the raw log to disk regardless, (d) delivers a short structured result when done. Buildable now — the user already has proof-of-concept exposure via this session&#39;s own tooling.": {
+    "et": "<strong>Praktiline kuju:</strong> asünkroonse käivitamise ümbris pikkadele käskudele, mis (a) käivitab eraldi, (b) laseb võimalusel läbi struktureeritud kokkuvõtja, (c) kirjutab toorlogi igal juhul kettale, (d) toob valmides lühikese struktureeritud tulemuse. Ehitatav juba praegu: kasutaja on selle sessiooni tööriistade kaudu toimivat näidet näinud."
+  },
+  "How these four relate": {
+    "et": "Kuidas need neli on seotud"
+  },
+  "Not independent: context bundle (#1) reads from the task graph (#3) for current state, and from the capability registry (#2) for what&#39;s active. None needs to exist first — each is useful alone — but build order, if all three happen: registry (cheapest) → task graph (next cheapest) → context bundling (pulls from both). Async execution (#4) is orthogonal — a delivery mechanism for #1&#39;s structured results, not a dependency of the other three.": {
+    "et": "Pole sõltumatud: kontekstikimp (nr 1) loeb hetkeseisu ülesandegraafist (nr 3) ja aktiivsed võimekused registrist (nr 2). Ükski ei pea enne olemas olema (igaüks on eraldi kasulik), kuid kui kõik kolm tehakse, siis järjekorras: register (odavaim) → ülesandegraaf (järgmine) → kontekstikimbud (tõmbab mõlemast). Asünkroonne käivitamine (nr 4) on eraldiseisev: kohaletoimetamise mehhanism nr 1 struktureeritud tulemustele, mitte teiste sõltuvus."
+  },
+  "Four building blocks of a personal harness in sequence": {
+    "et": "Isikliku harnessi neli ehitusplokki järjekorras"
+  },
+  "Bundle context": {
+    "et": "Pane kontekst kokku"
+  },
+  "deterministically": {
+    "et": "deterministlikult"
+  },
+  "Manage capability": {
+    "et": "Halda võimekuste"
+  },
+  "lifecycle": {
+    "et": "elutsüklit"
+  },
+  "Task state as": {
+    "et": "Ülesannete olek"
+  },
+  "a dependency graph": {
+    "et": "sõltuvusgraafina"
+  },
+  "Async, non-blocking": {
+    "et": "Asünkroonsed"
+  },
+  "long commands": {
+    "et": "pikad käsud"
+  },
+  "four proposals that build on each other": {
+    "et": "neli ettepanekut, mis toetuvad üksteisele"
+  },
+  "Each proposal assumes the one before it.": {
+    "et": "Iga ettepanek eeldab eelmist."
+  },
+  "Open questions / weak sourcing": {
+    "et": "Lahtised küsimused ja nõrgad allikad"
+  },
+  "User&#39;s &quot;review utils&quot; prior art — reference it directly when building #1, not this doc.": {
+    "et": "Kasutaja varasem eeskuju „ülevaatuse utiliidid“: viita sellele otse, kui ehitad nr 1, mitte sellele dokumendile."
+  },
+  "Martin Fowler citation for #1&#39;s pipeline design doesn&#39;t hold up (see above) — the subagent-contract part stands on its own verified basis; the rest (directory shape, manifest format, build-summary example) is an unsourced proposal. Treat as &quot;worth trying,&quot; not &quot;how the field does it.&quot;": {
+    "et": "Martin Fowleri viide nr 1 torustiku disainile ei pea paika (vt ülal): alamagendi lepingu osa seisab oma kontrollitud alusel; ülejäänu (kaustade kuju, manifesti vorming, ehituse kokkuvõtte näide) on allikata ettepanek. Võta kui „tasub proovida“, mitte „nii valdkond seda teeb“."
+  },
+  "No existing tool found for #2 — it&#39;s a proposed pattern, not a survey. #1 and #3 point at real prior art; #2 is closer to original design.": {
+    "et": "Nr 2 jaoks olemasolevat tööriista ei leitud: see on pakutud muster, mitte ülevaade. Nr 1 ja 3 viitavad päris eeskujudele; nr 2 on lähemal algsele disainile."
+  },
+  "#4 has no tool survey — a gap-naming note, not a literature review.": {
+    "et": "Nr 4 kohta tööriistade ülevaadet pole: lünka nimetav märkus, mitte kirjanduse ülevaade."
+  }
+}

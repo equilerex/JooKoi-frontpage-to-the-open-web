@@ -16,6 +16,7 @@ import { PRIMEUI_LICENSE } from './primeui-license';
 import { routes } from './app.routes';
 import { PageTitleStrategy } from './app-shell/page-title.strategy';
 import { LibraryRouteReuseStrategy } from './app-shell/library/library-route-reuse-strategy';
+import { withoutLanguagePrefix } from './app-shell/library/library-language';
 import { jookoiPreset } from './shared/design-system/theme/jookoi-preset';
 import { ELEVATION } from './shared/design-system/theme/elevation';
 
@@ -28,7 +29,8 @@ function routePath(snapshot: {
     .join('/');
 }
 
-function inLibrary(path: string): boolean {
+function inLibrary(routePathname: string): boolean {
+  const path = withoutLanguagePrefix(`/${routePathname}`).slice(1);
   return path === 'library' || path.startsWith('library/');
 }
 

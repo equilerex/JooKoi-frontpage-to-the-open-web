@@ -1,0 +1,59 @@
+{
+  "Language": {
+    "et": "Keel"
+  },
+  "Home": {
+    "et": "Avaleht"
+  },
+  "Library": {
+    "et": "Raamatukogu"
+  },
+  "Files": {
+    "et": "Failid"
+  },
+  "Open library files": {
+    "et": "Ava raamatukogu failid"
+  },
+  "Close file tree": {
+    "et": "Sulge failipuu"
+  },
+  "Filter files": {
+    "et": "Filtreeri faile"
+  },
+  "Library files": {
+    "et": "Raamatukogu failid"
+  },
+  "Your writing · entryway": {
+    "et": "Sinu kirjutised · sissepääs"
+  },
+  "Open a collection to its index notes, or pick any file from the tree.": {
+    "et": "Ava kogu selle sissejuhatusest või vali puust ükskõik milline fail."
+  },
+  "Collection": {
+    "et": "Kogu"
+  },
+  "No collections yet.": {
+    "et": "Kogusid veel pole."
+  },
+  "Read index document": {
+    "et": "Loe sissejuhatust"
+  },
+  "Filters": {
+    "et": "Filtrid"
+  },
+  "Not found.": {
+    "et": "Ei leitud."
+  },
+  "Document not found": {
+    "et": "Dokumenti ei leitud"
+  },
+  "Back to Library": {
+    "et": "Tagasi raamatukokku"
+  },
+  "Last edited": {
+    "et": "Viimati muudetud"
+  },
+  "This page is not translated yet. Showing English.": {
+    "et": "Seda lehte pole veel eesti keelde tõlgitud. Näitame ingliskeelset teksti."
+  }
+}

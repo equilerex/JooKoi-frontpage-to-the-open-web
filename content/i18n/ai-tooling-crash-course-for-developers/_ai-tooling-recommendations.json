@@ -1,0 +1,1931 @@
+{
+  "Verified Tools &amp; Repos": {
+    "et": "Kontrollitud tööriistad ja repod"
+  },
+  "Curated, evidence-checked repos, products, and protocols for AI-assisted dev tooling. Nothing goes in this file without meeting the evidence bar: named practitioners with a checkable identity, current docs, or repo-health signals (stars, forks, active commits — not a one-person abandoned project). New-but-promising entries are allowed as a labeled exception. For newsletters/people/communities, see <a href=\"/library/ai-tooling-crash-course-for-developers/_inspiration-and-staying-current\"><code>_inspiration-and-staying-current.md</code></a>.": {
+    "et": "Kureeritud, tõendite vastu kontrollitud repod, tooted ja protokollid AI-toega arendustööriistade jaoks. Siia faili ei lähe midagi, mis ei ületa tõendite läve: nimelised praktikud kontrollitava identiteediga, ajakohane dokumentatsioon või repo tervise märgid (tärnid, forkid, aktiivsed commit’id, mitte ühe inimese hüljatud projekt). Uued ja paljulubavad kirjed on lubatud märgistatud erandina. Uudiskirjade, inimeste ja kogukondade kohta vt <a href=\"/library/ai-tooling-crash-course-for-developers/_inspiration-and-staying-current\"><code>_inspiration-and-staying-current.md</code></a>."
+  },
+  "The evidence bar an entry must meet: named practitioners, current docs, or repo-health signals, plus a labeled exception": {
+    "et": "Tõendite lävi, mille kirje peab ületama: nimelised praktikud, ajakohane dokumentatsioon või repo tervise märgid, lisaks märgistatud erand"
+  },
+  "Named practitioners": {
+    "et": "Nimelised praktikud"
+  },
+  "checkable identity": {
+    "et": "kontrollitav identiteet"
+  },
+  "Current docs": {
+    "et": "Ajakohane dokumentatsioon"
+  },
+  "primary sources": {
+    "et": "esmaallikad"
+  },
+  "Repo health": {
+    "et": "Repo tervis"
+  },
+  "stars, forks, commits": {
+    "et": "tärnid, forkid, commit’id"
+  },
+  "Exception": {
+    "et": "Erand"
+  },
+  "new-but-promising, labeled": {
+    "et": "uus ja paljulubav, märgistatud"
+  },
+  "Meeting any one of the first three earns an entry. Abandoned one-person projects do not.": {
+    "et": "Kirje saamiseks piisab ühest kolmest esimesest. Hüljatud ühe inimese projektid ei kvalifitseeru."
+  },
+  "Meeting any one of the first three earns an": {
+    "et": "Kirje saamiseks piisab ühest kolmest esimesest."
+  },
+  "entry. Abandoned one-person projects do not.": {
+    "et": "Hüljatud ühe inimese projektid ei kvalifitseeru."
+  },
+  "Entry test for the whole file.": {
+    "et": "Kogu faili sisenemise test."
+  },
+  "<strong>Updated 2026-12-23:</strong> star counts, harness table, model families, benchmarks and protocols rechecked. Star counts in this file are from that date unless a line says otherwise.": {
+    "et": "<strong>Uuendatud 2026-12-23:</strong> tärnide arvud, harnesside tabel, mudelipered, mõõtmised ja protokollid üle kontrollitud. Selle faili tärnide arvud on sellest kuupäevast, kui rida ei ütle teisiti."
+  },
+  "Repos / awesome-lists": {
+    "et": "Repod ja awesome-loendid"
+  },
+  "Design-to-code / browser verification tooling (verified 2026-08-22)": {
+    "et": "Disainist koodiks ja brauseris kontrollimise tööriistad (kontrollitud 2026-08-22)"
+  },
+  "<a href=\"https://github.com/ChromeDevTools/chrome-devtools-mcp\">ChromeDevTools/chrome-devtools-mcp</a> — official Google org repo. MCP server exposing live Chrome DevTools (DOM/computed styles, viewport emulation, network/console/perf) to coding agents. 64.2k stars, 4.6k forks, active.": {
+    "et": "<a href=\"https://github.com/ChromeDevTools/chrome-devtools-mcp\">ChromeDevTools/chrome-devtools-mcp</a>: Google’i ametlik repo. MCP-server, mis annab koodiagentidele elava Chrome DevToolsi (DOM ja arvutatud stiilid, vaateakna emuleerimine, võrgu, konsooli ja jõudluse info). 64,2 tuh tärni, 4,6 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/MengTo/Skills\">MengTo/Skills</a> — portable SKILL.md playbooks for design/layout discipline (spacing, typography, guardrails) in coding agents. 13.5k stars, 1.4k forks, active.": {
+    "et": "<a href=\"https://github.com/MengTo/Skills\">MengTo/Skills</a>: kaasaskantavad SKILL.md juhendid disaini ja paigutuse distsipliiniks (vahed, tüpograafia, piirded) koodiagentides. 13,5 tuh tärni, 1,4 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/vercel-labs/agent-skills\">vercel-labs/agent-skills</a> — Vercel&#39;s structural guidelines/skill trees for web-design and framework conventions (incl. Next.js/RSC patterns). 36.3k stars, 3.2k forks, active.": {
+    "et": "<a href=\"https://github.com/vercel-labs/agent-skills\">vercel-labs/agent-skills</a>: Verceli struktuurijuhised ja oskuspuud veebidisaini ja raamistike tavade jaoks (sh Next.js ja RSC mustrid). 36,3 tuh tärni, 3,2 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/vercel-labs/agent-browser\">vercel-labs/agent-browser</a> — CLI/daemon orchestrating local Chrome/Puppeteer sessions for agents inspecting a running local dev server. 56.7k stars, 3.9k forks, active.": {
+    "et": "<a href=\"https://github.com/vercel-labs/agent-browser\">vercel-labs/agent-browser</a>: CLI ja taustateenus, mis juhib kohalikke Chrome’i/Puppeteeri sessioone, et agent saaks vaadata jooksvat kohalikku arendusserverit. 56,7 tuh tärni, 3,9 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/BuilderIO/skills\">BuilderIO/skills</a> — visual-to-code mapping skills (<code>/visual-plan</code>, <code>/visual-edit</code>) connecting a repo to an editable browser layout. 4.7k stars, 240 forks, active.": {
+    "et": "<a href=\"https://github.com/BuilderIO/skills\">BuilderIO/skills</a>: visuaalist koodiks kaardistamise oskused (<code>/visual-plan</code>, <code>/visual-edit</code>), mis ühendavad repo muudetava brauseripaigutusega. 4,7 tuh tärni, 240 forki, aktiivne."
+  },
+  "<a href=\"https://github.com/browser-use/browser-use\">browser-use/browser-use</a> — Python library giving LLMs structured browser control (accessibility-tree extraction, click/scroll/fill, visual inspection). 124k stars, 13.9k forks, very active — the dominant player in this category by a wide margin.": {
+    "et": "<a href=\"https://github.com/browser-use/browser-use\">browser-use/browser-use</a>: Pythoni teek, mis annab LLM-idele struktureeritud brauserijuhtimise (ligipääsetavuspuu väljavõte, klõps, kerimine, täitmine, visuaalne ülevaatus). 124 tuh tärni, 13,9 tuh forki, väga aktiivne: selle kategooria suure edumaaga valitsev tegija."
+  },
+  "<a href=\"https://github.com/Skyvern-AI/skyvern\">Skyvern-AI/skyvern</a> — vision-first web interaction/layout-validation pipeline (planner/actor/validator loop). 23.7k stars, 2.3k forks, active.": {
+    "et": "<a href=\"https://github.com/Skyvern-AI/skyvern\">Skyvern-AI/skyvern</a>: nägemispõhine veebiga suhtlemise ja paigutuse kontrolli torustik (planeerija, tegutseja ja kontrollija tsükkel). 23,7 tuh tärni, 2,3 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/browserbase/stagehand\">browserbase/stagehand</a> — open-source automation SDK over Chrome DevTools Protocol, browser control + visual state capture. 26.4k stars, 1.9k forks, active.": {
+    "et": "<a href=\"https://github.com/browserbase/stagehand\">browserbase/stagehand</a>: avatud lähtekoodiga automaatika SDK Chrome DevTools Protocoli peal, brauserijuhtimine ja visuaalse oleku püüdmine. 26,4 tuh tärni, 1,9 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/abi/screenshot-to-code\">abi/screenshot-to-code</a> — reverse-engineers a screenshot/mockup into matching HTML/Tailwind layout. 81.9k stars, 10k forks, active.": {
+    "et": "<a href=\"https://github.com/abi/screenshot-to-code\">abi/screenshot-to-code</a>: taastab ekraanipildist või mockupist vastava HTML/Tailwindi paigutuse. 81,9 tuh tärni, 10 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/pbakaus/impeccable\">pbakaus/impeccable</a> (<a href=\"https://impeccable.style\">impeccable.style</a>) — design language for making an AI coding harness better at design. 130k stars. Maintainer Paul Bakaus, ex-Google, creator of jQuery Mobile — real, checkable identity.": {
+    "et": "<a href=\"https://github.com/pbakaus/impeccable\">pbakaus/impeccable</a> (<a href=\"https://impeccable.style\">impeccable.style</a>): disainikeel, mis teeb AI-koodimisharnessi disainis paremaks. 130 tuh tärni. Hooldaja Paul Bakaus, ex-Google, jQuery Mobile’i looja: päris, kontrollitav identiteet."
+  },
+  "<a href=\"https://github.com/nraiden/openv0\">nraiden/openv0</a> — 4.0k stars. Note: an earlier pass separately checked &quot;Open Design / OpenV0&quot; as a general concept and found no single canonical project (see &quot;Checked and discarded&quot; below); this specific repo is the one confirmed real entry in that space.": {
+    "et": "<a href=\"https://github.com/nraiden/openv0\">nraiden/openv0</a>: 4,0 tuh tärni. Märkus: varasem ring kontrollis eraldi „Open Design / OpenV0“ üldmõistena ega leidnud üht kanoonilist projekti (vt allpool „Kontrollitud ja kõrvale jäetud“); see konkreetne repo on selle ala ainus kinnitatult päris kirje."
+  },
+  "<a href=\"https://github.com/plugin87/ux-ui-agent-skills\">plugin87/ux-ui-agent-skills</a> — <strong>new-but-promising, labeled exception</strong>: design-token/WCAG-oriented skill set for turning a coding agent into a design-system-aware assistant. 3.3k stars, 326 forks, up from 507 stars in August. Still the smallest signal in this subsection.": {
+    "et": "<a href=\"https://github.com/plugin87/ux-ui-agent-skills\">plugin87/ux-ui-agent-skills</a>: <strong>uus ja paljulubav, märgistatud erand</strong>: disainitokenitele ja WCAG-le suunatud oskuste komplekt, mis muudab koodiagendi disainisüsteemi tundvaks abiliseks. 3,3 tuh tärni, 326 forki, augustis oli 507 tärni. Selle alajaotise endiselt väikseim signaal."
+  },
+  "Bar chart of GitHub stars for design-to-code and browser verification repos": {
+    "et": "Tulpdiagramm disainist koodiks ja brauseris kontrollimise repode GitHubi tärnidest"
+  },
+  "pbakaus/impeccable": {
+    "et": "pbakaus/impeccable"
+  },
+  "130k stars": {
+    "et": "130 tuh tärni"
+  },
+  "browser-use/browser-use": {
+    "et": "browser-use/browser-use"
+  },
+  "124k stars": {
+    "et": "124 tuh tärni"
+  },
+  "abi/screenshot-to-code": {
+    "et": "abi/screenshot-to-code"
+  },
+  "81.9k stars": {
+    "et": "81,9 tuh tärni"
+  },
+  "ChromeDevTools/chrome-devtools-mcp": {
+    "et": "ChromeDevTools/chrome-devtools-mcp"
+  },
+  "64.2k stars": {
+    "et": "64,2k tärni"
+  },
+  "vercel-labs/agent-browser": {
+    "et": "vercel-labs/agent-browser"
+  },
+  "56.7k stars": {
+    "et": "56,7 tuh tärni"
+  },
+  "vercel-labs/agent-skills": {
+    "et": "vercel-labs/agent-skills"
+  },
+  "36.3k stars": {
+    "et": "36,3 tuh tärni"
+  },
+  "browserbase/stagehand": {
+    "et": "browserbase/stagehand"
+  },
+  "26.4k stars": {
+    "et": "26,4 tuh tärni"
+  },
+  "Skyvern-AI/skyvern": {
+    "et": "Skyvern-AI/skyvern"
+  },
+  "23.7k stars": {
+    "et": "23,7 tuh tärni"
+  },
+  "MengTo/Skills": {
+    "et": "MengTo/Skills"
+  },
+  "13.5k stars": {
+    "et": "13,5 tuh tärni"
+  },
+  "BuilderIO/skills": {
+    "et": "BuilderIO/skills"
+  },
+  "4.7k stars": {
+    "et": "4,7 tuh tärni"
+  },
+  "nraiden/openv0": {
+    "et": "nraiden/openv0"
+  },
+  "4k stars": {
+    "et": "4 tuh tärni"
+  },
+  "plugin87/ux-ui-agent-skills": {
+    "et": "plugin87/ux-ui-agent-skills"
+  },
+  "3.3k stars": {
+    "et": "3,3 tuh tärni"
+  },
+  "teal: browser and verification tooling. purple: design guidance and skills. amber: new-but-promising.": {
+    "et": "sinakasroheline: brauseri ja kontrollimise tööriistad. lilla: disainijuhised ja oskused. merevaigukollane: uus ja paljulubav."
+  },
+  "teal: browser and verification tooling. purple:": {
+    "et": "sinakasroheline: brauseri ja kontrollimise tööriistad."
+  },
+  "design guidance and skills. amber:": {
+    "et": "lilla: disainijuhised ja oskused. merevaigukollane:"
+  },
+  "new-but-promising.": {
+    "et": "uus ja paljulubav."
+  },
+  "Stars at verification. browser-use leads the browser tools.": {
+    "et": "Tärnid kontrollimise hetkel. browser-use juhib brauseritööriistade seas."
+  },
+  "Skill libraries (multi-skill collections — not individual skills)": {
+    "et": "Oskuste kogud (mitme oskuse kogud, mitte üksikud oskused)"
+  },
+  "Every entry here is a collection of many skills bundled in one repo, not a single skill — see &quot;Individual atomic skills&quot; below for the actual single-skill answer.": {
+    "et": "Iga siinne kirje on ühte reposse pakitud paljude oskuste kogu, mitte üks oskus: tegelikku üksikoskuste vastust vt allpool „Üksikud aatomoskused“."
+  },
+  "Stars for four skill libraries": {
+    "et": "Nelja oskuste kogu tärnid"
+  },
+  "mattpocock/skills": {
+    "et": "mattpocock/skills"
+  },
+  "356k stars": {
+    "et": "356 tuh tärni"
+  },
+  "obra/superpowers": {
+    "et": "obra/superpowers"
+  },
+  "343k stars": {
+    "et": "343 tuh tärni"
+  },
+  "addyosmani/agent-skills": {
+    "et": "addyosmani/agent-skills"
+  },
+  "126k stars": {
+    "et": "126 tuh tärni"
+  },
+  "ayghri/i-have-adhd": {
+    "et": "ayghri/i-have-adhd"
+  },
+  "67.5k stars": {
+    "et": "67,5 tuh tärni"
+  },
+  "Even top-tier named authors ship libraries, not atomic skills. Superpowers is already active in this session.": {
+    "et": "Ka tipptasemel nimelised autorid avaldavad kogusid, mitte aatomoskusi. Superpowers on selles sessioonis juba kasutusel."
+  },
+  "Even top-tier named authors ship libraries, not": {
+    "et": "Ka tipptasemel nimelised autorid avaldavad kogusid, mitte"
+  },
+  "atomic skills. Superpowers is already active in": {
+    "et": "aatomoskusi. Superpowers on selles sessioonis"
+  },
+  "this session.": {
+    "et": "juba kasutusel."
+  },
+  "Collections of many skills. For single-skill picks see the atomic list below.": {
+    "et": "Paljude oskuste kogud. Üksikoskuste valikut vt allpool aatomite loendist."
+  },
+  "<a href=\"https://github.com/obra/superpowers\">obra/superpowers</a> — &quot;agentic skills framework &amp; software development methodology&quot;: plan-first, spec-driven workflow (brainstorming → writing-plans → TDD → verification). 343k stars, 30.3k forks, active. <strong>This is the exact skill framework already active in this Claude Code session</strong> (<code>superpowers:brainstorming</code>, <code>superpowers:writing-plans</code>, etc.) — already adopted, not a new pick.": {
+    "et": "<a href=\"https://github.com/obra/superpowers\">obra/superpowers</a>: „agentic skills framework &amp; software development methodology“: kõigepealt plaan, spetsifikatsioonipõhine töövoog (ajurünnak → plaanide kirjutamine → TDD → kontrollimine). 343 tuh tärni, 30,3 tuh forki, aktiivne. <strong>See on täpselt sama oskuste raamistik, mis on selles Claude Code’i sessioonis juba kasutusel</strong> (<code>superpowers:brainstorming</code>, <code>superpowers:writing-plans</code> jne): juba võetud, mitte uus valik."
+  },
+  "<a href=\"https://github.com/mattpocock/skills\">mattpocock/skills</a> — &quot;Skills for Real Engineers,&quot; personal collection from Matt Pocock, a well-known TypeScript educator (creator of totaltypescript.com). Includes strict-interrogation and TDD-style workflow skills. 356k stars, 30.2k forks, active.": {
+    "et": "<a href=\"https://github.com/mattpocock/skills\">mattpocock/skills</a>: „Skills for Real Engineers“, tuntud TypeScripti õpetaja Matt Pococki (totaltypescript.com looja) isiklik kogu. Sisaldab range küsitlemise ja TDD-stiilis töövoo oskusi. 356 tuh tärni, 30,2 tuh forki, aktiivne."
+  },
+  "<a href=\"https://github.com/ayghri/i-have-adhd\">ayghri/i-have-adhd</a> — reshapes agent output for ADHD-friendly reading (answer-first, numbered steps, no preamble, one clear next action). 67.5k stars, 4k forks, active; organic virality confirmed across multiple independent write-ups, not one aggregator&#39;s spin. Single-behavior in spirit, but ships as a repo with related material — check the folder structure before treating it as strictly atomic.": {
+    "et": "<a href=\"https://github.com/ayghri/i-have-adhd\">ayghri/i-have-adhd</a>: kujundab agendi väljundi ADHD-sõbralikuks lugemiseks (vastus enne, nummerdatud sammud, sissejuhatust pole, üks selge järgmine tegevus). 67,5 tuh tärni, 4 tuh forki, aktiivne; orgaanilist levikut kinnitavad mitu sõltumatut artiklit, mitte ühe koondaja tõlgendus. Vaimult ühe käitumisega, kuid tarnitakse repona koos seotud materjaliga: vaata kaustastruktuuri, enne kui võtad seda rangelt aatomina."
+  },
+  "<a href=\"https://github.com/addyosmani/agent-skills\">addyosmani/agent-skills</a> — &quot;Production-grade engineering skills for AI coding agents,&quot; 24 distinct skills (spec-driven dev, TDD, code review, performance optimization, Chrome DevTools browser testing). 126k stars, 13.2k forks, active. Maintainer Addy Osmani, a named, highly checkable web-performance/Chrome practitioner. Included here specifically to make a point stick: even top-tier named individuals ship libraries, not atomic skills.": {
+    "et": "<a href=\"https://github.com/addyosmani/agent-skills\">addyosmani/agent-skills</a>: „Production-grade engineering skills for AI coding agents“, 24 eraldi oskust (spetsifikatsioonipõhine arendus, TDD, koodi ülevaatus, jõudluse optimeerimine, brauseritestimine Chrome DevToolsiga). 126 tuh tärni, 13,2 tuh forki, aktiivne. Hooldaja Addy Osmani on nimeline, hästi kontrollitav veebijõudluse ja Chrome’i praktik. Siin just selleks, et mõte kinnistuks: isegi tipptasemel nimelised inimesed avaldavad kogusid, mitte aatomoskusi."
+  },
+  "Correction (2026-08-23): several tools wrongly called fabricated": {
+    "et": "Parandus (2026-08-23): mitu tööriista nimetati ekslikult väljamõelduks"
+  },
+  "Earlier passes marked these &quot;likely fabricated&quot; or &quot;uncertain&quot; based on model-knowledge-only checks. The user found real, direct GitHub links for all but one — correcting the record:": {
+    "et": "Varasemad ringid märkisid need ainult mudeli teadmiste põhjal „tõenäoliselt väljamõeldud“ või „ebakindel“. Kasutaja leidis kõigile peale ühe päris otselingid GitHubi: parandame kirje:"
+  },
+  "Entries wrongly flagged as fabricated and then confirmed real": {
+    "et": "Ekslikult väljamõelduks märgitud ja siis päris olevaks kinnitatud kirjed"
+  },
+  "Earlier passes": {
+    "et": "Varasemad ringid"
+  },
+  "marked entries \"fabricated\"": {
+    "et": "märkisid kirjed mudeli teadmiste"
+  },
+  "or \"uncertain\" from model": {
+    "et": "põhjal „väljamõelduks“"
+  },
+  "knowledge only": {
+    "et": "või „ebakindlaks“"
+  },
+  "User found real links": {
+    "et": "Kasutaja leidis päris lingid"
+  },
+  "direct GitHub links": {
+    "et": "otselingid GitHubi"
+  },
+  "for all but one": {
+    "et": "kõigile peale ühe"
+  },
+  "record fixed 2026-08-23": {
+    "et": "kirje parandatud 2026-08-23"
+  },
+  "rtk-ai/rtk": {
+    "et": "rtk-ai/rtk"
+  },
+  "skilld-dev/skilld": {
+    "et": "skilld-dev/skilld"
+  },
+  "frontman-ai/frontman": {
+    "et": "frontman-ai/frontman"
+  },
+  "cloudflare/skills": {
+    "et": "cloudflare/skills"
+  },
+  "remotion-dev/skills": {
+    "et": "remotion-dev/skills"
+  },
+  "\"Codeex\" is most likely a garbled \"OpenAI Codex\". Default to OpenAI Codex unless another repo is confirmed.": {
+    "et": "„Codeex“ on tõenäoliselt moonutatud „OpenAI Codex“. Eelda OpenAI Codexit, kui teist repot pole kinnitatud."
+  },
+  "frontman-ai/frontman is not androsland/frontman. cloudflare/skills holds web-perf as a skill, not a separate repo.": {
+    "et": "frontman-ai/frontman pole androsland/frontman. cloudflare/skills sisaldab web-perf’i oskusena, mitte eraldi repona."
+  },
+  "marked entries \"fabricated\" or \"uncertain\"": {
+    "et": "märkisid kirjed „väljamõelduks“ või „ebakindlaks“"
+  },
+  "from model knowledge only": {
+    "et": "ainult mudeli teadmiste põhjal"
+  },
+  "direct GitHub links for all but one": {
+    "et": "otselingid GitHubi kõigile peale ühe"
+  },
+  "\"Codeex\" is most likely a garbled \"OpenAI": {
+    "et": "„Codeex“ on tõenäoliselt moonutatud „OpenAI"
+  },
+  "Codex\". Default to OpenAI Codex unless": {
+    "et": "Codex“. Eelda OpenAI Codexit, kui"
+  },
+  "another repo is confirmed.": {
+    "et": "teist repot pole kinnitatud."
+  },
+  "frontman-ai/frontman is not": {
+    "et": "frontman-ai/frontman pole"
+  },
+  "androsland/frontman. cloudflare/skills holds": {
+    "et": "androsland/frontman. cloudflare/skills sisaldab"
+  },
+  "web-perf as a skill, not a separate repo.": {
+    "et": "web-perf’i oskusena, mitte eraldi repona."
+  },
+  "Five entries restored, one name resolved.": {
+    "et": "Viis kirjet taastatud, üks nimi lahendatud."
+  },
+  "<a href=\"https://github.com/rtk-ai/rtk\">rtk-ai/rtk</a> — agent terminal/context-output compression layer (intercepts <code>git</code>/test/build output, filters to a much smaller version for the LLM, ~60–90% token reduction claimed). Works across Claude Code, Copilot, Cursor, Gemini CLI, Codex. <strong>Was wrongly flagged &quot;high-confidence hallucination&quot;</strong> on the theory it coincidentally matched the user&#39;s own personal <code>rtk</code> CLI alias — it&#39;s a real, unrelated project.": {
+    "et": "<a href=\"https://github.com/rtk-ai/rtk\">rtk-ai/rtk</a>: agendi terminali- ja kontekstiväljundi pakkimiskiht (püüab <code>git</code>-i, testide ja ehituse väljundi kinni ja filtreerib selle LLM-ile palju väiksemaks, väidetavalt ~60–90% vähem tokeneid). Töötab Claude Code’i, Copiloti, Cursori, Gemini CLI ja Codexiga. <strong>Märgiti ekslikult „suure kindlusega hallutsinatsiooniks“</strong> oletusel, et see langeb juhuslikult kokku kasutaja enda isikliku <code>rtk</code> käsurea aliasega: see on päris, seosetu projekt."
+  },
+  "<a href=\"https://github.com/skilld-dev/skilld\">skilld-dev/skilld</a> — generates Agent Skills from actual project dependencies (<code>skilld add npm:vue</code> → version-aware SKILL.md + refs from docs/releases/issues). Local-first, cross-agent, can use Ollama for generation. Directly relevant to the capability-lifecycle ideas in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\"><code>personal-harness-architecture.md</code></a>.": {
+    "et": "<a href=\"https://github.com/skilld-dev/skilld\">skilld-dev/skilld</a>: loob agendioskusi projekti tegelikest sõltuvustest (<code>skilld add npm:vue</code> → versiooniteadlik SKILL.md + viited dokumentatsioonist, väljalasetest ja piletitest). Kohalik-ennekõike, agentideülene, saab genereerimiseks kasutada Ollamat. Otse asjakohane võimekuste elutsükli mõtetele failis <a href=\"/library/ai-tooling-crash-course-for-developers/topics/personal-harness-architecture\"><code>personal-harness-architecture.md</code></a>."
+  },
+  "<a href=\"https://github.com/frontman-ai/frontman\">frontman-ai/frontman</a> — browser-aware frontend coding agent; connects the live running app to source (click an element, ask it to change it — sees DOM, computed CSS, component hierarchy, routes, source maps, logs). Targets Next.js/Astro/Vite (React/Vue/Svelte). Note: a separate, unrelated <code>androsland/frontman</code> (orchestrator/model-routing skill) also exists — don&#39;t conflate the two.": {
+    "et": "<a href=\"https://github.com/frontman-ai/frontman\">frontman-ai/frontman</a>: brauseriteadlik esiotsa koodiagent; ühendab jooksva rakenduse lähtekoodiga (klõpsa elemendil ja palu seda muuta: näeb DOM-i, arvutatud CSS-i, komponentide hierarhiat, marsruute, source map’e, logisid). Sihib Next.js-i, Astrot ja Vite’i (React/Vue/Svelte). Märkus: olemas on ka eraldi, seosetu <code>androsland/frontman</code> (orkestreerija ja mudelivaliku oskus): ära aja neid kaht segi."
+  },
+  "<a href=\"https://github.com/cloudflare/skills\">cloudflare/skills</a> — official Cloudflare Agent Skills repo, includes the <code>web-perf</code> skill (Core Web Vitals/LCP/INP/CLS/Lighthouse auditing guidance for an agent). It&#39;s a skill inside this repo, not a standalone <code>cloudflare/web-perf</code> repo as originally miscited.": {
+    "et": "<a href=\"https://github.com/cloudflare/skills\">cloudflare/skills</a>: Cloudflare’i ametlik agendioskuste repo, sisaldab oskust <code>web-perf</code> (Core Web Vitals, LCP, INP, CLS ja Lighthouse’i auditeerimise juhis agendile). See on selle repo sees olev oskus, mitte eraldi repo <code>cloudflare/web-perf</code>, nagu algselt ekslikult viidati."
+  },
+  "<a href=\"https://github.com/remotion-dev/skills\">remotion-dev/skills</a> — official Remotion (React video framework) Agent Skills, install via <code>npx skills add remotion-dev/skills</code>.": {
+    "et": "<a href=\"https://github.com/remotion-dev/skills\">remotion-dev/skills</a>: Remotioni (Reacti videoraamistik) ametlikud agendioskused, paigaldus käsuga <code>npx skills add remotion-dev/skills</code>."
+  },
+  "<code>VoltAgent/awesome-agent-skills</code> — already listed above; confirmed as a large curated directory (1000+ skills from Cloudflare, Vercel, Angular, Remotion, OpenAI, etc.), not a competing framework claim.": {
+    "et": "<code>VoltAgent/awesome-agent-skills</code>: juba ülalpool loetletud; kinnitatud kui suur kureeritud kataloog (1000+ oskust Cloudflare’ilt, Vercelilt, Angularilt, Remotionilt, OpenAI-lt jt), mitte konkureeriv raamistiku väide."
+  },
+  "<strong>&quot;Codeex&quot; — most likely just a garbled/misspelled reference to <a href=\"https://openai.com/codex/\">OpenAI Codex</a>.</strong> That was the original hypothesis, and it&#39;s still the most defensible read: no authoritative source for a distinct &quot;Codeex&quot; product exists, just a weak, thinly-sourced mention of an unrelated &quot;Codeex AI super-app.&quot; If a future dump repeats this name, default to OpenAI Codex (real, well-known) unless a specific different repo/product is confirmed.": {
+    "et": "<strong>„Codeex“ on tõenäoliselt lihtsalt moonutatud või valesti kirjutatud viide <a href=\"https://openai.com/codex/\">OpenAI Codexile</a>.</strong> See oli algne hüpotees ja on endiselt kõige põhjendatum lugemisviis: eraldi „Codeex“ toote kohta pole ühtki autoriteetset allikat, ainult nõrk, õhukeselt allikatega mainimine seosetust „Codeex AI super-appist“. Kui tulevane materjal seda nime kordab, eelda OpenAI Codexit (päris, tuntud), kui konkreetset teist repot või toodet pole kinnitatud."
+  },
+  "Individual atomic skills (single SKILL.md, one job — verified 2026-08-22)": {
+    "et": "Üksikud aatomoskused (üks SKILL.md, üks töö, kontrollitud 2026-08-22)"
+  },
+  "Genuinely standalone or subfolder-level single-purpose skills, distinct from the libraries above. See <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> section 7 for full reasoning.": {
+    "et": "Päriselt iseseisvad või alamkausta tasandi ühe otstarbega oskused, erinevalt ülalolevatest kogudest. Täielikku põhjendust vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a> jaotisest 7."
+  },
+  "Single-purpose skills split by how verifiable their popularity is": {
+    "et": "Ühe otstarbega oskused selle järgi, kui kontrollitav on nende populaarsus"
+  },
+  "Verified on GitHub": {
+    "et": "GitHubis kontrollitud"
+  },
+  "context7-skill": {
+    "et": "context7-skill"
+  },
+  "Context7 docs lookup": {
+    "et": "Context7 dokumentatsiooni otsing"
+  },
+  "98 stars, 8 forks": {
+    "et": "98 tärni, 8 forki"
+  },
+  "new-but-promising": {
+    "et": "uus ja paljulubav"
+  },
+  "color-contrast": {
+    "et": "color-contrast"
+  },
+  "WCAG contrast check": {
+    "et": "WCAG kontrasti kontroll"
+  },
+  "repo: 68 stars, 5 forks": {
+    "et": "repo: 68 tärni, 5 forki"
+  },
+  "cite the subfolder": {
+    "et": "viita alamkaustale"
+  },
+  "commit-work": {
+    "et": "commit-work"
+  },
+  "Conventional Commits": {
+    "et": "Conventional Commits"
+  },
+  "parent: 2.8k stars": {
+    "et": "emarepo: 2,8 tuh tärni"
+  },
+  "268 forks": {
+    "et": "268 forki"
+  },
+  "Marketplace-listed, popularity self-reported": {
+    "et": "Turuplatsil loetletud, populaarsus enda teatatud"
+  },
+  "git-commit-writer": {
+    "et": "git-commit-writer"
+  },
+  "Conventional Commits writer": {
+    "et": "Conventional Commitsi kirjutaja"
+  },
+  "\"most downloaded\" is Agensi's claim": {
+    "et": "„enim alla laaditud“ on Agensi väide"
+  },
+  "pr-description-writer": {
+    "et": "pr-description-writer"
+  },
+  "PR description from a diff": {
+    "et": "PR-i kirjeldus diffist"
+  },
+  "same self-reported caveat": {
+    "et": "sama reservatsioon enda teatatud arvude kohta"
+  },
+  "mcpmarket.com skills leaderboard": {
+    "et": "mcpmarket.com oskuste edetabel"
+  },
+  "ranked by stars of the underlying repo. #1 is diagram-maker-visualizer. Other ranks not re-pulled (HTTP 429).": {
+    "et": "järjestatud aluseks oleva repo tärnide järgi. Nr 1 on diagram-maker-visualizer. Teisi kohti uuesti ei päritud (HTTP 429)."
+  },
+  "Marketplace-listed, popularity": {
+    "et": "Turuplatsil loetletud, populaarsus"
+  },
+  "self-reported": {
+    "et": "enda teatatud"
+  },
+  "ranked by stars of the underlying repo. #1 is": {
+    "et": "järjestatud aluseks oleva repo tärnide järgi. Nr 1 on"
+  },
+  "diagram-maker-visualizer. Other ranks not": {
+    "et": "diagram-maker-visualizer. Teisi kohti uuesti"
+  },
+  "re-pulled (HTTP 429).": {
+    "et": "ei päritud (HTTP 429)."
+  },
+  "Atomic skills: the evidence differs between GitHub and marketplaces.": {
+    "et": "Aatomoskused: tõendid erinevad GitHubi ja turuplatside vahel."
+  },
+  "<a href=\"https://github.com/lufox-digital/context7-skill\">lufox-digital/context7-skill</a> (formerly <code>netresearch/context7-skill</code>) — one job: Context7 documentation lookup as a lightweight REST wrapper, no MCP overhead. 98 stars, 8 forks. The repo changed owner since the first check, so re-vet it before installing. <strong>New-but-promising</strong>: real, well-scoped, thin signal.": {
+    "et": "<a href=\"https://github.com/lufox-digital/context7-skill\">lufox-digital/context7-skill</a> (varem <code>netresearch/context7-skill</code>): üks töö: Context7 dokumentatsiooni otsing kerge REST-ümbrisena, ilma MCP lisakuluta. 98 tärni, 8 forki. Repo on pärast esimest kontrolli omanikku vahetanud, nii et kontrolli see enne paigaldamist uuesti üle. <strong>Uus ja paljulubav</strong>: päris, hästi piiritletud, õhuke signaal."
+  },
+  "<a href=\"https://github.com/mgifford/accessibility-skills/blob/main/skills/color-contrast/SKILL.md\">mgifford/accessibility-skills — <code>skills/color-contrast/SKILL.md</code></a> — WCAG contrast-check, single job. Cite the subfolder, not the whole repo (the repo itself is a small library, 68 stars/5 forks). Maintainer Mike Gifford, a named/checkable accessibility practitioner. <strong>New-but-promising</strong>, low star count.": {
+    "et": "<a href=\"https://github.com/mgifford/accessibility-skills/blob/main/skills/color-contrast/SKILL.md\">mgifford/accessibility-skills, <code>skills/color-contrast/SKILL.md</code></a>: WCAG kontrasti kontroll, üks töö. Viita alamkaustale, mitte tervele repole (repo ise on väike kogu, 68 tärni / 5 forki). Hooldaja Mike Gifford, nimeline ja kontrollitav ligipääsetavuse praktik. <strong>Uus ja paljulubav</strong>, vähe tärne."
+  },
+  "<a href=\"https://github.com/softaworks/agent-toolkit/blob/main/skills/commit-work/SKILL.md\">softaworks/agent-toolkit — <code>skills/commit-work/SKILL.md</code></a> — stage/split/write Conventional Commits messages, single job. Parent repo is a library (2.8k stars/268 forks) — cite this subfolder specifically for the atomic use case.": {
+    "et": "<a href=\"https://github.com/softaworks/agent-toolkit/blob/main/skills/commit-work/SKILL.md\">softaworks/agent-toolkit, <code>skills/commit-work/SKILL.md</code></a>: Conventional Commitsi sõnumite ettevalmistamine, jagamine ja kirjutamine, üks töö. Emarepo on kogu (2,8 tuh tärni / 268 forki): aatomi kasutusjuhu jaoks viita just sellele alamkaustale."
+  },
+  "<a href=\"https://www.agensi.io/skills/git-commit-writer\">agensi.io/skills/git-commit-writer</a> — single-purpose Conventional Commits writer, marketplace-listed. Agensi&#39;s own dashboard calls it their most-downloaded skill — real listing, but that popularity figure is self-reported by the marketplace, not independently auditable.": {
+    "et": "<a href=\"https://www.agensi.io/skills/git-commit-writer\">agensi.io/skills/git-commit-writer</a>: ühe otstarbega Conventional Commitsi kirjutaja, loetletud turuplatsil. Agensi enda armatuurlaud nimetab seda enim alla laaditud oskuseks: päris kirje, kuid see populaarsuse arv on turuplatsi enda teatatud, mitte sõltumatult auditeeritav."
+  },
+  "<a href=\"https://www.agensi.io/skills/pr-description-writer\">agensi.io/skills/pr-description-writer</a> — single-purpose PR-description generator from a diff. Same marketplace, same self-reported-metric caveat.": {
+    "et": "<a href=\"https://www.agensi.io/skills/pr-description-writer\">agensi.io/skills/pr-description-writer</a>: ühe otstarbega PR-i kirjelduse generaator diffist. Sama turuplats, sama reservatsioon enda teatatud näitaja kohta."
+  },
+  "<a href=\"https://mcpmarket.com/tools/skills/leaderboard\">mcpmarket.com/tools/skills/leaderboard</a> — real, numbered leaderboard of atomic single-purpose skills, ranked by GitHub stars of each skill&#39;s underlying repo (confirmed methodology, not a marketplace-only self-reported metric). Confirmed live entries incl. <a href=\"https://mcpmarket.com/tools/skills/diagram-maker-visualizer\">#1 diagram-maker-visualizer</a> (SVG/HTML/Excalidraw architecture-diagram generator), <code>next-js-turbopack-optimizer</code>, <code>frontend-slides</code>, <code>react-flow-implementation</code>, <code>frontend-performance-optimizer</code>, <code>context7-documentation-lookup</code>, <code>react-performance-optimization</code>, <code>react-code-fix-linter</code>. Per-entry underlying-repo star counts and exact rank positions beyond #1 not independently re-pulled this pass (site rate-limited, HTTP 429) — existence and ranking method confirmed, individual numbers not yet.": {
+    "et": "<a href=\"https://mcpmarket.com/tools/skills/leaderboard\">mcpmarket.com/tools/skills/leaderboard</a>: päris, nummerdatud ühe otstarbega aatomoskuste edetabel, järjestatud iga oskuse aluseks oleva repo GitHubi tärnide järgi (meetod kinnitatud, mitte ainult turuplatsi enda teatatud näitaja). Kinnitatud elavad kirjed, sh <a href=\"https://mcpmarket.com/tools/skills/diagram-maker-visualizer\">nr 1 diagram-maker-visualizer</a> (SVG/HTML/Excalidraw arhitektuuriskeemide generaator), <code>next-js-turbopack-optimizer</code>, <code>frontend-slides</code>, <code>react-flow-implementation</code>, <code>frontend-performance-optimizer</code>, <code>context7-documentation-lookup</code>, <code>react-performance-optimization</code>, <code>react-code-fix-linter</code>. Kirjete aluseks olevate repode tärnide arve ja täpseid kohti peale esimese selles ringis sõltumatult uuesti ei päritud (lehe päringupiirang, HTTP 429): olemasolu ja järjestamise meetod kinnitatud, üksikud arvud veel mitte."
+  },
+  "<strong>Marketplaces referenced but not promoted as sources in their own right</strong> (real platforms, self-reported metrics only — useful as places to find/verify individual skills, not citable authorities themselves): <a href=\"https://www.mdskills.ai\">mdskills.ai</a> — 4,000+ skill/plugin/MCP listings with visible download counts. <a href=\"https://www.agensi.io\">agensi.io</a> — 4,000+ paid skills marketplace, cross-tool; hosts <code>git-commit-writer</code> and <code>pr-description-writer</code> above (both real, free, cross-tool listings — &quot;most downloaded&quot; claim is Agensi&#39;s own unverifiable metric).": {
+    "et": "<strong>Turuplatsid, millele viidatakse, kuid mida ei soovitata iseseisvate allikatena</strong> (päris platvormid, ainult enda teatatud näitajad: kasulikud üksikute oskuste leidmiseks ja kontrollimiseks, mitte ise viidatavad autoriteedid): <a href=\"https://www.mdskills.ai\">mdskills.ai</a>: 4000+ oskuse, plugina ja MCP kirjet nähtavate allalaadimiste arvudega. <a href=\"https://www.agensi.io\">agensi.io</a>: 4000+ tasulise oskusega tööriistadeülene turuplats; majutab ülalolevaid oskusi <code>git-commit-writer</code> ja <code>pr-description-writer</code> (mõlemad päris, tasuta, tööriistadeülesed kirjed: „enim alla laaditud“ väide on Agensi enda kontrollimatu näitaja)."
+  },
+  "Core infra &amp; framework repos": {
+    "et": "Põhitaristu ja raamistike repod"
+  },
+  "<a href=\"https://github.com/ollama/ollama\">ollama/ollama</a> — single-command local model runner.": {
+    "et": "<a href=\"https://github.com/ollama/ollama\">ollama/ollama</a>: ühe käsuga kohalik mudelikäitaja."
+  },
+  "<a href=\"https://github.com/ggml-org/llama.cpp\">ggml-org/llama.cpp</a> — C/C++ inference engine, popularized GGUF-style quantization for consumer hardware.": {
+    "et": "<a href=\"https://github.com/ggml-org/llama.cpp\">ggml-org/llama.cpp</a>: C/C++ järeldusmootor, populariseeris GGUF-stiilis kvantimise tavalisel riistvaral."
+  },
+  "<a href=\"https://github.com/vllm-project/vllm\">vllm-project/vllm</a> — PagedAttention high-throughput serving engine, the production/multi-user standard (not the right tool for solo local use — see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit\"><code>local-model-hardware-fit.md</code></a>).": {
+    "et": "<a href=\"https://github.com/vllm-project/vllm\">vllm-project/vllm</a>: PagedAttentioni suure läbilaskega teenindusmootor, tootmise ja mitme kasutaja standard (üksi kohapeal kasutamiseks pole õige tööriist, vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/local-model-hardware-fit\"><code>local-model-hardware-fit.md</code></a>)."
+  },
+  "<a href=\"https://github.com/crewAIInc/crewAI\">crewAIInc/crewAI</a> — Python multi-agent orchestration framework.": {
+    "et": "<a href=\"https://github.com/crewAIInc/crewAI\">crewAIInc/crewAI</a>: Pythoni mitme agendi orkestreerimise raamistik."
+  },
+  "<a href=\"https://github.com/microsoft/agent-framework\">microsoft/agent-framework</a> — Microsoft&#39;s successor to AutoGen and Semantic Kernel. <code>microsoft/autogen</code> is archived and gets no fixes. Its original authors continue it as the community-led <strong>AG2</strong> fork.": {
+    "et": "<a href=\"https://github.com/microsoft/agent-framework\">microsoft/agent-framework</a>: Microsofti järglane AutoGenile ja Semantic Kernelile. <code>microsoft/autogen</code> on arhiveeritud ja parandusi ei saa. Algsed autorid jätkavad seda kogukonna juhitud forkina <strong>AG2</strong>."
+  },
+  "<a href=\"https://github.com/OpenHands/OpenHands\">OpenHands/OpenHands</a> — autonomous software-engineering agent, product renamed OpenHands (formerly OpenDevin), org is All Hands AI.": {
+    "et": "<a href=\"https://github.com/OpenHands/OpenHands\">OpenHands/OpenHands</a>: autonoomne tarkvaraarenduse agent, toote nimi nüüd OpenHands (varem OpenDevin), organisatsioon on All Hands AI."
+  },
+  "<a href=\"https://github.com/modelcontextprotocol/servers\">modelcontextprotocol/servers</a> — official MCP reference-server hub.": {
+    "et": "<a href=\"https://github.com/modelcontextprotocol/servers\">modelcontextprotocol/servers</a>: ametlik MCP näidisserverite keskus."
+  },
+  "<a href=\"https://github.com/langchain-ai/langchain\">langchain-ai/langchain</a> — composable-chain framework for LLM apps.": {
+    "et": "<a href=\"https://github.com/langchain-ai/langchain\">langchain-ai/langchain</a>: koostatavate ahelate raamistik LLM-rakendustele."
+  },
+  "<a href=\"https://github.com/langchain-ai/langgraph\">langchain-ai/langgraph</a> — stateful/cyclic agent orchestration with persistence.": {
+    "et": "<a href=\"https://github.com/langchain-ai/langgraph\">langchain-ai/langgraph</a>: olekuga ja tsükliline agentide orkestreerimine koos püsivusega."
+  },
+  "<a href=\"https://github.com/run-llama/llama_index\">run-llama/llama_index</a> — data-ingestion/RAG framework; also the standard ingestion/chunking layer for a personal RAG-over-codebase pipeline (see &quot;Dev-scoped second brain&quot; below).": {
+    "et": "<a href=\"https://github.com/run-llama/llama_index\">run-llama/llama_index</a>: andmete sisselugemise ja RAG-i raamistik; ka isikliku koodibaasi RAG-torustiku standardne sisselugemise ja tükeldamise kiht (vt allpool „Arendajapõhine teine aju“)."
+  },
+  "<a href=\"https://mastra.ai\">Mastra</a> — TypeScript-native agent framework.": {
+    "et": "<a href=\"https://mastra.ai\">Mastra</a>: TypeScripti-põhine agendiraamistik."
+  },
+  "Core infrastructure and framework repos grouped by role": {
+    "et": "Põhitaristu ja raamistike repod rolli järgi rühmitatud"
+  },
+  "Local inference": {
+    "et": "Kohalik järeldamine"
+  },
+  "Ollama: one-command runner": {
+    "et": "Ollama: ühe käsuga käitaja"
+  },
+  "llama.cpp: GGUF engine": {
+    "et": "llama.cpp: GGUF-mootor"
+  },
+  "vLLM: multi-user serving": {
+    "et": "vLLM: mitme kasutaja teenindus"
+  },
+  "Multi-agent": {
+    "et": "Mitu agenti"
+  },
+  "crewAI (Python)": {
+    "et": "crewAI (Python)"
+  },
+  "MS Agent Framework": {
+    "et": "MS Agent Framework"
+  },
+  "OpenHands, Mastra": {
+    "et": "OpenHands, Mastra"
+  },
+  "Orchestration, RAG": {
+    "et": "Orkestreerimine, RAG"
+  },
+  "LangChain: chains": {
+    "et": "LangChain: ahelad"
+  },
+  "LangGraph: stateful agents": {
+    "et": "LangGraph: olekuga agendid"
+  },
+  "LlamaIndex: ingestion": {
+    "et": "LlamaIndex: sisselugemine"
+  },
+  "Protocol hub": {
+    "et": "Protokolli keskus"
+  },
+  "modelcontextprotocol/": {
+    "et": "modelcontextprotocol/"
+  },
+  "servers: official MCP": {
+    "et": "servers: ametlikud MCP"
+  },
+  "reference servers": {
+    "et": "näidisserverid"
+  },
+  "AutoGen is archived. Microsoft Agent Framework replaces it, and AG2 is the community fork.": {
+    "et": "AutoGen on arhiveeritud. Microsoft Agent Framework asendab selle ja AG2 on kogukonna fork."
+  },
+  "modelcontextprotocol/servers: official MCP": {
+    "et": "modelcontextprotocol/servers: ametlikud MCP"
+  },
+  "AutoGen is archived. Microsoft Agent": {
+    "et": "AutoGen on arhiveeritud. Microsoft Agent"
+  },
+  "Framework replaces it, and AG2 is the": {
+    "et": "Framework asendab selle ja AG2 on"
+  },
+  "community fork.": {
+    "et": "kogukonna fork."
+  },
+  "vLLM is for production serving, not solo local use.": {
+    "et": "vLLM on tootmisteeninduseks, mitte üksi kohapeal kasutamiseks."
+  },
+  "Utility / observability repos": {
+    "et": "Abi- ja jälgitavuse repod"
+  },
+  "<a href=\"https://github.com/yamadashy/repomix\">yamadashy/repomix</a> — packs a repo into one LLM-friendly context file.": {
+    "et": "<a href=\"https://github.com/yamadashy/repomix\">yamadashy/repomix</a>: pakib repo üheks LLM-sõbralikuks kontekstifailiks."
+  },
+  "<a href=\"https://github.com/langfuse/langfuse\">Langfuse</a> — open-source LLM observability/tracing platform.": {
+    "et": "<a href=\"https://github.com/langfuse/langfuse\">Langfuse</a>: avatud lähtekoodiga LLM-i jälgitavuse ja jälitamise platvorm."
+  },
+  "<a href=\"https://github.com/Arize-ai/phoenix\">Arize Phoenix</a> — open-source tracing tool, OpenTelemetry-based.": {
+    "et": "<a href=\"https://github.com/Arize-ai/phoenix\">Arize Phoenix</a>: avatud lähtekoodiga jälitustööriist OpenTelemetry peal."
+  },
+  "<a href=\"https://github.com/mem0ai/mem0\">mem0ai/mem0</a> — memory layer for AI agents, formerly Embedchain.": {
+    "et": "<a href=\"https://github.com/mem0ai/mem0\">mem0ai/mem0</a>: AI-agentide mälukiht, varem Embedchain."
+  },
+  "Four utility and observability repos with their jobs": {
+    "et": "Neli abi- ja jälgitavuse repot ja nende tööd"
+  },
+  "repomix": {
+    "et": "repomix"
+  },
+  "packs a repo into": {
+    "et": "pakib repo üheks"
+  },
+  "one LLM-friendly file": {
+    "et": "LLM-sõbralikuks failiks"
+  },
+  "Langfuse": {
+    "et": "Langfuse"
+  },
+  "open-source LLM": {
+    "et": "avatud LLM-i"
+  },
+  "observability, tracing": {
+    "et": "jälgitavus, jälitamine"
+  },
+  "Arize Phoenix": {
+    "et": "Arize Phoenix"
+  },
+  "open-source tracing": {
+    "et": "avatud jälitus"
+  },
+  "OpenTelemetry-based": {
+    "et": "OpenTelemetry peal"
+  },
+  "mem0": {
+    "et": "mem0"
+  },
+  "memory layer for agents": {
+    "et": "agentide mälukiht"
+  },
+  "formerly Embedchain": {
+    "et": "varem Embedchain"
+  },
+  "packs a repo into one LLM-friendly file": {
+    "et": "pakib repo üheks LLM-sõbralikuks failiks"
+  },
+  "open-source LLM observability, tracing": {
+    "et": "avatud LLM-i jälgitavus, jälitamine"
+  },
+  "One job each: context packing, two tracing tools, memory.": {
+    "et": "Igaühel üks töö: konteksti pakkimine, kaks jälitustööriista, mälu."
+  },
+  "Other real products": {
+    "et": "Muud päris tooted"
+  },
+  "<a href=\"https://lovable.dev\">Lovable</a> — AI full-stack web-app builder (formerly GPT Engineer).": {
+    "et": "<a href=\"https://lovable.dev\">Lovable</a>: AI täisvirna veebirakenduse ehitaja (varem GPT Engineer)."
+  },
+  "<a href=\"https://www.firecrawl.dev\">Firecrawl</a> — web-scraping/crawling API built for LLM ingestion.": {
+    "et": "<a href=\"https://www.firecrawl.dev\">Firecrawl</a>: veebist andmete kogumise ja roomamise API, mis on tehtud LLM-i sisselugemiseks."
+  },
+  "Two products: Lovable and Firecrawl": {
+    "et": "Kaks toodet: Lovable ja Firecrawl"
+  },
+  "Lovable": {
+    "et": "Lovable"
+  },
+  "AI full-stack web-app builder": {
+    "et": "AI täisvirna veebirakenduse ehitaja"
+  },
+  "formerly GPT Engineer": {
+    "et": "varem GPT Engineer"
+  },
+  "Firecrawl": {
+    "et": "Firecrawl"
+  },
+  "web scraping and crawling API": {
+    "et": "veebiroomamise API"
+  },
+  "built for LLM ingestion": {
+    "et": "tehtud LLM-i sisselugemiseks"
+  },
+  "Real products, not repos.": {
+    "et": "Päris tooted, mitte repod."
+  },
+  "Currently being trialed": {
+    "et": "Praegu katsetuses"
+  },
+  "Design-skill trial candidates:": {
+    "et": "Disainioskuste katsekandidaadid:"
+  },
+  "Three design-skill trial candidates with their evidence status": {
+    "et": "Kolm disainioskuse katsekandidaati ja nende tõendite seis"
+  },
+  "13.5k stars, 1.4k forks": {
+    "et": "13,5 tuh tärni, 1,4 tuh forki"
+  },
+  "portable design skills": {
+    "et": "kaasaskantavad disainioskused"
+  },
+  "verified": {
+    "et": "kontrollitud"
+  },
+  "Claude Design": {
+    "et": "Claude Design"
+  },
+  "real, in beta": {
+    "et": "päris, beetas"
+  },
+  "canvas design tool": {
+    "et": "lõuendil disainitööriist"
+  },
+  "real": {
+    "et": "päris"
+  },
+  "naksha-studio": {
+    "et": "naksha-studio"
+  },
+  "Adityaraj0421, user find": {
+    "et": "Adityaraj0421, kasutaja leid"
+  },
+  "no repo-health data": {
+    "et": "repo tervise andmed puuduvad"
+  },
+  "unverified": {
+    "et": "kontrollimata"
+  },
+  "Design-skill trial: two are backed, one is not.": {
+    "et": "Disainioskuste katse: kaks on tõendatud, üks mitte."
+  },
+  "<a href=\"https://github.com/MengTo/Skills\">MengTo/Skills</a> (above)": {
+    "et": "<a href=\"https://github.com/MengTo/Skills\">MengTo/Skills</a> (ülal)"
+  },
+  "Claude Design (below, in Products)": {
+    "et": "Claude Design (allpool, toodete all)"
+  },
+  "<code>Adityaraj0421/naksha-studio</code> — <strong>unverified</strong>, user&#39;s own find, no repo-health data on record.": {
+    "et": "<code>Adityaraj0421/naksha-studio</code>: <strong>kontrollimata</strong>, kasutaja enda leid, repo tervise andmed puuduvad."
+  },
+  "Dev-scoped second brain / RAG-over-own-context": {
+    "et": "Arendajapõhine teine aju ehk RAG oma konteksti peal"
+  },
+  "See <a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\"><code>dev-scoped-second-brain-rag.md</code></a> for full reasoning, including the OpenClaw security resolution below.": {
+    "et": "Täielikku põhjendust, sh allpool olevat OpenClaw’ turvaküsimuse lahendust, vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/dev-scoped-second-brain-rag\"><code>dev-scoped-second-brain-rag.md</code></a>."
+  },
+  "OpenClaw is legitimate but its ClawHub plugin registry was poisoned in February 2026": {
+    "et": "OpenClaw on aus, kuid selle pluginaregister ClawHub mürgitati veebruaris 2026"
+  },
+  "OpenClaw core": {
+    "et": "OpenClaw’ tuum"
+  },
+  "397k stars, 83.3k forks": {
+    "et": "397k tärni, 83,3k forki"
+  },
+  "local-first gateway": {
+    "et": "kohalik-ennekõike värav"
+  },
+  "real, legitimate": {
+    "et": "päris ja aus"
+  },
+  "ClawHub": {
+    "et": "ClawHub"
+  },
+  "plugin registry": {
+    "et": "pluginaregister"
+  },
+  "distribution channel": {
+    "et": "levituskanal"
+  },
+  "Poisoned with malware, Feb 2026": {
+    "et": "Pahavaraga mürgitatud, veebr 2026"
+  },
+  "same registry covered in": {
+    "et": "sama registrit käsitleb"
+  },
+  "security-and-supply-chain": {
+    "et": "security-and-supply-chain"
+  },
+  "treat any \"claw\" as unvetted": {
+    "et": "võta iga „claw“ kontrollimata asjana"
+  },
+  "Core popularity is no reason to adopt its plugins broadly. tinyhumansai/openhuman (Rust, Tauri, GPL3) is a separate real project.": {
+    "et": "Tuuma populaarsus pole põhjus selle pluginaid laialt kasutusele võtta. tinyhumansai/openhuman (Rust, Tauri, GPL3) on eraldi päris projekt."
+  },
+  "Core popularity is no reason to adopt its": {
+    "et": "Tuuma populaarsus pole põhjus selle"
+  },
+  "plugins broadly. tinyhumansai/openhuman (Rust,": {
+    "et": "pluginaid laialt kasutusele võtta. tinyhumansai/openhuman (Rust,"
+  },
+  "Tauri, GPL3) is a separate real project.": {
+    "et": "Tauri, GPL3) on eraldi päris projekt."
+  },
+  "Trust the project, audit the marketplace.": {
+    "et": "Usalda projekti, auditeeri turuplatsi."
+  },
+  "Personal RAG pipeline from ingestion through local vector store to front ends": {
+    "et": "Isiklik RAG-torustik sisselugemisest kohaliku vektorhoidla kaudu liidesteni"
+  },
+  "Parse and chunk": {
+    "et": "Parsi ja tükelda"
+  },
+  "LlamaIndex: ingestion layer": {
+    "et": "LlamaIndex: sisselugemise kiht"
+  },
+  "RAGFlow: clean data from": {
+    "et": "RAGFlow: puhtad andmed"
+  },
+  "messy unstructured files": {
+    "et": "segastest struktureerimata failidest"
+  },
+  "Local vector store": {
+    "et": "Kohalik vektorhoidla"
+  },
+  "pgvector: Postgres extension": {
+    "et": "pgvector: Postgresi laiendus"
+  },
+  "Qdrant: standalone service": {
+    "et": "Qdrant: eraldi teenus"
+  },
+  "ChromaDB: simplest, file-backed": {
+    "et": "ChromaDB: lihtsaim, failipõhine"
+  },
+  "none is wrong, ops differ": {
+    "et": "ükski pole vale, haldus erineb"
+  },
+  "Front ends": {
+    "et": "Liidesed"
+  },
+  "Cline, Kilo Code: IDE agents": {
+    "et": "Cline, Kilo Code: IDE agendid"
+  },
+  "Open WebUI: offline chat": {
+    "et": "Open WebUI: vestlus võrguta"
+  },
+  "Dify: visual pipelines": {
+    "et": "Dify: visuaalsed torustikud"
+  },
+  "Logseq: outliner + AI plugins": {
+    "et": "Logseq: liigendaja + AI pluginad"
+  },
+  "aristoapp/awesome-second-brain is a browsing entry point only: general scope, not dev-specific.": {
+    "et": "aristoapp/awesome-second-brain on ainult sirvimise lähtekoht: üldine ulatus, mitte arendajale suunatud."
+  },
+  "RAGFlow: clean data from messy unstructured": {
+    "et": "RAGFlow: puhtad andmed segastest struktureerimata"
+  },
+  "files": {
+    "et": "failid"
+  },
+  "aristoapp/awesome-second-brain is a browsing": {
+    "et": "aristoapp/awesome-second-brain on ainult sirvimise"
+  },
+  "entry point only: general scope, not": {
+    "et": "lähtekoht: üldine ulatus, mitte"
+  },
+  "dev-specific.": {
+    "et": "arendajale suunatud."
+  },
+  "The three stages of RAG over your own context and what fills each.": {
+    "et": "Oma konteksti peal RAG-i kolm etappi ja mis igaüht täidab."
+  },
+  "<a href=\"https://github.com/run-llama/llama_index\">run-llama/llama_index</a> — already listed above; also the standard ingestion/chunking layer for a personal RAG-over-codebase pipeline.": {
+    "et": "<a href=\"https://github.com/run-llama/llama_index\">run-llama/llama_index</a>: juba ülalpool loetletud; ka isikliku koodibaasi RAG-torustiku standardne sisselugemise ja tükeldamise kiht."
+  },
+  "<a href=\"https://github.com/open-webui/open-webui\">open-webui/open-webui</a> — already listed above (browser tooling); also a legitimate offline chat front-end for a local RAG stack.": {
+    "et": "<a href=\"https://github.com/open-webui/open-webui\">open-webui/open-webui</a>: juba ülalpool loetletud (brauseritööriistad); ka korralik võrguta vestlusliides kohalikule RAG-virnale."
+  },
+  "<strong>An IDE agent that accepts local models</strong> — Cline, Kilo Code or OpenCode pointed at Ollama, with an MCP server for retrieval. This was Continue.dev&#39;s slot. Continue is no longer maintained: its repo is read-only and 2.0.0 was the final release.": {
+    "et": "<strong>Kohalikke mudeleid toetav IDE agent</strong>: Cline, Kilo Code või OpenCode suunatuna Ollamale, otsinguks MCP-server. See oli Continue.devi koht. Continue’t enam ei hooldata: selle repo on ainult lugemiseks ja 2.0.0 oli viimane väljalase."
+  },
+  "<strong>Dify</strong> — open-source visual RAG-pipeline/app builder.": {
+    "et": "<strong>Dify</strong>: avatud lähtekoodiga visuaalne RAG-torustike ja rakenduste ehitaja."
+  },
+  "<a href=\"https://github.com/logseq/logseq\">logseq/logseq</a> — privacy-first outliner/knowledge graph with an active AI-plugin ecosystem.": {
+    "et": "<a href=\"https://github.com/logseq/logseq\">logseq/logseq</a>: privaatsust eelistav liigendaja ja teadmusgraaf aktiivse AI-pluginate ökosüsteemiga."
+  },
+  "<a href=\"https://github.com/infiniflow/ragflow\">infiniflow/ragflow</a> — deep document-understanding engine specialized in extracting clean data from messy unstructured files.": {
+    "et": "<a href=\"https://github.com/infiniflow/ragflow\">infiniflow/ragflow</a>: sügava dokumendimõistmise mootor, spetsialiseerunud puhaste andmete väljavõtmisele segastest struktureerimata failidest."
+  },
+  "<strong>pgvector / Qdrant / ChromaDB</strong> — the three established local vector-store options (Postgres extension / standalone service / simplest local file-backed option, respectively). None is a wrong pick; differ mainly in operational overhead.": {
+    "et": "<strong>pgvector / Qdrant / ChromaDB</strong>: kolm väljakujunenud kohaliku vektorhoidla valikut (vastavalt Postgresi laiendus, eraldi teenus ja lihtsaim kohalik failipõhine). Ükski pole vale valik; erinevad peamiselt halduskulu poolest."
+  },
+  "<code>aristoapp/awesome-second-brain</code> — curated list, general life-organization scope (not dev-specific) — browsing entry point, not a citable authority on its own.": {
+    "et": "<code>aristoapp/awesome-second-brain</code>: kureeritud loend, üldise elukorralduse ulatus (mitte arendajale suunatud): sirvimise lähtekoht, mitte iseseisvalt viidatav autoriteet."
+  },
+  "<strong>OpenClaw (github.com/openclaw/openclaw)</strong> — real, large (397k stars/83.3k forks, up from 247k in March 2026), local-first personal-AI messaging gateway, not a fabrication and not a naming collision with anything else. Its plugin ecosystem, distributed via ClawHub, <strong>is</strong> the same registry documented in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a> as systematically poisoned with malware in Feb 2026. Core project legitimate; treat any third-party &quot;claw&quot; with the same unaudited-marketplace scrutiny as any other unvetted skill/MCP server — do not adopt broadly on the strength of the core project&#39;s popularity alone.": {
+    "et": "<strong>OpenClaw (github.com/openclaw/openclaw)</strong>: päris, suur (397 tuh tärni / 83,3 tuh forki, märtsis 2026 oli 247 tuh), kohalik-ennekõike isikliku AI sõnumivärav, mitte väljamõeldis ega nimekokkupõrge millegi muuga. Selle pluginate ökosüsteem, mida levitatakse ClawHubi kaudu, <strong>on</strong> sama register, mis failis <a href=\"/library/ai-tooling-crash-course-for-developers/topics/security-and-supply-chain\"><code>security-and-supply-chain.md</code></a> on dokumenteeritud kui veebruaris 2026 süstemaatiliselt pahavaraga mürgitatud. Põhiprojekt on aus; võta iga kolmanda osapoole „claw“ sama auditeerimata turuplatsi tähelepanelikkusega nagu iga muu kontrollimata oskust või MCP-serverit: ära võta laialt kasutusele ainult põhiprojekti populaarsuse pärast."
+  },
+  "<strong>tinyhumansai/openhuman</strong> (the project an earlier dump garbled as &quot;Open Human&quot;) — real, Rust+Tauri, GPL3, local-first encrypted memory graph over documents/emails/chats, MCP-native. Maintained by Tiny Humans AI.": {
+    "et": "<strong>tinyhumansai/openhuman</strong> (projekt, mille varasem materjal moonutas kujule „Open Human“): päris, Rust + Tauri, GPL3, kohalik-ennekõike krüpteeritud mälugraaf dokumentide, e-kirjade ja vestluste peal, MCP-põhine. Hooldab Tiny Humans AI."
+  },
+  "Discovered via jaychempan/Agent-Leaderboard (agentskills.media)": {
+    "et": "Leitud jaychempan/Agent-Leaderboardi (agentskills.media) kaudu"
+  },
+  "This leaderboard tool (github.com/jaychempan/Agent-Leaderboard, own repo only 66 stars) was previously flagged as &quot;too thin to promote.&quot; Correction: it&#39;s a legitimate live discovery tool — cron-updated via GitHub Search API across 5 boards (Agent Skills, MCP Servers, Prompt Library, AI Frameworks, Auto Research), methodology confirmed real. Its own low star count doesn&#39;t matter for that use. Star counts on the site run stale (~15–40% under real, some names post-rename) — verify current numbers directly on GitHub before citing exact figures elsewhere. Standouts pulled from it and confirmed real via GitHub API on 2026-08-22, stars from 2026-12-23:": {
+    "et": "See edetabelitööriist (github.com/jaychempan/Agent-Leaderboard, enda repol ainult 66 tärni) märgiti varem „soovitamiseks liiga õhukeseks“. Parandus: see on korralik elav avastamistööriist, mida uuendatakse ajastatult GitHubi otsingu API kaudu 5 tabelis (agendioskused, MCP-serverid, promptide kogu, AI raamistikud, automaatuurimus), meetod on kinnitatud päris olevaks. Selle enda vähesed tärnid selle kasutuse jaoks ei loe. Lehe tärniarvud on aegunud (~15–40% alla tegeliku, mõni nimi ümbernimetamise järgne): kontrolli praegused arvud otse GitHubist, enne kui mujal täpseid arve viitad. Sealt võetud ja GitHubi API kaudu 2026-08-22 päris olevaks kinnitatud silmapaistvamad, tärnid seisuga 2026-12-23:"
+  },
+  "Four candidates checked and discarded for failing the evidence bar": {
+    "et": "Neli kontrollitud ja tõendite läve ebaõnnestumise tõttu kõrvale jäetud kandidaati"
+  },
+  "Open Design / OpenV0": {
+    "et": "Open Design / OpenV0"
+  },
+  "no canonical project": {
+    "et": "kanoonilist projekti pole"
+  },
+  "only nraiden/openv0 kept": {
+    "et": "alles ainult nraiden/openv0"
+  },
+  "\"Impeccable\" concept": {
+    "et": "„Impeccable“ mõiste"
+  },
+  "only pbakaus/impeccable": {
+    "et": "ainult pbakaus/impeccable"
+  },
+  "single video source": {
+    "et": "allikaks üks video"
+  },
+  "GSD / Body Double": {
+    "et": "GSD / Body Double"
+  },
+  "no repo, no named": {
+    "et": "ei leitud repot ega"
+  },
+  "author found": {
+    "et": "nimelist autorit"
+  },
+  "Agent-Leaderboard": {
+    "et": "Agent-Leaderboard"
+  },
+  "66 stars, 1 fork": {
+    "et": "66 tärni, 1 fork"
+  },
+  "a tool yes, a follow no": {
+    "et": "tööriistana jah, jälgida ei"
+  },
+  "no repo, no named author found": {
+    "et": "ei leitud repot ega nimelist autorit"
+  },
+  "Checked and discarded.": {
+    "et": "Kontrollitud ja kõrvale jäetud."
+  },
+  "Stars for eight standout repos pulled from the agent leaderboard": {
+    "et": "Agendiedetabelist võetud kaheksa silmapaistva repo tärnid"
+  },
+  "affaan-m/ECC": {
+    "et": "affaan-m/ECC"
+  },
+  "327k stars": {
+    "et": "327 tuh tärni"
+  },
+  "NousResearch/hermes-agent": {
+    "et": "NousResearch/hermes-agent"
+  },
+  "276k stars": {
+    "et": "276 tuh tärni"
+  },
+  "multica-ai/karpathy-skills": {
+    "et": "multica-ai/karpathy-skills"
+  },
+  "243k stars": {
+    "et": "243 tuh tärni"
+  },
+  "nextlevelbuilder/ui-ux-pro-max": {
+    "et": "nextlevelbuilder/ui-ux-pro-max"
+  },
+  "168k stars": {
+    "et": "168 tuh tärni"
+  },
+  "Graphify-Labs/graphify": {
+    "et": "Graphify-Labs/graphify"
+  },
+  "164k stars": {
+    "et": "164 tuh tärni"
+  },
+  "x1xhlol/system-prompts": {
+    "et": "x1xhlol/system-prompts"
+  },
+  "145k stars": {
+    "et": "145 tuh tärni"
+  },
+  "JuliusBrussee/caveman": {
+    "et": "JuliusBrussee/caveman"
+  },
+  "128k stars": {
+    "et": "128 tuh tärni"
+  },
+  "karpathy/autoresearch": {
+    "et": "karpathy/autoresearch"
+  },
+  "103k stars": {
+    "et": "103 tuh tärni"
+  },
+  "Leaderboard stars run roughly 15-40% under real. Verify on GitHub before citing.": {
+    "et": "Edetabeli tärnid on umbes 15–40% alla tegeliku. Kontrolli GitHubist enne viitamist."
+  },
+  "Leaderboard stars run roughly 15-40% under real.": {
+    "et": "Edetabeli tärnid on umbes 15–40% alla tegeliku."
+  },
+  "Verify on GitHub before citing.": {
+    "et": "Kontrolli GitHubist enne viitamist."
+  },
+  "Star counts checked on GitHub, 2026-12-23.": {
+    "et": "Tärniarvud kontrollitud GitHubist, 2026-12-23."
+  },
+  "<a href=\"https://github.com/JuliusBrussee/caveman\">JuliusBrussee/caveman</a> — 128k stars. Claude Code skill for token-reduction via terse output. Directly relevant to the caveman-mode config already in this user&#39;s setup — worth comparing against.": {
+    "et": "<a href=\"https://github.com/JuliusBrussee/caveman\">JuliusBrussee/caveman</a>: 128 tuh tärni. Claude Code’i oskus tokenite vähendamiseks napi väljundiga. Otse asjakohane selle kasutaja seadistuses juba oleva koopainimese režiimi jaoks: tasub võrrelda."
+  },
+  "<a href=\"https://github.com/Graphify-Labs/graphify\">Graphify-Labs/graphify</a> (renamed from <code>safishamsi/graphify</code>) — 164k stars. AI coding assistant skill. Directly relevant to the user&#39;s own parked &quot;Graphify&quot; knowledge-graph interest — worth a look before building anything custom.": {
+    "et": "<a href=\"https://github.com/Graphify-Labs/graphify\">Graphify-Labs/graphify</a> (ümber nimetatud <code>safishamsi/graphify</code>-st): 164 tuh tärni. AI-koodimisabilise oskus. Otse asjakohane kasutaja enda ootele pandud „Graphify“ teadmusgraafi huvi jaoks: tasub vaadata enne oma asja ehitamist."
+  },
+  "<a href=\"https://github.com/affaan-m/ECC\">affaan-m/ECC</a> (renamed from <code>everything-claude-code</code>) — 327k stars. Agent-harness performance-optimization system (skills, instincts, memory).": {
+    "et": "<a href=\"https://github.com/affaan-m/ECC\">affaan-m/ECC</a> (ümber nimetatud <code>everything-claude-code</code>-st): 327 tuh tärni. Agendiharnessi jõudluse optimeerimise süsteem (oskused, instinktid, mälu)."
+  },
+  "<a href=\"https://github.com/NousResearch/hermes-agent\">NousResearch/hermes-agent</a> — 276k stars. From NousResearch, a real/known open AI org.": {
+    "et": "<a href=\"https://github.com/NousResearch/hermes-agent\">NousResearch/hermes-agent</a>: 276 tuh tärni. NousResearchilt, päris ja tuntud avatud AI organisatsioonilt."
+  },
+  "<a href=\"https://github.com/multica-ai/andrej-karpathy-skills\">multica-ai/andrej-karpathy-skills</a> — 243k stars. Single CLAUDE.md derived from Karpathy&#39;s own stated Claude Code preferences.": {
+    "et": "<a href=\"https://github.com/multica-ai/andrej-karpathy-skills\">multica-ai/andrej-karpathy-skills</a>: 243 tuh tärni. Üks CLAUDE.md, tuletatud Karpathy enda öeldud Claude Code’i eelistustest."
+  },
+  "<a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\">nextlevelbuilder/ui-ux-pro-max-skill</a> — 168k stars. Design-intelligence skill for professional UI/UX — relevant to the design-skill gap noted in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>.": {
+    "et": "<a href=\"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\">nextlevelbuilder/ui-ux-pro-max-skill</a>: 168 tuh tärni. Disainiteadlikkuse oskus professionaalse UI/UX jaoks: asjakohane disainioskuse lünga jaoks, mis on märgitud failis <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>."
+  },
+  "<a href=\"https://github.com/karpathy/autoresearch\">karpathy/autoresearch</a> — 103k stars. Real, confirmed on Karpathy&#39;s own account — AI agents running research on single-GPU nanochat training automatically.": {
+    "et": "<a href=\"https://github.com/karpathy/autoresearch\">karpathy/autoresearch</a>: 103 tuh tärni. Päris, kinnitatud Karpathy enda kontol: AI agendid teevad automaatselt uurimistööd ühe graafikakaardi nanochati treenimisel."
+  },
+  "<a href=\"https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools\">x1xhlol/system-prompts-and-models-of-ai-tools</a> — 145k stars. Extracted system prompts from major AI coding tools (Cursor, Devin, Claude Code, etc.) — reference material, not a skill.": {
+    "et": "<a href=\"https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools\">x1xhlol/system-prompts-and-models-of-ai-tools</a>: 145 tuh tärni. Suurematest AI-koodimistööriistadest välja võetud süsteemipromptid (Cursor, Devin, Claude Code jt): viitematerjal, mitte oskus."
+  },
+  "For the rest of the leaderboard (MCP servers, prompt libraries, AI frameworks, auto-research tools) — browse <a href=\"https://agentskills.media\">agentskills.media</a> directly rather than duplicating the full ranking here; it refreshes daily.": {
+    "et": "Ülejäänud edetabeli jaoks (MCP-serverid, promptide kogud, AI raamistikud, automaatuurimuse tööriistad) sirvi otse <a href=\"https://agentskills.media\">agentskills.media</a> lehte, mitte ära kopeeri siia kogu järjestust; see uueneb iga päev."
+  },
+  "Checked and discarded (failed the evidence bar):": {
+    "et": "Kontrollitud ja kõrvale jäetud (ei ületanud tõendite läve):"
+  },
+  "&quot;Open Design / OpenV0&quot; as a general concept — no single canonical project found beyond the specific <code>nraiden/openv0</code> repo now listed above; GitHub search otherwise turns up only unrelated small personal repos (<code>CrambitHazard/openv0</code>, etc.), no dominant checkable identity. Not promoted as a category, the one specific repo is.": {
+    "et": "„Open Design / OpenV0“ üldmõistena: peale konkreetse, nüüd ülal loetletud repo <code>nraiden/openv0</code> üht kanoonilist projekti ei leitud; GitHubi otsing toob muidu välja ainult seosetud väikesed isiklikud repod (<code>CrambitHazard/openv0</code> jt), valitsevat kontrollitavat identiteeti pole. Kategooriana ei soovitata, üht konkreetset repot küll."
+  },
+  "&quot;Impeccable&quot; (Claude anti-slop design skill), as a separate concept from <code>pbakaus/impeccable</code> above — no other single canonical repo found; GitHub search returns dozens of unrelated small forks/clones using &quot;impeccable&quot; in the name. Sourced originally to a single YouTube video only. Not promoted beyond the one confirmed repo.": {
+    "et": "„Impeccable“ (Claude’i jama vastane disainioskus) eraldi mõistena ülalolevast <code>pbakaus/impeccable</code>-st: muud ühtset kanoonilist repot ei leitud; GitHubi otsing tagastab kümneid seosetuid väikesi forke ja kloone, mille nimes on „impeccable“. Algselt oli allikaks ainult üks YouTube’i video. Peale ühe kinnitatud repo ei soovitata."
+  },
+  "&quot;GSD / Body Double / Executioner&quot; skill — no repo, no named author found. Not promoted.": {
+    "et": "„GSD / Body Double / Executioner“ oskus: repot ega nimelist autorit ei leitud. Ei soovitata."
+  },
+  "<code>jaychempan/Agent-Leaderboard</code> as a followable source in its own right — real repo but only 66 stars/1 fork, too thin to meet the repo-health bar on its own merits (it&#39;s promoted above as a discovery <em>tool</em>, which is a different bar — live methodology, not personal following-worthiness).": {
+    "et": "<code>jaychempan/Agent-Leaderboard</code> iseseisva jälgitava allikana: päris repo, kuid ainult 66 tärni ja 1 fork, liiga õhuke, et ületada repo tervise läve omaenda väärtuse järgi (ülal on see soovitatud avastamis<em>tööriistana</em>, mis on teine lävi: elav meetod, mitte isiklik jälgimisväärsus)."
+  },
+  "Coding-agent harnesses": {
+    "et": "Koodiagentide harnessid"
+  },
+  "Harness": {
+    "et": "Harness"
+  },
+  "Type": {
+    "et": "Liik"
+  },
+  "Models": {
+    "et": "Mudelid"
+  },
+  "VS Code": {
+    "et": "VS Code"
+  },
+  "JetBrains/WebStorm": {
+    "et": "JetBrains/WebStorm"
+  },
+  "Local models": {
+    "et": "Kohalikud mudelid"
+  },
+  "OpenCode": {
+    "et": "OpenCode"
+  },
+  "Open-source agent harness": {
+    "et": "Avatud lähtekoodiga agendiharness"
+  },
+  "75+ providers": {
+    "et": "75+ pakkujat"
+  },
+  "Via CLI": {
+    "et": "CLI kaudu"
+  },
+  "Kilo Code": {
+    "et": "Kilo Code"
+  },
+  "Open-source agent harness, built on OpenCode&#39;s server": {
+    "et": "Avatud lähtekoodiga agendiharness, ehitatud OpenCode’i serveri peale"
+  },
+  "500+, BYOK": {
+    "et": "500+, BYOK"
+  },
+  "Cline": {
+    "et": "Cline"
+  },
+  "Open-source IDE agent": {
+    "et": "Avatud lähtekoodiga IDE agent"
+  },
+  "Many, BYOK": {
+    "et": "Palju, BYOK"
+  },
+  "Aider": {
+    "et": "Aider"
+  },
+  "Terminal coding agent": {
+    "et": "Terminali koodiagent"
+  },
+  "Almost any": {
+    "et": "Peaaegu iga mudel"
+  },
+  "Terminal": {
+    "et": "Terminal"
+  },
+  "Goose": {
+    "et": "Goose"
+  },
+  "General developer agent": {
+    "et": "Üldine arendajaagent"
+  },
+  "Many": {
+    "et": "Palju"
+  },
+  "Terminal/desktop": {
+    "et": "Terminal/töölaud"
+  },
+  "OpenHands": {
+    "et": "OpenHands"
+  },
+  "Autonomous coding-agent platform": {
+    "et": "Autonoomsete koodiagentide platvorm"
+  },
+  "Indirect": {
+    "et": "Kaudselt"
+  },
+  "OpenAI Codex": {
+    "et": "OpenAI Codex"
+  },
+  "Vendor harness: CLI, IDE extension, ChatGPT desktop app": {
+    "et": "Tootja harness: CLI, IDE laiendus, ChatGPT töölauarakendus"
+  },
+  "OpenAI": {
+    "et": "OpenAI"
+  },
+  "integrations vary": {
+    "et": "liidestused erinevad"
+  },
+  "Antigravity CLI (<code>agy</code>)": {
+    "et": "Antigravity CLI (<code>agy</code>)"
+  },
+  "Vendor harness, replaced Gemini CLI for individual accounts on 2026-06-18": {
+    "et": "Tootja harness, asendas üksikkontodel Gemini CLI 2026-06-18"
+  },
+  "Gemini": {
+    "et": "Gemini"
+  },
+  "limited": {
+    "et": "piiratud"
+  },
+  "Gemini CLI": {
+    "et": "Gemini CLI"
+  },
+  "Vendor harness, now only for Gemini Code Assist Standard/Enterprise": {
+    "et": "Tootja harness, nüüd ainult Gemini Code Assist Standardi ja Enterprise’i jaoks"
+  },
+  "GitHub Copilot": {
+    "et": "GitHub Copilot"
+  },
+  "Vendor harness": {
+    "et": "Tootja harness"
+  },
+  "Microsoft-hosted selection": {
+    "et": "Microsofti majutatud valik"
+  },
+  "<a href=\"https://cursor.com\">Grok Build</a> (Cursor until 2026-11-30)": {
+    "et": "<a href=\"https://cursor.com\">Grok Build</a> (Cursor kuni 2026-11-30)"
+  },
+  "AI IDE, own VS Code fork": {
+    "et": "AI IDE, oma VS Code’i fork"
+  },
+  "Several hosted": {
+    "et": "Mitu majutatud mudelit"
+  },
+  "Own fork": {
+    "et": "Oma fork"
+  },
+  "Windsurf": {
+    "et": "Windsurf"
+  },
+  "AI IDE, own IDE": {
+    "et": "AI IDE, oma IDE"
+  },
+  "Own IDE": {
+    "et": "Oma IDE"
+  },
+  "Plugin exists": {
+    "et": "Plugin olemas"
+  },
+  "Roo Code": {
+    "et": "Roo Code"
+  },
+  "Cline fork — <strong>shut down May 15, 2026, do not install</strong>": {
+    "et": "Cline’i fork: <strong>suletud 15. mail 2026, ära paigalda</strong>"
+  },
+  "Continue": {
+    "et": "Jätka"
+  },
+  "IDE extension + CLI — <strong>unmaintained, repo read-only, do not adopt</strong>": {
+    "et": "IDE laiendus + CLI: <strong>hooldamata, repo ainult lugemiseks, ära võta kasutusele</strong>"
+  },
+  "Matrix of coding-agent harnesses against VS Code, JetBrains and local model support": {
+    "et": "Koodiagentide harnesside maatriks: VS Code, JetBrains ja kohalike mudelite tugi"
+  },
+  "JetBrains": {
+    "et": "JetBrains"
+  },
+  "Open-source": {
+    "et": "Avatud lähtekood"
+  },
+  "yes": {
+    "et": "jah"
+  },
+  "via CLI": {
+    "et": "CLI kaudu"
+  },
+  "no": {
+    "et": "ei"
+  },
+  "Discontinued": {
+    "et": "Lõpetatud"
+  },
+  "terminal": {
+    "et": "terminal"
+  },
+  "General agent": {
+    "et": "Üldine agent"
+  },
+  "term/desktop": {
+    "et": "term/töölaud"
+  },
+  "Autonomous": {
+    "et": "Autonoomne"
+  },
+  "indirect": {
+    "et": "kaudne"
+  },
+  "Vendor": {
+    "et": "Tootja"
+  },
+  "varies": {
+    "et": "erineb"
+  },
+  "Antigravity CLI": {
+    "et": "Antigravity CLI"
+  },
+  "Grok Build (was Cursor)": {
+    "et": "Grok Build (oli Cursor)"
+  },
+  "AI IDE": {
+    "et": "AI IDE"
+  },
+  "own fork": {
+    "et": "oma fork"
+  },
+  "own IDE": {
+    "et": "oma IDE"
+  },
+  "plugin": {
+    "et": "plugin"
+  },
+  "Do not install Roo Code (shut down) or Continue (unmaintained). Claude Code is not in this table.": {
+    "et": "Ära paigalda Roo Code’i (suletud) ega Continue’t (hooldamata). Claude Code’i selles tabelis pole."
+  },
+  "teal: supported. amber: partial or indirect. grey: no. Kilo Code is the only full three.": {
+    "et": "sinakasroheline: toetatud. merevaigukollane: osaline või kaudne. hall: ei. Ainult Kilo Code’il on kõik kolm."
+  },
+  "Coding-agent harnesses grouped as open-source, vendor, and AI IDEs": {
+    "et": "Koodiagentide harnessid rühmitatud: avatud lähtekood, tootjad ja AI IDE-d"
+  },
+  "Open-source harnesses": {
+    "et": "Avatud lähtekoodiga harnessid"
+  },
+  "Vendor harnesses": {
+    "et": "Tootjate harnessid"
+  },
+  "AI IDEs": {
+    "et": "AI IDE-d"
+  },
+  "Kilo Code is the only multi-surface option here that also covers JetBrains/WebStorm. Roo Code and Continue are discontinued.": {
+    "et": "Kilo Code on siin ainus mitme pinnaga valik, mis katab ka JetBrainsi/WebStormi. Roo Code ja Continue on lõpetatud."
+  },
+  "Kilo Code is the only multi-surface option here": {
+    "et": "Kilo Code on siin ainus mitme pinnaga valik,"
+  },
+  "that also covers JetBrains/WebStorm.": {
+    "et": "mis katab ka JetBrainsi/WebStormi."
+  },
+  "Roo Code and Continue are discontinued.": {
+    "et": "Roo Code ja Continue on lõpetatud."
+  },
+  "Three families. Pick by where you work and which models you want.": {
+    "et": "Kolm perekonda. Vali selle järgi, kus töötad ja milliseid mudeleid tahad."
+  },
+  "Kilo Code is the only WebStorm/JetBrains-relevant multi-surface option on this list. Claude Code isn&#39;t in this table — see <code>session-and-token-economics.md</code> / <code>subagents-and-delegation.md</code> for its harness behavior.": {
+    "et": "Kilo Code on selles loendis ainus WebStormi/JetBrainsi jaoks asjakohane mitme pinnaga valik. Claude Code’i selles tabelis pole: selle harnessi käitumist vt <code>session-and-token-economics.md</code> ja <code>subagents-and-delegation.md</code>."
+  },
+  "General-purpose chat/agent harnesses": {
+    "et": "Üldotstarbelised vestluse ja agendi harnessid"
+  },
+  "What it is": {
+    "et": "Mis see on"
+  },
+  "Local": {
+    "et": "Kohalik"
+  },
+  "Cloud": {
+    "et": "Pilv"
+  },
+  "DeepSeek Harness": {
+    "et": "DeepSeek Harness"
+  },
+  "Plugin-oriented general agent harness (299k★)": {
+    "et": "Pluginatele suunatud üldine agendiharness (299 tuh★)"
+  },
+  "Open WebUI": {
+    "et": "Open WebUI"
+  },
+  "Self-hosted ChatGPT-like platform": {
+    "et": "Ise majutatav ChatGPT-laadne platvorm"
+  },
+  "LibreChat": {
+    "et": "LibreChat"
+  },
+  "Open-source multi-provider chat": {
+    "et": "Avatud lähtekoodiga mitme pakkuja vestlus"
+  },
+  "LobeChat": {
+    "et": "LobeChat"
+  },
+  "Multi-provider AI workspace": {
+    "et": "Mitme pakkuja AI tööruum"
+  },
+  "AnythingLLM": {
+    "et": "AnythingLLM"
+  },
+  "Self-hosted workspace, RAG + agents": {
+    "et": "Ise majutatav tööruum, RAG + agendid"
+  },
+  "Chatbox": {
+    "et": "Chatbox"
+  },
+  "Lightweight multi-model client": {
+    "et": "Kerge mitme mudeli klient"
+  },
+  "Cherry Studio": {
+    "et": "Cherry Studio"
+  },
+  "Desktop multi-model client": {
+    "et": "Töölaua mitme mudeli klient"
+  },
+  "Msty": {
+    "et": "Msty"
+  },
+  "Desktop client, local + hosted": {
+    "et": "Töölauaklient, kohalik + majutatud"
+  },
+  "Ollama": {
+    "et": "Ollama"
+  },
+  "Local model runtime + chat UI": {
+    "et": "Kohalik mudelikäituskeskkond + vestlusliides"
+  },
+  "What each general-purpose chat front end is": {
+    "et": "Mis iga üldotstarbeline vestlusliides on"
+  },
+  "plugin-oriented agent": {
+    "et": "pluginatele suunatud agent"
+  },
+  "299k stars": {
+    "et": "299 tuh tärni"
+  },
+  "self-hosted ChatGPT-like": {
+    "et": "ise majutatav ChatGPT-laadne"
+  },
+  "platform": {
+    "et": "platvorm"
+  },
+  "open-source": {
+    "et": "avatud lähtekoodiga"
+  },
+  "multi-provider chat": {
+    "et": "mitme pakkuja vestlus"
+  },
+  "multi-provider": {
+    "et": "mitme pakkuja"
+  },
+  "AI workspace": {
+    "et": "AI tööruum"
+  },
+  "self-hosted workspace": {
+    "et": "ise majutatav tööruum"
+  },
+  "RAG + agents": {
+    "et": "RAG + agendid"
+  },
+  "lightweight": {
+    "et": "kerge"
+  },
+  "multi-model client": {
+    "et": "mitme mudeli klient"
+  },
+  "desktop": {
+    "et": "töölaua"
+  },
+  "desktop client,": {
+    "et": "töölauaklient,"
+  },
+  "local + hosted": {
+    "et": "kohalik + majutatud"
+  },
+  "local runtime + chat UI": {
+    "et": "kohalik käituskeskkond + vestlusliides"
+  },
+  "cloud: partial only": {
+    "et": "pilv: ainult osaliselt"
+  },
+  "self-hosted ChatGPT-like platform": {
+    "et": "ise majutatav ChatGPT-laadne platvorm"
+  },
+  "open-source multi-provider chat": {
+    "et": "avatud lähtekoodiga mitme pakkuja vestlus"
+  },
+  "multi-provider AI workspace": {
+    "et": "mitme pakkuja AI tööruum"
+  },
+  "lightweight multi-model client": {
+    "et": "kerge mitme mudeli klient"
+  },
+  "desktop multi-model client": {
+    "et": "töölaua mitme mudeli klient"
+  },
+  "desktop client, local + hosted": {
+    "et": "töölauaklient, kohalik + majutatud"
+  },
+  "All run local and cloud models except Ollama, which is local-first.": {
+    "et": "Kõik käitavad kohalikke ja pilvemudeleid, välja arvatud Ollama, mis on kohalik-ennekõike."
+  },
+  "General-purpose chat and agent front ends that work with local or cloud models": {
+    "et": "Üldotstarbelised vestluse ja agendi liidesed, mis töötavad kohalike või pilvemudelitega"
+  },
+  "All run local or cloud models; none is a coding agent": {
+    "et": "Kõik käitavad kohalikke või pilvemudeleid; ükski pole koodiagent"
+  },
+  "All run local or cloud models; none is a": {
+    "et": "Kõik käitavad kohalikke või pilvemudeleid; ükski pole"
+  },
+  "coding agent": {
+    "et": "koodiagent"
+  },
+  "Front ends, not coding agents.": {
+    "et": "Liidesed, mitte koodiagendid."
+  },
+  "Model families": {
+    "et": "Mudelipered"
+  },
+  "Pricing/tier names go stale fast — snapshot dated 2026-12-23, verify before relying on it. USD per 1M tokens, input/output, standard rates unless noted. Read from each vendor&#39;s own pricing page.": {
+    "et": "Hinna- ja tasemenimed aeguvad kiiresti: hetkeseis kuupäevaga 2026-12-23, kontrolli enne toetumist. USD 1 mln tokeni kohta, sisend/väljund, tavahinnad, kui pole teisiti märgitud. Loetud iga tootja enda hinnalehelt."
+  },
+  "Eight model families with company and tiers": {
+    "et": "Kaheksa mudeliperet, firmad ja tasemed"
+  },
+  "Claude": {
+    "et": "Claude"
+  },
+  "Anthropic": {
+    "et": "Anthropic"
+  },
+  "Haiku, Sonnet, Opus, Fable": {
+    "et": "Haiku, Sonnet, Opus, Fable"
+  },
+  "GPT": {
+    "et": "GPT"
+  },
+  "Luna, Terra, Sol, Astra": {
+    "et": "Luna, Terra, Sol, Astra"
+  },
+  "Google": {
+    "et": "Google"
+  },
+  "Hydrogen to Carbon": {
+    "et": "Hydrogen kuni Carbon"
+  },
+  "DeepSeek": {
+    "et": "DeepSeek"
+  },
+  "V4.1 Flash, V4 Pro": {
+    "et": "V4.1 Flash, V4 Pro"
+  },
+  "Grok": {
+    "et": "Grok"
+  },
+  "xAI": {
+    "et": "xAI"
+  },
+  "Grok 4.7": {
+    "et": "Grok 4.7"
+  },
+  "Mistral": {
+    "et": "Mistral"
+  },
+  "Mistral AI": {
+    "et": "Mistral AI"
+  },
+  "Mistral 5 (open weights)": {
+    "et": "Mistral 5 (avatud kaalud)"
+  },
+  "Qwen": {
+    "et": "Qwen"
+  },
+  "Alibaba": {
+    "et": "Alibaba"
+  },
+  "General, Coder, VL": {
+    "et": "Üld-, Coder, VL"
+  },
+  "Llama": {
+    "et": "Llama"
+  },
+  "Meta": {
+    "et": "Meta"
+  },
+  "various sizes": {
+    "et": "eri suurused"
+  },
+  "GitHub Copilot is not a model family: it is a harness exposing models from several providers.": {
+    "et": "GitHub Copilot pole mudelipere: see on harness, mis pakub mitme tootja mudeleid."
+  },
+  "GitHub Copilot is not a model family: it is a": {
+    "et": "GitHub Copilot pole mudelipere: see on"
+  },
+  "harness exposing models from several providers.": {
+    "et": "harness, mis pakub mitme tootja mudeleid."
+  },
+  "Company and tiers, as listed. Copilot is a harness.": {
+    "et": "Firma ja tasemed, nagu loetletud. Copilot on harness."
+  },
+  "Bar chart of output price per million tokens for fourteen models, from 40 dollars down to 50 cents": {
+    "et": "Tulpdiagramm neljateistkümne mudeli väljundihinnast miljoni tokeni kohta, 40 dollarist 50 sendini"
+  },
+  "Output price, USD per 1M tokens": {
+    "et": "Väljundi hind, USD 1 mln tokeni kohta"
+  },
+  "Claude Fable 5.2": {
+    "et": "Claude Fable 5.2"
+  },
+  "$40 (in $8)": {
+    "et": "$40 (sisend $8)"
+  },
+  "GPT-6.3 Astra": {
+    "et": "GPT-6.3 Astra"
+  },
+  "Claude Opus 5.6": {
+    "et": "Claude Opus 5.6"
+  },
+  "$20 (in $4)": {
+    "et": "$20 (sisend $4)"
+  },
+  "Gemini 4 Carbon": {
+    "et": "Gemini 4 Carbon"
+  },
+  "Gemini 4 Neon": {
+    "et": "Gemini 4 Neon"
+  },
+  "$15 (in $3)": {
+    "et": "$15 (sisend $3)"
+  },
+  "Claude Sonnet 5.6": {
+    "et": "Claude Sonnet 5.6"
+  },
+  "$10 (in $2)": {
+    "et": "$10 (sisend $2)"
+  },
+  "GPT-6.2 Sol": {
+    "et": "GPT-6.2 Sol"
+  },
+  "Gemini Helium, Hydrogen": {
+    "et": "Gemini Helium, Hydrogen"
+  },
+  "$7.50 (in $1.50)": {
+    "et": "$7,50 (sisend $1,50)"
+  },
+  "$6 (in $2)": {
+    "et": "$6 (sisend $2)"
+  },
+  "GPT-6.1 Terra": {
+    "et": "GPT-6.1 Terra"
+  },
+  "$5 (in $1)": {
+    "et": "$5 (sisend $1)"
+  },
+  "DeepSeek V4 Pro (peak)": {
+    "et": "DeepSeek V4 Pro (tipptund)"
+  },
+  "$3.96 (in $1.32)": {
+    "et": "$3,96 (sisend $1,32)"
+  },
+  "DeepSeek V4.1 Flash (peak)": {
+    "et": "DeepSeek V4.1 Flash (tipptund)"
+  },
+  "$1.20 (in $0.30)": {
+    "et": "$1,20 (sisend $0,30)"
+  },
+  "Claude Haiku 5.5": {
+    "et": "Claude Haiku 5.5"
+  },
+  "$0.50 (in $0.10)": {
+    "et": "$0,50 (sisend $0,10)"
+  },
+  "GPT-6 Luna": {
+    "et": "GPT-6 Luna"
+  },
+  "Standard rates. OpenAI, Grok 4.7 and Haiku 5.5 charge more for long prompts.": {
+    "et": "Tavahinnad. OpenAI, Grok 4.7 ja Haiku 5.5 küsivad pikkade promptide eest rohkem."
+  },
+  "Standard rates. OpenAI, Grok 4.7 and": {
+    "et": "Tavahinnad. OpenAI, Grok 4.7 ja"
+  },
+  "Haiku 5.5 charge more for long prompts.": {
+    "et": "Haiku 5.5 küsivad pikkade promptide eest rohkem."
+  },
+  "From each vendor's own pricing page, 2026-12-23.": {
+    "et": "Iga tootja enda hinnalehelt, 2026-12-23."
+  },
+  "Five model families with their tiers from smaller to larger": {
+    "et": "Viis mudeliperet ja nende tasemed väiksemast suuremani"
+  },
+  "smaller / cheaper": {
+    "et": "väiksem / odavam"
+  },
+  "larger / pricier": {
+    "et": "suurem / kallim"
+  },
+  "Haiku 5.5": {
+    "et": "Haiku 5.5"
+  },
+  "Sonnet 5.6": {
+    "et": "Sonnet 5.6"
+  },
+  "Opus 5.6": {
+    "et": "Opus 5.6"
+  },
+  "Fable 5.2": {
+    "et": "Fable 5.2"
+  },
+  "Luna": {
+    "et": "Luna"
+  },
+  "Terra": {
+    "et": "Terra"
+  },
+  "Sol": {
+    "et": "Sol"
+  },
+  "Astra": {
+    "et": "Astra"
+  },
+  "Hydrogen": {
+    "et": "Hydrogen"
+  },
+  "Helium": {
+    "et": "Helium"
+  },
+  "Neon": {
+    "et": "Neon"
+  },
+  "Carbon": {
+    "et": "Carbon"
+  },
+  "V4.1 Flash": {
+    "et": "V4.1 Flash"
+  },
+  "V4 Pro": {
+    "et": "V4 Pro"
+  },
+  "Qwen / Llama": {
+    "et": "Qwen / Llama"
+  },
+  "open weights": {
+    "et": "avatud kaalud"
+  },
+  "tier names and prices go stale fast: this is a 2026-12-23 snapshot, verify before relying on it": {
+    "et": "tasemenimed ja hinnad aeguvad kiiresti: see on 2026-12-23 hetkeseis, kontrolli enne toetumist"
+  },
+  "smaller / cheaper to larger / pricier": {
+    "et": "väiksemast / odavamast suurema / kallimani"
+  },
+  "tier names and prices go stale fast: this is a": {
+    "et": "tasemenimed ja hinnad aeguvad kiiresti: see on"
+  },
+  "2026-12-23 snapshot, verify before relying on it": {
+    "et": "2026-12-23 hetkeseis, kontrolli enne toetumist"
+  },
+  "The shape of the lineup, not a price list.": {
+    "et": "Valiku kuju, mitte hinnakiri."
+  },
+  "Family": {
+    "et": "Perekond"
+  },
+  "Company": {
+    "et": "Firma"
+  },
+  "Tiers": {
+    "et": "Tasemed"
+  },
+  "Pricing (verified)": {
+    "et": "Hind (kontrollitud)"
+  },
+  "Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2": {
+    "et": "Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2"
+  },
+  "Haiku from $0.10/$0.50 ($0.50/$2.50 above 100K prompt tokens). Sonnet $2/$10. Opus $4/$20. Fable $8/$40. Batch is half price.": {
+    "et": "Haiku alates $0,10/$0,50 (üle 100 tuh prompti tokeni $0,50/$2,50). Sonnet $2/$10. Opus $4/$20. Fable $8/$40. Pakettpäring on poole hinnaga."
+  },
+  "GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra": {
+    "et": "GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra"
+  },
+  "Luna $0.10/$0.50. Terra $1/$5. Sol $2/$10. Astra $8/$40. Above 272K input tokens, input doubles and output is 1.5x.": {
+    "et": "Luna $0,10/$0,50. Terra $1/$5. Sol $2/$10. Astra $8/$40. Üle 272 tuh sisendtokeni sisendi hind kahekordistub ja väljund on 1,5-kordne."
+  },
+  "Hydrogen, Helium, Neon, Carbon": {
+    "et": "Hydrogen, Helium, Neon, Carbon"
+  },
+  "Hydrogen and Helium $1.50/$7.50. Neon $3/$15. Carbon $4/$20.": {
+    "et": "Hydrogen ja Helium $1,50/$7,50. Neon $3/$15. Carbon $4/$20."
+  },
+  "Off-peak to peak. Flash: $0.15 to $0.30 in, $0.60 to $1.20 out. Pro: $0.66 to $1.32 in, $1.98 to $3.96 out. Cache hits cost 2 to 4% of the input price.": {
+    "et": "Tipuvälisest tipptunnini. Flash: sisend $0,15 kuni $0,30, väljund $0,60 kuni $1,20. Pro: sisend $0,66 kuni $1,32, väljund $1,98 kuni $3,96. Vahemälutabamused maksavad 2–4% sisendi hinnast."
+  },
+  "$2/$6, doubles from 200K prompt tokens.": {
+    "et": "$2/$6, kahekordistub alates 200 tuh prompti tokenist."
+  },
+  "Mistral 5 family": {
+    "et": "Mistral 5 pere"
+  },
+  "open weights, hosted prices not checked": {
+    "et": "avatud kaalud, majutatud hindu pole kontrollitud"
+  },
+  "open weights, n/a": {
+    "et": "avatud kaalud, puudub"
+  },
+  "Various sizes": {
+    "et": "Eri suurused"
+  },
+  "Context windows: Claude, Gemini and DeepSeek list 1M tokens, Grok 4.7 lists 500K. OpenAI also ships open weights (gpt-oss-120b and gpt-oss-20b).": {
+    "et": "Kontekstiaknad: Claude, Gemini ja DeepSeek märgivad 1 mln tokenit, Grok 4.7 500 tuh. OpenAI avaldab ka avatud kaale (gpt-oss-120b ja gpt-oss-20b)."
+  },
+  "GitHub Copilot is not a model family — it&#39;s a harness exposing models from multiple providers (see table above). It has billed by usage since 2026-06-01: 1 AI credit = $0.01.": {
+    "et": "GitHub Copilot pole mudelipere: see on harness, mis pakub mitme tootja mudeleid (vt ülalolevat tabelit). Alates 2026-06-01 arveldatakse kasutuse järgi: 1 AI krediit = $0,01."
+  },
+  "Benchmarks": {
+    "et": "Mõõtmised (benchmarkid)"
+  },
+  "Live leaderboards — check directly, don&#39;t trust rankings past today. <a href=\"https://www.swebench.com\">SWE-bench</a> (coding agents, see the warning below) · <a href=\"https://aider.chat/docs/leaderboards/\">Aider leaderboards</a> (code-editing accuracy) · <a href=\"https://artificialanalysis.ai/agents/coding-agents\">Artificial Analysis — coding agents</a> (harness+model combos, cost/token-aware) · <a href=\"https://artificialanalysis.ai/evaluations\">Artificial Analysis — evaluations</a> (general) · <a href=\"https://lmarena.ai\">LMArena</a> (human-preference voting, general not coding-specific).": {
+    "et": "Elavad edetabelid: kontrolli otse, ära usalda tänasest vanemaid järjestusi. <a href=\"https://www.swebench.com\">SWE-bench</a> (koodiagendid, vt allpool hoiatust) · <a href=\"https://aider.chat/docs/leaderboards/\">Aideri edetabelid</a> (koodimuutmise täpsus) · <a href=\"https://artificialanalysis.ai/agents/coding-agents\">Artificial Analysis: koodiagendid</a> (harnessi ja mudeli kombinatsioonid, kulu ja tokenid arvestatud) · <a href=\"https://artificialanalysis.ai/evaluations\">Artificial Analysis: hindamised</a> (üldine) · <a href=\"https://lmarena.ai\">LMArena</a> (inimeste eelistuse hääletus, üldine, mitte koodimisele suunatud)."
+  },
+  "Five benchmark sources from coding-specific to general": {
+    "et": "Viis mõõtmisallikat koodimisspetsiifilisest üldiseni"
+  },
+  "coding-specific": {
+    "et": "koodimisspetsiifiline"
+  },
+  "general": {
+    "et": "üldine"
+  },
+  "SWE-bench": {
+    "et": "SWE-bench"
+  },
+  "widely cited, flawed": {
+    "et": "palju viidatud, vigane"
+  },
+  "code-editing accuracy": {
+    "et": "koodimuutmise täpsus"
+  },
+  "AA coding agents": {
+    "et": "AA koodiagendid"
+  },
+  "harness + model, cost": {
+    "et": "harness + mudel, kulu"
+  },
+  "AA evaluations": {
+    "et": "AA hindamised"
+  },
+  "LMArena": {
+    "et": "LMArena"
+  },
+  "human-preference votes": {
+    "et": "inimeste eelistushääled"
+  },
+  "Live leaderboards. Check directly, never trust rankings past today. AA = Artificial Analysis.": {
+    "et": "Elavad edetabelid. Kontrolli otse, ära usalda tänasest vanemaid järjestusi. AA = Artificial Analysis."
+  },
+  "Live leaderboards. Check directly, never": {
+    "et": "Elavad edetabelid. Kontrolli otse, ära"
+  },
+  "trust rankings past today. AA = Artificial": {
+    "et": "usalda tänasest vanemaid järjestusi. AA = Artificial"
+  },
+  "Analysis.": {
+    "et": "Analysis."
+  },
+  "Pick the leaderboard that matches the question.": {
+    "et": "Vali edetabel, mis vastab küsimusele."
+  },
+  "<strong>SWE-bench scores are weaker evidence than they look.</strong> OpenAI <a href=\"https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/\">stopped reporting SWE-bench Verified</a> in February 2026 because the tasks had leaked into training data. In July it <a href=\"https://openai.com/index/separating-signal-from-noise-coding-evaluations/\">audited SWE-bench Pro</a>, the replacement it had recommended, and estimated that about 30% of the tasks are broken. Try two models on your own repo before trusting a gap of a few points.": {
+    "et": "<strong>SWE-benchi tulemused on nõrgem tõend, kui paistavad.</strong> OpenAI <a href=\"https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/\">lõpetas SWE-bench Verifiedi tulemuste avaldamise</a> veebruaris 2026, sest ülesanded olid lekkinud treeningandmetesse. Juulis <a href=\"https://openai.com/index/separating-signal-from-noise-coding-evaluations/\">auditeeris ta SWE-bench Pro</a>, mida oli ise asenduseks soovitanud, ja hindas, et umbes 30% ülesannetest on katki. Proovi kaht mudelit oma repos, enne kui mõnepunktilist vahet usaldad."
+  },
+  "Products (not repos)": {
+    "et": "Tooted (mitte repod)"
+  },
+  "<strong>Claude Design</strong> — real, in beta (<code>support.claude.com</code>). Chat + canvas design tool importing design systems from GitHub/Figma/codebases, <code>/design-sync</code> command for Claude Code, direct canvas editing (drag/resize/align), multi-format export. Available Pro/Max/Team/Enterprise, web + Desktop. Note: an &quot;interactive sliders for spacing/typography/color&quot; claim seen elsewhere is <strong>not</strong> confirmed by the support doc — it describes canvas editing, not sliders specifically.": {
+    "et": "<strong>Claude Design</strong>: päris, beetas (<code>support.claude.com</code>). Vestluse ja lõuendiga disainitööriist, mis impordib disainisüsteeme GitHubist, Figmast ja koodibaasidest, käsk <code>/design-sync</code> Claude Code’i jaoks, otsene lõuendil muutmine (lohistamine, suuruse muutmine, joondamine), mitme vorminguga eksport. Saadaval Pro, Max, Team ja Enterprise, veebis ja töölaual. Märkus: mujal nähtud väide „interaktiivsed liugurid vahede, tüpograafia ja värvi jaoks“ <strong>pole</strong> tugidokumendiga kinnitatud: see kirjeldab lõuendil muutmist, mitte liugureid."
+  },
+  "Claude Design workflow from import to export and Claude Code sync": {
+    "et": "Claude Designi töövoog impordist ekspordi ja Claude Code’i sünkroonini"
+  },
+  "Import": {
+    "et": "Import"
+  },
+  "design systems from": {
+    "et": "disainisüsteemid"
+  },
+  "GitHub, Figma, codebases": {
+    "et": "GitHubist, Figmast, koodibaasidest"
+  },
+  "Chat + canvas": {
+    "et": "Vestlus + lõuend"
+  },
+  "design with prompts": {
+    "et": "kujunda promptidega"
+  },
+  "drag, resize, align": {
+    "et": "lohista, muuda suurust, joonda"
+  },
+  "Export": {
+    "et": "Eksport"
+  },
+  "multiple formats": {
+    "et": "mitu vormingut"
+  },
+  "Claude Code": {
+    "et": "Claude Code"
+  },
+  "/design-sync command": {
+    "et": "käsk /design-sync"
+  },
+  "Pro, Max, Team, Enterprise. Web and Desktop. In beta.": {
+    "et": "Pro, Max, Team, Enterprise. Veeb ja töölaud. Beetas."
+  },
+  "\"Interactive sliders\" is not confirmed by the support doc, which describes canvas editing.": {
+    "et": "„Interaktiivseid liugureid“ tugidokument ei kinnita; see kirjeldab lõuendil muutmist."
+  },
+  "design systems from GitHub, Figma, codebases": {
+    "et": "disainisüsteemid GitHubist, Figmast, koodibaasidest"
+  },
+  "Pro, Max, Team, Enterprise. Web and": {
+    "et": "Pro, Max, Team, Enterprise. Veeb ja"
+  },
+  "Desktop. In beta.": {
+    "et": "töölaud. Beetas."
+  },
+  "\"Interactive sliders\" is not confirmed by the": {
+    "et": "„Interaktiivseid liugureid“ tugidokument ei"
+  },
+  "support doc, which describes canvas editing.": {
+    "et": "kinnita; see kirjeldab lõuendil muutmist."
+  },
+  "What Claude Design does and what it was wrongly said to do.": {
+    "et": "Mida Claude Design teeb ja mida ta ekslikult väideti tegevat."
+  },
+  "Protocols / standards": {
+    "et": "Protokollid / standardid"
+  },
+  "<a href=\"https://agentclientprotocol.com\">Agent Client Protocol</a> — standardizes editor/IDE↔coding-agent communication (LSP-shaped: one editor, any compatible agent). Governed by Zed and JetBrains, 4.9k★, v2 in preview since 2026-11-20. Details in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a>.": {
+    "et": "<a href=\"https://agentclientprotocol.com\">Agent Client Protocol</a>: standardiseerib redaktori või IDE suhtlust koodiagendiga (LSP kujuga: üks redaktor, mis tahes ühilduv agent). Haldavad Zed ja JetBrains, 4,9 tuh★, v2 eelvaates alates 2026-11-20. Üksikasjad failis <a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a>."
+  },
+  "<a href=\"https://github.com/agentskills/agentskills\">agentskills/agentskills</a> — the open-standard home for the Agent Skills / SKILL.md format, &quot;originally developed by Anthropic, released as an open standard.&quot; 28.4k★, 2.1k forks, active. Now a project of the Agentic AI Foundation (AAIF). Consistent with (not a rival to) <code>platform.claude.com/docs</code> as canonical source already cited in <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>.": {
+    "et": "<a href=\"https://github.com/agentskills/agentskills\">agentskills/agentskills</a>: Agent Skillsi ehk SKILL.md vormingu avatud standardi kodu, „originally developed by Anthropic, released as an open standard“. 28,4 tuh★, 2,1 tuh forki, aktiivne. Nüüd Agentic AI Foundationi (AAIF) projekt. Kooskõlas (mitte konkureeriv) <code>platform.claude.com/docs</code> kui kanoonilise allikaga, mida on juba viidatud failis <a href=\"/library/ai-tooling-crash-course-for-developers/topics/skill-libraries-and-marketplaces\"><code>skill-libraries-and-marketplaces.md</code></a>."
+  },
+  "A2A (Agent-to-Agent protocol) — agent↔agent communication, distinct from MCP/ACP. Started by Google, now an AAIF project at v1.0 with 27k★. Not near-term relevant for solo dev work — see <a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a>.": {
+    "et": "A2A (Agent-to-Agent protokoll): agendi ja agendi suhtlus, erineb MCP-st ja ACP-st. Alustas Google, nüüd AAIF-i projekt versioonil 1.0 ja 27 tuh★. Üksikarendajale lähiajal pole asjakohane, vt <a href=\"/library/ai-tooling-crash-course-for-developers/topics/protocol-landscape-acp-a2a\"><code>protocol-landscape-acp-a2a.md</code></a>."
+  },
+  "ACP connects editors to agents, A2A connects agents, Agent Skills standardizes SKILL.md": {
+    "et": "ACP ühendab redaktorid agentidega, A2A ühendab agente, Agent Skills standardiseerib SKILL.md"
+  },
+  "Editor / IDE": {
+    "et": "Redaktor / IDE"
+  },
+  "one editor": {
+    "et": "üks redaktor"
+  },
+  "Coding agent": {
+    "et": "Koodiagent"
+  },
+  "any compatible agent": {
+    "et": "mis tahes ühilduv agent"
+  },
+  "Other agent": {
+    "et": "Teine agent"
+  },
+  "ACP": {
+    "et": "ACP"
+  },
+  "A2A": {
+    "et": "A2A"
+  },
+  "SKILL.md files": {
+    "et": "SKILL.md failid"
+  },
+  "Agent Skills standard": {
+    "et": "Agent Skillsi standard"
+  },
+  "LSP-shaped": {
+    "et": "LSP kujuga"
+  },
+  "agent to agent": {
+    "et": "agendilt agendile"
+  },
+  "A2A: v1.0, hosted by the AAIF,": {
+    "et": "A2A: v1.0, majutab AAIF,"
+  },
+  "not near-term for solo work.": {
+    "et": "üksitööks lähiajal mitte."
+  },
+  "agentskills/agentskills: 28.4k stars, 2.1k forks.": {
+    "et": "agentskills/agentskills: 28,4 tuh tärni, 2,1 tuh forki."
+  },
+  "ACP · LSP-shaped": {
+    "et": "ACP · LSP kujuga"
+  },
+  "A2A · agent to agent": {
+    "et": "A2A · agendilt agendile"
+  },
+  "A2A: v1.0, hosted by the AAIF, not": {
+    "et": "A2A: v1.0, majutab AAIF, üksitööks"
+  },
+  "near-term for solo work.": {
+    "et": "lähiajal mitte."
+  },
+  "agentskills/agentskills: 28.4k stars, 2.1k": {
+    "et": "agentskills/agentskills: 28,4 tuh tärni, 2,1 tuh"
+  },
+  "forks.": {
+    "et": "forki."
+  },
+  "Three layers: editor to agent, agent to agent, agent to skills.": {
+    "et": "Kolm kihti: redaktorist agendini, agendist agendini, agendist oskusteni."
+  }
+}

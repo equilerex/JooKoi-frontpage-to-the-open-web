@@ -4,6 +4,7 @@ import {
   LIBRARY_DOC_REDIRECTS,
   LIBRARY_FOLDER_PATHS,
 } from './shared/library-content/library-index.generated';
+import { LIBRARY_TRANSLATION_LANGUAGES } from './shared/library-content/library-languages.generated';
 
 /**
  * One literal `ServerRoute` per known library path, generated from the same
@@ -21,10 +22,14 @@ export const serverRoutes: ServerRoute[] = [
   prerenderRoute('about'),
   prerenderRoute('tools'),
   prerenderRoute('tools/markdown'),
-  prerenderRoute('library'),
-  ...LIBRARY_FOLDER_PATHS.map((path) => prerenderRoute(`library/${path}`)),
-  ...LIBRARY_DOC_PATHS.map((path) => prerenderRoute(`library/${path}`)),
-  ...LIBRARY_DOC_REDIRECTS.map(({ from }) => prerenderRoute(`library/${from}`)),
+  ...['', ...LIBRARY_TRANSLATION_LANGUAGES.map((language) => `${language}/`)].flatMap((prefix) =>
+    [
+      '',
+      ...LIBRARY_FOLDER_PATHS,
+      ...LIBRARY_DOC_PATHS,
+      ...LIBRARY_DOC_REDIRECTS.map(({ from }) => from),
+    ].map((path) => prerenderRoute(`${prefix}library${path ? `/${path}` : ''}`)),
+  ),
   // Redirect-only route (see app.routes.ts); has a param, so it cannot prerender.
   { path: 'learn/:topic', renderMode: RenderMode.Client },
   prerenderRoute('**'),

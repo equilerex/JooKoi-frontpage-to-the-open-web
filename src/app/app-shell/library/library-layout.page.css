@@ -3,6 +3,14 @@
   gap: var(--space-6);
 }
 
+.library-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .library-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

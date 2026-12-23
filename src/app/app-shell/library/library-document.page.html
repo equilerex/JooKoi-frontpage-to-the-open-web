@@ -5,12 +5,16 @@
   -->
   <joo-paper-sheet class="library-doc__sheet" [attr.aria-busy]="html.isLoading() ? true : null">
     <p class="library-doc__edited">
-      Last edited
-      <time [attr.datetime]="doc()?.lastEdited">{{ doc()?.lastEdited | date: 'd MMMM y' }}</time>
+      {{ strings.lastEdited }}
+      <time [attr.datetime]="doc()?.lastEdited">{{ lastEdited() }}</time>
     </p>
+    @if (!isTranslated()) {
+      <p class="library-doc__untranslated">{{ strings.notTranslated }}</p>
+    }
     @if (displayedHtml(); as content) {
       <joo-prose-content
         class="library-doc__body"
+        [attr.lang]="contentLanguage()"
         [class.is-pending]="html.isLoading()"
         [class.is-plain]="!doc()?.custom"
         [innerHTML]="renderedHtml()"
@@ -24,8 +28,10 @@
 } @else {
   <joo-paper-sheet class="library-doc__sheet">
     <joo-prose-content>
-      <h1>Document not found</h1>
-      <p><a routerLink="/library">Back to Library</a></p>
+      <h1>{{ strings.documentNotFound }}</h1>
+      <p>
+        <a [routerLink]="libraryLink">{{ strings.backToLibrary }}</a>
+      </p>
     </joo-prose-content>
   </joo-paper-sheet>
 }

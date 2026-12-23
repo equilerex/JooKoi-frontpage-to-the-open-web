@@ -1,0 +1,89 @@
+{
+  "Library": {
+    "et": "Raamatukogu"
+  },
+  "AI Tooling Crash Course for Developers": {
+    "et": "AI-tööriistade kiirkursus arendajatele"
+  },
+  "AI tooling crash course and topic notes.": {
+    "et": "AI-tööriistade kiirkursus ja teemamärkmed."
+  },
+  "Notes and deep-dives on AI-assisted development. Open a file from the tree, or browse <code>topics/</code>.": {
+    "et": "Märkmed ja süvaülevaated AI abil arendamisest. Ava fail puust või sirvi kausta <code>topics/</code>."
+  },
+  "Topics": {
+    "et": "Teemad"
+  },
+  "Deep-dives, easiest and most useful first.": {
+    "et": "Süvaülevaated, lihtsaimad ja kasulikumad eespool."
+  },
+  "Ai Tooling Recommendations": {
+    "et": "AI-tööriistade soovitused"
+  },
+  "Inspiration And Staying Current": {
+    "et": "Inspiratsioon ja kursis püsimine"
+  },
+  "0 How Llms Actually Work Under The Hood": {
+    "et": "0 Kuidas LLM-id tegelikult töötavad"
+  },
+  "README": {
+    "et": "README"
+  },
+  "Agent Sandboxing": {
+    "et": "Agendi liivakast"
+  },
+  "Base Instruction Files": {
+    "et": "Põhijuhiste failid"
+  },
+  "Dev Scoped Second Brain Rag": {
+    "et": "Arendaja teine aju (RAG)"
+  },
+  "Graph Engineering Multi Agent Coordination": {
+    "et": "Graafitehnika ja mitme agendi koordineerimine"
+  },
+  "Harness Engineering Vocabulary": {
+    "et": "Harnessi sõnavara"
+  },
+  "Local Model Hardware Fit": {
+    "et": "Kohalikud mudelid ja riistvara"
+  },
+  "Loop Engineering Agent Loops": {
+    "et": "Agendi tsüklite ehitamine"
+  },
+  "Mcp Model Context Protocol": {
+    "et": "MCP (Model Context Protocol)"
+  },
+  "Memory And Progress Ledgers": {
+    "et": "Mälu ja edenemispäevikud"
+  },
+  "Personal Harness Architecture": {
+    "et": "Isikliku harnessi arhitektuur"
+  },
+  "Planning Before Implementation": {
+    "et": "Plaanimine enne teostust"
+  },
+  "Prompt Engineering": {
+    "et": "Promptimine"
+  },
+  "Protocol Landscape Acp A2a": {
+    "et": "Protokollid: ACP ja A2A"
+  },
+  "Review And Verification Tooling": {
+    "et": "Ülevaatuse ja kontrolli tööriistad"
+  },
+  "Security And Supply Chain": {
+    "et": "Turvalisus ja tarneahel"
+  },
+  "Session And Token Economics": {
+    "et": "Sessioonide ja tokenite ökonoomika"
+  },
+  "Skill Libraries And Marketplaces": {
+    "et": "Oskuste kogud ja turuplatsid"
+  },
+  "Skill Scanning And Verification": {
+    "et": "Oskuste skannimine ja kontroll"
+  },
+  "Subagents And Delegation": {
+    "et": "Alamagendid ja delegeerimine"
+  }
+}

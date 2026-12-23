@@ -1,0 +1,1190 @@
+{
+  "Planning Before Implementation — An Evidence-Based Approach": {
+    "et": "Plaanimine enne teostamist – tõenditel põhinev lähenemine"
+  },
+  "Should a coding agent stop and explain its plan before touching files, the way a contractor sketches a plan before knocking down a wall? Doing that catches mistakes as words on a page instead of after something&#39;s broken. Useful if you direct an agent to make changes and want fewer surprises. Skip if you never do that.": {
+    "et": "Kas koodiagent peaks enne failide puutumist peatuma ja oma plaani selgitama, nagu ehitaja joonistab plaani, enne kui seina maha lõhub? Nii tulevad vead välja sõnadena paberil, mitte pärast seda, kui midagi on katki. Kasulik, kui lased agendil muudatusi teha ja tahad vähem üllatusi. Jäta vahele, kui sa seda kunagi ei tee."
+  },
+  "What &quot;planning&quot; means here": {
+    "et": "Mida „plaanimine“ siin tähendab"
+  },
+  "Given a task, an agent can start editing immediately, or first write a description of what it intends to do — files touched, approach, order — and have that checked before any changes happen. That written, checked description is &quot;the plan.&quot; It&#39;s not a separate tool, just a phase of the same session: text describing intended changes instead of the changes themselves.": {
+    "et": "Ülesande saanud agent võib hakata kohe muutma või esmalt kirjeldada, mida ta kavatseb teha (puudutatavad failid, lähenemine, järjekord), ja lasta selle enne muudatusi üle kontrollida. See kirja pandud ja kontrollitud kirjeldus ongi „plaan“. See pole eraldi tööriist, vaid sama sessiooni faas: muudatuste endi asemel tekst kavandatavatest muudatustest."
+  },
+  "Three levels of planning effort from none to full decomposition and critique": {
+    "et": "Kolm plaanimise taset: mitte midagi kuni täielik lahtivõtmine ja kriitika"
+  },
+  "Small, clear change": {
+    "et": "Väike, selge muudatus"
+  },
+  "just do it": {
+    "et": "lihtsalt tee ära"
+  },
+  "Goal is fuzzy": {
+    "et": "Eesmärk on ähmane"
+  },
+  "ask questions first, write": {
+    "et": "küsi enne, kirjuta"
+  },
+  "acceptance criteria": {
+    "et": "vastuvõtukriteeriumid"
+  },
+  "Big or risky": {
+    "et": "Suur või riskantne"
+  },
+  "decompose, then cold-start": {
+    "et": "võta lahti, siis värske pilgu"
+  },
+  "critique and premortem": {
+    "et": "kriitika ja premortem"
+  },
+  "match the ceremony to the risk": {
+    "et": "vali vorm riski järgi"
+  },
+  "ask questions first, write acceptance": {
+    "et": "küsi enne, kirjuta vastuvõtu-"
+  },
+  "criteria": {
+    "et": "kriteeriumid"
+  },
+  "decompose, then cold-start critique and": {
+    "et": "võta lahti, siis värske kriitik ja"
+  },
+  "premortem": {
+    "et": "premortem"
+  },
+  "Heavyweight spec ceremony only when the change earns it.": {
+    "et": "Raske spetsifikatsioonirituaal ainult siis, kui muudatus selle välja teenib."
+  },
+  "<strong>What changes with a plan first:</strong> without one, the agent acts on its first interpretation and course-corrects only when something breaks (failing test, error) or you notice mid-edit. With one, the interpretation is visible and fixable while it&#39;s still a paragraph, not a diff across ten files. Trade-off: time and tokens spent on something that isn&#39;t the deliverable.": {
+    "et": "<strong>Mida plaan enne muudab:</strong> ilma plaanita tegutseb agent oma esimese tõlgenduse järgi ja parandab kurssi alles siis, kui midagi läheb katki (kukkunud test, viga) või sina töö keskel märkad. Plaaniga on tõlgendus nähtav ja parandatav, kuni see on veel lõik teksti, mitte diff üle kümne faili. Vastukaaluks: aeg ja tokenid millelegi, mis pole tulem."
+  },
+  "How planning gets triggered:": {
+    "et": "Kuidas plaanimine käivitub:"
+  },
+  "You ask for it explicitly.": {
+    "et": "Sa palud seda otse."
+  },
+  "A dedicated <strong>planning mode</strong> many CLIs/IDEs offer — read-only exploration and drafting until you approve.": {
+    "et": "Paljudes CLI-des ja IDE-des olev eraldi <strong>plaanimisrežiim</strong>: ainult lugemisega uurimine ja mustandi koostamine, kuni sa kinnitad."
+  },
+  "A <strong>skill</strong> that enforces planning before implementation regardless of phrasing.": {
+    "et": "<strong>Oskus</strong>, mis jõustab teostamisele eelneva plaanimise, olenemata sõnastusest."
+  },
+  "<strong>Plan when:</strong> the change spans multiple files/subsystems, requirements are ambiguous, blast radius is high (schema change, auth flow, public API), or work spans sessions and something needs to hold shared intent between them.": {
+    "et": "<strong>Plaani, kui:</strong> muudatus puudutab mitut faili või alamsüsteemi, nõuded on ebaselged, kahju ulatus on suur (skeemi muudatus, autentimisvoog, avalik API) või töö kestab üle mitme sessiooni ja miski peab ühist kavatsust nende vahel hoidma."
+  },
+  "<strong>Skip planning when:</strong> a one-line fix, a file the agent already read this session, a fast deterministic feedback loop (a failing test will just tell you), or you&#39;re still discovering the shape of the problem and a plan would lock in a guess too early.": {
+    "et": "<strong>Jäta plaanimine vahele, kui:</strong> üherealine parandus, fail, mida agent selles sessioonis juba luges, kiire deterministlik tagasiside (kukkunud test lihtsalt ütleb) või sa alles selgitad probleemi kuju ja plaan lukustaks oletuse liiga vara."
+  },
+  "A note on the evidence: most cited papers are 2025-2026 arXiv preprints, written 2-4 months before this doc. A paper measuring GPT-5-mini or Claude 4.5 in February may test a stale model by August. Two things survive that and two don&#39;t:": {
+    "et": "Märkus tõendite kohta: enamik viidatud artikleid on 2025.–2026. aasta arXivi eeltrükid, kirjutatud 2–4 kuud enne seda dokumenti. Artikkel, mis mõõtis veebruaris GPT-5-mini või Claude 4.5, võib augustiks katsetada aegunud mudelit. Kaks asja elab selle üle ja kaks mitte:"
+  },
+  "<strong>Survives:</strong> <em>mechanisms</em> — the shape of a failure mode, why a technique works or fails. &quot;Self-review misses semantic drift because the model sharing the blind spot produced the error&quot; is structural, not a benchmark score.": {
+    "et": "<strong>Püsib:</strong> <em>mehhanismid</em>: tõrkeviisi kuju, miks võte töötab või ei tööta. „Enesekontroll ei märka tähenduse nihet, sest vea tegi mudel, kellel on sama pime nurk“ on struktuurne asi, mitte mõõtetulemus."
+  },
+  "<strong>Doesn&#39;t survive:</strong> <em>magnitudes</em> — &quot;80-point cliff,&quot; &quot;31.7%,&quot; &quot;3% effect.&quot; True of the specific models tested, on that date.": {
+    "et": "<strong>Ei püsi:</strong> <em>suurusjärgud</em>: „80-punktiline järsak“, „31,7%“, „3% mõju“. Kehtivad just katsetatud mudelite kohta tollel kuupäeval."
+  },
+  "Read this for direction. Verify magnitude yourself if a decision hinges on it. Re-test anything numeric after a major model release.": {
+    "et": "Loe seda suuna saamiseks. Kontrolli suurusjärku ise, kui otsus sellest sõltub. Testi iga arvuline väide pärast suurt mudeliväljalaset uuesti."
+  },
+  "Part 1 — Should you even plan?": {
+    "et": "1. osa – kas üldse plaanida?"
+  },
+  "<strong>Core finding, and it cuts against &quot;always plan first&quot;:</strong> a controlled ablation (16,991 SWE-bench trajectories, plan-removal design) found removing an upfront plan barely affected strong models but collapsed weaker ones — planning substitutes for capability more than it adds to it. A second study found planning helped only on tasks past the model&#39;s unaided ceiling; on easy tasks, imposing a plan actively hurt by constraining exploration. In the ablation, removing the plan let models solve dozens of instances the plan had been blocking.": {
+    "et": "<strong>Põhileid, mis läheb vastuollu soovitusega „plaani alati enne“:</strong> kontrollitud eemaldamiskatse (16 991 SWE-benchi trajektoori, plaani eemaldamise disain) leidis, et eelplaani eemaldamine mõjutas tugevaid mudeleid vaevu, kuid nõrgemad vajusid kokku: plaan asendab võimekust rohkem, kui sellele lisab. Teine uuring leidis, et plaan aitas ainult ülesannetes, mis ületasid mudeli abita lae; lihtsates ülesannetes tegi pealesurutud plaan otsest kahju, piirates uurimist. Eemaldamiskatses lahendasid mudelid ilma plaanita kümneid juhtumeid, mida plaan oli takistanud."
+  },
+  "A gate question decides whether to plan; developers believed AI made them faster while they were slower": {
+    "et": "Väravaküsimus otsustab, kas plaanida; arendajad uskusid, et AI teeb neid kiiremaks, samal ajal olid nad aeglasemad"
+  },
+  "Would I bet the": {
+    "et": "Kas panustaksin, et"
+  },
+  "agent one-shots it?": {
+    "et": "agent teeb korraga ära?"
+  },
+  "Yes: skip planning": {
+    "et": "Jah: jäta vahele"
+  },
+  "try, fix, repeat": {
+    "et": "proovi, paranda, korda"
+  },
+  "No: plan first": {
+    "et": "Ei: plaani enne"
+  },
+  "then review the plan": {
+    "et": "siis vaata plaan üle"
+  },
+  "An unreviewed plan is worse than none": {
+    "et": "Üle vaatamata plaan on halvem kui mitte ühtki"
+  },
+  "it feels validated when nobody checked it.": {
+    "et": "see tundub kinnitatud, kuigi keegi ei kontrollinud."
+  },
+  "16 developers, 246 tasks, AI tools:": {
+    "et": "16 arendajat, 246 ülesannet, AI-tööriistad:"
+  },
+  "actually 19% slower": {
+    "et": "tegelikult 19% aeglasemad"
+  },
+  "believed 20% faster": {
+    "et": "uskusid, et 20% kiiremad"
+  },
+  "Would I bet the agent one-shots it?": {
+    "et": "Kas panustaksin, et agent teeb korraga ära?"
+  },
+  "Task size is the wrong test. Would you bet on a one-shot?": {
+    "et": "Ülesande suurus on vale test. Kas paneksid korraga õnnestumisele raha?"
+  },
+  "The real test: not &quot;is this a big task&quot; but &quot;would I bet on the agent one-shotting this unaided?&quot;": {
+    "et": "Päris test pole „kas see on suur ülesanne“, vaid „kas panustaksin, et agent teeb selle abita korraga ära?“"
+  },
+  "Skip planning when:": {
+    "et": "Jäta plaanimine vahele, kui:"
+  },
+  "The change touches files the agent already read this session": {
+    "et": "Muudatus puudutab faile, mida agent selles sessioonis juba luges"
+  },
+  "Fast deterministic feedback loop exists (failing test, type error, stack trace) — try-and-fix beats deliberation": {
+    "et": "On kiire deterministlik tagasiside (kukkunud test, tüübiviga, pinu jälg): proovi ja paranda on parem kui kaalumine"
+  },
+  "The change is cheaply reversible": {
+    "et": "Muudatust saab odavalt tagasi võtta"
+  },
+  "You&#39;re still discovering the shape of the problem": {
+    "et": "Sa alles selgitad probleemi kuju"
+  },
+  "Plan when:": {
+    "et": "Plaani, kui:"
+  },
+  "Past what you&#39;d bet the agent can one-shot": {
+    "et": "See ületab selle, mille puhul panustaksid, et agent teeb korraga ära"
+  },
+  "Work spans multiple sessions, nothing else holds shared intent": {
+    "et": "Töö kestab üle mitme sessiooni ja miski muu ei hoia ühist kavatsust"
+  },
+  "A wrong architectural choice would be expensive to discover late": {
+    "et": "Vale arhitektuurivalikut oleks kallis hilja avastada"
+  },
+  "Multiple people (or future-you sessions) need to agree on scope first": {
+    "et": "Mitu inimest (või tuleviku sina eri sessioonides) peavad enne ulatuses kokku leppima"
+  },
+  "<strong>Easy to miss:</strong> an unreviewed plan is worse than no plan. Pure cost — your time, the agent&#39;s tokens — plus false confidence, since an approved plan <em>feels</em> validated even when nobody checked it against the codebase. <strong>Your review of the plan is the load-bearing step</strong>, not the plan itself.": {
+    "et": "<strong>Lihtne märkamata jätta:</strong> üle vaatamata plaan on halvem kui plaani puudumine. Puhas kulu (sinu aeg, agendi tokenid) ja pealekauba vale kindlustunne, sest heakskiidetud plaan <em>tundub</em> kinnitatud isegi siis, kui keegi seda koodibaasi vastu ei kontrollinud. <strong>Kandev samm on sinu plaani ülevaatus</strong>, mitte plaan ise."
+  },
+  "Not abstract: in the one industrial-scale randomized trial available (16 experienced developers, 246 real tasks), developers using AI tools were <strong>19% slower</strong> while believing they were <strong>20% faster</strong>. Don&#39;t trust the vibe, check the artifact.": {
+    "et": "Mitte abstraktne: ainsas saadaolevas tööstusliku mahuga juhuslikustatud katses (16 kogenud arendajat, 246 päris ülesannet) olid AI-tööriistu kasutanud arendajad <strong>19% aeglasemad</strong>, uskudes, et on <strong>20% kiiremad</strong>. Ära usalda tunnet, kontrolli tulemit."
+  },
+  "Part 2 — Elicitation: getting the requirements out of your head": {
+    "et": "2. osa – väljaselgitamine: nõuded peast välja"
+  },
+  "2.1 Keep the interrogation prompt thin": {
+    "et": "2.1 Hoia küsitlusprompt õhuke"
+  },
+  "A minimal interviewer prompt elicits <em>more</em> requirements and more context-adaptive questions than a heavy structured framework. The heavy prompt gives better-formed questions and a tidier summary, at the cost of exploration. <strong>Rule: start with &quot;ask me what you need to know to build this, one question at a time&quot; — save checklist rigor for a second pass.</strong>": {
+    "et": "Minimaalne intervjueerija prompt toob välja <em>rohkem</em> nõudeid ja paremini konteksti kohanduvaid küsimusi kui raske struktureeritud raamistik. Raske prompt annab paremini sõnastatud küsimused ja korrektsema kokkuvõtte, uurimise hinnaga. <strong>Reegel: alusta lausega „küsi minult, mida pead teadma, et see ehitada, üks küsimus korraga“, ja jäta kontrollnimekirja rangus teiseks läbivaatuseks.</strong>"
+  },
+  "Thin interviewer prompt versus heavy framework: thin explores more, heavy is tidier": {
+    "et": "Õhuke intervjueerija prompt versus raske raamistik: õhuke uurib rohkem, raske on korrektsem"
+  },
+  "Thin interviewer prompt": {
+    "et": "Õhuke intervjueerija prompt"
+  },
+  "\"Ask me what you need to know to build this, one": {
+    "et": "„Küsi minult, mida pead teadma, et see ehitada,"
+  },
+  "question at a time\"": {
+    "et": "üks küsimus korraga“"
+  },
+  "More requirements, more context-adaptive questions": {
+    "et": "Rohkem nõudeid, paremini kohanduvad küsimused"
+  },
+  "Better exploration": {
+    "et": "Parem uurimine"
+  },
+  "Heavy structured framework": {
+    "et": "Raske struktureeritud raamistik"
+  },
+  "Better-formed questions, tidier summary": {
+    "et": "Paremini sõnastatud küsimused, korrektsem kokkuvõte"
+  },
+  "Costs exploration": {
+    "et": "Maksab uurimist"
+  },
+  "Rule: start thin, save checklist rigor for a second pass": {
+    "et": "Reegel: alusta õhukeselt, rangus teiseks läbivaatuseks"
+  },
+  "• \"Ask me what you need to know to build": {
+    "et": "• „Küsi minult, mida pead teadma, et see"
+  },
+  "this, one question at a time\"": {
+    "et": "ehitada, üks küsimus korraga“"
+  },
+  "• More requirements, more context-adaptive": {
+    "et": "• Rohkem nõudeid, paremini kohanduvad"
+  },
+  "questions": {
+    "et": "küsimused"
+  },
+  "• Better exploration": {
+    "et": "• Parem uurimine"
+  },
+  "• Better-formed questions, tidier summary": {
+    "et": "• Paremini sõnastatud küsimused, korrektsem kokkuvõte"
+  },
+  "• Costs exploration": {
+    "et": "• Maksab uurimist"
+  },
+  "Rule: start thin, save checklist rigor": {
+    "et": "Reegel: alusta õhukeselt, jäta rangus"
+  },
+  "for a second pass": {
+    "et": "teiseks läbivaatuseks"
+  },
+  "Thin first, rigorous second.": {
+    "et": "Enne õhuke, siis range."
+  },
+  "2.2 Never ask the model to self-report ambiguity": {
+    "et": "2.2 Ära kunagi palu mudelil ebaselgusest ise teatada"
+  },
+  "When models flag ambiguity in their own understanding, detection precision sits around chance, localization is worse. An underspecified prompt doesn&#39;t produce incoherent output — the model confidently picks one plausible reading and won&#39;t tell you it guessed. Coherent output isn&#39;t evidence of correct understanding.": {
+    "et": "Kui mudelid märgivad ebaselgust omaenda arusaamises, on tuvastuse täpsus juhuslikkuse tasemel ja asukoha määramine veel halvem. Alatäpsustatud prompt ei anna segast väljundit: mudel valib enesekindlalt ühe usutava tõlgenduse ega ütle sulle, et arvas. Sidus väljund pole õige arusaamise tõend."
+  },
+  "Ask the same question twice and compare the interpretations to find ambiguity": {
+    "et": "Küsi sama küsimust kaks korda ja võrdle tõlgendusi, et leida ebaselgus"
+  },
+  "Same underspecified": {
+    "et": "Sama alatäpsustatud"
+  },
+  "prompt, asked twice": {
+    "et": "prompt, küsitud kaks korda"
+  },
+  "Reading A": {
+    "et": "Tõlgendus A"
+  },
+  "builds it as a single page": {
+    "et": "ehitab ühe lehena"
+  },
+  "Reading B": {
+    "et": "Tõlgendus B"
+  },
+  "builds it as a multi-step flow": {
+    "et": "ehitab mitmeastmelise vooga"
+  },
+  "Compare the readings,": {
+    "et": "Võrdle tõlgendusi,"
+  },
+  "not the code": {
+    "et": "mitte koodi"
+  },
+  "disagreement = a real signal the prompt is underspecified. \"Are you confident?\" is not.": {
+    "et": "lahknevus = päris märk, et prompt on alatäpsustatud. „Kas oled kindel?“ pole."
+  },
+  "Same underspecified prompt, asked": {
+    "et": "Sama alatäpsustatud prompt, küsitud"
+  },
+  "twice": {
+    "et": "kaks korda"
+  },
+  "disagreement = a real signal the prompt is": {
+    "et": "lahknevus = päris märk, et prompt on"
+  },
+  "underspecified. \"Are you confident?\" is not.": {
+    "et": "alatäpsustatud. „Kas oled kindel?“ pole."
+  },
+  "Don't ask the model to self-report ambiguity. Make it diverge, then diff.": {
+    "et": "Ära palu mudelil ebaselgusest ise teatada. Lase tal lahkneda ja siis võrdle."
+  },
+  "<strong>Do this instead: generate divergence, look at the diff.</strong> Ask the same question twice (different model families if you have them, higher temperature if not) and compare the <em>interpretations</em>, not the code. Disagreement is a real signal of underspecification. Agreement is weaker evidence of clarity than it feels, but still better than the model grading its own homework.": {
+    "et": "<strong>Tee hoopis nii: tekita lahknevus ja vaata erinevust.</strong> Küsi sama küsimust kaks korda (võimalusel eri mudeliperedelt, muidu kõrgema temperatuuriga) ja võrdle <em>tõlgendusi</em>, mitte koodi. Lahknevus on päris märk alatäpsustamisest. Kokkulangevus tõendab selgust vähem, kui tundub, kuid on siiski parem kui mudel, kes hindab oma kodutööd."
+  },
+  "2.3 Use a small ambiguity taxonomy": {
+    "et": "2.3 Kasuta väikest ebaselguste liigitust"
+  },
+  "Four categories catch most of it: missing goals, missing constraints/premises, vague terminology, structural/syntactic ambiguity. <strong>Vague domain terminology is consistently the worst offender.</strong> A project glossary (what do <em>you</em> mean by &quot;trusted,&quot; &quot;verified,&quot; &quot;source&quot;) is probably higher-leverage than a better plan template. Write it once, keep it in persistent context.": {
+    "et": "Neli kategooriat püüavad enamiku kinni: puuduvad eesmärgid, puuduvad piirangud või eeldused, ähmane terminoloogia, struktuurne või süntaktiline mitmetähenduslikkus. <strong>Ähmane valdkonnaterminoloogia on järjekindlalt halvim süüdlane.</strong> Projekti sõnastik (mida <em>sina</em> mõtled sõnadega „usaldatud“, „kontrollitud“, „allikas“) annab ilmselt rohkem kui parem plaanimall. Kirjuta see korra ja hoia püsivas kontekstis."
+  },
+  "Four ambiguity categories, with vague terminology the worst, answered by a project glossary": {
+    "et": "Neli ebaselguse kategooriat, ähmane terminoloogia halvim, vastuseks projekti sõnastik"
+  },
+  "Four categories catch most ambiguity": {
+    "et": "Neli kategooriat püüavad enamiku ebaselgustest"
+  },
+  "Missing goals": {
+    "et": "Puuduvad eesmärgid"
+  },
+  "Missing constraints /": {
+    "et": "Puuduvad piirangud /"
+  },
+  "premises": {
+    "et": "eeldused"
+  },
+  "Vague terminology": {
+    "et": "Ähmane terminoloogia"
+  },
+  "consistently the worst": {
+    "et": "järjekindlalt halvim"
+  },
+  "offender": {
+    "et": "süüdlane"
+  },
+  "Structural / syntactic": {
+    "et": "Struktuurne / süntaktiline"
+  },
+  "ambiguity": {
+    "et": "mitmetähenduslikkus"
+  },
+  "Project glossary": {
+    "et": "Projekti sõnastik"
+  },
+  "What do YOU mean by \"trusted\", \"verified\", \"source\"?": {
+    "et": "Mida SINA mõtled sõnadega „usaldatud“, „kontrollitud“, „allikas“?"
+  },
+  "Write it once, keep it in persistent context": {
+    "et": "Kirjuta korra, hoia püsivas kontekstis"
+  },
+  "Missing constraints / premises": {
+    "et": "Puuduvad piirangud / eeldused"
+  },
+  "consistently the worst offender": {
+    "et": "järjekindlalt halvim süüdlane"
+  },
+  "Structural / syntactic ambiguity": {
+    "et": "Struktuurne / süntaktiline mitmetähenduslikkus"
+  },
+  "What do YOU mean by \"trusted\", \"verified\",": {
+    "et": "Mida SINA mõtled sõnadega „usaldatud“,"
+  },
+  "\"source\"?": {
+    "et": "„kontrollitud“, „allikas“?"
+  },
+  "Write it once, keep it in persistent": {
+    "et": "Kirjuta korra, hoia püsivas"
+  },
+  "context": {
+    "et": "kontekst"
+  },
+  "A glossary is probably higher leverage than a better plan template.": {
+    "et": "Sõnastik annab ilmselt rohkem kui parem plaanimall."
+  },
+  "2.4 Write acceptance criteria in EARS form, with real tests": {
+    "et": "2.4 Kirjuta vastuvõtukriteeriumid EARS-kujul, päris testidega"
+  },
+  "EARS notation — &quot;When &lt;trigger&gt;, the &lt;system&gt; shall &lt;response&gt;&quot; — forces checkable statements instead of vague prose. Old requirements-engineering format, not AI-specific, but it eliminates the worst source of failure. AWS Kiro&#39;s spec workflow defaults to it for this reason.": {
+    "et": "EARS-märkimisviis („When &lt;trigger&gt;, the &lt;system&gt; shall &lt;response&gt;“, ehk „kui juhtub päästik, peab süsteem vastama nii“) sunnib ähmase teksti asemel kontrollitavaid lauseid. Vana nõuete tehnika vorming, mitte AI-spetsiifiline, kuid kõrvaldab halvima tõrkeallika. AWS Kiro spetsifikatsiooni töövoog kasutab seda just seepärast vaikimisi."
+  },
+  "EARS sentence template with a filled example, plus two or three failing tests": {
+    "et": "EARS-lausemall täidetud näitega ja kaks-kolm kukkuvat testi"
+  },
+  "EARS": {
+    "et": "EARS"
+  },
+  "When &lt;trigger&gt;, the &lt;system&gt; shall &lt;response&gt;.": {
+    "et": "When &lt;trigger&gt;, the &lt;system&gt; shall &lt;response&gt;."
+  },
+  "EXAMPLE": {
+    "et": "NÄIDE"
+  },
+  "When a search returns no results, the page shall show a \"nothing found\" message.": {
+    "et": "Kui otsing ei leia midagi, peab leht näitama teadet „midagi ei leitud“."
+  },
+  "+ 2-3 sharp failing tests": {
+    "et": "+ 2–3 teravat kukkuvat testi"
+  },
+  "not twenty: dumping many tests dilutes attention": {
+    "et": "mitte kakskümmend: testide kuhjamine hajutab tähelepanu"
+  },
+  "When &lt;trigger&gt;, the &lt;system&gt; shall": {
+    "et": "When &lt;trigger&gt;, the &lt;system&gt; shall"
+  },
+  "&lt;response&gt;.": {
+    "et": "&lt;response&gt;."
+  },
+  "When a search returns no results, the": {
+    "et": "Kui otsing ei leia midagi, peab leht"
+  },
+  "page shall show a \"nothing found\"": {
+    "et": "näitama teadet „midagi ei leitud“"
+  },
+  "message.": {
+    "et": "teadet."
+  },
+  "not twenty: dumping many tests dilutes": {
+    "et": "mitte kakskümmend: testide kuhjamine hajutab"
+  },
+  "attention": {
+    "et": "tähelepanu"
+  },
+  "A checkable sentence beats vague prose. Add a few concrete tests.": {
+    "et": "Kontrollitav lause on parem kui ähmane tekst. Lisa paar konkreetset testi."
+  },
+  "Stronger move: <strong>put a handful of concrete failing tests in the plan</strong>, not just prose criteria. Test-first generation shows consistent gains, largest for messier/ambiguous tasks — exactly the tasks worth planning. Caveat: a few sharp tests beat a large suite pasted into context — dumping many tests degrades attention to the ones that matter. Two or three, not twenty.": {
+    "et": "Tugevam käik: <strong>pane plaani käputäis konkreetseid kukkuvaid teste</strong>, mitte ainult tekstilised kriteeriumid. Test-ennekõike genereerimine annab järjekindlalt paremaid tulemusi, suurimad just segasemate ja ebaselgemate ülesannete puhul, ehk täpselt nende puhul, mida tasub plaanida. Möönus: paar teravat testi on parem kui suur komplekt konteksti kleebituna: paljude testide kuhjamine hajutab tähelepanu olulistelt. Kaks või kolm, mitte kakskümmend."
+  },
+  "2.5 What must stay yours": {
+    "et": "2.5 Mis peab jääma sinule"
+  },
+  "The agent fabricates plausible-sounding costs and effort estimates, misses privacy/scope implications a human would flag by instinct, and can&#39;t tell what a stakeholder said from what they meant. <strong>Scope boundaries, cost/effort tradeoffs, which invariant wins when requirements conflict, and what &quot;done&quot; means</strong> are yours to decide, not delegate. The agent surfaces the question; you answer it.": {
+    "et": "Agent mõtleb usutava kõlaga kulusid ja töömahu hinnanguid välja, jätab märkamata privaatsuse ja ulatuse mõjud, mille inimene tabaks vaistlikult, ega erista, mida osapool ütles, sellest, mida ta mõtles. <strong>Ulatuse piirid, kulu ja töömahu kompromissid, milline nõue võidab vastuolu korral ja mida tähendab „valmis“</strong> on sinu otsustada, mitte delegeerida. Agent toob küsimuse esile; sina vastad."
+  },
+  "What stays with the human: scope, tradeoffs, invariants and definition of done": {
+    "et": "Mis jääb inimesele: ulatus, kompromissid, invariandid ja valmisoleku määratlus"
+  },
+  "Yours to decide": {
+    "et": "Sina otsustad"
+  },
+  "Scope boundaries": {
+    "et": "Ulatuse piirid"
+  },
+  "Cost and effort tradeoffs": {
+    "et": "Kulu ja töömahu kompromissid"
+  },
+  "Which invariant wins when": {
+    "et": "Milline invariant võidab,"
+  },
+  "requirements conflict": {
+    "et": "kui nõuded on vastuolus"
+  },
+  "What \"done\" means": {
+    "et": "Mida tähendab „valmis“"
+  },
+  "The agent's part": {
+    "et": "Agendi osa"
+  },
+  "Surfaces the question": {
+    "et": "Toob küsimuse esile"
+  },
+  "You answer it": {
+    "et": "Sina vastad"
+  },
+  "Why not delegate": {
+    "et": "Miks mitte delegeerida"
+  },
+  "Fabricates plausible costs and effort": {
+    "et": "Mõtleb usutavaid kulusid ja töömahtu"
+  },
+  "estimates": {
+    "et": "välja"
+  },
+  "Misses privacy and scope implications": {
+    "et": "Jätab privaatsuse ja ulatuse mõjud märkamata"
+  },
+  "Cannot tell what a stakeholder said": {
+    "et": "Ei erista, mida osapool ütles,"
+  },
+  "from what they meant": {
+    "et": "sellest, mida ta mõtles"
+  },
+  "• Scope boundaries": {
+    "et": "• Ulatuse piirid"
+  },
+  "• Cost and effort tradeoffs": {
+    "et": "• Kulu ja töömahu kompromissid"
+  },
+  "• Which invariant wins when requirements": {
+    "et": "• Milline invariant võidab, kui nõuded on"
+  },
+  "conflict": {
+    "et": "vastuolus"
+  },
+  "• What \"done\" means": {
+    "et": "• Mida tähendab „valmis“"
+  },
+  "• Surfaces the question": {
+    "et": "• Toob küsimuse esile"
+  },
+  "• You answer it": {
+    "et": "• Sina vastad"
+  },
+  "• Fabricates plausible costs and effort": {
+    "et": "• Mõtleb usutavaid kulusid ja töömahtu välja"
+  },
+  "• Misses privacy and scope implications": {
+    "et": "• Jätab privaatsuse ja ulatuse mõjud märkamata"
+  },
+  "• Cannot tell what a stakeholder said from": {
+    "et": "• Ei erista, mida osapool ütles, sellest,"
+  },
+  "what they meant": {
+    "et": "mida ta mõtles"
+  },
+  "The agent asks, you answer.": {
+    "et": "Agent küsib, sina vastad."
+  },
+  "Part 3 — Research before planning: worth it, less than the rhetoric claims": {
+    "et": "3. osa – uurimine enne plaanimist: tasub, kuid vähem, kui jutt väidab"
+  },
+  "&quot;Explore the codebase before you plan&quot; is widely preached. The one controlled test found a real but small effect — ~3% quality improvement, not transformative. More interesting: <strong>checking the plan against the actual repo (validation) beat reading the repo before writing the plan (discovery)</strong> by a wide margin. And in a blinded human comparison, reviewers actually preferred the ungrounded output more often — grounding didn&#39;t obviously read as better even where it scored higher on automated metrics.": {
+    "et": "„Uuri koodibaasi enne plaanimist“ jutlustatakse laialt. Ainus kontrollitud test leidis päris, kuid väikese mõju: ~3% kvaliteedi paranemine, mitte pööre. Huvitavam: <strong>plaani kontrollimine päris repo vastu (valideerimine) oli palju parem kui repo lugemine enne plaani kirjutamist (avastamine)</strong>. Pimendatud inimvõrdluses eelistasid ülevaatajad sagedamini hoopis maandamata väljundit: maandamine ei paistnud selgelt parem isegi seal, kus automaatsed mõõdikud hindasid seda kõrgemalt."
+  },
+  "Written-down product decisions lift compliance far more than reading code; validation beats discovery": {
+    "et": "Kirja pandud tooteotsused tõstavad järgimist palju rohkem kui koodi lugemine; valideerimine on parem kui avastamine"
+  },
+  "What the code cannot tell the agent: compliance with written-down decisions": {
+    "et": "Mida kood agendile öelda ei saa: kirja pandud otsuste järgimine"
+  },
+  "product decisions": {
+    "et": "tooteotsused"
+  },
+  "before: roughly half": {
+    "et": "enne: umbes pooled"
+  },
+  "after writing them into plan-time context: near-total": {
+    "et": "pärast plaanimisaegsesse konteksti kirjutamist: peaaegu kõik"
+  },
+  "decisions visible in code": {
+    "et": "koodis nähtavad otsused"
+  },
+  "near 100% either way": {
+    "et": "mõlemal juhul ligi 100%"
+  },
+  "Discovery (read repo, then plan): ~3% better": {
+    "et": "Avastamine (loe repo, siis plaani): ~3% parem"
+  },
+  "Validation (plan, then check it against repo): bigger win": {
+    "et": "Valideerimine (plaani, siis kontrolli repo vastu): suurem võit"
+  },
+  "What the code cannot tell the agent:": {
+    "et": "Mida kood agendile öelda ei saa:"
+  },
+  "compliance with written-down decisions": {
+    "et": "kirja pandud otsuste järgimine"
+  },
+  "after writing them into plan-time context:": {
+    "et": "pärast plaanimisaegsesse konteksti"
+  },
+  "near-total": {
+    "et": "kirjutamist: peaaegu kõik"
+  },
+  "Discovery (read repo, then plan): ~3%": {
+    "et": "Avastamine (loe repo, siis plaani): ~3%"
+  },
+  "better": {
+    "et": "parem"
+  },
+  "Validation (plan, then check it against": {
+    "et": "Valideerimine (plaani, siis kontrolli"
+  },
+  "repo): bigger win": {
+    "et": "repo vastu): suurem võit"
+  },
+  "Spend research on intent the code cannot show. Magnitudes are from single studies.": {
+    "et": "Kuluta uurimine kavatsusele, mida kood ei näita. Suurusjärgud pärinevad üksikutest uuringutest."
+  },
+  "<strong>Practical reading: don&#39;t over-invest in an elaborate research phase. Do invest in a cheap validation pass</strong> — after drafting, check that the files/symbols/APIs the plan references actually exist and behave as assumed. Mechanical, not a research essay, and better evidenced.": {
+    "et": "<strong>Praktiline lugem: ära panusta üleliia keerukasse uurimisfaasi. Panusta odavasse valideerimisringi</strong>: pärast mustandit kontrolli, et plaanis viidatud failid, sümbolid ja API-d on päriselt olemas ja käituvad nii, nagu eeldatud. Mehaaniline, mitte uurimisessee, ja paremini tõendatud."
+  },
+  "<strong>Where research genuinely earns its keep — strongest evidence in this whole area: writing down what the codebase can&#39;t tell the agent.</strong> Compliance with product decisions and prior rulings — facts that live nowhere in the code — jumped from roughly half compliant to near-total once written into plan-time context, while decisions already visible in the code stayed near-100% either way. <strong>Translation: spend plan-time research on product intent and prior decisions, not re-reading code the agent can already see.</strong> This is exactly what an ADR practice is for.": {
+    "et": "<strong>Kus uurimine end päriselt tasub, kogu valdkonna tugevaim tõend: pane kirja see, mida koodibaas agendile öelda ei saa.</strong> Tooteotsuste ja varasemate otsustuste (faktid, mida koodis kuskil pole) järgimine hüppas umbes pooltelt peaaegu täielikuni, kui need plaanimisaegsesse konteksti kirja pandi, samas kui koodis juba nähtavad otsused püsisid mõlemal juhul ligi 100% juures. <strong>Tõlge: kuluta plaanimisaegne uurimine toote kavatsusele ja varasematele otsustele, mitte koodi uuesti lugemisele, mida agent niigi näeb.</strong> Täpselt selleks ongi ADR-tava."
+  },
+  "If you run a research phase, run it as an isolated sub-agent returning a condensed brief (roughly a page, not a transcript), not a full exploration dump into your planning context. Just arithmetic about context budget, cheap either way.": {
+    "et": "Kui teed uurimisfaasi, tee seda eraldatud alamagendina, mis tagastab kokkusurutud ülevaate (umbes lehekülg, mitte ärakiri), mitte kogu uurimise väljundi su plaanimiskonteksti. Lihtne konteksti eelarve aritmeetika, mõlemal juhul odav."
+  },
+  "Part 4 — Decomposition: cutting the plan into executable pieces": {
+    "et": "4. osa – lahtivõtmine: plaani lõikamine teostatavateks tükkideks"
+  },
+  "<strong>The one thing with real evidence: units of work need an explicit, independently-checkable output, and need to be retryable alone.</strong> A rigid ordered task chain was <em>worse</em> than not decomposing at all when something failed partway — a downstream failure forced re-running the entire chain from the top. Decomposition allowing selective retry of just the failed unit cut recovery cost sharply vs. both the ordered-chain and no-decomposition baselines.": {
+    "et": "<strong>Ainus päris tõendiga asi: tööühikutel peab olema selge, sõltumatult kontrollitav väljund ja neid peab saama eraldi uuesti proovida.</strong> Jäik järjestatud ülesannete ahel oli <em>halvem</em> kui üldse lahti võtmata jätmine, kui midagi poole pealt ebaõnnestus: hilisema sammu tõrge sundis kogu ahela algusest uuesti käima. Lahtivõtmine, mis lubas uuesti proovida ainult ebaõnnestunud ühikut, vähendas taastumise kulu järsult nii järjestatud ahela kui lahti võtmata lähtejoonega võrreldes."
+  },
+  "A fragile ordered chain reruns everything on failure; independent units retry alone": {
+    "et": "Habras järjestatud ahel käib tõrke korral kõik uuesti läbi; sõltumatud ühikud proovivad eraldi"
+  },
+  "Rigid ordered chain": {
+    "et": "Jäik järjestatud ahel"
+  },
+  "step 1": {
+    "et": "samm 1"
+  },
+  "step 2": {
+    "et": "samm 2"
+  },
+  "step 3": {
+    "et": "samm 3"
+  },
+  "step 4": {
+    "et": "samm 4"
+  },
+  "step 3 fails: re-run everything from the top": {
+    "et": "samm 3 kukub: kõik algusest uuesti"
+  },
+  "Independent units, each with its own pass/fail": {
+    "et": "Sõltumatud ühikud, igaühel oma läbis/kukkus"
+  },
+  "unit 1 passes": {
+    "et": "ühik 1 läbis"
+  },
+  "unit 2 passes": {
+    "et": "ühik 2 läbis"
+  },
+  "unit 3 fails": {
+    "et": "ühik 3 kukkus"
+  },
+  "unit 4 passes": {
+    "et": "ühik 4 läbis"
+  },
+  "retry only unit 3": {
+    "et": "proovi uuesti ainult ühikut 3"
+  },
+  "static plan: write once, execute, replan only on a hard failure": {
+    "et": "staatiline plaan: kirjuta korra, teosta, plaani ümber ainult raske tõrke korral"
+  },
+  "step 3 fails: re-run everything from the": {
+    "et": "samm 3 kukub: kõik algusest"
+  },
+  "top": {
+    "et": "uuesti"
+  },
+  "Independent units, each with its own": {
+    "et": "Sõltumatud ühikud, igaühel oma"
+  },
+  "pass/fail": {
+    "et": "läbis/kukkus"
+  },
+  "static plan: write once, execute, replan only": {
+    "et": "staatiline plaan: kirjuta korra, teosta, plaani ümber"
+  },
+  "on a hard failure": {
+    "et": "ainult raske tõrke korral"
+  },
+  "Each step needs its own pass/fail check, retryable alone.": {
+    "et": "Igal sammul oma läbis/kukkus kontroll, mida saab eraldi uuesti proovida."
+  },
+  "<strong>Practically: don&#39;t write &quot;step 1, step 2, step 3&quot; where step 3 assumes step 1 and 2 succeeded in some fragile way.</strong> Each step needs its own pass/fail condition, checkable without re-running everything before it.": {
+    "et": "<strong>Praktiliselt: ära kirjuta „samm 1, samm 2, samm 3“, kus 3. samm eeldab mingil hapral viisil 1. ja 2. sammu õnnestumist.</strong> Igal sammul on vaja oma läbis/kukkus tingimust, mida saab kontrollida ilma kõike eelnevat uuesti käivitamata."
+  },
+  "<strong>On &quot;vertical slices vs horizontal layers&quot;</strong> — argued constantly as settled wisdom, but no study has actually measured the two against each other for agent execution. The one adjacent finding (retryable independent units win) happens to favor vertical slices as a rationalization — that&#39;s inference dressed as evidence. Reasonable default taste, not something to defend with a citation.": {
+    "et": "<strong>Küsimusest „vertikaalsed lõiked või horisontaalsed kihid“</strong>: seda vaieldakse pidevalt kui väljakujunenud tarkust, kuid ükski uuring pole neid agendi täitmise puhul tegelikult võrrelnud. Ainus kõrvalleid (uuesti proovitavad sõltumatud ühikud võidavad) juhtub õigustama vertikaalseid lõikeid: see on tõendiks riietatud järeldus. Mõistlik vaikemaitse, mitte midagi, mida viitega kaitsta."
+  },
+  "<strong>Static plan, minimal replanning.</strong> A plan regenerated mid-execution measurably underperforms a plan written once and executed — dynamic replanning produced action loops and lost track of what had been tried. Write once, execute against it, regenerate only on a hard failure that genuinely invalidates the approach.": {
+    "et": "<strong>Staatiline plaan, minimaalne ümberplaanimine.</strong> Töö keskel uuesti loodud plaan töötab mõõdetavalt halvemini kui korra kirjutatud ja täidetud plaan: dünaamiline ümberplaanimine tekitas tegevusringe ja kaotas järje selle kohta, mida oli juba proovitud. Kirjuta korra, teosta selle järgi, loo uuesti ainult raske tõrke korral, mis lähenemise päriselt tühistab."
+  },
+  "Part 5 — Critiquing the plan before you execute it": {
+    "et": "5. osa – plaani kriitika enne teostamist"
+  },
+  "The two most natural moves — self-critique, multi-agent consensus — are the two with the strongest evidence <em>against</em> them.": {
+    "et": "Kaks kõige loomulikumat käiku, enesekriitika ja mitme agendi üksmeel, on need kaks, mille <em>vastu</em> on tugevaim tõendus."
+  },
+  "5.1 Self-critique is not a gate": {
+    "et": "5.1 Enesekriitika pole värav"
+  },
+  "A model reviewing its own plan misses roughly a third of its own semantic errors on average, and the failure is bimodal — some models catch nearly everything, others almost nothing, and you don&#39;t know which regime yours is in without testing. This happens even when the model can <em>articulate</em> the exact rule it violated when asked directly — it knows the rule, doesn&#39;t apply it to its own output. <strong>Use self-critique as a cheap first pass, never as clearance for execution.</strong>": {
+    "et": "Oma plaani üle vaatav mudel jätab keskmiselt umbes kolmandiku omaenda tähendusvigadest märkamata ja tõrge on kahetipuline: mõned mudelid püüavad peaaegu kõik, teised peaaegu mitte midagi ning ilma testimata ei tea, kummas režiimis sinu oma on. See juhtub isegi siis, kui mudel oskab otse küsides täpse rikutud reegli <em>sõnastada</em>: ta teab reeglit, kuid ei rakenda seda oma väljundile. <strong>Kasuta enesekriitikat odava esmase läbivaatusena, mitte kunagi teostusloana.</strong>"
+  },
+  "Self-critique misses roughly a third of semantic errors, bimodally": {
+    "et": "Enesekriitika jätab umbes kolmandiku tähendusvigadest märkamata, kahetipuliselt"
+  },
+  "A model reviewing its own plan": {
+    "et": "Mudel vaatab üle oma plaani"
+  },
+  "misses about a third": {
+    "et": "jätab umbes kolmandiku"
+  },
+  "caught, on average": {
+    "et": "märkamata, keskmiselt"
+  },
+  "Bimodal": {
+    "et": "Kahetipuline"
+  },
+  "Some models catch nearly everything,": {
+    "et": "Mõned mudelid püüavad peaaegu kõik,"
+  },
+  "others almost nothing. You cannot": {
+    "et": "teised peaaegu mitte midagi. Ilma"
+  },
+  "tell which you have without testing": {
+    "et": "testimata ei tea, kumb sul on"
+  },
+  "Knows the rule": {
+    "et": "Teab reeglit"
+  },
+  "Can state the exact rule it violated,": {
+    "et": "Oskab rikutud reegli täpselt öelda,"
+  },
+  "still does not apply it to its own": {
+    "et": "kuid ei rakenda seda ikka oma"
+  },
+  "output": {
+    "et": "väljundile"
+  },
+  "Use it as": {
+    "et": "Kasuta kui"
+  },
+  "A cheap first pass, never as": {
+    "et": "Odavat esmast läbivaatust, mitte"
+  },
+  "clearance for execution": {
+    "et": "kunagi teostusluba"
+  },
+  "Some models catch nearly everything, others": {
+    "et": "Mõned mudelid püüavad peaaegu kõik, teised"
+  },
+  "almost nothing. You cannot tell which you": {
+    "et": "peaaegu mitte midagi. Ilma testimata ei tea"
+  },
+  "have without testing": {
+    "et": "kumb on sinu oma"
+  },
+  "Can state the exact rule it violated, still": {
+    "et": "Oskab rikutud reegli täpselt öelda, kuid"
+  },
+  "does not apply it to its own output": {
+    "et": "ei rakenda seda oma väljundile"
+  },
+  "A cheap first pass, never as clearance for": {
+    "et": "Odav esmane läbivaatus, mitte kunagi"
+  },
+  "execution": {
+    "et": "teostusluba"
+  },
+  "Self-critique is a first pass, not a gate.": {
+    "et": "Enesekriitika on esmane läbivaatus, mitte värav."
+  },
+  "5.2 Consensus is not evidence": {
+    "et": "5.2 Üksmeel pole tõend"
+  },
+  "Multiple agents agreeing on a plan isn&#39;t a stronger signal than one agent agreeing with itself — can be weaker. Clearest demonstration: a stage-gated review pipeline once had 80-plus agents <em>unanimously</em> endorse a security vulnerability that didn&#39;t exist — only running actual code caught it. Multi-agent &quot;debate&quot;/&quot;council of experts&quot; patterns are popular and expensive, and after dozens of studies, none cleanly show it beats one strong model with the same token budget. Documented failure modes: sycophancy between agents, premature convergence on a shared wrong answer. <strong>Don&#39;t spin up three agents to vote on a plan. Looks like rigor, isn&#39;t.</strong>": {
+    "et": "Mitme agendi nõusolek plaaniga pole tugevam signaal kui ühe agendi nõusolek iseendaga, võib olla isegi nõrgem. Selgeim näide: etappidega ülevaatustorustikus kiitsid 80 ja enam agenti kord <em>üksmeelselt</em> heaks turvaaugu, mida polnud olemas, ja ainult päris koodi käivitamine paljastas selle. Mitme agendi „väitluse“ ja „ekspertide nõukogu“ mustrid on populaarsed ja kallid ning kümnete uuringute järel ei näita ükski puhtalt, et need ületaksid ühte tugevat mudelit sama tokeni eelarvega. Dokumenteeritud tõrkeviisid: agentide järeleandlikkus üksteisele, enneaegne koondumine ühisele valele vastusele. <strong>Ära käivita kolme agenti plaani üle hääletama. Näeb välja nagu rangus, aga pole.</strong>"
+  },
+  "Many agents unanimously endorsed a vulnerability that did not exist; only running the code revealed it": {
+    "et": "Paljud agendid kiitsid üksmeelselt heaks haavatavuse, mida polnud; ainult koodi käivitamine paljastas selle"
+  },
+  "80+ agents review the plan": {
+    "et": "80+ agenti vaatavad plaani üle"
+  },
+  "unanimously endorse a security flaw": {
+    "et": "kiidavad üksmeelselt heaks turvaaugu"
+  },
+  "Someone actually runs it": {
+    "et": "Keegi käivitab selle päriselt"
+  },
+  "the vulnerability does not exist": {
+    "et": "haavatavust pole olemas"
+  },
+  "runtime evidence beats agreement": {
+    "et": "käitustõend võidab üksmeelt"
+  },
+  "Agreement is not evidence. Running the thing is.": {
+    "et": "Üksmeel pole tõend. Asja käivitamine on."
+  },
+  "5.3 What works: a cold-start critic, different model family, demanding evidence": {
+    "et": "5.3 Mis töötab: värske kriitik teisest mudeliperest, kes nõuab tõendeid"
+  },
+  "Two things compound, both real:": {
+    "et": "Kaks asja liituvad, mõlemad päris:"
+  },
+  "Critic pipeline: artifact only, cross-family cold-start critic, typed verdict, runtime evidence": {
+    "et": "Kriitiku torustik: ainult tulem, teisest perest värske kriitik, kindel otsus, käitustõend"
+  },
+  "Artifact only": {
+    "et": "Ainult tulem"
+  },
+  "no original prompt, no": {
+    "et": "ei algset prompti ega"
+  },
+  "reasoning": {
+    "et": "arutluskäiku"
+  },
+  "Cold-start critic": {
+    "et": "Värske kriitik"
+  },
+  "different model family,": {
+    "et": "teine mudelipere,"
+  },
+  "fresh context": {
+    "et": "puhas kontekst"
+  },
+  "Typed verdict": {
+    "et": "Kindel otsus"
+  },
+  "forced, not \"what do you": {
+    "et": "sunnitud, mitte „mida"
+  },
+  "think?\"": {
+    "et": "arvad?“"
+  },
+  "Run it": {
+    "et": "Käivita see"
+  },
+  "runtime evidence": {
+    "et": "käitustõend"
+  },
+  "Agree with evidence": {
+    "et": "Nõus, tõendiga"
+  },
+  "Disagree with evidence": {
+    "et": "Ei ole nõus, tõendiga"
+  },
+  "Concern needing follow-up": {
+    "et": "Jätkutööd vajav mure"
+  },
+  "Nothing substitutes for something running: \"did we run it\", not \"does this sound right to a second model\"": {
+    "et": "Miski ei asenda midagi töötavat: „kas käivitasime“, mitte „kas teisele mudelile kõlab õigesti“"
+  },
+  "no original prompt, no reasoning": {
+    "et": "ei algset prompti ega arutluskäiku"
+  },
+  "different model family, fresh context": {
+    "et": "teine mudelipere, puhas kontekst"
+  },
+  "forced, not \"what do you think?\"": {
+    "et": "sunnitud, mitte „mida arvad?“"
+  },
+  "Nothing substitutes for something running:": {
+    "et": "Miski ei asenda midagi töötavat:"
+  },
+  "\"did we run it\", not \"does this sound right to": {
+    "et": "„kas käivitasime“, mitte „kas teisele"
+  },
+  "a second model\"": {
+    "et": "mudelile kõlab õigesti“"
+  },
+  "Different lineage, fresh context, forced verdict, then actually run it.": {
+    "et": "Teine põlvnemine, puhas kontekst, sunnitud otsus, siis päriselt käivita."
+  },
+  "<strong>Cross-family, not same-family.</strong> A critic from a different model lineage, with no memory of how the plan was produced, catches things a same-family reviewer misses — training-data-correlated blind spots are shared within a family, not across. Fresh context matters as much as different vendor — don&#39;t hand the critic your original prompt or reasoning, just the artifact.": {
+    "et": "<strong>Eri perest, mitte samast.</strong> Teise mudeliliini kriitik, kes ei mäleta, kuidas plaan sündis, märkab asju, mida sama pere ülevaataja ei märka: treeningandmetega seotud pimealad on pere sees ühised, perede vahel mitte. Puhas kontekst loeb sama palju kui teine tootja: ära anna kriitikule oma algset prompti ega arutluskäiku, ainult tulem."
+  },
+  "<strong>Force a typed verdict, not general critique.</strong> &quot;What do you think?&quot; invites agreement. Requiring an explicit verdict — agree with evidence, disagree with evidence, or concern needing follow-up — measurably outperforms open-ended critique. Two agreeable agents can converge on being wrong together; forcing explicit disagreement breaks that.": {
+    "et": "<strong>Sunni kindla vormiga otsus, mitte üldine kriitika.</strong> „Mida sa arvad?“ kutsub nõustuma. Selge otsuse nõudmine (nõus tõendiga, ei ole nõus tõendiga või mure, mis vajab jätkutööd) on mõõdetavalt parem kui avatud kriitika. Kaks järeleandlikku agenti võivad koos eksima jääda; selge eriarvamuse sundimine lõhub selle."
+  },
+  "<strong>Underneath it all: nothing substitutes for something actually running.</strong> The strongest-performing review pipeline in this research kills most of its own candidate findings, and the stage doing the real work requires runtime evidence, not critique. If a plan claims how something behaves, the question is &quot;did we run it,&quot; not &quot;does this sound right to a second model.&quot;": {
+    "et": "<strong>Kõige selle all: miski ei asenda midagi, mis päriselt töötab.</strong> Selle uurimuse parima tulemusega ülevaatustorustik tapab enamiku omaenda kandidaatleidudest ja tegelikku tööd tegev etapp nõuab käitustõendit, mitte kriitikat. Kui plaan väidab, kuidas miski käitub, on küsimus „kas käivitasime“, mitte „kas teisele mudelile kõlab õigesti“."
+  },
+  "5.4 The premortem — real, narrower than advertised": {
+    "et": "5.4 Premortem – päris, kuid kitsam, kui reklaamitakse"
+  },
+  "&quot;Imagine this plan failed — why?&quot; The best-controlled study found it improved calibration (confidence became more accurate) but showed no significant effect on actual plan comprehension. Real, useful, cheap — just narrower than the &quot;premortems surface 30% more failure causes&quot; claim you&#39;ll see repeated. Don&#39;t expect it to catch what self-critique misses.": {
+    "et": "„Kujuta ette, et see plaan kukkus läbi: miks?“ Kõige paremini kontrollitud uuring leidis, et see parandas kalibreerimist (kindlustunne muutus täpsemaks), kuid ei näidanud märkimisväärset mõju plaani tegelikule mõistmisele. Päris, kasulik ja odav, lihtsalt kitsam kui korratav väide „premortem toob esile 30% rohkem tõrke põhjuseid“. Ära oota, et see leiab, mis enesekriitikal kahe silma vahele jääb."
+  },
+  "Premortem claim versus the best-controlled study result": {
+    "et": "Premortemi väide võrreldes kõige paremini kontrollitud uuringu tulemusega"
+  },
+  "The repeated claim": {
+    "et": "Korratav väide"
+  },
+  "\"Premortems surface 30% more failure": {
+    "et": "„Premortem toob esile 30% rohkem tõrke"
+  },
+  "causes\"": {
+    "et": "põhjuseid“"
+  },
+  "Best-controlled study": {
+    "et": "Kõige paremini kontrollitud uuring"
+  },
+  "Improved calibration: confidence": {
+    "et": "Parem kalibreerimine: kindlustunne"
+  },
+  "became more accurate": {
+    "et": "muutus täpsemaks"
+  },
+  "No significant effect on actual plan": {
+    "et": "Plaani tegelikule mõistmisele"
+  },
+  "comprehension": {
+    "et": "märkimisväärset mõju polnud"
+  },
+  "Verdict": {
+    "et": "Otsus"
+  },
+  "Real, useful, cheap, narrower than": {
+    "et": "Päris, kasulik, odav, kitsam kui"
+  },
+  "advertised": {
+    "et": "reklaamitud"
+  },
+  "Will not catch what self-critique": {
+    "et": "Ei leia, mis enesekriitikal"
+  },
+  "misses": {
+    "et": "märkamata jääb"
+  },
+  "• Improved calibration: confidence became": {
+    "et": "• Parem kalibreerimine: kindlustunne muutus"
+  },
+  "more accurate": {
+    "et": "täpsemaks"
+  },
+  "• No significant effect on actual plan": {
+    "et": "• Mõistmisele märkimisväärset mõju polnud"
+  },
+  "• Real, useful, cheap, narrower than": {
+    "et": "• Päris, kasulik, odav, kitsam kui"
+  },
+  "• Will not catch what self-critique misses": {
+    "et": "• Ei leia, mis enesekriitikal märkamata jääb"
+  },
+  "Calibration improves; comprehension does not.": {
+    "et": "Kalibreerimine paraneb, mõistmine mitte."
+  },
+  "Part 6 — When to say no to a heavyweight process": {
+    "et": "6. osa – millal öelda raskele protsessile ei"
+  },
+  "<strong>Full spec-driven ceremony — constitution, spec, plan, tasks, a formal multi-artifact pipeline — is a default to be skeptical of.</strong> The most carefully measured critique found full ceremony produced less code for more total time than a normal iterative loop, most of that extra time spent by the <em>human</em> reviewing plan artifacts, and it still shipped an undetected bug. An independent assessment across three spec-driven tools found no quantitative data supporting the approach anywhere, plus a case where the tool turned a small bug fix into over a dozen formal acceptance criteria. Supportive evidence that does exist is real but thin: an unreplicated vendor-internal number, an &quot;up to&quot; figure that&#39;s an explicit upper bound, a pilot its own authors call illustrative, not controlled. <strong>What survives: agents perform better against a written, human-reviewed statement of intent. That argues for writing a plan, not for a five-stage formal pipeline.</strong>": {
+    "et": "<strong>Täielik spetsifikatsioonipõhine rituaal (põhiseadus, spetsifikatsioon, plaan, ülesanded, ametlik mitme tulemiga torustik) on vaikevalik, millesse tuleks suhtuda kahtlevalt.</strong> Kõige hoolikamalt mõõdetud kriitika leidis, et täisrituaal andis rohkema koguaja juures vähem koodi kui tavaline iteratiivne tsükkel, suurem osa lisaajast kulus <em>inimesel</em> plaanitulemite ülevaatamisele ja ikka jõudis läbi avastamata viga. Kolme spetsifikatsioonipõhise tööriista sõltumatu hindamine ei leidnud kusagilt lähenemist toetavaid arvandmeid, küll aga juhtumi, kus tööriist tegi väikesest veaparandusest üle tosina ametliku vastuvõtukriteeriumi. Toetavad tõendid on päris, kuid napid: kordamata tootjasisene arv, „kuni“-näitaja, mis on selgelt ülempiir, ja piloot, mida autorid ise nimetavad näitlikuks, mitte kontrollituks. <strong>Alles jääb: agendid töötavad paremini kirjaliku, inimese üle vaadatud kavatsuse kirjelduse vastu. See räägib plaani kirjutamise poolt, mitte viieastmelise ametliku torustiku poolt.</strong>"
+  },
+  "Measured costs of full spec-driven ceremony and the rule to match ceremony to change size": {
+    "et": "Täisrituaali mõõdetud kulud ja reegel: vali vorm muudatuse suuruse järgi"
+  },
+  "Full spec-driven ceremony: measured critique": {
+    "et": "Täisrituaal: mõõdetud kriitika"
+  },
+  "Less code": {
+    "et": "Vähem koodi"
+  },
+  "for more total time than a": {
+    "et": "rohkema koguajaga kui"
+  },
+  "normal iterative loop": {
+    "et": "tavaline iteratiivne tsükkel"
+  },
+  "Human time": {
+    "et": "Inimese aeg"
+  },
+  "most of the extra time went": {
+    "et": "suurem osa lisaajast kulus"
+  },
+  "to reviewing plan artifacts": {
+    "et": "plaanitulemite ülevaatusele"
+  },
+  "Still shipped a bug": {
+    "et": "Viga jõudis ikka läbi"
+  },
+  "undetected despite the": {
+    "et": "avastamata, rituaalist"
+  },
+  "ceremony": {
+    "et": "hoolimata"
+  },
+  "Overkill case": {
+    "et": "Liialduse juhtum"
+  },
+  "a small bug fix became over": {
+    "et": "väikesest veaparandusest sai üle"
+  },
+  "a dozen formal acceptance": {
+    "et": "tosina ametliku vastuvõtu-"
+  },
+  "Match ceremony to the size of the change": {
+    "et": "Vali vorm muudatuse suuruse järgi"
+  },
+  "Task size does not decide whether you plan; whether you would bet on one-shotting it does": {
+    "et": "Ülesande suurus ei otsusta, kas plaanida; otsustab, kas panustaksid korraga õnnestumisele"
+  },
+  "Full spec-driven ceremony: measured": {
+    "et": "Täisrituaal: mõõdetud"
+  },
+  "critique": {
+    "et": "kriitika"
+  },
+  "for more total time than a normal iterative": {
+    "et": "rohkema koguajaga kui tavaline iteratiivne"
+  },
+  "loop": {
+    "et": "tsükkel"
+  },
+  "most of the extra time went to reviewing": {
+    "et": "suurem osa lisaajast kulus plaanitulemite"
+  },
+  "plan artifacts": {
+    "et": "ülevaatusele"
+  },
+  "undetected despite the ceremony": {
+    "et": "avastamata, rituaalist hoolimata"
+  },
+  "a small bug fix became over a dozen formal": {
+    "et": "väikesest veaparandusest sai üle tosina"
+  },
+  "Match ceremony to the size of the": {
+    "et": "Vali vorm muudatuse suuruse"
+  },
+  "change": {
+    "et": "ja muuta"
+  },
+  "Task size does not decide whether you plan;": {
+    "et": "Ülesande suurus ei otsusta, kas plaanida;"
+  },
+  "whether you would bet on one-shotting it": {
+    "et": "otsustab, kas panustaksid korraga"
+  },
+  "does": {
+    "et": "õnnestumisele"
+  },
+  "Heavyweight process is a default to be skeptical of.": {
+    "et": "Raskesse protsessi suhtu vaikimisi kahtlevalt."
+  },
+  "<strong>Automated drift-reconciliation</strong> — tooling that tries to keep a spec and its code in sync automatically — has no published measurement despite being flagged as the single biggest unsolved problem in this space. Reconciling two documents with an LLM inherits the same silent-confident-wrong failure mode it&#39;s meant to fix. Keep the plan and code in sync by discipline (update the plan file in the same commit that changes the approach), not automation.": {
+    "et": "<strong>Automaatsel triivi ühitamisel</strong> (tööriistad, mis püüavad spetsifikatsiooni ja koodi automaatselt sünkroonis hoida) pole ühtki avaldatud mõõtmist, kuigi seda on nimetatud valdkonna suurimaks lahendamata probleemiks. Kahe dokumendi ühitamine LLM-iga pärib sama vaikse ja enesekindlalt vale tõrkeviisi, mida see peaks parandama. Hoia plaan ja kood sünkroonis distsipliiniga (uuenda plaanifaili samas commit’is, mis muudab lähenemist), mitte automaatikaga."
+  },
+  "<strong>Match ceremony to the actual size of the change.</strong> The most common self-inflicted failure: running the heavyweight process on a task that didn&#39;t warrant it — a two-file bug fix wrapped in a formal spec, review time eating the whole benefit. Back to Part 1: task size doesn&#39;t determine whether you plan. Whether you&#39;d bet on one-shotting it does.": {
+    "et": "<strong>Vali vorm muudatuse tegeliku suuruse järgi.</strong> Kõige levinum omatekitatud tõrge: raske protsessi käivitamine ülesande puhul, mis seda ei väärinud: kahe faili veaparandus ametlikku spetsifikatsiooni mähituna, ülevaatusaeg sööb kogu kasu. Tagasi 1. ossa: ülesande suurus ei otsusta, kas plaanida. Otsustab see, kas panustaksid korraga õnnestumisele."
+  },
+  "Part 7 — A concrete workflow": {
+    "et": "7. osa – konkreetne töövoog"
+  },
+  "<strong>Step 0 — Gate.</strong> Would you bet on the agent one-shotting this unaided? If yes, skip everything below.": {
+    "et": "<strong>0. samm – värav.</strong> Kas panustaksid, et agent teeb selle abita korraga ära? Kui jah, jäta kõik allpool vahele."
+  },
+  "Eight-step planning workflow from the gate question to execution": {
+    "et": "Kaheksaastmeline plaanimise töövoog väravaküsimusest teostuseni"
+  },
+  "Gate": {
+    "et": "Värav"
+  },
+  "bet on one-shot?": {
+    "et": "kas korraga õnnestub?"
+  },
+  "Elicit": {
+    "et": "Selgita välja"
+  },
+  "thin prompt, diff readings": {
+    "et": "õhuke prompt, võrdle"
+  },
+  "Write down": {
+    "et": "Pane kirja"
+  },
+  "what code can't say": {
+    "et": "mida kood ei ütle"
+  },
+  "Draft one plan": {
+    "et": "Koosta üks plaan"
+  },
+  "EARS + 2-3 tests": {
+    "et": "EARS + 2–3 testi"
+  },
+  "Validate": {
+    "et": "Valideeri"
+  },
+  "against the repo": {
+    "et": "repo vastu"
+  },
+  "Critique once": {
+    "et": "Üks kriitika"
+  },
+  "cold-start, other family": {
+    "et": "värske, teine pere"
+  },
+  "You review": {
+    "et": "Sina vaatad üle"
+  },
+  "not delegable": {
+    "et": "ei saa delegeerida"
+  },
+  "Execute": {
+    "et": "Teosta"
+  },
+  "no replanning": {
+    "et": "ümber plaanimata"
+  },
+  "The concrete workflow. Skip all of it if step 0 says yes.": {
+    "et": "Konkreetne töövoog. Jäta kõik vahele, kui 0. samm ütleb jah."
+  },
+  "<strong>Step 1 — Elicit, thin-first.</strong> Minimal interrogation prompt, not a heavy framework. Four-category taxonomy (goals, constraints, terminology, structure), extra attention to domain vocabulary against your glossary. Never ask the model if it&#39;s confident it understood — ask the same question twice, compare readings, probe divergence.": {
+    "et": "<strong>1. samm – selgita välja, enne õhukeselt.</strong> Minimaalne küsitlusprompt, mitte raske raamistik. Neljakategoorialine liigitus (eesmärgid, piirangud, terminoloogia, struktuur), eriline tähelepanu valdkonnasõnavarale sinu sõnastiku vastu. Ära küsi mudelilt, kas ta on kindel, et sai aru: küsi sama küsimust kaks korda, võrdle tõlgendusi, uuri lahknevust."
+  },
+  "<strong>Step 2 — Write down what the code can&#39;t tell the agent.</strong> Product intent, prior rulings, constraints with reasons no longer visible in the code. Highest-leverage plan-time context. If it&#39;s in an ADR, reference it.": {
+    "et": "<strong>2. samm – pane kirja, mida kood agendile öelda ei saa.</strong> Toote kavatsus, varasemad otsustused, piirangud, mille põhjused pole koodis enam näha. Plaanimisaegse konteksti kõige suurema mõjuga osa. Kui see on ADR-is, viita sellele."
+  },
+  "<strong>Step 3 — Draft one static plan.</strong> EARS-form acceptance criteria, two or three sharp failing tests, steps each with its own independent output contract, retryable alone. Skip formal spec ceremony unless the task is genuinely large and multi-person.": {
+    "et": "<strong>3. samm – koosta üks staatiline plaan.</strong> EARS-kujul vastuvõtukriteeriumid, kaks-kolm teravat kukkuvat testi, sammud igaüks oma sõltumatu väljundilepinguga ja eraldi uuesti proovitavad. Jäta ametlik spetsifikatsioonirituaal vahele, kui ülesanne pole tõesti suur ja mitme inimese oma."
+  },
+  "<strong>Step 4 — Validate against the repo.</strong> Do the referenced files/symbols/APIs actually exist and behave as assumed? Better evidenced than a research phase, and cheaper.": {
+    "et": "<strong>4. samm – valideeri repo vastu.</strong> Kas viidatud failid, sümbolid ja API-d on päriselt olemas ja käituvad nii, nagu eeldatud? Paremini tõendatud kui uurimisfaas ja odavam."
+  },
+  "<strong>Step 5 — Critique once, correctly.</strong> Cold-start review, different model family, no shared context with the authoring session, forced typed verdict (agree-with-evidence / disagree-with-evidence / concern). Add a premortem if stakes justify it — sharpens calibration, doesn&#39;t catch bugs by itself. No voting, no self-critique as clearance.": {
+    "et": "<strong>5. samm – kritiseeri korra ja õigesti.</strong> Värske pilguga ülevaatus, teine mudelipere, kirjutamissessiooniga ühist konteksti pole, sunnitud kindel otsus (nõus tõendiga / ei ole nõus tõendiga / mure). Lisa premortem, kui panused seda õigustavad: teritab kalibreerimist, vigu üksi ei püüa. Hääletamist ega enesekriitikat loana pole."
+  },
+  "<strong>Step 6 — You review it.</strong> Not optional, not delegable. The plan is worthless as a safety mechanism if nobody actually reads it before execution starts.": {
+    "et": "<strong>6. samm – sina vaatad üle.</strong> Kohustuslik, delegeerida ei saa. Plaan on turvamehhanismina väärtusetu, kui keegi seda enne teostuse algust päriselt ei loe."
+  },
+  "<strong>Step 7 — Execute without replanning.</strong> Regenerate only on a hard failure that genuinely invalidates the approach.": {
+    "et": "<strong>7. samm – teosta ümber plaanimata.</strong> Loo uuesti ainult raske tõrke korral, mis lähenemise päriselt tühistab."
+  },
+  "What this doesn&#39;t cover": {
+    "et": "Mida see ei kata"
+  },
+  "Execution discipline once implementation starts — session boundaries, state handoff across sessions, keeping a multi-day build aligned to the plan, review economics at scale, recovery from a bad step — is its own phase with its own evidence base, never written up here. Flagged as an open gap in the original <code>00-START-HERE.md</code> porting notes too — still open.": {
+    "et": "Teostamise distsipliin pärast töö algust (sessioonipiirid, oleku üleandmine sessioonide vahel, mitmepäevase ehituse hoidmine plaani järgi, ülevaatuse ökonoomika suures mahus, halvast sammust taastumine) on omaette faas oma tõendusbaasiga, mida siin kirja pole pandud. Märgitud lahtise lüngana ka algsetes <code>00-START-HERE.md</code> ülekandmise märkmetes: endiselt lahtine."
+  },
+  "Planning is covered; execution discipline after implementation starts is an open gap": {
+    "et": "Plaanimine on kaetud; teostamise distsipliin pärast alustamist on lahtine lünk"
+  },
+  "Covered here": {
+    "et": "Siin kaetud"
+  },
+  "Elicitation": {
+    "et": "Väljaselgitamine"
+  },
+  "Research": {
+    "et": "Uurimine"
+  },
+  "Decomposition": {
+    "et": "Lahtivõtmine"
+  },
+  "Critique": {
+    "et": "Kriitika"
+  },
+  "Workflow": {
+    "et": "Töövoog"
+  },
+  "Not written up: execution discipline": {
+    "et": "Kirja panemata: teostamise distsipliin"
+  },
+  "Session boundaries": {
+    "et": "Sessioonipiirid"
+  },
+  "State handoff across sessions": {
+    "et": "Oleku üleandmine sessioonide vahel"
+  },
+  "Keeping a multi-day build aligned to the plan": {
+    "et": "Mitmepäevase ehituse hoidmine plaani järgi"
+  },
+  "Review economics at scale": {
+    "et": "Ülevaatuse ökonoomika suures mahus"
+  },
+  "Recovery from a bad step": {
+    "et": "Halvast sammust taastumine"
+  },
+  "• Elicitation": {
+    "et": "• Väljaselgitamine"
+  },
+  "• Research": {
+    "et": "• Uurimine"
+  },
+  "• Decomposition": {
+    "et": "• Lahtivõtmine"
+  },
+  "• Critique": {
+    "et": "• Kriitika"
+  },
+  "• Workflow": {
+    "et": "• Töövoog"
+  },
+  "• Session boundaries": {
+    "et": "• Sessioonipiirid"
+  },
+  "• State handoff across sessions": {
+    "et": "• Oleku üleandmine sessioonide vahel"
+  },
+  "• Keeping a multi-day build aligned to the": {
+    "et": "• Mitmepäevase ehituse hoidmine plaani"
+  },
+  "plan": {
+    "et": "järgi"
+  },
+  "• Review economics at scale": {
+    "et": "• Ülevaatuse ökonoomika suures mahus"
+  },
+  "• Recovery from a bad step": {
+    "et": "• Halvast sammust taastumine"
+  },
+  "The open gap, flagged in the original porting notes.": {
+    "et": "Lahtine lünk, märgitud algsetes ülekandmise märkmetes."
+  },
+  "A note on confidence": {
+    "et": "Märkus kindluse kohta"
+  },
+  "Where a finding rests on a single study, it&#39;s stated as &quot;one study found,&quot; not settled. Where multiple independent lines converge — self-review being unreliable, consensus not being evidence, execution feedback beating static analysis — it&#39;s stated more plainly. Re-test what matters to a real decision; don&#39;t take any of this, including this document, as more certain than the research behind it actually was.": {
+    "et": "Kus leid tugineb ühele uuringule, on see sõnastatud „üks uuring leidis“, mitte lahendatuna. Kus mitu sõltumatut suunda koonduvad (enesekontroll on ebausaldusväärne, üksmeel pole tõend, täitmise tagasiside võidab staatilist analüüsi), on see öeldud selgemalt. Testi uuesti, mis päris otsuse jaoks loeb; ära võta midagi sellest, ka seda dokumenti, kindlamana, kui selle taga olev uurimus tegelikult oli."
+  }
+}

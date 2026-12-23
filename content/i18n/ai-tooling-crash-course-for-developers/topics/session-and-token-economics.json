@@ -1,0 +1,854 @@
+{
+  "Session &amp; Token Economics, and Subagent Delegation": {
+    "et": "Sessiooni ja tokenite ökonoomika ning alamagentidele delegeerimine"
+  },
+  "AI tools don&#39;t charge by the hour or by the word exactly — they charge by tiny chunks of text called &quot;tokens,&quot; and the more back-and-forth history and files piled into a conversation, the more tokens get processed (and paid for) every single time, even for a short question. This topic is about understanding that cost, and about the fact that a conversation left running too long can also start giving worse answers, not just cost more. Worth knowing about if you pay for AI usage or run long working sessions with an AI assistant; skip it if you only send the occasional short question and don&#39;t worry about cost.": {
+    "et": "AI-tööriistad ei küsi raha päris tunni ega sõna kaupa: nad arveldavad pisikeste tekstijuppide ehk „tokenite“ eest, ja mida rohkem edasi-tagasi ajalugu ja faile vestlusesse kuhjub, seda rohkem tokeneid iga kord läbi töödeldakse (ja kinni makstakse), isegi lühikese küsimuse puhul. See teema räägib selle kulu mõistmisest ja sellest, et liiga kaua jooksma jäetud vestlus võib hakata andma ka halvemaid vastuseid, mitte ainult rohkem maksma. Tasub teada, kui maksad AI kasutamise eest või pead AI-abilisega pikki töösessioone; jäta vahele, kui saadad ainult aeg-ajalt lühikese küsimuse ja kulu pärast ei muretse."
+  },
+  "How coding agents spend tokens, what that costs, and when to compact a session, start fresh, or delegate to a subagent — plus a look at how subagent delegation is implemented across different AI coding tools.": {
+    "et": "Kuidas koodiagendid tokeneid kulutavad, mis see maksab ja millal sessiooni tihendada, uuesti alustada või alamagendile delegeerida, lisaks vaade sellele, kuidas alamagentidele delegeerimine eri AI-koodimistööriistades on teostatud."
+  },
+  "<strong>Updated 2026-12-23:</strong> caching prices, long-context prices and context window sizes rechecked against vendor docs.": {
+    "et": "<strong>Uuendatud 2026-12-23:</strong> vahemälu hinnad, pika konteksti hinnad ja konteksti akna suurused tootjate dokumentide vastu üle kontrollitud."
+  },
+  "Section A — Tokens and context, from first principles": {
+    "et": "Jaotis A – tokenid ja kontekst algusest peale"
+  },
+  "What is a token?": {
+    "et": "Mis on token?"
+  },
+  "A token is the unit an LLM actually reads and writes — not a word, not a character. Text gets split into subword pieces by a <a href=\"https://platform.openai.com/tokenizer\">tokenizer</a>: common words are often one token, longer or rarer words split into two or more pieces, and punctuation/whitespace count too. Rough rule of thumb for English: <strong>~4 characters per token</strong>, or <strong>~750 words per 1,000 tokens</strong> (per <a href=\"https://platform.openai.com/tokenizer\">OpenAI&#39;s own tokenizer guidance</a>). Code tokenizes less predictably than prose — dense symbols, indentation, and identifiers can push the ratio either way — so treat 4 chars/token as a ballpark, not a formula. Tokenizers also differ between vendors and generations: Claude models since Opus 4.7 produce roughly 30% more tokens for the same text than older ones, so compare cost per task, not price per token.": {
+    "et": "Token on ühik, mida LLM tegelikult loeb ja kirjutab: mitte sõna ega märk. <a href=\"https://platform.openai.com/tokenizer\">Tokenisaator</a> jagab teksti sõnaosadeks: tavalised sõnad on sageli üks token, pikemad või haruldasemad jagunevad kaheks või enamaks ning kirjavahemärgid ja tühikud loevad samuti. Jäme rusikareegel inglise keele jaoks: <strong>~4 märki tokeni kohta</strong> ehk <strong>~750 sõna 1000 tokeni kohta</strong> (<a href=\"https://platform.openai.com/tokenizer\">OpenAI enda tokenisaatori juhise</a> järgi). Kood jaguneb vähem ennustatavalt kui tavatekst (tihedad sümbolid, taanded ja nimed võivad suhet kummalegi poole nihutada), nii et võta 4 märki tokeni kohta ligikaudsena, mitte valemina. Tokenisaatorid erinevad ka tootjate ja põlvkondade vahel: Claude’i mudelid alates Opus 4.7-st annavad sama teksti kohta umbes 30% rohkem tokeneid kui vanemad, seega võrdle kulu ülesande, mitte tokeni hinna järgi. Eesti keeles kulub sama sisu peale tavaliselt rohkem tokeneid kui inglise keeles."
+  },
+  "A word split into token pieces with the rule of thumb of four characters per token": {
+    "et": "Sõna jagatud tokenijuppideks koos rusikareegliga: neli märki tokeni kohta"
+  },
+  "The model reads pieces, not words:": {
+    "et": "Mudel loeb juppe, mitte sõnu:"
+  },
+  "un": {
+    "et": "un"
+  },
+  "believ": {
+    "et": "believ"
+  },
+  "able": {
+    "et": "able"
+  },
+  "·and": {
+    "et": "·and"
+  },
+  "·so": {
+    "et": "·so"
+  },
+  "·on": {
+    "et": "·on"
+  },
+  "~4 characters = 1 token": {
+    "et": "~4 märki = 1 token"
+  },
+  "~750 words = 1,000 tokens": {
+    "et": "~750 sõna = 1000 tokenit"
+  },
+  "common words: 1 token, rare words split": {
+    "et": "tavaline sõna: 1 token, haruldane jaguneb"
+  },
+  "Rule of thumb for English text.": {
+    "et": "Rusikareegel ingliskeelse teksti jaoks."
+  },
+  "What is a context window?": {
+    "et": "Mis on konteksti aken?"
+  },
+  "The context window is the total number of tokens a model can hold and attend to in a single request — everything the model &quot;sees&quot; when it generates the next response. It&#39;s one shared budget covering:": {
+    "et": "Konteksti aken on tokenite koguhulk, mida mudel saab ühes päringus hoida ja arvesse võtta: kõik, mida mudel järgmist vastust luues „näeb“. See on üks ühine eelarve, mis katab:"
+  },
+  "the system/instruction prompt (harness config, project rules, tool definitions)": {
+    "et": "süsteemi- ja juhiseprompt (harnessi seadistus, projekti reeglid, tööriistade määratlused)"
+  },
+  "the full conversation history so far (every prior user and assistant turn)": {
+    "et": "kogu senine vestlus (kõik varasemad kasutaja ja mudeli voorud)"
+  },
+  "tool call inputs and outputs (file reads, search results, command output)": {
+    "et": "tööriistakutsete sisendid ja väljundid (loetud failid, otsingutulemused, käskude väljund)"
+  },
+  "the new turn itself": {
+    "et": "uus voor ise"
+  },
+  "If the total exceeds the model&#39;s context window, older content has to be dropped or summarized before the model can respond at all — that&#39;s what compaction (below) exists to do.": {
+    "et": "Kui kogumaht ületab mudeli konteksti akna, tuleb vanem sisu välja jätta või kokku võtta, enne kui mudel üldse vastata saab: selleks ongi olemas tihendamine (vt allpool)."
+  },
+  "What actually fills up context in an agent coding session": {
+    "et": "Mis agendi koodisessioonis konteksti tegelikult täidab"
+  },
+  "In a typical coding-agent session, context accumulates from:": {
+    "et": "Tavalises koodiagendi sessioonis koguneb kontekst järgmisest:"
+  },
+  "Stacked bar of what fills the context window in an agent session": {
+    "et": "Virntulp sellest, mis agendisessioonis konteksti akna täidab"
+  },
+  "ONE shared budget: the context window": {
+    "et": "ÜKS ühine eelarve: konteksti aken"
+  },
+  "Instructions + tools": {
+    "et": "Juhised + tööriistad"
+  },
+  "Conversation history": {
+    "et": "Vestluse ajalugu"
+  },
+  "Tool outputs": {
+    "et": "Tööriistade väljundid"
+  },
+  "Files opened": {
+    "et": "Avatud failid"
+  },
+  "window limit": {
+    "et": "akna piir"
+  },
+  "new": {
+    "et": "uus"
+  },
+  "most of it is not what you typed: tool output and re-read files dominate": {
+    "et": "enamik pole sinu kirjutatud: valdavad tööriistade väljund ja uuesti loetud failid"
+  },
+  "cost grows with it, and quality drops before the window is full.": {
+    "et": "kulu kasvab koos sellega ja kvaliteet langeb enne, kui aken täis saab."
+  },
+  "New": {
+    "et": "Uus"
+  },
+  "most of it is not what you typed: tool output and": {
+    "et": "enamik pole sinu kirjutatud: valdavad tööriistade"
+  },
+  "re-read files dominate": {
+    "et": "väljund ja uuesti loetud failid"
+  },
+  "cost grows with it, and quality drops before": {
+    "et": "kulu kasvab koos sellega ja kvaliteet langeb enne,"
+  },
+  "the window is full.": {
+    "et": "kui aken täis saab."
+  },
+  "Everything competes for the same space.": {
+    "et": "Kõik võistlevad sama ruumi pärast."
+  },
+  "<strong>Instruction files</strong> — project-level config the harness auto-loads (e.g. a <code>CLAUDE.md</code>, <code>.cursorrules</code>, <code>.github/copilot-instructions.md</code>, an <code>AGENTS.md</code>)": {
+    "et": "<strong>Juhisefailid</strong>: projekti seadistus, mille harness automaatselt laadib (nt <code>CLAUDE.md</code>, <code>.cursorrules</code>, <code>.github/copilot-instructions.md</code>, <code>AGENTS.md</code>)"
+  },
+  "<strong>Conversation history</strong> — every message exchanged so far, including ones from many turns ago": {
+    "et": "<strong>Vestluse ajalugu</strong>: iga seni vahetatud sõnum, sh paljude voorude tagused"
+  },
+  "<strong>Tool outputs</strong> — the full text of every file read, every search result, every command&#39;s stdout/stderr": {
+    "et": "<strong>Tööriistade väljundid</strong>: iga loetud faili täistekst, iga otsingutulemus, iga käsu stdout ja stderr"
+  },
+  "<strong>File contents</strong> — anything the agent opened to read or edit, often re-included on later turns even if unchanged": {
+    "et": "<strong>Failide sisu</strong>: kõik, mille agent lugemiseks või muutmiseks avas, sageli hilisematel voorudel uuesti kaasas, isegi kui pole muutunud"
+  },
+  "None of this is unique to one product — every agentic coding tool (terminal-based or IDE-integrated) assembles context the same way; only the exact instruction-file name and loading rules differ.": {
+    "et": "Miski sellest pole ühele tootele omane: iga agentne koodimistööriist (terminalipõhine või IDE-sse ehitatud) paneb konteksti kokku samamoodi; erinevad ainult juhisefaili nimi ja laadimisreeglid."
+  },
+  "Why context size matters": {
+    "et": "Miks konteksti suurus loeb"
+  },
+  "Two independent effects, not one:": {
+    "et": "Kaks sõltumatut mõju, mitte üks:"
+  },
+  "<strong>Cost.</strong> Providers bill by tokens processed. More accumulated context means more tokens sent on every single turn, even the ones that don&#39;t need most of that history.": {
+    "et": "<strong>Kulu.</strong> Teenusepakkujad arveldavad töödeldud tokenite järgi. Mida rohkem konteksti on kogunenud, seda rohkem tokeneid saadetakse igal voorul, ka neil, mis enamikku sellest ajaloost ei vaja."
+  },
+  "<strong>Quality.</strong> Beyond a certain amount of accumulated context, models get measurably worse at finding and using the relevant piece of it — irrelevant or stale content dilutes attention even when it&#39;s technically still &quot;in view.&quot; This is sometimes called the <strong><a href=\"https://www.trychroma.com/research/context-rot\">&quot;needle in a haystack&quot; problem</a></strong>: buried among enough hay, the needle gets missed even though it&#39;s physically present. <a href=\"https://www.trychroma.com/research/context-rot\">Chroma&#39;s 2025 research</a> tested 18 frontier models and found every one degraded as input length grew — often well before hitting the model&#39;s hard context limit (e.g. meaningful degradation at 50K tokens in a 200K-token window). A related, older finding is the <a href=\"https://arxiv.org/abs/2307.03172\">&quot;lost in the middle&quot; effect</a> (Liu et al., 2023): models retrieve information best when it&#39;s near the start or end of context, and worst when it&#39;s buried in the middle.": {
+    "et": "<strong>Kvaliteet.</strong> Teatud kogunenud konteksti hulgast edasi leiavad ja kasutavad mudelid asjakohast osa mõõdetavalt halvemini: ebaoluline või aegunud sisu hajutab tähelepanu, isegi kui see on tehniliselt endiselt „vaateväljas“. Seda kutsutakse vahel <strong><a href=\"https://www.trychroma.com/research/context-rot\">„nõel heinakuhjas“ probleemiks</a></strong>: piisava heina sisse maetud nõel jääb märkamata, kuigi on füüsiliselt olemas. <a href=\"https://www.trychroma.com/research/context-rot\">Chroma 2025. aasta uuring</a> katsetas 18 tippmudelit ja leidis, et kõik halvenesid sisendi pikkuse kasvades, sageli ammu enne mudeli ranget konteksti piiri (nt märgatav halvenemine 50K tokeni juures 200K aknas). Sarnane vanem leid on <a href=\"https://arxiv.org/abs/2307.03172\">„kadunud keskel“ efekt</a> (Liu jt, 2023): mudelid leiavad info kõige paremini, kui see on konteksti alguses või lõpus, ja kõige halvemini, kui see on keskele maetud."
+  },
+  "The practical upshot: &quot;do I have context room left&quot; and &quot;is this session still working well&quot; are different questions, and the second one degrades first.": {
+    "et": "Praktiline järeldus: „kas kontekstis on veel ruumi“ ja „kas see sessioon töötab veel hästi“ on eri küsimused ja teine neist halveneb enne."
+  },
+  "How tokens are billed": {
+    "et": "Kuidas tokenite eest arveldatakse"
+  },
+  "Most LLM APIs bill <strong>input tokens</strong> (everything sent to the model) and <strong>output tokens</strong> (everything the model generates) separately, and output is typically priced higher per token than input — generating text costs more than reading it. Subscription products (rather than pay-per-token API access) often convert this into a request-count-equivalent or a rolling usage quota instead of exposing raw token counts, but the underlying meter is still tokens.": {
+    "et": "Enamik LLM-i API-sid arveldab <strong>sisendtokeneid</strong> (kõik, mis mudelile saadetakse) ja <strong>väljundtokeneid</strong> (kõik, mis mudel loob) eraldi ning väljundi tokeni hind on tavaliselt kõrgem: teksti loomine maksab rohkem kui lugemine. Tellimustooted (erinevalt tokenipõhisest API-st) teisendavad selle sageli päringute arvu vasteks või jooksvaks kasutuskvoodiks, mitte ei näita toorest tokenite arvu, kuid aluseks olev arvesti loeb ikka tokeneid."
+  },
+  "Input and output tokens billed separately, output priced higher; subscriptions hide the meter": {
+    "et": "Sisend- ja väljundtokeneid arveldatakse eraldi, väljund on kallim; tellimus peidab arvesti"
+  },
+  "Input tokens": {
+    "et": "Sisendtokenid"
+  },
+  "everything sent to the model": {
+    "et": "kõik, mis mudelile saadetakse"
+  },
+  "Output tokens": {
+    "et": "Väljundtokenid"
+  },
+  "everything the model generates": {
+    "et": "kõik, mis mudel loob"
+  },
+  "priced lower": {
+    "et": "odavamad"
+  },
+  "priced higher per token": {
+    "et": "tokeni hind kõrgem"
+  },
+  "Subscriptions": {
+    "et": "Tellimused"
+  },
+  "Often convert tokens into a request-": {
+    "et": "Teisendavad tokenid sageli päringute"
+  },
+  "count equivalent or a rolling usage": {
+    "et": "arvu vasteks või jooksvaks"
+  },
+  "quota": {
+    "et": "kvoodiks"
+  },
+  "The underlying meter is still tokens": {
+    "et": "Aluseks olev arvesti loeb ikka tokeneid"
+  },
+  "Often convert tokens into a request-count": {
+    "et": "Teisendavad tokenid sageli päringute arvu"
+  },
+  "equivalent or a rolling usage quota": {
+    "et": "vasteks või jooksvaks kasutuskvoodiks"
+  },
+  "Generating text costs more than reading it.": {
+    "et": "Teksti loomine maksab rohkem kui lugemine."
+  },
+  "What is prompt caching?": {
+    "et": "Mis on prompti vahemälu?"
+  },
+  "Prompt caching lets a provider reuse the already-processed version of a prefix (the earlier, unchanged part) of your input instead of reprocessing it from scratch on every call. It exists because agent sessions resend a lot of identical content turn after turn — the same system prompt, the same instruction files, the same early conversation — and reprocessing all of that from zero every time is wasteful. A cache hit is billed at a steep discount versus a fresh read (usually 90% off or more, see the table); a cache write (the first time a prefix is cached) usually costs a premium over normal input pricing, since the provider is doing extra work to make it reusable.": {
+    "et": "Prompti vahemälu laseb teenusepakkujal sisendi prefiksi (varasema, muutmata osa) juba töödeldud kuju uuesti kasutada, selle asemel et iga kutse juures nullist töödelda. See on olemas, sest agendisessioonid saadavad voorust vooru uuesti palju identset sisu (sama süsteemiprompt, samad juhisefailid, sama vestluse algus) ja selle kõige nullist töötlemine iga kord oleks raiskamine. Vahemälu tabamus arveldatakse värske lugemisega võrreldes järsu allahindlusega (tavaliselt 90% või rohkem, vt tabelit); vahemällu kirjutamine (kui prefiks esimest korda salvestatakse) maksab tavaliselt tavalisest sisendihinnast rohkem, sest teenusepakkuja teeb lisatööd, et seda saaks uuesti kasutada."
+  },
+  "A cached prefix is cheap; an edit early in the prefix forces the rest to be reprocessed": {
+    "et": "Vahemälus prefiks on odav; muudatus prefiksi alguses sunnib ülejäänu uuesti töötlema"
+  },
+  "Turn N": {
+    "et": "Voor N"
+  },
+  "cached prefix: steep discount": {
+    "et": "vahemälus prefiks: suur allahindlus"
+  },
+  "new: full price": {
+    "et": "uus: täishind"
+  },
+  "Turn N+1, but an early file changed": {
+    "et": "Voor N+1, kuid varasem fail muutus"
+  },
+  "still cached": {
+    "et": "endiselt vahemälus"
+  },
+  "everything after the edit: reprocessed at full price": {
+    "et": "kõik pärast muudatust: töödeldakse uuesti täishinnaga"
+  },
+  "edit here": {
+    "et": "muudatus siin"
+  },
+  "Rule": {
+    "et": "Reegel"
+  },
+  "keep the prefix stable;": {
+    "et": "hoia prefiks muutumatu;"
+  },
+  "append, don't edit upstream": {
+    "et": "lisa lõppu, ära muuda eespool"
+  },
+  "everything after the edit: reprocessed at full": {
+    "et": "kõik pärast muudatust: töödeldakse uuesti"
+  },
+  "price": {
+    "et": "täishinnaga"
+  },
+  "Caching only protects the part that stays identical.": {
+    "et": "Vahemälu kaitseb ainult seda osa, mis jääb identseks."
+  },
+  "Vendor (2026-12-23)": {
+    "et": "Tootja (2026-12-23)"
+  },
+  "Cache read, share of input price": {
+    "et": "Vahemälust lugemine, osa sisendihinnast"
+  },
+  "Cache write": {
+    "et": "Vahemällu kirjutamine"
+  },
+  "Claude Fable 5.2": {
+    "et": "Claude Fable 5.2"
+  },
+  "1.25x for 5 minutes, 2x for 1 hour": {
+    "et": "1,25x 5 minutiks, 2x 1 tunniks"
+  },
+  "Claude Opus 5.6, Sonnet 5.6": {
+    "et": "Claude Opus 5.6, Sonnet 5.6"
+  },
+  "same": {
+    "et": "sama"
+  },
+  "Claude, other current models": {
+    "et": "Claude, muud praegused mudelid"
+  },
+  "OpenAI GPT-6.x": {
+    "et": "OpenAI GPT-6.x"
+  },
+  "5% (Luna 10%)": {
+    "et": "5% (Luna 10%)"
+  },
+  "1.25x for 30 minutes, 2.5x for 12 hours": {
+    "et": "1,25x 30 minutiks, 2,5x 12 tunniks"
+  },
+  "DeepSeek V4.x": {
+    "et": "DeepSeek V4.x"
+  },
+  "2 to 4%": {
+    "et": "2 kuni 4%"
+  },
+  "not listed separately": {
+    "et": "eraldi välja toomata"
+  },
+  "Two consequences. A stable session is cheap to continue, so breaking the cache now costs more than the history itself. And a pause longer than the cache lifetime means the next message pays the write price for everything again.": {
+    "et": "Kaks järeldust. Stabiilset sessiooni on odav jätkata, nii et vahemälu rikkumine maksab nüüd rohkem kui ajalugu ise. Ja vahemälu elueast pikema pausi järel maksab järgmine sõnum kõige eest jälle kirjutamise hinda."
+  },
+  "Caching requires the cached portion to match <strong>exactly</strong> — any edit earlier in the prefix (a changed instruction, an added/removed tool, an image appearing) invalidates the cache from that point forward, and the next call pays full write price again.": {
+    "et": "Vahemälu nõuab, et salvestatud osa klapiks <strong>täpselt</strong>: iga muudatus prefiksis eespool (muutunud juhis, lisatud või eemaldatud tööriist, ilmunud pilt) tühistab vahemälu sellest kohast edasi ja järgmine kutse maksab jälle täis kirjutamishinda."
+  },
+  "What is compaction (or &quot;compression&quot;)?": {
+    "et": "Mis on tihendamine („kompressioon“)?"
+  },
+  "Compaction is a process — automatic in some harnesses, manually triggered in others — that summarizes or discards older conversation history to make room in the context window. Instead of carrying every prior turn verbatim, a compaction pass replaces the discarded portion with a condensed summary, freeing up space for new work.": {
+    "et": "Tihendamine on protsess (mõnes harnessis automaatne, teises käsitsi käivitatav), mis võtab vanema vestlusajaloo kokku või viskab ära, et konteksti aknas ruumi teha. Selle asemel et kanda iga varasem voor sõna-sõnalt kaasas, asendab tihendamine väljajäetud osa lühikese kokkuvõttega ja vabastab ruumi uuele tööle."
+  },
+  "Compaction replaces many verbatim turns with a short summary, losing detail": {
+    "et": "Tihendamine asendab paljud sõnasõnalised voorud lühikese kokkuvõttega, üksikasjad kaovad"
+  },
+  "Before": {
+    "et": "Enne"
+  },
+  "verbatim turns, outputs, caveats": {
+    "et": "sõnasõnalised voorud, väljundid, möönused"
+  },
+  "compact": {
+    "et": "tihenda"
+  },
+  "After": {
+    "et": "Pärast"
+  },
+  "summary (gist only)": {
+    "et": "kokkuvõte (ainult tuum)"
+  },
+  "lost: exact wording, precise outputs, one-off caveats, decisions the summarizer skipped": {
+    "et": "kaob: täpne sõnastus, täpsed väljundid, ühekordsed möönused, kokkuvõtja vahele jäetud otsused"
+  },
+  "lost: exact wording, precise outputs,": {
+    "et": "kaob: täpne sõnastus, täpsed väljundid,"
+  },
+  "one-off caveats, decisions the summarizer": {
+    "et": "ühekordsed möönused, kokkuvõtja"
+  },
+  "skipped": {
+    "et": "vahele jäetud otsused"
+  },
+  "Lossy by construction: you keep the gist, not the transcript.": {
+    "et": "Loomu poolest kadudega: alles jääb tuum, mitte ärakiri."
+  },
+  "<strong>What gets lost:</strong> compaction is lossy by construction. Exact wording, precise tool outputs, small caveats and edge cases mentioned once, and any decision the summarizer didn&#39;t judge important enough to keep can all disappear. A compacted session remembers the gist of what happened, not the transcript.": {
+    "et": "<strong>Mis kaob:</strong> tihendamine on loomu poolest kadudega. Täpne sõnastus, täpsed tööriistaväljundid, korra mainitud väikesed möönused ja erijuhud ning iga otsus, mida kokkuvõtja ei pidanud säilitamiseks piisavalt oluliseks, võivad kõik kaduda. Tihendatud sessioon mäletab toimunu tuuma, mitte ärakirja."
+  },
+  "What happens on a fresh session?": {
+    "et": "Mis juhtub uues sessioonis?"
+  },
+  "Starting a new session drops all prior context entirely, unless something was deliberately saved outside the conversation (a file, a memory entry, a written spec). The upside: no inherited cost, no accumulated stale context, no risk of the &quot;needle in a haystack&quot; effect from unrelated earlier work. The downside: anything that mattered from the old session and wasn&#39;t written down is gone.": {
+    "et": "Uue sessiooni alustamine jätab kogu varasema konteksti täielikult kõrvale, kui midagi pole teadlikult vestlusest väljapoole salvestatud (fail, mälukirje, kirjalik spetsifikatsioon). Pluss: päritud kulu pole, aegunud konteksti pole kogunenud, varasema seosetu töö „nõel heinakuhjas“ riski pole. Miinus: kõik, mis vanas sessioonis loeb ja jäi kirja panemata, on kadunud."
+  },
+  "A fresh session drops all context: upside is no stale cost, downside is losing unwritten knowledge": {
+    "et": "Uus sessioon jätab kogu konteksti kõrvale: pluss on aegunud kulu puudumine, miinus kirja panemata teadmiste kadu"
+  },
+  "Old session": {
+    "et": "Vana sessioon"
+  },
+  "all prior context": {
+    "et": "kogu varasem kontekst"
+  },
+  "Fresh session": {
+    "et": "Uus sessioon"
+  },
+  "starts empty": {
+    "et": "algab tühjalt"
+  },
+  "Upside": {
+    "et": "Pluss"
+  },
+  "No inherited cost, no stale context, no needle-in-a-haystack from old work": {
+    "et": "Päritud kulu pole, aegunud konteksti pole, vana töö seas pole nõela otsida"
+  },
+  "Downside": {
+    "et": "Miinus"
+  },
+  "Anything that mattered and was not written down is gone": {
+    "et": "Kõik, mis loeb ja jäi kirja panemata, on kadunud"
+  },
+  "Survives only if saved outside the conversation": {
+    "et": "Säilib ainult vestlusest väljapoole salvestatu"
+  },
+  "a file, a memory entry, a written spec": {
+    "et": "fail, mälukirje, kirjalik spetsifikatsioon"
+  },
+  "No inherited cost, no stale context, no": {
+    "et": "Päritud kulu pole, aegunud konteksti pole,"
+  },
+  "needle-in-a-haystack from old work": {
+    "et": "vana töö seas pole nõela otsida"
+  },
+  "Anything that mattered and was not written": {
+    "et": "Kõik, mis loeb ja jäi kirja panemata,"
+  },
+  "down is gone": {
+    "et": "on kadunud"
+  },
+  "Survives only if saved outside the": {
+    "et": "Säilib ainult vestlusest väljapoole"
+  },
+  "conversation": {
+    "et": "salvestatu"
+  },
+  "Write down what matters before you restart.": {
+    "et": "Pane oluline kirja, enne kui uuesti alustad."
+  },
+  "Section B — Why growing context compounds cost and risk": {
+    "et": "Jaotis B – miks kasvav kontekst kuhjab kulu ja riski"
+  },
+  "Put simply, in mechanical terms:": {
+    "et": "Lihtsalt öeldes, mehaaniliselt:"
+  },
+  "As a session grows, context and cost per turn climb while answer quality falls": {
+    "et": "Sessiooni kasvades kontekst ja kulu vooru kohta tõusevad, vastuse kvaliteet langeb"
+  },
+  "context rot zone": {
+    "et": "konteksti mädanemise tsoon"
+  },
+  "— context size": {
+    "et": "— konteksti suurus"
+  },
+  "— cost per turn": {
+    "et": "— kulu vooru kohta"
+  },
+  "- - answer quality": {
+    "et": "- - vastuse kvaliteet"
+  },
+  "turns in one session": {
+    "et": "voore ühes sessioonis"
+  },
+  "Every turn re-reads everything before it. Long sessions get pricier and worse.": {
+    "et": "Iga voor loeb uuesti kõik eelneva. Pikad sessioonid lähevad kallimaks ja halvemaks."
+  },
+  "<strong>More accumulated context costs more per turn</strong>, even with caching. Caching lowers the <em>rate</em> on the cached prefix (a steep discount, not a 100% discount), but every turn still pays full price for whatever&#39;s new since the last cached point, and the cache-rate charge still scales with however much history is being reused. A session ten times longer costs meaningfully more per turn than a fresh one, cached or not.": {
+    "et": "<strong>Rohkem kogunenud konteksti maksab vooru kohta rohkem</strong>, ka vahemäluga. Vahemälu langetab salvestatud prefiksi <em>hinda</em> (järsk allahindlus, mitte 100%), kuid iga voor maksab endiselt täishinda kõige eest, mis on pärast viimast vahemälupunkti uus, ja vahemälu hinnaga tasu kasvab koos taaskasutatava ajaloo mahuga. Kümme korda pikem sessioon maksab vooru kohta märgatavalt rohkem kui uus, vahemäluga või ilma."
+  },
+  "<strong>Stale or irrelevant context isn&#39;t just a cost problem — it&#39;s a quality problem.</strong> Per the needle-in-a-haystack research above, padding context with things the model doesn&#39;t need can make it worse at using the things it does need, independent of what it costs.": {
+    "et": "<strong>Aegunud või ebaoluline kontekst pole ainult kuluprobleem, vaid ka kvaliteediprobleem.</strong> Ülaltoodud nõela ja heinakuhja uuringu järgi võib konteksti toppimine asjadega, mida mudel ei vaja, teha ta vajalike asjade kasutamisel halvemaks, maksumusest olenemata."
+  },
+  "<strong>Caching only protects the part that stays identical.</strong> Any edit upstream of the cache point (a changed file, a new tool, a different setting) invalidates the cached prefix and forces a full-price reprocess — so a long, varied session is more exposed to unexpectedly losing its discount than a short, stable one.": {
+    "et": "<strong>Vahemälu kaitseb ainult seda osa, mis jääb identseks.</strong> Iga muudatus vahemälupunktist eespool (muutunud fail, uus tööriist, teine seadistus) tühistab salvestatud prefiksi ja sunnib täishinnaga uuesti töötlema: pikk ja vahelduv sessioon võib allahindluse ootamatult kaotada tõenäolisemalt kui lühike ja stabiilne."
+  },
+  "<strong>A fresh session avoids both problems (cost growth and context rot) but loses whatever wasn&#39;t externalized.</strong> It&#39;s a clean reset, not a free one — the new session has to re-acquire any state that mattered.": {
+    "et": "<strong>Uus sessioon väldib mõlemat probleemi (kulu kasvu ja konteksti mädanemist), kuid kaotab kõik, mis pole välja kirjutatud.</strong> See on puhas algus, mitte tasuta algus: uus sessioon peab kogu olulise oleku uuesti hankima."
+  },
+  "<strong>Compaction is the middle ground.</strong> It keeps a compressed version of what happened so a session can keep going without paying full cost for the entire history — at the price of losing detail a plain summary won&#39;t preserve.": {
+    "et": "<strong>Tihendamine on kesktee.</strong> See hoiab toimunust kokkusurutud versiooni, nii et sessioon saab jätkata ilma kogu ajaloo eest täishinda maksmata, hinnaks üksikasjad, mida tavaline kokkuvõte ei säilita."
+  },
+  "Long prompts can cost extra": {
+    "et": "Pikad promptid võivad maksta lisa"
+  },
+  "Some vendors raise the price of the whole request once the prompt passes a threshold:": {
+    "et": "Mõni tootja tõstab kogu päringu hinda, kui prompt ületab läve:"
+  },
+  "Model": {
+    "et": "Mudel"
+  },
+  "Threshold": {
+    "et": "Lävi"
+  },
+  "What happens": {
+    "et": "Mis juhtub"
+  },
+  "272K input tokens": {
+    "et": "272K sisendtokenit"
+  },
+  "Input doubles, output 1.5x": {
+    "et": "Sisend kahekordistub, väljund 1,5x"
+  },
+  "Grok 4.7": {
+    "et": "Grok 4.7"
+  },
+  "200K prompt tokens": {
+    "et": "200K prompti tokenit"
+  },
+  "Everything doubles": {
+    "et": "Kõik kahekordistub"
+  },
+  "Claude Haiku 5.5": {
+    "et": "Claude Haiku 5.5"
+  },
+  "100K prompt tokens": {
+    "et": "100K prompti tokenit"
+  },
+  "$0.10/$0.50 becomes $0.50/$2.50": {
+    "et": "$0.10/$0.50 muutub $0.50/$2.50-ks"
+  },
+  "Claude Sonnet, Opus, Fable (current)": {
+    "et": "Claude Sonnet, Opus, Fable (praegused)"
+  },
+  "none": {
+    "et": "puudub"
+  },
+  "Flat price up to 1M": {
+    "et": "Ühtne hind kuni 1M-ni"
+  },
+  "Compacting just before the threshold saves more than compacting at a random moment.": {
+    "et": "Vahetult enne läve tihendamine säästab rohkem kui juhuslikul hetkel tihendamine."
+  },
+  "Section C — Decision guide: continue, compact, restart, or delegate": {
+    "et": "Jaotis C – otsustusjuhis: jätka, tihenda, alusta uuesti või delegeeri"
+  },
+  "Rough scale, so the numbers below mean something: <strong>~20K tokens</strong> is roughly a few long files or a half-hour of back-and-forth conversation; <strong>~100K tokens</strong> is roughly a small-to-medium codebase&#39;s worth of source files, or a long multi-hour debugging session; <strong>~200K tokens</strong> is roughly a large module or several dozen files. Current frontier models accept 1M tokens, so 200K no longer hits a wall. Quality still drops long before the limit does, so treat the window size as capacity, not as a target.": {
+    "et": "Jäme mõõtkava, et allpool toodud arvud midagi tähendaksid: <strong>~20K tokenit</strong> on umbes paar pikka faili või pool tundi edasi-tagasi vestlust; <strong>~100K tokenit</strong> on umbes väikese kuni keskmise koodibaasi jagu lähtefaile või pikk mitmetunnine silumissessioon; <strong>~200K tokenit</strong> on umbes suur moodul või mitukümmend faili. Praegused tippmudelid võtavad vastu 1M tokenit, nii et 200K juures seina enam ees pole. Kvaliteet langeb siiski ammu enne piiri, seega võta akna suurust mahutavuse, mitte sihina."
+  },
+  "Decision guide: continue, compact, start fresh or delegate depending on where state lives": {
+    "et": "Otsustusjuhis: jätka, tihenda, alusta uuesti või delegeeri olenevalt sellest, kus olek asub"
+  },
+  "Context is filling up. Where does the state live?": {
+    "et": "Kontekst saab täis. Kus olek asub?"
+  },
+  "Still tight and on task": {
+    "et": "Endiselt kitsas ja teemas"
+  },
+  "Continue": {
+    "et": "Jätka"
+  },
+  "Decisions only in the chat": {
+    "et": "Otsused ainult vestluses"
+  },
+  "Compact": {
+    "et": "Tihenda"
+  },
+  "All state is in files": {
+    "et": "Kogu olek on failides"
+  },
+  "Big noisy side-quest": {
+    "et": "Suur mürarikas kõrvalülesanne"
+  },
+  "Delegate to a subagent": {
+    "et": "Delegeeri alamagendile"
+  },
+  "Context is filling up. Where does the": {
+    "et": "Kontekst saab täis. Kus"
+  },
+  "state live?": {
+    "et": "olek asub?"
+  },
+  "Pick by where the state that matters currently lives.": {
+    "et": "Vali selle järgi, kus oluline olek praegu asub."
+  },
+  "Option": {
+    "et": "Võimalus"
+  },
+  "Trigger": {
+    "et": "Päästik"
+  },
+  "Benefit": {
+    "et": "Kasu"
+  },
+  "Cost / risk": {
+    "et": "Kulu / risk"
+  },
+  "Continue as-is": {
+    "et": "Jätka nii nagu on"
+  },
+  "Session is short-to-medium, task is still tightly scoped, no signs of the model losing track": {
+    "et": "Sessioon on lühike kuni keskmine, ülesanne endiselt kitsalt piiritletud, pole märke, et mudel kaotaks järge"
+  },
+  "No overhead, cache discount stays intact": {
+    "et": "Lisakulu pole, vahemälu allahindlus säilib"
+  },
+  "Cost and rot-risk both creep up the longer this goes on": {
+    "et": "Kulu ja mädanemise risk hiilivad kõrgemale, mida kauem see kestab"
+  },
+  "Compact the session": {
+    "et": "Tihenda sessioon"
+  },
+  "Mid-task, earlier turns hold decisions/constraints still needed, no external doc already captures them": {
+    "et": "Ülesande keskel, varasemates voorudes on veel vajalikke otsuseid ja piiranguid, väline dokument neid veel ei talleta"
+  },
+  "Frees context room without losing the whole session; cheaper than restarting from scratch on a live task": {
+    "et": "Vabastab konteksti ruumi ilma kogu sessiooni kaotamata; pooleli töö puhul odavam kui nullist alustamine"
+  },
+  "Loses exact wording, exact tool output, anything the summarizer didn&#39;t flag as important": {
+    "et": "Kaotab täpse sõnastuse, täpse tööriistaväljundi ja kõik, mida kokkuvõtja oluliseks ei märkinud"
+  },
+  "Start a fresh session": {
+    "et": "Alusta uut sessiooni"
+  },
+  "Everything that matters is already in files/memory/a written spec; the conversation itself isn&#39;t the source of truth for anything": {
+    "et": "Kõik oluline on juba failides, mälus või kirjalikus spetsifikatsioonis; vestlus ise pole millegi tõeallikas"
+  },
+  "Zero inherited cost, no accumulated rot, clean slate": {
+    "et": "Päritud kulu null, mädanemist pole, puhas leht"
+  },
+  "New session must re-read whatever carries the state; anything left only in chat is gone": {
+    "et": "Uus sessioon peab olekut kandva materjali uuesti lugema; ainult vestlusesse jäänu on kadunud"
+  },
+  "A subtask needs a lot of exploration/reading/searching whose raw output the parent session will never need again (e.g. &quot;find where X is implemented,&quot; &quot;read these 10 files and summarize&quot;)": {
+    "et": "Alamülesanne vajab palju uurimist, lugemist ja otsimist, mille toorväljundit põhisessioon enam kunagi ei vaja (nt „leia, kus X on teostatud“, „loe need 10 faili ja võta kokku“)"
+  },
+  "Parent session only pays for the dispatch prompt and the final report — the subagent&#39;s own reading/searching stays out of the parent&#39;s growing context entirely": {
+    "et": "Põhisessioon maksab ainult ülesandeprompti ja lõpparuande eest: alamagendi enda lugemine ja otsimine jääb põhiagendi kasvavast kontekstist täielikult välja"
+  },
+  "Total tokens across the whole operation aren&#39;t reduced — the subagent still burns its own (separate, non-cache-shared) tokens; only the parent&#39;s accumulated context is spared": {
+    "et": "Kogu toimingu tokenite arv ei vähene: alamagent kulutab ikka oma (eraldi, vahemälu mittejagavaid) tokeneid; säästetakse ainult põhiagendi kogunenud konteksti"
+  },
+  "None of these is free — the right choice depends on where the state that matters currently lives, and whether the immediate need is &quot;keep this exact conversation going&quot; or &quot;get an answer without polluting it.&quot;": {
+    "et": "Ükski neist pole tasuta: õige valik sõltub sellest, kus oluline olek praegu asub ja kas kohene vajadus on „hoia just see vestlus käimas“ või „saa vastus seda saastamata“."
+  },
+  "Section D — Seeing your own usage": {
+    "et": "Jaotis D – oma kasutuse nägemine"
+  },
+  "How to actually check what a session is costing, from cheapest/simplest to most detailed. Categories are generic — specifics vary by harness.": {
+    "et": "Kuidas päriselt kontrollida, mida sessioon maksab, odavaimast ja lihtsaimast kõige üksikasjalikumani. Kategooriad on üldised, üksikasjad erinevad harnessiti."
+  },
+  "Six ways to see your own token usage, from built-in commands to custom scripts": {
+    "et": "Kuus viisi oma tokenikasutust näha, sisseehitatud käskudest omaskriptideni"
+  },
+  "Cheapest and simplest at the top, most detailed at the bottom": {
+    "et": "Odavaim ja lihtsaim üleval, üksikasjalikem all"
+  },
+  "Built-in status commands": {
+    "et": "Sisseehitatud olekukäsud"
+  },
+  "/context or /status in Claude Code; usage panel in Gemini CLI": {
+    "et": "/context või /status Claude Code’is; kasutuse paneel Gemini CLI-s"
+  },
+  "IDE status displays": {
+    "et": "IDE olekunäidikud"
+  },
+  "running token or request count in a status bar or sidebar (Copilot, Cursor, Cline)": {
+    "et": "jooksev tokenite või päringute arv olekuribal või külgribal (Copilot, Cursor, Cline)"
+  },
+  "Local session logs": {
+    "et": "Kohalikud sessioonilogid"
+  },
+  "transcript on disk: what was actually sent, how big": {
+    "et": "ärakiri kettal: mida tegelikult saadeti, kui suur"
+  },
+  "Global state folders": {
+    "et": "Globaalsed olekukaustad"
+  },
+  "~/.claude/, ~/.gemini/, ~/.copilot/ hold the logged sessions": {
+    "et": "~/.claude/, ~/.gemini/, ~/.copilot/ hoiavad logitud sessioone"
+  },
+  "Local-first analytics": {
+    "et": "Kohalik-ennekõike analüütika"
+  },
+  "AI Engineering Fluency: status-bar counter, 30-day total, nothing leaves the machine": {
+    "et": "AI Engineering Fluency: olekuriba loendur, 30 päeva kogusumma, masinast ei lahku midagi"
+  },
+  "Custom scripts": {
+    "et": "Omaskriptid"
+  },
+  "parse JSON/JSONL logs and sum tokens per session or day": {
+    "et": "parsi JSON/JSONL logid ja liida tokenid sessiooni või päeva kaupa"
+  },
+  "Cheapest and simplest at the top, most": {
+    "et": "Odavaim ja lihtsaim üleval,"
+  },
+  "detailed at the bottom": {
+    "et": "üksikasjalikem all"
+  },
+  "/context or /status in Claude Code;": {
+    "et": "/context või /status Claude Code’is;"
+  },
+  "usage panel in Gemini CLI": {
+    "et": "kasutuse paneel Gemini CLI-s"
+  },
+  "running token or request count in a": {
+    "et": "jooksev tokenite või päringute arv"
+  },
+  "status bar or sidebar (Copilot, Cursor,": {
+    "et": "olekuribal või külgribal (Copilot, Cursor,"
+  },
+  "Cline)": {
+    "et": "Cline)"
+  },
+  "transcript on disk: what was actually": {
+    "et": "ärakiri kettal: mida tegelikult"
+  },
+  "sent, how big": {
+    "et": "saadeti, kui suur"
+  },
+  "~/.claude/, ~/.gemini/, ~/.copilot/ hold": {
+    "et": "~/.claude/, ~/.gemini/, ~/.copilot/ hoiavad"
+  },
+  "the logged sessions": {
+    "et": "logitud sessioone"
+  },
+  "AI Engineering Fluency: status-bar": {
+    "et": "AI Engineering Fluency: olekuriba"
+  },
+  "counter, 30-day total, nothing leaves": {
+    "et": "loendur, 30 päeva kogusumma, masinast"
+  },
+  "the machine": {
+    "et": "ei lahku midagi"
+  },
+  "parse JSON/JSONL logs and sum tokens per": {
+    "et": "parsi JSON/JSONL logid ja liida tokenid"
+  },
+  "session or day": {
+    "et": "sessiooni või päeva kaupa"
+  },
+  "Exact paths and log formats drift with releases.": {
+    "et": "Täpsed teed ja logivormingud muutuvad väljalasetega."
+  },
+  "Ways to see session usage from quick built-in commands to custom scripts": {
+    "et": "Viisid sessiooni kasutust näha, kiiretest käskudest omaskriptideni"
+  },
+  "/context, /status": {
+    "et": "/context, /status"
+  },
+  "in-session, cheapest": {
+    "et": "sessiooni sees, odavaim"
+  },
+  "IDE status bar or panel": {
+    "et": "IDE olekuriba või paneel"
+  },
+  "running count while you work": {
+    "et": "jooksev arv töötamise ajal"
+  },
+  "after-the-fact: what was actually sent": {
+    "et": "tagantjärele: mida tegelikult saadeti"
+  },
+  "~/.claude, ~/.gemini, ~/.copilot": {
+    "et": "~/.claude, ~/.gemini, ~/.copilot"
+  },
+  "e.g. AI Engineering Fluency: status bar + dashboard": {
+    "et": "nt AI Engineering Fluency: olekuriba + töölaud"
+  },
+  "Your own script": {
+    "et": "Oma skript"
+  },
+  "sum tokens per session from JSONL": {
+    "et": "liida JSONL-ist tokenid sessiooni kaupa"
+  },
+  "quick and rough -&gt; granular and custom": {
+    "et": "kiire ja jäme -&gt; peen ja kohandatud"
+  },
+  "e.g. AI Engineering Fluency: status bar +": {
+    "et": "nt AI Engineering Fluency: olekuriba +"
+  },
+  "dashboard": {
+    "et": "töölaud"
+  },
+  "Cheapest first. Pick the least effort that answers your question.": {
+    "et": "Odavaim esimesena. Vali väikseim vaev, mis su küsimusele vastab."
+  },
+  "<strong>Built-in status/usage commands.</strong> Most terminal-based coding agents expose a slash or status command that shows current context/token usage in-session — e.g. <code>/context</code> or <code>/status</code> in Claude Code, or a usage panel in Gemini CLI. In Claude Code, <code>/skill-doctor</code> also shows what each installed skill adds to every turn. Check the specific harness&#39;s docs for the exact command; the capability itself is near-universal.": {
+    "et": "<strong>Sisseehitatud oleku- ja kasutuskäsud.</strong> Enamik terminalipõhiseid koodiagente pakub kaldkriips- või olekukäsku, mis näitab sessiooni sees praegust konteksti ja tokenite kasutust, nt <code>/context</code> või <code>/status</code> Claude Code’is või kasutuse paneel Gemini CLI-s. Claude Code’is näitab <code>/skill-doctor</code> ka seda, mida iga paigaldatud oskus igale voorule lisab. Täpset käsku vaata konkreetse harnessi dokumentatsioonist; võimalus ise on peaaegu üldine."
+  },
+  "<strong>IDE status displays and extensions.</strong> IDE-integrated tools (Copilot, Grok Build, Cline, etc.) commonly surface a running token/request count in a status bar or sidebar panel rather than a slash command, since there&#39;s no terminal prompt to type into.": {
+    "et": "<strong>IDE olekunäidikud ja laiendused.</strong> IDE-sse ehitatud tööriistad (Copilot, Grok Build, Cline jt) näitavad jooksvat tokenite või päringute arvu tavaliselt olekuribal või külgpaneelil, mitte kaldkriipskäsuga, sest pole terminali viipa, kuhu kirjutada."
+  },
+  "<strong>Local session logs.</strong> Most harnesses write a session transcript or log to disk as you work — useful for after-the-fact inspection (what actually got sent, how big it was) even without a live dashboard.": {
+    "et": "<strong>Kohalikud sessioonilogid.</strong> Enamik harnesse kirjutab töö käigus sessiooni ärakirja või logi kettale: kasulik tagantjärele uurimiseks (mida tegelikult saadeti, kui suur see oli) ka ilma reaalajas töölauata."
+  },
+  "<strong>Global per-harness state folders.</strong> Session state, history, and config commonly live in a per-user folder — e.g. <code>~/.claude/</code> for Claude Code, <code>~/.gemini/</code> for Gemini CLI, <code>~/.copilot/</code> or the VS Code extension&#39;s global storage for Copilot. These folders are the raw material for any custom analysis, since they hold the actual logged sessions.": {
+    "et": "<strong>Harnessi globaalsed olekukaustad.</strong> Sessiooni olek, ajalugu ja seadistus asuvad tavaliselt kasutajapõhises kaustas, nt Claude Code’il <code>~/.claude/</code>, Gemini CLI-l <code>~/.gemini/</code>, Copilotil <code>~/.copilot/</code> või VS Code’i laienduse globaalne hoidla. Need kaustad on iga oma analüüsi toormaterjal, sest sisaldavad tegelikke logitud sessioone."
+  },
+  "<strong>External local-first analytics tooling.</strong> <a href=\"https://github.com/rajbos/ai-engineering-fluency\">AI Engineering Fluency</a> is a concrete example: it&#39;s an open-source VS Code/JetBrains extension (also with a CLI component) that reads local Copilot/agent usage data and displays it as a status-bar token counter (today&#39;s usage plus a rolling 30-day total) alongside a broader &quot;fluency score&quot; dashboard covering how the tool is used — modes, tool calls, context references, MCP tool usage. It works across Chromium-based VS Code forks (VS Code, Cursor, Windsurf, VSCodium, and others). All data is read and stored locally — nothing is sent to a remote service — which is what makes it a &quot;local-first&quot; example rather than a hosted analytics product.": {
+    "et": "<strong>Välised kohalik-ennekõike analüütikatööriistad.</strong> Konkreetne näide on <a href=\"https://github.com/rajbos/ai-engineering-fluency\">AI Engineering Fluency</a>: avatud lähtekoodiga VS Code’i ja JetBrainsi laiendus (ka käsurea osaga), mis loeb kohalikke Copiloti ja agendi kasutusandmeid ning näitab neid olekuriba tokeniloendurina (tänane kasutus ja jooksev 30 päeva kogusumma) koos laiema „oskuse skoori“ töölauaga, mis katab tööriista kasutusviisi: režiimid, tööriistakutsed, konteksti viited, MCP tööriistade kasutus. Töötab Chromiumil põhinevates VS Code’i harudes (VS Code, Cursor, Windsurf, VSCodium jt). Kõik andmed loetakse ja hoitakse kohapeal, kaugteenusele midagi ei saadeta: seepärast on see „kohalik-ennekõike“ näide, mitte majutatud analüütikatoode."
+  },
+  "<strong>Custom scripts.</strong> Since session logs are usually just structured local files (JSON or JSONL in most harnesses), a short script that parses them and sums token counts per session/day is often the fastest path to a personalized view, if the built-in status output isn&#39;t granular enough.": {
+    "et": "<strong>Omaskriptid.</strong> Kuna sessioonilogid on tavaliselt lihtsalt struktureeritud kohalikud failid (enamikus harnessides JSON või JSONL), on lühike skript, mis need parsib ja liidab tokenid sessiooni või päeva kaupa, sageli kiireim tee isikliku vaateni, kui sisseehitatud olekuväljund pole piisavalt detailne."
+  },
+  "Section E — Subagent delegation across coding tools": {
+    "et": "Jaotis E – alamagentidele delegeerimine eri koodimistööriistades"
+  },
+  "Subagents run their own dispatch with a separate, fresh context window from the parent session. The parent pays for the dispatch prompt and whatever report comes back — not for what the subagent internally read, searched, or generated. This is the mechanism Section C&#39;s &quot;delegate to a subagent&quot; row describes: total tokens spent across the whole operation aren&#39;t reduced, but the parent session&#39;s own growing context — the thing that drives Section B&#39;s cost/quality effects — is spared.": {
+    "et": "Alamagendid töötavad oma värske konteksti aknas, põhisessioonist eraldi. Põhiagent maksab ülesandeprompti ja tagasi tuleva aruande eest, mitte selle eest, mida alamagent ise luges, otsis või lõi. See on jaotise C rea „delegeeri alamagendile“ mehhanism: kogu toimingu tokenikulu ei vähene, kuid põhisessiooni enda kasvav kontekst, mis põhjustab jaotise B kulu- ja kvaliteedimõjusid, jääb säästetuks."
+  },
+  "Three coding tools that implement subagent delegation with separate context": {
+    "et": "Kolm koodimistööriista, mis teostavad delegeerimist eraldi kontekstiga"
+  },
+  "Claude Code": {
+    "et": "Claude Code"
+  },
+  "subagents + forked agents": {
+    "et": "alamagendid + hargnenud agendid"
+  },
+  "independent context": {
+    "et": "sõltumatu kontekst"
+  },
+  "model may delegate itself": {
+    "et": "mudel võib ise delegeerida"
+  },
+  "Copilot CLI": {
+    "et": "Copilot CLI"
+  },
+  "in-session delegation": {
+    "et": "sessioonisisene delegeerimine"
+  },
+  "/delegate to cloud agent": {
+    "et": "/delegate pilveagendile"
+  },
+  "opens a draft PR when done": {
+    "et": "avab valmides mustand-PR-i"
+  },
+  "Gemini CLI": {
+    "et": "Gemini CLI"
+  },
+  "native subagents, v0.36": {
+    "et": "sisseehitatud alamagendid, v0.36"
+  },
+  "own instructions + tools": {
+    "et": "oma juhised + tööriistad"
+  },
+  "parallel execution": {
+    "et": "paralleelne käivitamine"
+  },
+  "parent pays for the dispatch prompt and the returned report, not what the subagent read": {
+    "et": "põhiagent maksab ülesandeprompti ja aruande eest, mitte selle eest, mida alamagent luges"
+  },
+  "parent pays for the dispatch prompt and": {
+    "et": "põhiagent maksab ülesandeprompti ja"
+  },
+  "the returned report, not what the": {
+    "et": "tagasi tulnud aruande eest, mitte selle"
+  },
+  "subagent read": {
+    "et": "eest, mida alamagent luges"
+  },
+  "Same capability everywhere. Differences are admin controls, not existence.": {
+    "et": "Sama võimekus igal pool. Erinevused on administraatori juhtimises, mitte olemasolus."
+  },
+  "This pattern is now implemented, not experimental, across multiple mainstream tools:": {
+    "et": "See muster on nüüd mitmes levinud tööriistas teostatud, mitte katseline:"
+  },
+  "<strong>Claude Code</strong> supports subagents and forked agents with independent context, invoked either explicitly or (in agentic use) proactively by the model itself when a task looks like it would flood the parent session with content that won&#39;t be needed again.": {
+    "et": "<strong>Claude Code</strong> toetab sõltumatu kontekstiga alamagente ja hargnenud agente, mida kutsutakse kas selgesõnaliselt või (agentses kasutuses) mudel ise, kui ülesanne tundub ujutavat põhisessiooni sisuga, mida enam ei vajata."
+  },
+  "<strong>GitHub Copilot CLI</strong> has both automatic in-session delegation and an explicit handoff (<code>/delegate</code> or similar) to a cloud-hosted background agent that works independently and opens a draft PR when done.": {
+    "et": "<strong>GitHub Copilot CLI-l</strong> on nii automaatne sessioonisisene delegeerimine kui ka selgesõnaline üleandmine (<code>/delegate</code> vms) pilves töötavale taustaagendile, mis töötab iseseisvalt ja avab valmides mustand-PR-i."
+  },
+  "<strong>Gemini CLI</strong> shipped native subagents (own instructions, own context, restricted tool access, parallel execution) as of its v0.36 release in 2026, per the <a href=\"https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/\">Google Developers Blog announcement</a>. Individual accounts have since moved to Antigravity CLI.": {
+    "et": "<strong>Gemini CLI</strong> sai sisseehitatud alamagendid (oma juhised, oma kontekst, piiratud tööriistajuurdepääs, paralleelne käivitamine) 2026. aasta väljalaskes v0.36, vt <a href=\"https://developers.googleblog.com/en/subagents-have-arrived-in-gemini-cli/\">Google Developersi blogi teadaannet</a>. Eraisiku kontod on sellest ajast viidud Antigravity CLI-le."
+  },
+  "Where these tools differ is administrative control, not whether the underlying capability exists: enterprise policies can restrict which model a subagent may use (falling back to the parent&#39;s permitted model if blocked), or gate a feature behind an opt-in flag during early rollout. Neither of those removes subagent delegation as a capability — they constrain how it&#39;s configured in a managed environment. Any specific difference in how <em>readily</em> a given tool chooses to delegate on its own (versus waiting to be asked) is more a matter of product tuning/maturity than a hard architectural gap, and isn&#39;t something with a clean, citable head-to-head benchmark as of this writing.": {
+    "et": "Need tööriistad erinevad administraatori juhtimise, mitte aluseks oleva võimekuse olemasolu poolest: ettevõtte reeglid võivad piirata, millist mudelit alamagent kasutada tohib (blokeeringu korral võetakse põhiagendi lubatud mudel), või hoida funktsiooni varajase kasutuselevõtu ajal lüliti taga. Kumbki ei kõrvalda alamagentidele delegeerimist kui võimekust: need piiravad, kuidas seda hallatud keskkonnas seadistatakse. Erinevus selles, kui <em>meelsasti</em> tööriist ise delegeerib (võrreldes palve ootamisega), on pigem toote häälestuse ja küpsuse küsimus kui arhitektuuri lünk, ja selle kohta pole kirjutamise ajal puhast, viidatavat võrdlusmõõtmist."
+  },
+  "Open questions / weak sourcing": {
+    "et": "Lahtised küsimused ja nõrgad allikad"
+  },
+  "Delegation &quot;proactiveness&quot; (how eagerly a tool decides to spawn a subagent unprompted) has no found head-to-head benchmark across tools — treated as inference from feature-maturity timing, not a citable claim.": {
+    "et": "Delegeerimise „ennetavuse“ kohta (kui agaralt tööriist ise alamagendi käivitab) tööriistade võrdlusmõõtmist ei leitud: käsitletud järeldusena funktsioonide küpsemise ajastusest, mitte viidatava väitena."
+  },
+  "Context-rot&#39;s exact onset point is task- and model-dependent; the <em>existence</em> of the effect is well-supported (see Chroma&#39;s research above), but any specific token threshold quoted for a specific model should be re-verified against current benchmarks before being treated as fixed.": {
+    "et": "Konteksti mädanemise täpne alguspunkt sõltub ülesandest ja mudelist; nähtuse <em>olemasolu</em> on hästi toetatud (vt Chroma uuringut ülal), kuid iga konkreetse mudeli kohta öeldud tokeniläve tuleks enne kindlaks pidamist ajakohaste mõõtmiste vastu uuesti kontrollida."
+  },
+  "Prices and cache discounts changed several times in 2026. The tables above are a 2026-12-23 snapshot from the <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\">Claude</a>, OpenAI, xAI and DeepSeek pricing pages. Check them again before doing real cost math.": {
+    "et": "Hinnad ja vahemälu allahindlused muutusid 2026. aastal mitu korda. Ülaltoodud tabelid on 2026-12-23 hetkeseis <a href=\"https://platform.claude.com/docs/en/about-claude/pricing\">Claude’i</a>, OpenAI, xAI ja DeepSeeki hinnalehtedelt. Kontrolli need enne päris kuluarvutust uuesti."
+  }
+}

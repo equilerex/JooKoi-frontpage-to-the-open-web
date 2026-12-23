@@ -1,0 +1,476 @@
+{
+  "Staying Current — Newsletters, People, Communities": {
+    "et": "Kursis püsimine – uudiskirjad, inimesed, kogukonnad"
+  },
+  "Who and where to follow for staying current on AI-assisted dev tooling. Nothing goes in this file without meeting the evidence bar: named practitioners with a real, checkable identity (org affiliation, public repo, publication history), current docs, or repo-health signals. For verified tools/repos/products themselves, see <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a>.": {
+    "et": "Keda ja kust jälgida, et püsida kursis AI-toega arendustööriistadega. Siia faili ei lähe midagi, mis ei ületa tõendite läve: nimelised praktikud päris, kontrollitava identiteediga (seotud organisatsioon, avalik repo, avaldamiste ajalugu), ajakohane dokumentatsioon või repo tervise märgid. Kontrollitud tööriistade, repode ja toodete endi kohta vt <a href=\"/library/ai-tooling-crash-course-for-developers/_ai-tooling-recommendations\"><code>_ai-tooling-recommendations.md</code></a>."
+  },
+  "Newsletters": {
+    "et": "Uudiskirjad"
+  },
+  "<a href=\"https://tldr.tech/ai\">TLDR AI</a> — daily digest, ~1.1M subscribers. Breadth over depth; good for not missing a major release, not for understanding one.": {
+    "et": "<a href=\"https://tldr.tech/ai\">TLDR AI</a>: igapäevane kokkuvõte, ~1,1 mln tellijat. Laius sügavuse asemel; hea, et suur väljalase ei jääks märkamata, mitte selle mõistmiseks."
+  },
+  "<a href=\"https://www.latent.space\">Latent Space</a> — Substack, swyx + Alessio Fanelli. The defining &quot;AI Engineer&quot; publication; same brand runs the podcast and Discord below. Closest thing to a beat-reporting operation for this specific space.": {
+    "et": "<a href=\"https://www.latent.space\">Latent Space</a>: Substack, swyx + Alessio Fanelli. „AI Engineeri“ määratlev väljaanne; sama bränd teeb allpool olevat taskuhäälingut ja Discordi. Selle valdkonna kohta lähim asi teemareporteri toimetusele."
+  },
+  "<a href=\"https://www.deeplearning.ai/the-batch/\">The Batch</a> — DeepLearning.AI / Andrew Ng. General AI-industry framing, not dev-tooling-practice specific — peripheral, not core.": {
+    "et": "<a href=\"https://www.deeplearning.ai/the-batch/\">The Batch</a>: DeepLearning.AI / Andrew Ng. Üldine AI-valdkonna raamistus, mitte arendustööriistade praktika: äärealal, mitte tuumas."
+  },
+  "Ben&#39;s Bites — established AI product/tool newsletter, product-launch and funding-news focus rather than technical practice (exact current URL not confirmed, search before subscribing).": {
+    "et": "Ben’s Bites: väljakujunenud AI toodete ja tööriistade uudiskiri, keskendub toodete avaldamisele ja rahastusuudistele, mitte tehnilisele praktikale (praegust täpset aadressi pole kinnitatud, otsi enne tellimist)."
+  },
+  "<a href=\"https://www.interconnects.ai\">Interconnects by Nathan Lambert</a> — 79k+ subscribers. Real ML-research background (Berkeley AI, Meta, DeepMind, HuggingFace) — writes about training/alignment research with the technical depth of someone who&#39;s done the work, not summarized it.": {
+    "et": "<a href=\"https://www.interconnects.ai\">Interconnects, autor Nathan Lambert</a>: 79 tuh+ tellijat. Päris masinõppe uurimise taust (Berkeley AI, Meta, DeepMind, HuggingFace): kirjutab treenimise ja joondamise uurimisest sellise tehnilise sügavusega nagu inimene, kes on seda tööd teinud, mitte kokku võtnud."
+  },
+  "<a href=\"https://magazine.sebastianraschka.com\">Ahead of AI by Sebastian Raschka</a> — same author as the YouTube channel below; paper-to-practice explainers from someone with a real research and textbook-authoring background, not a news aggregator.": {
+    "et": "<a href=\"https://magazine.sebastianraschka.com\">Ahead of AI, autor Sebastian Raschka</a>: sama autor kui allpool oleval YouTube’i kanalil; artiklist praktikani seletused inimeselt, kellel on päris teadustöö ja õpikute kirjutamise taust, mitte uudiste koondaja."
+  },
+  "Six newsletters placed from breadth and news to depth and research": {
+    "et": "Kuus uudiskirja, paigutatud laiusest ja uudistest sügavuse ja uurimiseni"
+  },
+  "breadth, news": {
+    "et": "laius, uudised"
+  },
+  "depth, research": {
+    "et": "sügavus, uurimus"
+  },
+  "TLDR AI": {
+    "et": "TLDR AI"
+  },
+  "1.1M subscribers": {
+    "et": "1,1 mln tellijat"
+  },
+  "Ben's Bites": {
+    "et": "Ben's Bites"
+  },
+  "launches, funding": {
+    "et": "väljalasked, rahastus"
+  },
+  "The Batch": {
+    "et": "The Batch"
+  },
+  "general AI industry": {
+    "et": "üldine AI-valdkond"
+  },
+  "Latent Space": {
+    "et": "Latent Space"
+  },
+  "AI Engineer beat": {
+    "et": "AI Engineeri teemad"
+  },
+  "Ahead of AI": {
+    "et": "Ahead of AI"
+  },
+  "paper to practice": {
+    "et": "artiklist praktikani"
+  },
+  "Interconnects": {
+    "et": "Interconnects"
+  },
+  "79k+ subs, research": {
+    "et": "79 tuh+ tellijat, uurimus"
+  },
+  "Latent Space also runs a podcast and Discord. The Batch is peripheral.": {
+    "et": "Latent Space teeb ka taskuhäälingut ja Discordi. The Batch on äärealal."
+  },
+  "Latent Space also runs a podcast and Discord.": {
+    "et": "Latent Space teeb ka taskuhäälingut ja Discordi."
+  },
+  "The Batch is peripheral.": {
+    "et": "The Batch on äärealal."
+  },
+  "Newsletters on a breadth to depth line.": {
+    "et": "Uudiskirjad teljel laiusest sügavuseni."
+  },
+  "People to follow": {
+    "et": "Inimesed, keda jälgida"
+  },
+  "X/social handles are inherently a lower evidence bar than repos/docs — real accounts posting real content, not vetted authorities. Split below by whether the content is actually about <em>building</em> something — a tool, a skill, an agent, an automation, code or no-code — versus commentary/coaching that isn&#39;t. Each entry states specifically what it&#39;s good for.": {
+    "et": "X-i ja sotsiaalmeedia kontod on iseenesest madalama tõendusväärtusega kui repod ja dokumentatsioon: päris kontod, mis postitavad päris sisu, mitte kontrollitud autoriteedid. Allpool jagatud selle järgi, kas sisu räägib tegelikult millegi <em>ehitamisest</em> (tööriist, oskus, agent, automaatika, koodiga või koodita) või on see kommentaar ja juhendamine, mis seda pole. Iga kirje ütleb täpselt, milleks ta hea on."
+  },
+  "Evidence ladder: repos and docs outrank named practitioners, which outrank social handles": {
+    "et": "Tõendite redel: repod ja dokumentatsioon on üle nimelistest praktikutest, need üle sotsiaalmeedia kontodest"
+  },
+  "Repos and docs": {
+    "et": "Repod ja dokumentatsioon"
+  },
+  "strongest evidence": {
+    "et": "tugevaim tõend"
+  },
+  "Named practitioners": {
+    "et": "Nimelised praktikud"
+  },
+  "real, checkable identity": {
+    "et": "päris, kontrollitav identiteet"
+  },
+  "Social handles": {
+    "et": "Sotsiaalmeedia kontod"
+  },
+  "lower evidence bar": {
+    "et": "madalam tõendusväärtus"
+  },
+  "How much weight each kind of source earns.": {
+    "et": "Kui suurt kaalu iga allika liik väärib."
+  },
+  "Four places to follow: newsletters, core builders, communities, and adjacent creators as a lower tier": {
+    "et": "Neli kohta, mida jälgida: uudiskirjad, tuumehitajad, kogukonnad ja kõrvalised loojad madalama astmena"
+  },
+  "TLDR AI: breadth": {
+    "et": "TLDR AI: laius"
+  },
+  "Latent Space: the AI Engineer beat": {
+    "et": "Latent Space: AI Engineeri teemad"
+  },
+  "Interconnects, Ahead of AI: depth": {
+    "et": "Interconnects, Ahead of AI: sügavus"
+  },
+  "Core people": {
+    "et": "Tuuminimesed"
+  },
+  "building tools, skills, agents": {
+    "et": "ehitavad tööriistu, oskusi, agente"
+  },
+  "Karpathy, Raschka, Willison, swyx": {
+    "et": "Karpathy, Raschka, Willison, swyx"
+  },
+  "checkable, practitioner-led": {
+    "et": "kontrollitavad, praktikute juhitud"
+  },
+  "Communities": {
+    "et": "Kogukonnad"
+  },
+  "official Discords (Anthropic,": {
+    "et": "ametlikud Discordid (Anthropic,"
+  },
+  "OpenAI, Cursor), Latent Space,": {
+    "et": "OpenAI, Cursor), Latent Space,"
+  },
+  "r/LocalLLaMA": {
+    "et": "r/LocalLLaMA"
+  },
+  "Adjacent creators are real but kept for completeness: handles are a lower evidence bar than repos and docs": {
+    "et": "Kõrvalised loojad on päris, kuid hoitud täielikkuse jaoks: kontod on madalama tõendusväärtusega kui repod ja dokumentatsioon"
+  },
+  "official Discords (Anthropic, OpenAI, Cursor),": {
+    "et": "ametlikud Discordid (Anthropic, OpenAI, Cursor),"
+  },
+  "Latent Space, r/LocalLLaMA": {
+    "et": "Latent Space, r/LocalLLaMA"
+  },
+  "Adjacent creators are real but kept for": {
+    "et": "Kõrvalised loojad on päris, kuid hoitud"
+  },
+  "completeness: handles are a lower evidence": {
+    "et": "täielikkuse jaoks: kontod on madalama tõendusväärtusega"
+  },
+  "bar than repos and docs": {
+    "et": "kui repod ja dokumentatsioon"
+  },
+  "Breadth, depth, practitioners, and community. Weight each by evidence.": {
+    "et": "Laius, sügavus, praktikud ja kogukond. Kaalu igaüht tõendite järgi."
+  },
+  "Core — building tools, skills, and agents (code or no-code)": {
+    "et": "Tuum – ehitavad tööriistu, oskusi ja agente (koodiga või koodita)"
+  },
+  "<strong>Andrej Karpathy</strong> — <a href=\"https://www.youtube.com/@AndrejKarpathy\">YouTube</a>, <a href=\"https://x.com/karpathy\">@karpathy</a>. Former Tesla AI director, OpenAI founding member. The &quot;Zero to Hero&quot; series builds a neural net and then an LLM from scratch in code, no slideware — the most technically rigorous &quot;how transformers actually work&quot; education available from any single source. Highest-confidence entry on this whole list.": {
+    "et": "<strong>Andrej Karpathy</strong>: <a href=\"https://www.youtube.com/@AndrejKarpathy\">YouTube</a>, <a href=\"https://x.com/karpathy\">@karpathy</a>. Endine Tesla AI direktor, OpenAI asutajaliige. Sari „Zero to Hero“ ehitab närvivõrgu ja siis LLM-i nullist koodis, slaididteta: kõige tehniliselt rangem „kuidas transformerid tegelikult töötavad“ õpe, mis ühest allikast saada on. Selle loendi kõige suurema kindlusega kirje."
+  },
+  "<strong>Sebastian Raschka</strong> — <a href=\"https://www.youtube.com/@SebastianRaschka\">YouTube</a>, Ahead of AI Substack above. ML researcher and staff member at Lightning AI, author of multiple deep-learning textbooks including a from-scratch LLM-building book. Reliable bridge between new papers and practical implementation — technically literate, not hype-summarizing.": {
+    "et": "<strong>Sebastian Raschka</strong>: <a href=\"https://www.youtube.com/@SebastianRaschka\">YouTube</a>, ülal olev Substack Ahead of AI. Masinõppe uurija ja Lightning AI töötaja, mitme süvaõppe õpiku autor, sh raamat LLM-i ehitamisest nullist. Usaldusväärne sild uute artiklite ja praktilise teostuse vahel: tehniliselt kirjaoskaja, mitte haibi kokkuvõtja."
+  },
+  "<strong><a href=\"https://x.com/simonw\">@simonw</a></strong> (Simon Willison) — creator of <a href=\"https://datasette.io/\">Datasette</a>, long-running independent writer on local models, CLI tooling, and LLM security. Dates everything, links primary sources, states uncertainty explicitly rather than hedging vaguely. The highest signal-to-hype ratio individual voice on this entire list.": {
+    "et": "<strong><a href=\"https://x.com/simonw\">@simonw</a></strong> (Simon Willison): <a href=\"https://datasette.io/\">Datasette’i</a> looja, kauaaegne sõltumatu kirjutaja kohalikest mudelitest, käsurea tööriistadest ja LLM-ide turvalisusest. Lisab kõigele kuupäeva, viitab esmaallikatele ja ütleb ebakindluse selgelt välja, mitte ei hämmaga. Kogu selle loendi kõrgeima signaali ja haibi suhtega üksikhääl."
+  },
+  "<strong><a href=\"https://x.com/swyx\">@swyx</a></strong> (Shawn Wang) — Latent Space co-host, ex-AWS/Temporal/Airbyte before going independent. Coined/popularized &quot;AI Engineer&quot; as a distinct role. Tracks dev-environment and agent-harness shifts in real time — less a single-topic expert, more the person watching the whole tooling ecosystem move.": {
+    "et": "<strong><a href=\"https://x.com/swyx\">@swyx</a></strong> (Shawn Wang): Latent Space’i kaassaatejuht, enne sõltumatuks saamist AWS, Temporal ja Airbyte. Lõi või populariseeris „AI Engineeri“ eraldi rollina. Jälgib arenduskeskkonna ja agendiharnesside nihkeid reaalajas: vähem ühe teema ekspert, rohkem inimene, kes vaatab kogu tööriistamaailma liikumist."
+  },
+  "<strong>Greg Kamradt</strong> — <a href=\"https://www.youtube.com/@DataIndependent\">YouTube (Data Independent)</a>, <a href=\"https://gregkamradt.com/media\">gregkamradt.com</a>. Creator of the &quot;Needle in a Haystack&quot; test — now a standard benchmark for LLM long-context retrieval, <a href=\"https://arize.com/blog/the-needle-in-a-haystack-test-evaluating-the-performance-of-llm-rag-systems/\">used and cited across the industry</a> including by model vendors themselves. Data Independent covers hands-on RAG/agent-framework build-alongs. Worth following specifically for context-window and retrieval-evaluation methodology.": {
+    "et": "<strong>Greg Kamradt</strong>: <a href=\"https://www.youtube.com/@DataIndependent\">YouTube (Data Independent)</a>, <a href=\"https://gregkamradt.com/media\">gregkamradt.com</a>. Testi „Needle in a Haystack“ looja: nüüd LLM-ide pika konteksti otsingu standardne mõõdupuu, <a href=\"https://arize.com/blog/the-needle-in-a-haystack-test-evaluating-the-performance-of-llm-rag-systems/\">mida kasutatakse ja viidatakse kogu valdkonnas</a>, sh mudelite tootjad ise. Data Independent teeb praktilisi RAG-i ja agendiraamistike kaasaehitusi. Jälgimist väärib eriti kontekstiakna ja otsingu hindamise metoodika pärast."
+  },
+  "<strong>Sam Witteveen</strong> — YouTube (exact current handle not confirmed, search &quot;Sam Witteveen AI&quot;), <a href=\"https://x.com/Sam_Witteveen\">@Sam_Witteveen</a>. Co-founder of Red Dragon AI, a working AI company in Singapore. One of the earlier LangChain-era educators; channel now covers agentic-application patterns and local/open-source model walkthroughs. A practicing company co-founder narrating real build decisions, not tutorial content alone.": {
+    "et": "<strong>Sam Witteveen</strong>: YouTube (praegust täpset nime pole kinnitatud, otsi „Sam Witteveen AI“), <a href=\"https://x.com/Sam_Witteveen\">@Sam_Witteveen</a>. Singapuri tegutseva AI-firma Red Dragon AI kaasasutaja. Üks varasemaid LangChaini ajastu õpetajaid; kanal käsitleb nüüd agentsete rakenduste mustreid ning kohalike ja avatud lähtekoodiga mudelite läbikäike. Praktiseeriv firma kaasasutaja, kes jutustab päris ehitusotsustest, mitte ainult õpetusi."
+  },
+  "<strong>Mervin Praison</strong> — <a href=\"https://www.youtube.com/@mervinpraison\">YouTube</a>, <a href=\"https://mer.vin/\">mer.vin</a>, <a href=\"https://github.com/MervinPraison\">github.com/MervinPraison</a>. Creator of <a href=\"https://github.com/MervinPraison/PraisonAI\">PraisonAI</a>, a multi-agent orchestration framework supporting 100+ LLMs with built-in memory/RAG. Real, checkable identity and active repo. Relevant specifically if evaluating multi-agent frameworks — a first-party source on that framework&#39;s own design tradeoffs, narrower relevance outside that.": {
+    "et": "<strong>Mervin Praison</strong>: <a href=\"https://www.youtube.com/@mervinpraison\">YouTube</a>, <a href=\"https://mer.vin/\">mer.vin</a>, <a href=\"https://github.com/MervinPraison\">github.com/MervinPraison</a>. <a href=\"https://github.com/MervinPraison/PraisonAI\">PraisonAI</a> looja, mitme agendi orkestreerimise raamistik, mis toetab 100+ LLM-i koos sisseehitatud mälu ja RAG-iga. Päris, kontrollitav identiteet ja aktiivne repo. Asjakohane eriti mitme agendi raamistikke hinnates: esmaallikas selle raamistiku enda kompromisside kohta, väljaspool seda kitsam väärtus."
+  },
+  "<strong>@skirano</strong> (Pietro Schirano) — <a href=\"https://replit.com/blog/pietro-schirano\">profiled by Replit&#39;s own blog</a> as a notable independent builder; known for fast, design-literate AI-assisted app-building demonstrations on X. Real identity, but the content is technique-and-demo, not documented methodology — useful for seeing what&#39;s currently possible in AI-assisted UI building; treat as inspiration, not a source to cite claims from.": {
+    "et": "<strong>@skirano</strong> (Pietro Schirano): <a href=\"https://replit.com/blog/pietro-schirano\">Repliti enda blogi portree</a> märkimisväärsest sõltumatust ehitajast; tuntud kiirete, disainiteadlike AI-toega rakenduste ehituse demode poolest X-is. Päris identiteet, kuid sisu on võte ja demo, mitte dokumenteeritud meetod: kasulik näha, mis on AI-toega kasutajaliidese ehitamisel praegu võimalik; võta inspiratsioonina, mitte allikana, millelt väiteid viidata."
+  },
+  "<strong><a href=\"https://www.instagram.com/realrileybrown\">@realrileybrown</a></strong> (Riley Brown) — 329K followers, real person, associated with the VibeCode app/newsletter, one of the more visible faces popularizing &quot;vibe coding&quot; — building real software with AI assistance, no traditional dev background required. Useful for tracking that workflow and vocabulary as it evolves; the &quot;$9M app&quot; figure circulating about him comes from marketing-adjacent blogs, not an audited source, so weight the outcome claims separately from the technique itself.": {
+    "et": "<strong><a href=\"https://www.instagram.com/realrileybrown\">@realrileybrown</a></strong> (Riley Brown): 329 tuh jälgijat, päris inimene, seotud VibeCode’i rakenduse ja uudiskirjaga, üks nähtavamaid „vibe coding’u“ (päris tarkvara ehitamine AI abiga, traditsioonilist arendaja tausta pole vaja) populariseerijaid. Kasulik selle töövoo ja sõnavara arengu jälgimiseks; tema kohta ringlev „9 mln dollari rakenduse“ arv pärineb turunduslähedastest blogidest, mitte auditeeritud allikast, nii et kaalu tulemuse väiteid võttest eraldi."
+  },
+  "<strong>@nick_saraev</strong> — 550K followers, real person, founder of Maker School — an AI-automation-agency community teaching n8n/Zapier-style agent and workflow building. No-code, but it&#39;s genuinely about constructing agents/automations, which is this list&#39;s actual subject. Caveat is on the packaging, not the content category: this is a paid course/community business, and several independent &quot;is this legit&quot; review sites exist specifically because of that — read the technique, weight the outcome claims skeptically.": {
+    "et": "<strong>@nick_saraev</strong>: 550 tuh jälgijat, päris inimene, Maker School’i asutaja: AI-automaatika agentuuri kogukond, mis õpetab n8n/Zapieri stiilis agentide ja töövoogude ehitamist. Koodita, kuid räägib tõesti agentide ja automaatika ehitamisest, mis ongi selle loendi teema. Reservatsioon puudutab pakendit, mitte sisu liiki: see on tasuline kursuse ja kogukonna äri ja just sellepärast on olemas mitu sõltumatut „kas see on aus“ arvustuslehte: loe võtet, suhtu tulemuse väidetesse skeptiliselt."
+  },
+  "<strong>@nathanhodgson_</strong> (TikTok) — 141.8K followers, real and active, Make/Zapier-centric AI-automation-building content — same category as nick_saraev, same caveat on outcome claims vs. technique. Note: original source had this as <code>@nathanhodgson.ai</code>, corrected to <code>@nathanhodgson_</code>.": {
+    "et": "<strong>@nathanhodgson_</strong> (TikTok): 141,8 tuh jälgijat, päris ja aktiivne, Make’i/Zapieri keskne AI-automaatika ehitamise sisu: sama kategooria kui nick_saraev, sama reservatsioon tulemuse väidete ja võtte kohta. Märkus: algses allikas oli <code>@nathanhodgson.ai</code>, parandatud kujule <code>@nathanhodgson_</code>."
+  },
+  "<strong>The Cognitive Revolution</strong> (Nathan Labenz) — podcast. Long-form interviews where guests are often the actual researchers or builders behind a given model or paper, not press-circuit talking heads — gets more technical candor than most coverage of the same announcement.": {
+    "et": "<strong>The Cognitive Revolution</strong> (Nathan Labenz): taskuhääling. Pikad intervjuud, kus külalised on sageli mudeli või artikli tegelikud uurijad või ehitajad, mitte pressiringi kõnelejad: saab rohkem tehnilist ausust kui enamik sama teate kajastusi."
+  },
+  "Follower counts for three no-code and vibe-coding creators with their caveats": {
+    "et": "Kolme koodita ja vibe-coding’u looja jälgijate arvud koos reservatsioonidega"
+  },
+  "Nick Saraev": {
+    "et": "Nick Saraev"
+  },
+  "550K followers": {
+    "et": "550 tuh jälgijat"
+  },
+  "Riley Brown": {
+    "et": "Riley Brown"
+  },
+  "329K followers": {
+    "et": "329 tuh jälgijat"
+  },
+  "nathanhodgson_": {
+    "et": "nathanhodgson_"
+  },
+  "141.8K followers": {
+    "et": "141,8 tuh jälgijat"
+  },
+  "No-code and vibe-coding builders. Read the technique, weight outcome claims skeptically.": {
+    "et": "Koodita ja vibe-coding’u ehitajad. Loe võtet, suhtu tulemuse väidetesse skeptiliselt."
+  },
+  "paid Maker School community": {
+    "et": "tasuline Maker School’i kogukond"
+  },
+  "\"is this legit\" review sites exist": {
+    "et": "on olemas „kas see on aus“ lehed"
+  },
+  "\"$9M app\" figure comes from": {
+    "et": "„9 mln dollari rakenduse“ arv pärineb"
+  },
+  "marketing-adjacent blogs": {
+    "et": "turunduslähedastest blogidest"
+  },
+  "No-code and vibe-coding builders. Read the": {
+    "et": "Koodita ja vibe-coding’u ehitajad. Loe"
+  },
+  "technique, weight outcome claims skeptically.": {
+    "et": "võtet, suhtu tulemuse väidetesse skeptiliselt."
+  },
+  "Audience size is not evidence. Outcome claims are unaudited.": {
+    "et": "Publiku suurus pole tõend. Tulemuse väited on auditeerimata."
+  },
+  "Nine technical voices with what each is good for": {
+    "et": "Üheksa tehnilist häält ja milleks igaüks hea on"
+  },
+  "Karpathy": {
+    "et": "Karpathy"
+  },
+  "Zero to Hero, LLM from scratch": {
+    "et": "Zero to Hero, LLM nullist"
+  },
+  "highest confidence": {
+    "et": "suurim kindlus"
+  },
+  "Simon Willison": {
+    "et": "Simon Willison"
+  },
+  "Datasette, LLM security": {
+    "et": "Datasette, LLM-i turvalisus"
+  },
+  "best signal-to-hype": {
+    "et": "parim signaal vs haip"
+  },
+  "Sebastian Raschka": {
+    "et": "Sebastian Raschka"
+  },
+  "papers to practice": {
+    "et": "artiklist praktikani"
+  },
+  "Lightning AI, textbooks": {
+    "et": "Lightning AI, õpikud"
+  },
+  "swyx": {
+    "et": "swyx"
+  },
+  "Latent Space, AI Engineer": {
+    "et": "Latent Space, AI Engineer"
+  },
+  "watches harness shifts": {
+    "et": "jälgib harnesside nihkeid"
+  },
+  "Greg Kamradt": {
+    "et": "Greg Kamradt"
+  },
+  "Needle in a Haystack": {
+    "et": "Needle in a Haystack"
+  },
+  "context, retrieval evals": {
+    "et": "kontekst, otsingu hindamine"
+  },
+  "Sam Witteveen": {
+    "et": "Sam Witteveen"
+  },
+  "Red Dragon AI": {
+    "et": "Red Dragon AI"
+  },
+  "agent patterns, local models": {
+    "et": "agendimustrid, kohalikud mudelid"
+  },
+  "Mervin Praison": {
+    "et": "Mervin Praison"
+  },
+  "PraisonAI author": {
+    "et": "PraisonAI autor"
+  },
+  "multi-agent framework": {
+    "et": "mitme agendi raamistik"
+  },
+  "Pietro Schirano": {
+    "et": "Pietro Schirano"
+  },
+  "@skirano, Replit profile": {
+    "et": "@skirano, Repliti portree"
+  },
+  "inspiration, not a source": {
+    "et": "inspiratsioon, mitte allikas"
+  },
+  "Cognitive Revolution": {
+    "et": "Cognitive Revolution"
+  },
+  "Nathan Labenz podcast": {
+    "et": "Nathan Labenzi taskuhääling"
+  },
+  "researchers as guests": {
+    "et": "uurijad külalisteks"
+  },
+  "Technical voices and what each is for.": {
+    "et": "Tehnilised hääled ja milleks igaüks on."
+  },
+  "Adjacent — real and checkable, but not about building": {
+    "et": "Kõrvalised – päris ja kontrollitavad, kuid mitte ehitamisest"
+  },
+  "Kept for completeness, not endorsed at the same level as the section above. The distinguishing feature here isn&#39;t &quot;no-code&quot; or &quot;not a developer&quot; — it&#39;s that the content itself isn&#39;t instructional about constructing a tool, skill, or agent; it&#39;s commentary, career content, or using an AI product as an end user.": {
+    "et": "Hoitud täielikkuse jaoks, mitte toetatud samal tasemel kui ülalolev jaotis. Eristav tunnus pole siin „koodita“ ega „mitte arendaja“, vaid see, et sisu ise ei õpeta tööriista, oskust ega agenti ehitama; see on kommentaar, karjäärisisu või AI-toote kasutamine lõppkasutajana."
+  },
+  "Four adjacent creators whose content is commentary rather than build instruction": {
+    "et": "Neli kõrvalist loojat, kelle sisu on kommentaar, mitte ehitusjuhis"
+  },
+  "Varun Mayya": {
+    "et": "Varun Mayya"
+  },
+  "1M+ followers": {
+    "et": "1 mln+ jälgijat"
+  },
+  "startup, career talk": {
+    "et": "iduettevõtte ja karjääri jutt"
+  },
+  "Sabrina Ramonov": {
+    "et": "Sabrina Ramonov"
+  },
+  "Blotato founder": {
+    "et": "Blotato asutaja"
+  },
+  "AI for content output": {
+    "et": "AI sisu tootmiseks"
+  },
+  "Maverick Maltin": {
+    "et": "Maverick Maltin"
+  },
+  "prompting techniques": {
+    "et": "promptimise võtted"
+  },
+  "hooks funnel to paid guides": {
+    "et": "konksud suunavad tasuliste juhenditeni"
+  },
+  "Gayatri Agrawal": {
+    "et": "Gayatri Agrawal"
+  },
+  "ALTRD founder": {
+    "et": "ALTRD asutaja"
+  },
+  "AI adoption in business": {
+    "et": "AI kasutuselevõtt ettevõttes"
+  },
+  "Real people, kept for completeness, not endorsed like the core list.": {
+    "et": "Päris inimesed, hoitud täielikkuse jaoks, mitte toetatud nagu tuumloend."
+  },
+  "<strong><a href=\"https://www.instagram.com/thevarunmayya\">@thevarunmayya</a></strong> (Varun Mayya) — 1M+ followers, real entrepreneur (founder, Avalon Labs; previously connected to Furlenco). Broad startup/career/tech commentary — general tech-culture awareness, not building instruction.": {
+    "et": "<strong><a href=\"https://www.instagram.com/thevarunmayya\">@thevarunmayya</a></strong> (Varun Mayya): 1 mln+ jälgijat, päris ettevõtja (Avalon Labsi asutaja; varem seotud Furlencoga). Lai iduettevõtete, karjääri ja tehnoloogia kommentaar: üldine tehnokultuuri teadlikkus, mitte ehitamise õpetus."
+  },
+  "<strong>@sabrina_ramonov</strong> — real, founder of <a href=\"https://www.blotato.com/about\">Blotato</a> (an AI content-distribution tool — she has built something), but the audience-facing content is mostly &quot;how to use AI for content/marketing output&quot; rather than &quot;how to build an agent or skill.&quot; Worth a second look specifically for how Blotato itself is built, less so for the broader content stream.": {
+    "et": "<strong>@sabrina_ramonov</strong>: päris, <a href=\"https://www.blotato.com/about\">Blotato</a> (AI sisu levitamise tööriist) asutaja, nii et ta on midagi ehitanud, kuid publikule suunatud sisu on peamiselt „kuidas kasutada AI-d sisu ja turunduse tootmiseks“, mitte „kuidas ehitada agenti või oskust“. Tasub teist pilku just selle pärast, kuidas Blotato ise on ehitatud, vähem laiema sisuvoo pärast."
+  },
+  "<strong><a href=\"https://mavgpt.ai\">@mavgpt</a></strong> (Maverick Maltin) — real, prompt-engineering/AI-productivity creator. Actionable technique underneath (persona framing, multi-persona &quot;Board of Directors&quot; prompting, chain-of-thought breakdowns) but packaged as viral-hook marketing funneling to paid guides — treat as a prompting-technique source, not a build-instruction source.": {
+    "et": "<strong><a href=\"https://mavgpt.ai\">@mavgpt</a></strong> (Maverick Maltin): päris, promptimise ja AI tootlikkuse looja. All on tegutsemiskõlblik võte (persoona raamistus, mitme persoonaga „juhatuse“ promptimine, samm-sammulised arutlused), kuid pakendatud viiraalsete konksudega turunduseks, mis suunab tasuliste juhenditeni: võta promptimisvõtete, mitte ehitusjuhiste allikana."
+  },
+  "<strong><a href=\"https://in.linkedin.com/in/gayatriagrawal\">@gayatri.tech</a></strong> (Gayatri Agrawal) — real, AI/ML background, founder of AI-services startup ALTRD. Content is workflow/adoption-focused (where AI fits in business ops, tool-to-task fit, AI literacy) rather than hands-on building; short-form format trades off technical depth. Funnels to consulting work, not courses.": {
+    "et": "<strong><a href=\"https://in.linkedin.com/in/gayatriagrawal\">@gayatri.tech</a></strong> (Gayatri Agrawal): päris, AI ja masinõppe taust, AI-teenuste iduettevõtte ALTRD asutaja. Sisu keskendub töövoole ja kasutuselevõtule (kuhu AI ettevõtte töös sobib, tööriista ja ülesande sobivus, AI kirjaoskus), mitte praktilisele ehitamisele; lühivorm ohverdab tehnilise sügavuse. Suunab konsultatsiooni, mitte kursusteni."
+  },
+  "Communities (Discord/Reddit/etc.)": {
+    "et": "Kogukonnad (Discord, Reddit jm)"
+  },
+  "<strong>Latent Space Discord</strong> — tied to the Latent Space brand above.": {
+    "et": "<strong>Latent Space Discord</strong>: seotud ülalmainitud Latent Space’i brändiga."
+  },
+  "<strong>Anthropic Developers Discord</strong> — official Anthropic community.": {
+    "et": "<strong>Anthropic Developers Discord</strong>: Anthropicu ametlik kogukond."
+  },
+  "<strong>OpenAI Developers Discord</strong> — official OpenAI community.": {
+    "et": "<strong>OpenAI Developers Discord</strong>: OpenAI ametlik kogukond."
+  },
+  "<strong>Cursor Community Discord</strong> — official community. Cursor was renamed Grok Build on 2026-11-30, so expect the server name to change.": {
+    "et": "<strong>Cursor Community Discord</strong>: ametlik kogukond. Cursor nimetati 2026-11-30 ümber Grok Buildiks, nii et serveri nimi ilmselt muutub."
+  },
+  "<a href=\"https://www.reddit.com/r/LocalLLaMA/\">r/LocalLLaMA</a> — open-weights/local-hardware focus, fast honest benchmarking of new claims.": {
+    "et": "<a href=\"https://www.reddit.com/r/LocalLLaMA/\">r/LocalLLaMA</a>: keskendub avatud kaaludele ja kohalikule riistvarale, kiire ja aus uute väidete mõõtmine."
+  },
+  "<a href=\"https://www.reddit.com/r/mcp/\">r/mcp</a> — smaller/newer, MCP-specific.": {
+    "et": "<a href=\"https://www.reddit.com/r/mcp/\">r/mcp</a>: väiksem ja uuem, MCP-le pühendatud."
+  },
+  "r/PromptEngineering": {
+    "et": "r/PromptEngineering"
+  },
+  "<a href=\"https://ods.ai\">ODS.ai</a> (Open Data Science) — long-running practitioner ML community, Telegram-based.": {
+    "et": "<a href=\"https://ods.ai\">ODS.ai</a> (Open Data Science): kauaaegne praktikute masinõppe kogukond Telegramis."
+  },
+  "Communities grouped by platform": {
+    "et": "Kogukonnad platvormide kaupa"
+  },
+  "Official Discords": {
+    "et": "Ametlikud Discordid"
+  },
+  "Anthropic Developers": {
+    "et": "Anthropic Developers"
+  },
+  "OpenAI Developers": {
+    "et": "OpenAI Developers"
+  },
+  "Cursor Community": {
+    "et": "Cursor Community"
+  },
+  "Discord tied to the": {
+    "et": "Discord seotud"
+  },
+  "newsletter and podcast": {
+    "et": "uudiskirja ja taskuhäälinguga"
+  },
+  "Reddit": {
+    "et": "Reddit"
+  },
+  "r/LocalLLaMA: local": {
+    "et": "r/LocalLLaMA: kohalikud"
+  },
+  "r/mcp: MCP-specific": {
+    "et": "r/mcp: MCP-le pühendatud"
+  },
+  "ODS.ai": {
+    "et": "ODS.ai"
+  },
+  "Open Data Science": {
+    "et": "Open Data Science"
+  },
+  "Telegram-based ML": {
+    "et": "Telegrami ML-kogukond"
+  },
+  "Discord tied to the newsletter and podcast": {
+    "et": "Discord seotud uudiskirja ja taskuhäälinguga"
+  },
+  "Where to ask questions and watch claims get tested.": {
+    "et": "Kus küsida ja vaadata, kuidas väiteid katsetatakse."
+  }
+}

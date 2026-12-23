@@ -16,6 +16,10 @@ Tree on the layout so every library URL keeps folder navigation. The right pane 
 
 "Last edited" at the top of a document comes from `content/library/last-edited.json`, which the content build writes: a hash of the document's text and sidecars plus a date. When the hash changes, the date becomes today, so run `pnpm run content` and commit the file with the edit. Git dates are not used because CI checks out one commit.
 
+## Languages
+
+English is at `/library`, each translation at `/<lang>/library` (own route tree from `libraryRoutesFor`, so components never change language in place). Translations are `content/i18n/<doc>.json`, one object per English text holding every language. The content build adds new text with an empty value and drops text that is gone. An empty value renders English, and a page with nothing translated shows a notice. Interface text is listed in the content build and translated in `content/i18n/_ui.json`. Build internal links with `libraryCommands` / `libraryUrl`, never a literal `/library`. How to translate: `content/i18n/README.md`.
+
 ## Don't
 
 Don't remove the tree from document views. Don't invent `##` folders. Don't read a sibling path from `pnpm build`.
