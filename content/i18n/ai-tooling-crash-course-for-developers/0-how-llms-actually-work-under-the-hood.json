@@ -6,7 +6,46 @@
     "et": "Selleks pole vaja informaatikakraadi. Sul on vaja peas õiget pilti vale asemel. Enamiku inimeste kujutlus on „see on otsingumootor“ või „see mäletab mind“ või „see umbes mõtleb nagu inimene“. Kõik valed. Siin on lihtsas keeles, mis tegelikult toimub."
   },
   "The words 'I went to the' go into an LLM, which scores candidate next words. The winner is appended and the loop repeats.": {
-    "et": "Sõnad „I went to the“ lähevad LLM-i, mis hindab võimalikke järgmisi sõnu. Võitja lisatakse lõppu ja tsükkel kordub."
+    "et": "Sõnad „Ma lähen ka täna“ lähevad LLM-i, mis hindab võimalikke järgmisi sõnu. Võitja lisatakse lõppu ja tsükkel kordub."
+  },
+  "CONTEXT SO FAR": {
+    "et": "SENINE KONTEKST"
+  },
+  "I": {
+    "et": "Ma"
+  },
+  "went": {
+    "et": "lähen"
+  },
+  "to": {
+    "et": "ka"
+  },
+  "the": {
+    "et": "täna"
+  },
+  "LLM": {
+    "et": "LLM"
+  },
+  "frozen weights": {
+    "et": "külmutatud kaalud"
+  },
+  "NEXT-WORD ODDS": {
+    "et": "JÄRGMISE SÕNA ŠANSID"
+  },
+  "store 62%": {
+    "et": "poodi 62%"
+  },
+  "park 21%": {
+    "et": "parki 21%"
+  },
+  "moon 2%": {
+    "et": "Kuule 2%"
+  },
+  "pick one, append it to the context, run again": {
+    "et": "vali üks, lisa see konteksti, käivita uuesti"
+  },
+  "I went to the <tspan fill=\"#ff7cc3\">store</tspan>": {
+    "et": "Ma lähen ka täna <tspan fill=\"#ff7cc3\">poodi</tspan>"
   },
   "<span class=\"n\">01</span>The one-liner": {
     "et": "<span class=\"n\">01</span>Ühe lausega"
@@ -18,13 +57,13 @@
     "et": "<span class=\"n\">02</span>Nagu viieaastasele: kuidas ta sulle tegelikult vastab"
   },
   "Imagine the world's best autocomplete. You type \"I went to the,\" your phone suggests \"store.\" An LLM does that, except:": {
-    "et": "Kujuta ette maailma parimat automaatset sõnalõpetajat. Kirjutad „I went to the“, telefon pakub „store“. LLM teeb sama, ainult et:"
+    "et": "Kujuta ette maailma parimat automaatset sõnalõpetajat. Kirjutad „Ma lähen ka täna“, telefon pakub „poodi“. LLM teeb sama, ainult et:"
   },
   "I went to the<span class=\"cursor\"></span>": {
-    "et": "I went to the<span class=\"cursor\"></span>"
+    "et": "Ma lähen ka täna<span class=\"cursor\"></span>"
   },
   "<span>park</span><span>store</span><span>moon</span>": {
-    "et": "<span>park</span><span>store</span><span>moon</span>"
+    "et": "<span>parki</span><span>poodi</span><span>Kuule</span>"
   },
   "it's insanely good at it, trained on a huge chunk of the internet": {
     "et": "ta on selles pööraselt hea, sest teda on treenitud hiiglasliku osa interneti peal"
@@ -355,9 +394,6 @@
   },
   "AI (umbrella)": {
     "et": "AI (katusmõiste)"
-  },
-  "LLM": {
-    "et": "LLM"
   },
   "weights": {
     "et": "kaalud"

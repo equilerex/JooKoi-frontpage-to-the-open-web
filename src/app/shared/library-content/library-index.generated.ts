@@ -144,7 +144,7 @@ export const LIBRARY_DOCS: readonly LibraryDocMeta[] = [
     "order": 2,
     "summary": "",
     "tags": [],
-    "lastEdited": "2026-10-02",
+    "lastEdited": "2026-12-24",
     "hasDiagrams": false,
     "custom": true,
     "trusted": true,

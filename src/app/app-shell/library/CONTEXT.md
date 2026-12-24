@@ -1,6 +1,6 @@
 # CONTEXT — library
 
-updated: 2026-12-23
+updated: 2026-12-24
 
 ## What this is
 
@@ -24,7 +24,7 @@ English is at `/library`, each translation at `/<lang>/library` (own route tree 
 
 Don't remove the tree from document views. Don't invent `##` folders. Don't read a sibling path from `pnpm build`.
 
-**Designed docs (decision 040).** A `foo.html` beside `foo.md` in `content/library/` replaces the rendered body; doc meta carries `custom: true` and the page renders it through `bypassSecurityTrustHtml` (own `<style>`, inline SVG allowed; repo-authored only). `content:sync` only copies `.md`, so html survives. Pin `<!-- md-sha: xxxxxxxx -->` = first 8 hex of sha1 of the md; `pnpm run content` warns `STALE designed html` when it differs. Art goes in `public/library-art/`, referenced without a leading slash.
+**Designed docs (decision 040).** A `foo.html` beside `foo.md` in `content/library/` replaces the rendered body; doc meta carries `custom: true` and the page renders it through `bypassSecurityTrustHtml` (own `<style>`, inline SVG allowed; repo-authored only). `content:sync` only copies `.md`, so html survives. Pin `<!-- md-sha: xxxxxxxx -->` = first 8 hex of sha1 of the md; `pnpm run content` warns `STALE designed html` when it differs. Graphics with text go inline as `<svg>`: the translation step only reads the page html, so text in an `<img src="...svg">` file stays English. Art without text can go in `public/library-art/`, referenced without a leading slash.
 
 Plain md docs get `.is-plain` styling (src/styles.css) and a generated banner img from `bannerHtml()` in the build script. Designed html docs skip both.
 

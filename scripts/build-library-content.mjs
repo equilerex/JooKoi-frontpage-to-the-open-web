@@ -756,6 +756,7 @@ const translationBody = [
 ].join('\n');
 
 writeFileSync(indexOutFile, indexHeader + indexBody + translationBody);
+writeFileSync(lastEditedFile, `${JSON.stringify(lastEdited, null, 2)}\n`);
 writeFileSync(
   join(outDir, 'library-strings.generated.ts'),
   [
