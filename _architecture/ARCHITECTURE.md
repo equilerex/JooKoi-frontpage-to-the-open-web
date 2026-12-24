@@ -312,6 +312,8 @@ Re-set on 2026-09-21 from a measured build (536 kB initial raw, 130 kB transferr
 
 ## Hosting, analytics and favicon
 
+GitHub disables `ci.yml` after 60 days without repo activity, because it has a schedule. Pushes then stop deploying too, with no failed run to show it. Fix: **Enable workflow** on its Actions page, then **Run workflow** on `main`. Do not re-run an old run, it rebuilds the old commit.
+
 The site is served from two origins: GitHub Pages (CI deploys, base path `/JooKoi-frontpage-to-the-open-web/`) and `https://jookoi.com`, an nginx host on the owner's second Linode that also serves other apps. The GitHub Pages build (`scripts/build-gh-pages.mjs`) also rewrites the root-absolute `/fonts/` URLs in the built CSS and HTML to the base path, because the Angular build leaves them alone. The second origin is deployed by hand with `scripts/deploy-jookoi.mjs` (`pnpm run deploy:jookoi`), decision 041. The repo is public, so the script has no server details: they live in the gitignored `.local/deploy-jookoi.json` (field list in the script header) and in the owner's private notes.
 
 Analytics is self-hosted Plausible (own repo, runs on the vault server), decision 042. The inline script in `src/index.html` picks the Plausible script id by `location.hostname`, so one bundle serves both origins with separate stats. No cookies, no consent banner. The About page says so.
