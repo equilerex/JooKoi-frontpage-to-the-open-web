@@ -1,5 +1,25 @@
 import { splitLines } from './util';
 
+const MULTILINE_TEXT = /`[^`]*`|"""[\s\S]*?"""|'''[\s\S]*?'''/g;
+
+/** Removes blank lines and trailing spaces, but not inside a text value that spans lines. */
+export function dropBlankLines(text: string): { text: string; count: number } {
+  const lines = splitLines(text);
+  const locked = new Set<number>();
+  const normalised = lines.join('\n');
+  for (const match of normalised.matchAll(MULTILINE_TEXT)) {
+    if (!match[0].includes('\n')) continue;
+    const from = splitLines(normalised.slice(0, match.index)).length - 1;
+    const span = splitLines(match[0]).length;
+    for (let i = 0; i < span; i++) locked.add(from + i);
+  }
+  const kept = lines.flatMap((line, i) => {
+    if (locked.has(i)) return [line];
+    return line.trim() ? [line.trimEnd()] : [];
+  });
+  return { text: kept.join('\n'), count: lines.length - kept.length };
+}
+
 /** A run of N >= 2 identical consecutive lines becomes the line plus `... (repeated N times)`. */
 export function collapseRuns(text: string): string {
   const lines = splitLines(text);

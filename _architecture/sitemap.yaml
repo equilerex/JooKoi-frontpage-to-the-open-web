@@ -95,8 +95,8 @@
   title: LLM cleanup
   path: /tools/stripper
   status: mvp
-  purpose: Paste logs, JSON, HTML, code or diffs and get a smaller version for an LLM. Engine ported from the standalone fluffy-stripper project. Text stays in browser.
-  components: mode picker; per-mode settings; paste pane; result pane with readable and minified views
+  purpose: Paste logs, JSON, HTML, code or diffs and get a smaller version for an LLM. Engine synced from the standalone fluffy-stripper project. Text stays in browser.
+  components: source panel (type, paste, clear); output panel (format, level, fine-tune, report, copy)
   links_to: utilities
 
 - id: calendar_sync

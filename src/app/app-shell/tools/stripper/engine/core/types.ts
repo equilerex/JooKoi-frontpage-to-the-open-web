@@ -1,16 +1,3 @@
-export type Kind =
-  | 'logs'
-  | 'tests'
-  | 'json'
-  | 'search'
-  | 'diff'
-  | 'config'
-  | 'tabular'
-  | 'html'
-  | 'code'
-  | 'text'
-  | 'errors';
-
 export interface Options {
   /** Minified view: no indentation or newlines where the format allows it. */
   compact: boolean;
@@ -20,27 +7,15 @@ export interface Options {
   /** JSON arrays: 'sample' keeps examples, 'table' keeps every row in a compact table. */
   jsonArrays: 'sample' | 'table';
   maxLen: number;
-  textOnly: boolean;
   keepClass: boolean;
-  /** HTML: keep only <main>/<article> and drop nav/footer/aside. Off by default because it can drop real content. */
+  /** HTML: keep only <main>/<article> and drop nav/footer/aside. */
   mainOnly: boolean;
   /** Terms whose matching lines/items/hunks are always kept. */
   pins: string[];
   /** Compression strength: below 1 keeps less, above 1 keeps more. */
   bias: number;
+  /** Called by a cleaner for what it removed, for example ('script', 1). */
+  report?: (what: string, count: number) => void;
 }
-
-export const defaultOptions: Options = {
-  compact: false,
-  keepInfo: false,
-  sample: 1,
-  jsonArrays: 'sample',
-  maxLen: 200,
-  textOnly: false,
-  keepClass: false,
-  mainOnly: false,
-  pins: [],
-  bias: 1,
-};
 
 export type Compressor = (text: string, options: Options) => string | Promise<string>;

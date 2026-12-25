@@ -268,7 +268,7 @@ function htmlOutline(text: string): string {
 function mapType(raw: string): string {
   const t = raw.trim().replace(/\s+/g, ' ');
   if (/^\*(.+)$/.test(t)) return mapType(t.slice(1)) + ' | null';
-  const generic = /^([\w.]+)<(.+)>$/.exec(t);
+  const generic = /^([\w.]+)<(.+)>$/.exec(t) ?? /^([A-Za-z][\w.]*)\[(.+)\]$/.exec(t);
   if (generic) {
     const outer = generic[1] ?? '';
     const inner = generic[2] ?? '';

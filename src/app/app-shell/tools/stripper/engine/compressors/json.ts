@@ -1,9 +1,38 @@
 import type { Options } from '../core/types';
 import { itemLooksLikeError } from '../core/keywords';
-import { matchesAnyPin, truncate } from '../core/util';
+import { isHard, isLight, matchesAnyPin, shorten, truncate } from '../core/util';
+
+/** Drops comments and trailing commas outside strings, as in tsconfig.json. */
+function toStrictJson(text: string): string {
+  return text
+    .replace(
+      /("(?:\\.|[^"\\])*")|\/\/[^\n]*|\/\*[\s\S]*?\*\//g,
+      (_, string?: string) => string ?? '',
+    )
+    .replace(/("(?:\\.|[^"\\])*")|,(?=\s*[}\]])/g, (_, string?: string) => string ?? '');
+}
+
+/** True for a whole text that is JSON, comments and trailing commas allowed. */
+export function isJsonWithComments(text: string): boolean {
+  if (!/^\s*(?:[[{]|\/[/*])/.test(text)) return false;
+  const strict = toStrictJson(text).trim();
+  if (!/^[[{]/.test(strict)) return false;
+  try {
+    JSON.parse(strict);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export function parseLoose(text: string): unknown {
-  const t = text.trim();
+  const original = text.trim();
+  try {
+    return JSON.parse(original);
+  } catch {
+    /* try again without comments */
+  }
+  const t = toStrictJson(original);
   try {
     return JSON.parse(t);
   } catch {
@@ -14,6 +43,23 @@ export function parseLoose(text: string): unknown {
   if (start < 0) throw new Error('No JSON found in input');
   const close = t[start] === '{' ? '}' : ']';
   return JSON.parse(t.slice(start, t.lastIndexOf(close) + 1));
+}
+
+/** Marks a number that JavaScript cannot hold exactly, such as a 19 digit id. */
+const EXACT = '\u0001';
+
+/** Parses JSON and keeps the digits of long numbers, for output only. */
+export function parseExact(text: string): unknown {
+  const marked = text.replace(
+    /("(?:\\.|[^"\\])*")|(-?\d[\d.]{15,}(?:[eE][+-]?\d+)?)/g,
+    (_, string?: string, digits = '') =>
+      string ?? (String(Number(digits)) === digits ? digits : '"\\u0001' + digits + '"'),
+  );
+  try {
+    return parseLoose(marked);
+  } catch {
+    return parseLoose(text);
+  }
 }
 
 type JsonObject = Record<string, unknown>;
@@ -29,6 +75,7 @@ interface ShowOptions {
   jsonArrays: 'sample' | 'table';
   pins: string[];
   bias: number;
+  report?: Options['report'];
 }
 
 function shapeSignature(x: unknown): string {
@@ -88,9 +135,17 @@ function rareValueItems(arr: unknown[], limit: number): number[] {
   return found.slice(0, limit);
 }
 
-export function pickIndices(arr: unknown[], o: ShowOptions): number[] {
+/** Indices of the list items to show: examples, errors, unusual rows and rows with a keep term. */
+export function pickIndices(
+  arr: unknown[],
+  o: Pick<ShowOptions, 'sample' | 'bias' | 'pins'>,
+): number[] {
+  if (isLight(o.bias)) return arr.map((_, i) => i);
   const allPrimitive = arr.every((x) => x === null || typeof x !== 'object');
-  const sample = allPrimitive ? Math.max(5, o.sample) : Math.max(1, Math.round(o.sample * o.bias));
+  // A list of plain values is short per item, so more of them fit.
+  const sample = allPrimitive
+    ? Math.max(isHard(o.bias) ? 5 : 20, o.sample)
+    : Math.max(1, Math.floor(o.sample * o.bias));
   if (arr.length <= sample + 2) return arr.map((_, i) => i);
   const keep = new Set<number>();
   for (let i = 0; i < sample; i++) keep.add(i);
@@ -99,7 +154,6 @@ export function pickIndices(arr: unknown[], o: ShowOptions): number[] {
   const seen = new Set<string>(arr.slice(0, sample).map(shapeSignature));
   let shapes = 0;
   let errors = 0;
-  let pinned = 0;
   for (let i = sample; i < arr.length; i++) {
     const sig = shapeSignature(arr[i]);
     if (!seen.has(sig) && shapes < 3) {
@@ -111,10 +165,7 @@ export function pickIndices(arr: unknown[], o: ShowOptions): number[] {
       keep.add(i);
       errors++;
     }
-    if (pinned < 5 && o.pins.length && matchesAnyPin(JSON.stringify(arr[i]), o.pins)) {
-      keep.add(i);
-      pinned++;
-    }
+    if (o.pins.length && matchesAnyPin(JSON.stringify(arr[i]), o.pins)) keep.add(i);
   }
   if (!allPrimitive) {
     numericOutliers(arr, 2).forEach((i) => keep.add(i));
@@ -171,7 +222,7 @@ function csvCell(v: unknown, type: ColumnType): string {
 
 const csvQuote = (s: string) => '"' + s.replace(/"/g, '""') + '"';
 
-export function renderTable(arr: unknown[], minSavings = 0.15): string | null {
+export function renderTable(arr: unknown[], minSavings = 0.15, total = arr.length): string | null {
   if (arr.length < 2 || !arr.every(isObject)) return null;
   const rows = arr as JsonObject[];
 
@@ -213,43 +264,82 @@ export function renderTable(arr: unknown[], minSavings = 0.15): string | null {
     return type + (nullable ? '?' : '');
   });
   const header =
-    '[' + rows.length + ']{' + columns.map(([key], i) => key + ':' + types[i]).join(',') + '}';
+    '[' + total + ']{' + columns.map(([key], i) => key + ':' + types[i]).join(',') + '}';
   const body = flatRows.map((r) =>
     columns
       .map(([key], i) => csvCell(r[key], (types[i] ?? '').replace('?', '') as ColumnType))
       .join(','),
   );
-  const rendered = [header, ...body].join('\n');
+  const rendered = [header, ...body].join('\n').replaceAll(EXACT, '');
   const original = JSON.stringify(arr).length;
   return 1 - rendered.length / original >= minSavings ? rendered : null;
 }
 
 // ───────────── serialiser ─────────────
 
+/** Lists and objects this short go on one line. */
+const ONE_LINE = 100;
+
+/**
+ * Many keys with values of the same shape are a list in disguise, for example users by id.
+ * Hard shortens any long object.
+ */
+function pickKeys(obj: JsonObject, o: ShowOptions): string[] {
+  const keys = Object.keys(obj);
+  if (isLight(o.bias) || keys.length <= o.keys) return keys;
+  const isMap =
+    keys.every((k) => isObject(obj[k])) &&
+    new Set(keys.map((k) => shapeSignature(obj[k]))).size <= 3;
+  if (!isMap && !isHard(o.bias)) return keys;
+  const shown = isMap ? 5 : o.keys;
+  return keys.filter(
+    (k, i) => i < shown || (o.pins.length && matchesAnyPin(k + JSON.stringify(obj[k]), o.pins)),
+  );
+}
+
+function showString(v: string, o: ShowOptions): string {
+  if (v.startsWith(EXACT)) return v.slice(1);
+  const cut = shorten(v, o.maxLen, o.pins);
+  if (cut !== v) o.report?.('long text (cut)', 1);
+  return JSON.stringify(cut);
+}
+
 function show(v: unknown, depth: number, o: ShowOptions): string {
-  if (typeof v === 'string') return JSON.stringify(truncate(v, o.maxLen));
+  if (typeof v === 'string') return showString(v, o);
   if (v === null || typeof v !== 'object') return JSON.stringify(v);
   const c = o.compact;
   const pad = c ? '' : '  '.repeat(depth + 1);
   const end = c ? '' : '  '.repeat(depth);
   const nl = c ? '' : '\n';
   const comment = (s: string) => (c ? '/*' + s + '*/' : '// ' + s);
+  const wrap = (open: string, parts: string[], close: string, cut: boolean) => {
+    const flat = parts.map((part) => part.trimStart()).join(', ');
+    return !c && !cut && flat.length <= ONE_LINE && !flat.includes('\n')
+      ? open + flat + close
+      : open + nl + parts.join(',' + nl) + nl + end + close;
+  };
 
   if (Array.isArray(v)) {
     if (!v.length) return '[]';
     if (depth >= o.depth) return '[…' + v.length + ']';
     if (o.jsonArrays === 'table' && v.length >= 3) {
-      const table = renderTable(v);
-      if (table)
-        return table
-          .split('\n')
-          .map((l, i) => (i === 0 ? l : pad + l))
-          .join(c ? '\n' : '\n');
+      // Hard keeps a sample of the rows. Light and Normal keep them all.
+      const rows = isHard(o.bias) ? pickIndices(v, { ...o, sample: 10 }) : v.map((_, i) => i);
+      const cells = rows.map((i) => shortenValues(v[i], o));
+      const table = renderTable(cells, 0.15, v.length);
+      if (table) {
+        const left = v.length - rows.length;
+        if (left) o.report?.('list item', left);
+        const lines = table.split('\n');
+        if (left) lines.push('… ' + left + ' more rows');
+        return lines.map((l, i) => (i === 0 ? l : pad + l)).join('\n');
+      }
     }
     const idx = pickIndices(v, o);
     const parts = idx.map((i) => pad + show(v[i], depth + 1, o));
     const omitted = v.length - idx.length;
     if (omitted) {
+      o.report?.('list item', omitted);
       const fields = describeFields(v);
       parts.push(
         pad +
@@ -263,33 +353,49 @@ function show(v: unknown, depth: number, o: ShowOptions): string {
           ),
       );
     }
-    return '[' + nl + parts.join(',' + nl) + nl + end + ']';
+    return wrap('[', parts, ']', omitted > 0);
   }
 
   const keys = Object.keys(v as object);
   if (!keys.length) return '{}';
   if (depth >= o.depth) return '{…' + keys.length + ' keys}';
   const obj = v as JsonObject;
-  const parts = keys
-    .slice(0, o.keys)
-    .map((k) => pad + JSON.stringify(k) + (c ? ':' : ': ') + show(obj[k], depth + 1, o));
-  if (keys.length > o.keys) parts.push(pad + comment('… ' + (keys.length - o.keys) + ' more keys'));
-  return '{' + nl + parts.join(',' + nl) + nl + end + '}';
+  const shownKeys = pickKeys(obj, o);
+  const left = keys.length - shownKeys.length;
+  const parts = shownKeys.map(
+    (k) => pad + JSON.stringify(k) + (c ? ':' : ': ') + show(obj[k], depth + 1, o),
+  );
+  if (left) {
+    parts.push(pad + comment('… ' + left + ' more keys'));
+    o.report?.('key', left);
+  }
+  return wrap('{', parts, '}', left > 0);
+}
+
+function shortenValues(row: unknown, o: ShowOptions): unknown {
+  if (!isObject(row)) return row;
+  return Object.fromEntries(
+    Object.entries(row).map(([k, v]) => [
+      k,
+      typeof v === 'string' ? shorten(v, o.maxLen, o.pins) : v,
+    ]),
+  );
 }
 
 export function trimJsonValue(value: unknown, options: Options): string {
   return show(value, 0, {
     sample: options.sample,
     maxLen: options.maxLen,
-    depth: 10,
+    depth: isLight(options.bias) ? Infinity : 10,
     keys: 40,
     compact: options.compact,
     jsonArrays: options.jsonArrays,
     pins: options.pins,
     bias: options.bias,
+    report: options.report,
   });
 }
 
 export function trimJson(text: string, options: Options): string {
-  return trimJsonValue(parseLoose(text), options);
+  return trimJsonValue(parseExact(text), options);
 }

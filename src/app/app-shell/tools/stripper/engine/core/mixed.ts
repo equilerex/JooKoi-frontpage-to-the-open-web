@@ -1,8 +1,8 @@
 import type { Options } from './types';
-import { trimJsonValue } from '../compressors/json';
+import { parseExact, trimJsonValue } from '../compressors/json';
 import { SEARCH_LINE } from '../compressors/search';
-import { looksLikeJson } from './detect';
-import { splitLines } from './util';
+
+import { looksLikeJson, splitLines } from './util';
 
 export type SectionKind = 'fence' | 'json' | 'search' | 'text';
 export interface Section {
@@ -144,10 +144,17 @@ export function compressEmbeddedJson(text: string, options: Options): string {
       continue;
     }
     try {
-      const value = JSON.parse(text.slice(i, end));
+      JSON.parse(text.slice(i, end));
+      const value = parseExact(text.slice(i, end));
       if (value && typeof value === 'object') {
-        const replacement = trimJsonValue(value, { ...options, compact: true });
+        const removed: [string, number][] = [];
+        const replacement = trimJsonValue(value, {
+          ...options,
+          compact: true,
+          report: (what, count) => void removed.push([what, count]),
+        });
         if (replacement.length < end - i) {
+          removed.forEach(([what, count]) => options.report?.(what, count));
           out += text.slice(cursor, i) + replacement;
           cursor = end;
         }

@@ -27,7 +27,8 @@
     "ux:lab:record": "node scripts/ux-lab.mjs --record",
     "ux:lab:ci": "node scripts/ux-lab.mjs --strict",
     "build:gh-pages": "node scripts/build-gh-pages.mjs",
-    "deploy:jookoi": "node scripts/deploy-jookoi.mjs"
+    "deploy:jookoi": "node scripts/deploy-jookoi.mjs",
+    "stripper:sync": "node scripts/sync-stripper-engine.mjs"
   },
   "scriptsDocs": {
     "_note": "JSON has no comments. One line per script: what it does, when to use it. Keep in sync with `scripts`.",
@@ -53,7 +54,8 @@
     "ux:lab:record": "ux:lab and record the result as the per-commit baseline in _architecture/perf-baselines/.",
     "ux:lab:ci": "ux:lab in strict mode, fails on regression. Run by CI.",
     "build:gh-pages": "Build for GitHub Pages deployment. CI runs this.",
-    "deploy:jookoi": "Deploy to jookoi.com. Outward-facing; run deliberately."
+    "deploy:jookoi": "Deploy to jookoi.com. Outward-facing; run deliberately.",
+    "stripper:sync": "Copy the LLM cleanup engine from the sibling jookoi-llm-fluffy-stripper repo. Run after its engine changed. --check only verifies the copy is unedited."
   },
   "private": true,
   "packageManager": "pnpm@11.22.0",

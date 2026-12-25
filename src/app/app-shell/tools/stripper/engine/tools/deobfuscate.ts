@@ -92,7 +92,7 @@ function iframeSandbox(code: string): Promise<unknown> {
       JSON.stringify(id) +
       ',result:r},"*")}catch(e){parent.postMessage({id:' +
       JSON.stringify(id) +
-      ',error:String(e)},"*")}</script>';
+      ',error:String(e)},"*")}<\/script>';
     document.body.appendChild(frame);
   });
 }

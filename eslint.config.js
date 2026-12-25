@@ -155,6 +155,8 @@ if (hasShared) {
 module.exports = defineConfig([
   // Hand-built html sidecars, not Angular templates (decision 040).
   { ignores: ['content/library/**'] },
+  // Copied from the standalone repo by scripts/sync-stripper-engine.mjs. Checked there.
+  { ignores: ['src/app/app-shell/tools/stripper/engine/**'] },
   {
     files: ['**/*.ts'],
     extends: [

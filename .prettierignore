@@ -21,5 +21,8 @@ src/app/shared/library-content/**/*.generated.ts
 src/app/shared/library-content/library-index.generated.ts
 src/app/shared/curated-websites/*.generated.ts
 
+# Copied from the standalone repo by scripts/sync-stripper-engine.mjs, which hashes it
+src/app/app-shell/tools/stripper/engine
+
 # Script-owned by jookoi-paper-trail; the script rewrites it unformatted
 _architecture/items.yaml

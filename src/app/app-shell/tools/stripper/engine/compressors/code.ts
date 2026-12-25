@@ -1,5 +1,6 @@
 import type { Options } from '../core/types';
-import { splitLines } from '../core/util';
+import { dropBlankLines } from '../core/lossless';
+import { isLight, matchesAnyPin, splitLines } from '../core/util';
 
 interface Range {
   start: number;
@@ -17,6 +18,22 @@ const isNode = (v: unknown): v is AstNode =>
   !!v && typeof v === 'object' && typeof (v as AstNode).type === 'string';
 
 const MAX_BODY_LINES = 5;
+const bodyLimit = (options: Options) => Math.max(2, Math.floor(MAX_BODY_LINES * options.bias));
+
+/** What replaces a body: its size, the calls in it, and any line with a keep term. */
+function summarise(body: string, calls: string[], options: Options): string {
+  const lines = splitLines(body);
+  const pinned = lines.slice(1, -1).filter((line) => matchesAnyPin(line, options.pins));
+  const more = calls.length > 5 ? ' +' + (calls.length - 5) + ' more' : '';
+  const note =
+    '/* ' +
+    lines.length +
+    ' lines' +
+    (calls.length ? '; calls: ' + calls.slice(0, 5).join(', ') + more : '') +
+    ' */';
+  options.report?.('code line', lines.length - pinned.length);
+  return pinned.length ? '{ ' + note + '\n' + pinned.join('\n') + '\n}' : '{ ' + note + ' }';
+}
 
 function calleeNames(node: unknown, found: Set<string>): void {
   if (Array.isArray(node)) {
@@ -37,9 +54,9 @@ function calleeNames(node: unknown, found: Set<string>): void {
   for (const key of Object.keys(node)) if (key !== 'loc') calleeNames(node[key], found);
 }
 
-function collectBodies(node: unknown, source: string, ranges: Range[], limit: number): void {
+function collectBodies(node: unknown, source: string, ranges: Range[], options: Options): void {
   if (Array.isArray(node)) {
-    node.forEach((n) => collectBodies(n, source, ranges, limit));
+    node.forEach((n) => collectBodies(n, source, ranges, options));
     return;
   }
   if (!isNode(node)) return;
@@ -51,27 +68,20 @@ function collectBodies(node: unknown, source: string, ranges: Range[], limit: nu
   if (isFn && isNode(body) && body.type === 'BlockStatement') {
     const text = source.slice(body.start, body.end);
     const lineCount = splitLines(text).length;
-    if (lineCount > limit + 2) {
+    if (lineCount > bodyLimit(options) + 2) {
       const calls = new Set<string>();
       calleeNames(body['body'], calls);
-      const names = [...calls].sort().slice(0, 5);
-      const more = calls.size > 5 ? ' +' + (calls.size - 5) + ' more' : '';
       ranges.push({
         start: body.start,
         end: body.end,
-        replacement:
-          '{ /* ' +
-          lineCount +
-          ' lines' +
-          (names.length ? '; calls: ' + names.join(', ') + more : '') +
-          ' */ }',
+        replacement: summarise(text, [...calls].sort(), options),
       });
       return; // do not descend into an elided body
     }
   }
   for (const key of Object.keys(node)) {
     if (key === 'loc' || key === 'extra') continue;
-    collectBodies(node[key], source, ranges, limit);
+    collectBodies(node[key], source, ranges, options);
   }
 }
 
@@ -84,7 +94,11 @@ async function jsSkeleton(text: string, options: Options): Promise<string> {
     errorRecovery: true,
   }) as unknown as { program: AstNode };
   const ranges: Range[] = [];
-  collectBodies(ast.program, text, ranges, Math.max(2, Math.round(MAX_BODY_LINES * options.bias)));
+  collectBodies(ast.program, text, ranges, options);
+  return replaceRanges(text, ranges);
+}
+
+function replaceRanges(text: string, ranges: Range[]): string {
   let out = text;
   for (const r of ranges.sort((a, b) => b.start - a.start))
     out = out.slice(0, r.start) + r.replacement + out.slice(r.end);
@@ -94,7 +108,7 @@ async function jsSkeleton(text: string, options: Options): Promise<string> {
 /** Python skeleton: keep def/class lines, decorators and the docstring's first line; elide long bodies. */
 function pythonSkeleton(text: string, options: Options): string {
   const lines = splitLines(text);
-  const limit = Math.max(2, Math.round(MAX_BODY_LINES * options.bias));
+  const limit = bodyLimit(options);
   const out: string[] = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]!;
@@ -121,7 +135,10 @@ function pythonSkeleton(text: string, options: Options): string {
           doc.replace(/(?:"""|''')\s*$/, '') +
             (/(?:"""|''')\s*$/.test(doc) && doc.trim().length > 3 ? '' : ' ...'),
         );
-      out.push(' '.repeat(indent + 4) + '# … ' + body.filter((b) => b.trim()).length + ' lines');
+      const filled = body.filter((b) => b.trim());
+      const pinned = filled.filter((b) => b !== doc && matchesAnyPin(b, options.pins));
+      out.push(' '.repeat(indent + 4) + '# … ' + filled.length + ' lines', ...pinned);
+      options.report?.('code line', filled.length - pinned.length);
       i = end - 1;
     } else {
       i = sigEnd;
@@ -130,12 +147,53 @@ function pythonSkeleton(text: string, options: Options): string {
   return out.join('\n');
 }
 
-export async function codeSkeleton(text: string, options: Options): Promise<string> {
-  if (/^\s*(?:def |class |import |from \w+ import|@\w+)/m.test(text) && !/[{};]\s*$/m.test(text))
-    return pythonSkeleton(text, options);
+const CONTROL =
+  /^\s*(?:\}\s*)?(?:if|else|for|foreach|while|switch|match|loop|try|catch|do|select)\b/;
+
+/** Index after the brace that closes the one at `open`. Skips strings and comments. */
+function closingBrace(text: string, open: number): number {
+  const token = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])'|`[^`]*`|\/\/[^\n]*|\/\*[\s\S]*?\*\/|[{}]/g;
+  token.lastIndex = open;
+  let depth = 0;
+  for (let match = token.exec(text); match; match = token.exec(text)) {
+    if (match[0] === '{') depth++;
+    else if (match[0] === '}' && --depth === 0) return token.lastIndex;
+  }
+  return -1;
+}
+
+/** Go, Java, C#, Rust and similar: a line with `(…)` that ends in `{` starts a function body. */
+function braceSkeleton(text: string, options: Options): string {
+  const ranges: Range[] = [];
+  let skipTo = 0;
+  for (const match of text.matchAll(/^.*\).*\{[ \t]*\r?$/gm)) {
+    if (match.index < skipTo || CONTROL.test(match[0])) continue;
+    const start = match.index + match[0].lastIndexOf('{');
+    const end = closingBrace(text, start);
+    if (end < 0) continue;
+    const body = text.slice(start, end);
+    if (splitLines(body).length <= bodyLimit(options) + 2) continue;
+    ranges.push({ start, end, replacement: summarise(body, [], options) });
+    skipTo = end;
+  }
+  return replaceRanges(text, ranges);
+}
+
+const PYTHON = /^\s*(?:def |class |import |from \w+ import|@\w+)/m;
+
+async function skeleton(text: string, options: Options): Promise<string> {
+  if (PYTHON.test(text) && !/[{};]\s*$/m.test(text)) return pythonSkeleton(text, options);
   try {
     return await jsSkeleton(text, options);
   } catch {
-    return text; // unparseable input is returned as-is rather than damaged
+    return braceSkeleton(text, options); // not JavaScript or TypeScript
   }
+}
+
+/** Light keeps all code. Normal and Hard replace function bodies, Hard also the short ones. */
+export async function codeSkeleton(text: string, options: Options): Promise<string> {
+  const outline = isLight(options.bias) ? text : await skeleton(text, options);
+  const tidy = dropBlankLines(outline);
+  if (tidy.count) options.report?.('blank line', tidy.count);
+  return tidy.text;
 }

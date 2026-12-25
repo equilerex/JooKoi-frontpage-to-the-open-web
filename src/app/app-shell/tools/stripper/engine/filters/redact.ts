@@ -61,3 +61,6 @@ export function redactSecrets(text: string): RedactResult {
   }
   return { text: out, count, kinds: [...kinds] };
 }
+
+/** The text as the cleaners see it when secrets are hidden. */
+export const hideSecretsIn = (text: string): string => redactSecrets(text).text;
