@@ -24,10 +24,14 @@ describe('StripperToolPage', () => {
   it('starts empty and cleans the sample', async () => {
     await expect.element(button('Copy')).toBeDisabled();
     expect(page.getByRole('group', { name: 'Shorten' }).query()).toBeNull();
-    await userEvent.click(button('Try a sample log'));
-    await expect.element(type()).toHaveTextContent('Auto: Logs');
-    await expect.element(output()).toHaveValue(expect.stringContaining('TypeError'));
+    await userEvent.click(button('Try a sample page'));
+    await expect.element(type()).toHaveTextContent('Auto: HTML');
+    await expect.element(output()).toHaveValue(expect.stringContaining('# Fluffy pancakes'));
+    await expect.element(output()).toHaveValue(expect.stringContaining('<redacted:email>'));
     await expect.element(page.getByText('1 secret hidden')).toBeInTheDocument();
+    // The demo's Markdown is not remembered: a pasted page still comes back as HTML.
+    await userEvent.fill(source(), HTML);
+    await expect.element(output()).toHaveValue(expect.stringContaining('<h1'));
   });
 
   it('turns HTML into Markdown and remembers the choice, not the text', async () => {

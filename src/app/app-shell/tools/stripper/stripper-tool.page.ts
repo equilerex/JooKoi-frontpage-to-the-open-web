@@ -32,6 +32,7 @@ import {
   detect,
   estimateTokens,
   LEVELS,
+  loadSample,
   parsePreferences,
   reportParts,
   resetFineTune,
@@ -51,20 +52,6 @@ const WORKING_AFTER_MS = 300;
 /** Longer texts keep the browser busy, so "Cleaning..." is drawn before the work starts. */
 const LONG_TEXT = 300_000;
 const MIN_TOKEN_LIMIT = 50;
-
-const SAMPLE_LOG = `[HMR] connected
-[HMR] connected
-10:41:02 INFO  route changed to /orders
-Uncaught TypeError: Cannot read properties of undefined (reading 'name')
-    at UserCard (http://localhost:4200/src/user-card.ts:42:13)
-    at renderWithHooks (http://localhost:4200/node_modules/react-dom/index.js:100:1)
-10:41:03 INFO  request sent, Authorization: Bearer example-8f2k-example
-Failed to load resource: the server responded with a status of 404 ()
-Failed to load resource: the server responded with a status of 404 ()
-10:41:04 INFO  heartbeat
-10:41:05 INFO  heartbeat
-10:41:06 INFO  heartbeat
-`;
 
 /**
  * `/tools/stripper`: cuts pasted logs, JSON, HTML and similar to what an LLM needs.
@@ -190,7 +177,10 @@ export class StripperToolPage {
   }
 
   protected loadSample(): void {
-    this.replaceSource(SAMPLE_LOG);
+    this.session.update(loadSample);
+    this.sourceMessage.set('');
+    const { text } = this.session();
+    this.schedule(0, () => this.detection.set(detect(text)));
     this.sourceBox().nativeElement.focus();
   }
 
